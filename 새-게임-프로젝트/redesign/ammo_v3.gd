@@ -7,15 +7,44 @@ extends RefCounted
 ## family of a round into its v3 card here, so the old 19 families never enter a v3 run. Runs
 ## without `ammo_v3` (older saves, the tag trial, the comparison's live mode) are untouched.
 ## No preload of content.gd: content.gd preloads this script; callers pass the ammo specs.
-## New runs: 5 = seven 조우 scenes; 4 = 희귀 카드 at boss and elite rewards (기폭 · 추격 · 연발 · 표식); 3 = no 탄약고 (its map rooms are 조우, 사용자 2026-11-28 "탄약고 없애고 조우로 바꿔서
+## New runs: 8 = the outfit sets the magazine for the whole run (no in-run magazine growth; the gate
+## grows the volley); 7 = the gate offers at most six cards and a 탄창 확장 mod; 6 = the magazine grows a slot with the 3구역's third special; 5 = seven 조우 scenes; 4 = 희귀 카드 at boss and elite rewards (기폭 · 추격 · 연발 · 표식); 3 = no 탄약고 (its map rooms are 조우, 사용자 2026-11-28 "탄약고 없애고 조우로 바꿔서
 ## 진행해 줘"); 2 = 강약점 (탄두 heat +1, 관통·전격 weak points); 1 = the first v3 numbers.
-const VERSION := 5
+const VERSION := 8
 const TRADE_VERSION := 2
 const NO_DEPOT_VERSION := 3
 const RARE_VERSION := 4
 ## 5 = seven 조우 scenes (encounter_scenes.gd), dealt per region without repeats until all are used.
 const ENCOUNTER_VERSION := 5
 const ENCOUNTERS := ["salvage", "archive", "siphon", "lift", "repair", "memorial", "wreck"]
+## 6 = 탄창 자동 성장 (2026-11-29, 사용자 "진행해 줘" on "기본은 자동, 확장은 선택"): from the region where a
+## magazine takes a third special (special_hand.gd INSERT_REGION, read from hand_region like the
+## inserts), the magazine has one more slot, so the basic rounds keep their room. 확장 탄창 and the
+## core parts stay on top of it.
+const MAGAZINE_VERSION := 6
+const MAGAZINE_REGION := 2
+const MAGAZINE_STEP := 1
+## 7 = 관문 후보 정리 (2026-11-29, 사용자 "관문 후보 정리까지도 같이 진행해야 할 것 같아"): the gate shows
+## at most GATE_CARDS cards — 총기 개조 탄창 확장 · 급탄 기구 side by side (길게 · 빠르게 쏘기), up to
+## three 계열 숙련 cards (a family's A/B never split), 구동 강화, then the rest in turn. 탄창 확장
+## (gate mod "magazine", +1 slot, twice at most) is new. gate_upgrades.gd curate.
+const GATE_VERSION := 7
+## 탄창 확장 also raises the heat limit by about one round's heat: measured 2026-11-29
+## (tests/v3_magazine_heat_probe.gd), a 7 · 8 · 9-slot magazine all stopped at 5-6 rounds on heat.
+const GATE_MAGAZINE_HEAT := 3
+## 8 = 복장별 탄창 (2026-11-29, 사용자 "탄창의 크기는 복장에 따라 영구적인 크기를 갖는거지" → "좋아, 그렇게
+## 진행해주고 복장별 적절한 탄창 크기 밸런스도 맞춰 줘"): the outfit fixes the magazine for the run, as a
+## difference from the 7 slots every gun has; versions 6 and 7 growth (3구역 +1, gate 탄창 확장) stop.
+## Parts that add or take slots stay as equipment trade-offs. Numbers: tests/v3_outfit_probe.gd.
+const OUTFIT_VERSION := 8
+## Each outfit: magazine slots beyond the gun's 7, and one counterweight or perk — heat limit, reload
+## actions (a bigger magazine is slower to change), cards dealt per hand (a smaller one picks wider).
+const OUTFIT_MAGAZINE := {"scout": -1, "work": 1, "heatworker": 0, "carrier": 2, "recovery": 1, "hoist": 3, "expedition": 2}
+const OUTFIT_HEAT := {"heatworker": 4, "carrier": -2, "hoist": -2, "expedition": -2}
+const OUTFIT_RELOAD := {"recovery": 1}
+const OUTFIT_HAND := {"scout": 1, "recovery": 1, "expedition": 1}
+const GATE_CARDS := 6
+const GATE_MASTERY_CARDS := 3
 ## The encounters a former 탄약고 room becomes, picked by seed and room (encounter_scenes.gd).
 const DEPOT_EVENTS := ["salvage", "archive", "siphon"]
 const WARHEADS := ["pierce", "arc", "bore", "push"]
@@ -144,6 +173,38 @@ static func enabled(state: Dictionary) -> bool:
 ## free card beside the fight salvage, the boss pick and the shop.
 static func no_depot(state: Dictionary) -> bool:
 	return int(state.get("ammo_v3", 0)) >= NO_DEPOT_VERSION
+
+## Slots the v3 magazine grew by itself (0 before the third special arrives or in older runs).
+static func magazine_bonus(state: Dictionary) -> int:
+	if int(state.get("ammo_v3", 0)) < MAGAZINE_VERSION or outfit_magazines(state): return 0
+	return MAGAZINE_STEP if int(state.get("hand_region", 0)) >= MAGAZINE_REGION else 0
+
+static func outfit_magazines(state: Dictionary) -> bool:
+	return int(state.get("ammo_v3", 0)) >= OUTFIT_VERSION
+
+## The outfit's magazine slots beyond (or below) the gun's 7, and its heat limit bonus.
+static func outfit_magazine(state: Dictionary) -> int:
+	return int(OUTFIT_MAGAZINE.get(str(state.get("outfit", "work")), 0)) if outfit_magazines(state) else 0
+
+static func outfit_heat(state: Dictionary) -> int:
+	return int(OUTFIT_HEAT.get(str(state.get("outfit", "work")), 0)) if outfit_magazines(state) else 0
+
+static func outfit_reload(state: Dictionary) -> int:
+	return int(OUTFIT_RELOAD.get(str(state.get("outfit", "work")), 0)) if outfit_magazines(state) else 0
+
+static func outfit_hand(state: Dictionary) -> int:
+	return int(OUTFIT_HAND.get(str(state.get("outfit", "work")), 0)) if outfit_magazines(state) else 0
+
+## "탄창 8칸 · 손패 +1장 · 교체 +1행동 · 열 한계 +4" for an outfit, from the gun's base slots.
+static func outfit_line(outfit: String, base_slots: int) -> String:
+	var parts: PackedStringArray = ["탄창 %d칸" % (base_slots + int(OUTFIT_MAGAZINE.get(outfit, 0)))]
+	if int(OUTFIT_HAND.get(outfit, 0)) > 0: parts.append("손패 +%d장" % int(OUTFIT_HAND[outfit]))
+	if int(OUTFIT_RELOAD.get(outfit, 0)) > 0: parts.append("교체 +%d행동" % int(OUTFIT_RELOAD[outfit]))
+	if int(OUTFIT_HEAT.get(outfit, 0)) != 0: parts.append("열 한계 %+d" % int(OUTFIT_HEAT[outfit]))
+	return " · ".join(parts)
+
+static func tidy_gate(state: Dictionary) -> bool:
+	return int(state.get("ammo_v3", 0)) >= GATE_VERSION
 
 static func more_encounters(state: Dictionary) -> bool:
 	return int(state.get("ammo_v3", 0)) >= ENCOUNTER_VERSION

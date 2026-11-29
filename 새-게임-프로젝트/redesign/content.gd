@@ -999,6 +999,12 @@ static func capacity(state: Dictionary) -> int:
 	var result := int(weapon_spec(state).capacity) + int(state.get("capacity_bonus", 0))
 	if preload("res://redesign/magazine_trial.gd").enabled(state): result += preload("res://redesign/magazine_trial.gd").EXTRA_SLOTS
 	if has_part(state, "supply"): result += 1 + Tuning.star(state, "supply")
+	# 탄환 v3 탄창 자동 성장: +1 slot once a magazine takes a third special (ammo_v3.gd).
+	result += AmmoV3.magazine_bonus(state)
+	# 탄환 v3 복장별 탄창 (ammo_v3 8): the outfit fixes the magazine for the run.
+	result += AmmoV3.outfit_magazine(state)
+	# 관문 탄창 확장 (gate_upgrades.gd "magazine", ammo_v3 7): +1 slot per level.
+	result += int(state.get("gate_mods", {}).get("magazine", 0))
 	if has_part(state, "field_press"): result -= 2
 	if has_part(state, "overbore"): result -= 1
 	for part in equipped_parts(state):
@@ -1056,6 +1062,8 @@ static func replacement_cooling(state: Dictionary)->int:
 
 static func heat_limit(state: Dictionary) -> int:
 	var limit := int(weapon_spec(state).heat_limit)
+	# 관문 탄창 확장 (ammo_v3 7): the extra slot comes with the heat to fire it.
+	limit += AmmoV3.GATE_MAGAZINE_HEAT * int(state.get("gate_mods", {}).get("magazine", 0)) + AmmoV3.outfit_heat(state)
 	for part in equipped_parts(state): limit += int(PARTS[part].get("heat_limit", 0)) + preload("res://redesign/part_tuning.gd").heat_limit_fix(state, part) + (Tuning.star(state, part) if part == "radiator" else 0)
 	# 승천 19 (ascension.gd); 0 off the ladder.
 	var Ascension = preload("res://redesign/ascension.gd")

@@ -5,7 +5,7 @@ const Parts = preload("res://redesign/part_icon_art.gd")
 const Content = preload("res://redesign/content.gd")
 const AmmoArt = preload("res://redesign/ammo_art.gd")
 const ICONS := {
-	"cadence": "supply", "efficiency": "cooling_breech", "thermal": "cooling_breech",
+	"cadence": "indexer", "magazine": "supply", "efficiency": "cooling_breech", "thermal": "cooling_breech",
 	"conduction": "arc_splitter", "chain": "ordinary_chain", "growth": "siege_drive",
 	"bag": "reserve", "copy": "duplex", "mastery": "sequencer", "mastery_support": "radiator", "drive": "siege_drive",
 }

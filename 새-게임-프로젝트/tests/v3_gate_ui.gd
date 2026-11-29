@@ -138,6 +138,38 @@ func new_encounters() -> void:
 		await capture("v3_encounter_repair_done_1280x800")
 		if is_instance_valid(host): host.free(); host = null
 
+## 탄창 자동 성장 (ammo_v3 6): the third region's first fight on the production screen — the loading
+## panel takes three specials and the magazine has one more slot.
+func third_region_fight(c) -> void:
+	if c.gate_ready(): c.depart_gate()
+	while c.departure_pending(): c.advance_departure(false)
+	for i in range(40):
+		if str(c.s.phase) == "combat": break
+		match str(c.s.phase):
+			"map":
+				var choices: Array = c.choices()
+				if choices.is_empty(): break
+				c.enter(int(choices[0].id)); c.sync_combat()
+			"event": c.resolve("skip"); c.leave()
+			"supply": c.resolve("skip"); c.leave()
+			"shop", "bypass": c.leave()
+			_: break
+	if not check(str(c.s.phase) == "combat", "the run reaches a third-region fight"): return
+	var s: Dictionary = c.model.s
+	var older: Dictionary = s.duplicate(true)
+	older.ammo_v3 = AmmoV3.MAGAZINE_VERSION - 1
+	check(SpecialHand.inserts(s) == 3 and c.model.capacity() == preload("res://redesign/content.gd").capacity(older) + AmmoV3.outfit_magazine(s), "third region: 3 specials, the outfit's magazine and no growth (%d slots)" % c.model.capacity())
+	await mount(c)
+	var panel: Node = host.find_child("HandLoading", true, false)
+	var waited := Time.get_ticks_msec()
+	while panel != null and panel.has_method("animating") and panel.animating() and Time.get_ticks_msec() - waited < 4000: await process_frame
+	check(panel != null and panel.is_visible_in_tree(), "the loading panel is open")
+	await capture("v3_magazine_third_region_1280x800")
+	root.size = Vector2i(1920, 1080)
+	await capture("v3_magazine_third_region_1920x1080")
+	root.size = Vector2i(1280, 800)
+	if is_instance_valid(host): host.free(); host = null
+
 ## Walk on until the run stands at a gate (or ends).
 func to_gate(c) -> bool:
 	for i in range(300):
@@ -201,14 +233,24 @@ func run() -> void:
 			var restored = preload("res://redesign/live_campaign.gd").new()
 			check(c.save(path) == OK and restored.restore(path) and restored.model.s.deck.has(taken_rare), "the taken rare card survives a save")
 		var options: Array = c.gate_options()
-		check(options.has("v3m_pierce_a") and options.has("v3m_pierce_b") and not options.has("mastery"), "first gate offers the 계열 숙련 branches (%s)" % str(options))
+		# The family the pile holds most of (the boss reward's rare card may have swapped a 관통 out).
+		var family: String = AmmoV3.mastery_families(c.model.s, preload("res://redesign/content.gd").AMMO)[0]
+		check(options.has("v3m_%s_a" % family) and options.has("v3m_%s_b" % family) and not options.has("mastery"), "first gate offers the 계열 숙련 branches of %s (%s)" % [family, str(options)])
+		check(options.size() <= 4 and options[0] == "cadence" and not options.has("drive") and not options.has("magazine"), "관문 한 질문: 급탄 or a 계열 숙련, four cards at most (%s)" % str(options))
 		await mount(c)
 		check(find("GateScreen") != null, "the production gate scene mounts")
+		var strip := find("OptionsScroll")
+		var cards: Array = host.find_children("Option_*", "Button", true, false)
+		check(strip != null and cards.size() == options.size() and cards.all(func(card): return strip.get_global_rect().grow(1.0).encloses(card.get_global_rect())), "every gate card fits the strip without scrolling at 1280 (%d cards)" % cards.size())
 		await capture("v3_gate_first_1280x800")
-		await tap("Option_v3m_pierce_b")
+		await tap("Option_v3m_%s_b" % family)
 		await capture("v3_gate_selected_1280x800")
 		await tap("Apply")
-		check(AmmoV3.mastery_level(c.model.s, "pierce", "b") == 1, "the touched branch is applied (%s)" % str(c.model.s.get("v3_mastery", {})))
+		var service_step := find("ServiceStep")
+		var depart_step := find("DepartStep") as Label
+		var apply := find("Apply") as Button
+		check(service_step != null and not service_step.visible and depart_step != null and depart_step.text.begins_with("02") and apply != null and apply.text == "출발" and not apply.disabled, "the empty 재정비 step is skipped: 01 개조 → 02 출발")
+		check(AmmoV3.mastery_level(c.model.s, family, "b") == 1, "the touched branch is applied (%s)" % str(c.model.s.get("v3_mastery", {})))
 		root.size = Vector2i(1920, 1080)
 		await settle()
 		await capture("v3_gate_applied_1920x1080")
@@ -218,9 +260,13 @@ func run() -> void:
 		while c.departure_pending(): c.advance_departure(false)
 		if check(await to_gate(c), "the run reaches its second gate"):
 			var second: Array = c.gate_options()
-			check(second.has("v3m_pierce") and not second.has("v3m_pierce_a"), "the chosen family comes back as one 강화 card (%s)" % str(second))
+			check(second.has("v3m_" + family) and not second.has("v3m_%s_a" % family), "the chosen family comes back as one 강화 card (%s)" % str(second))
 			await mount(c)
 			await capture("v3_gate_second_1280x800")
+			if is_instance_valid(host): host.free(); host = null
+			var mods: Array = c.gate_options()
+			c.gate(str(mods[0]) if not mods.is_empty() else "skip")
+			await third_region_fight(c)
 	await new_encounters()
 	print("V3 GATE UI COMPLETE checks=%d failures=%d" % [checks, failures.size()])
 	quit(1 if not failures.is_empty() else 0)

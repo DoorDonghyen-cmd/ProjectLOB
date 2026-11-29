@@ -99,6 +99,10 @@ func _stock_build_supply() -> void:
 	_put_offer(index,offer)
 
 ## 탄환 v3: the opening package is a v3 pair with its partner card (ammo_v3.gd package).
+## 탄환 v3 관문 정리 (ammo_v3 7): every gate candidate, then the six-card cut (gate_upgrades.gd curate).
+func gate_options() -> Array:
+	return preload("res://redesign/gate_upgrades.gd").curate(model.s, super.gate_options()) if model != null else super.gate_options()
+
 func opening_ammo_package(id: String) -> Array:
 	if v3_ammo(): return Ammo.AmmoV3.package(id, Ammo.AMMO)
 	return super.opening_ammo_package(id)

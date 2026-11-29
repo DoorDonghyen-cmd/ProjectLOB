@@ -276,6 +276,14 @@ func refresh() -> void:
 		%Departure.visible = mode == Mode.SERVICE
 		%Departure.disabled = traveling
 		%Shelf.visible = mode != Mode.DEPARTED
+		# Runs without a paid gate service (파츠 등급 v3): 재정비 is an empty step, so the gate reads
+		# 01 개조 → 02 출발 and the inspector's button departs.
+		var no_service := not paid_service()
+		%ServiceStep.visible = not no_service
+		%DepartStep.text = "02  출발" if no_service else "03  출발"
+		if no_service:
+			%DepartStep.modulate = ACTIVE if ready or traveling or mode == Mode.DEPARTED else MUTED
+			%DepartStep.get_node("Line").visible = ready or traveling or mode == Mode.DEPARTED
 	%OptionsScroll.visible = not buttons.is_empty()
 	%Back.visible = mode != Mode.SERVICE and mode != Mode.DEPARTED
 	%Secondary.visible = (mode == Mode.SERVICE and not shelf_layout) or (mode == Mode.SOURCES and not sources.is_empty())
@@ -339,8 +347,8 @@ func refresh() -> void:
 			if not paid_service():
 				%Condition.text = "보유 %d Cr" % credits
 				%Secondary.text = "출발"
-				%Apply.text = "정비 없음"
-				%Apply.disabled = true
+				%Apply.text = "출발"
+				%Apply.disabled = traveling or not run.gate_ready()
 				var note := "관문 보상: 총기 개조 · 탄환 구매: 상점" if Ammo.PartsV3.enabled(run.model.s) else "추가 정비 없음 · 출발 가능"
 				show_values(%Region.text, %Destination.text, note)
 				return
@@ -440,7 +448,9 @@ func apply() -> void:
 			if command("gate_production", sources.duplicate(), specimen):
 				show_mode(Mode.SERVICE)
 		Mode.SERVICE:
-			if selected == "copy":
+			if not paid_service():
+				if run.gate_ready(): depart()
+			elif selected == "copy":
 				show_mode(Mode.COPIES)
 			elif Ammo.PARTS.has(selected):
 				if command("gate_part", selected): show_mode(Mode.SERVICE)

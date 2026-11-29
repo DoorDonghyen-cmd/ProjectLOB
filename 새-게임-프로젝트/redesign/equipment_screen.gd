@@ -126,6 +126,15 @@ func refresh() -> void:
 		%Heat.text = "열 한계  %d" % gun.heat_limit
 		%FireMode.text = {"single":"사격 1~2발","burst":"사격 1~3발","scatter":"사격 1~3발","heavy":"기본 사격 1~3발","amplifier":"사격 1발","rewinder":"사격 1~3발","deadbolt":"사격 1~3발"}[host.selected_weapon_id]
 		if host.selected_weapon_id=="amplifier":%WeaponIdentity.text="단발 피해·효과 ×2"
+		# 탄환 v3 복장별 탄창 (2026-11-29, ammo_v3.gd OUTFIT_*): the outfit sets the magazine for the run.
+		if _v3_preview():
+			var V3 = Content.AmmoV3
+			%Capacity.text = "탄창  %d칸" % (int(gun.capacity) + 3 + int(V3.OUTFIT_MAGAZINE.get(outfit_id, 0)))
+			%Reload.text = "교체  적 %d행동" % (maxi(2, int(gun.reload)) + int(V3.OUTFIT_RELOAD.get(outfit_id, 0)))
+			%Heat.text = "열 한계  %d" % (int(gun.heat_limit) + int(V3.OUTFIT_HEAT.get(outfit_id, 0)))
+			%OutfitSummary.text = V3.outfit_line(outfit_id, int(gun.capacity) + 3)
+	var outfit_heading := find_child("OutfitHeading", true, false) as Label
+	if outfit_heading != null: outfit_heading.text = "복장 · 탄창 크기" if _v3_preview() else "복장 · 탄약 보유 한도"
 	%OutfitHint.text = "훈련 복장 · " + Content.OUTFITS.work.name if host.preparation_training else ""
 	%OutfitHint.visible = host.preparation_training
 	%OutfitPortrait.set_loadout(outfit_id, host.selected_weapon_id)
@@ -141,8 +150,8 @@ func refresh() -> void:
 		_style_choice(button, id == outfit_id, locked)
 		if not host.preparation_training:
 			var stats: Label = button.get_node("Content/Copy/Stats")
-			stats.text = "잠김 · 완주 %d회" % Equipment.wins_needed(profile, id) if locked else "탄약 최대 %d발" % Content.Roles.CARRY[id]
-			button.tooltip_text = Content.OUTFITS[id].name + "\n" + stats.text if locked else Content.OUTFITS[id].name + "\n" + _outfit_capacity(id)
+			stats.text = "잠김 · 완주 %d회" % Equipment.wins_needed(profile, id) if locked else ("탄창 %d칸" % (int(gun.capacity) + 3 + int(Content.AmmoV3.OUTFIT_MAGAZINE.get(id, 0))) if _v3_preview() else "탄약 최대 %d발" % Content.Roles.CARRY[id])
+			button.tooltip_text = Content.OUTFITS[id].name + "\n" + stats.text if locked else Content.OUTFITS[id].name + "\n" + (Content.AmmoV3.outfit_line(id, int(gun.capacity) + 3) if _v3_preview() else _outfit_capacity(id))
 		button.accessibility_name = button.tooltip_text
 	launch.name = "start_" + host.selected_weapon_id
 	launch.text = "훈련 시작  ›" if host.preparation_training else "원정 시작  ›"

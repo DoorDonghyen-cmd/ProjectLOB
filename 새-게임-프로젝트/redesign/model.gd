@@ -132,7 +132,9 @@ func capacity() -> int:
 func reload_cost() -> int:
 	if MagazineTrial.weapons_enabled(s):
 		var inferno_cost:=1 if Roles.builds(s) and Content.equipped_parts(s).has("inferno") and not (Content.PartsV3.epic_relief and Content.PartsV3.enabled(s)) else 0
-		return maxi(2, base_reload_cost()-inferno_cost)+inferno_cost
+		# 탄환 v3 복장별 탄창 (ammo_v3.gd OUTFIT_RELOAD): a bigger magazine takes longer to change, added
+		# after the 2-action floor so a quick gun pays it too.
+		return maxi(2, base_reload_cost()-inferno_cost)+inferno_cost+Content.AmmoV3.outfit_reload(s)
 	if MagazineTrial.enabled(s): return base_reload_cost() + 1
 	return base_reload_cost() + (1 if int(s.get("heat", 0)) >= Content.heat_limit(s) else 0) + int(s.get("legacy_reload_penalty", 0))
 

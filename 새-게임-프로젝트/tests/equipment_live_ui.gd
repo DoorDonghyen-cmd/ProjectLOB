@@ -173,13 +173,14 @@ func run() -> void:
 			check(portrait.actor.gun_id==gun and portrait.actor.outfit_id==outfit,"live pair "+gun+"/"+outfit)
 			var visible: Dictionary={}
 			for id in ["Capacity","Heat","Reload","FireMode"]:visible[id]=last_number(view.find_child(id,true,false).text)
-			visible.carry=last_number(view.find_child("outfit_select_"+outfit,true,false).get_node("Content/Copy/Stats").text)
+			# 탄환 v3 복장별 탄창 (2026-11-29): the outfit card shows its magazine.
+			visible.outfit_slots=last_number(view.find_child("outfit_select_"+outfit,true,false).get_node("Content/Copy/Stats").text)
 			await super.touch("start_"+gun)
 			check(screen.page=="run" and screen.campaign.s.gun==gun and screen.campaign.s.outfit==outfit,"launch actual pair "+gun+"/"+outfit)
 			check(visible.Capacity==screen.model.capacity(),"displayed capacity equals actual new campaign "+gun+"/"+outfit)
 			check(visible.Heat==Content.heat_limit(screen.model.s),"displayed heat limit equals actual new campaign "+gun+"/"+outfit)
 			check(visible.Reload==screen.model.reload_cost(),"displayed replacement cost equals actual new campaign "+gun+"/"+outfit)
-			check(visible.carry==screen.model.deck_limit(),"outfit label equals actual new campaign carry limit "+gun+"/"+outfit)
+			check(visible.outfit_slots==screen.model.capacity(),"outfit label equals actual new campaign magazine "+gun+"/"+outfit)
 			if gun!="amplifier":check(visible.FireMode==screen.model.MagazineTrial.pulse(screen.model.s),"displayed base cadence equals actual new campaign "+gun+"/"+outfit)
 			var expected := Campaign.new()
 			expected.start(gun,817263,screen.selected_difficulty,screen.selected_loadout_id,screen.CampaignContent.RouteMap.VERSION,outfit,true)

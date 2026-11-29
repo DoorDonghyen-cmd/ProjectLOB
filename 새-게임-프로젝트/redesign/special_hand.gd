@@ -185,6 +185,8 @@ static func hand_size(s: Dictionary) -> int:
 	if not v2(s): return HAND_SIZE
 	var size := inserts(s) + 1 + int(s.get("hand_bonus", 0))
 	if Content.equipped_parts(s).has("indexer"): size += 1
+	# 탄환 v3 복장별 탄창 (ammo_v3.gd OUTFIT_HAND): a smaller magazine picks from a wider hand.
+	size += Content.AmmoV3.outfit_hand(s)
 	return size
 
 ## The round a basic round becomes under one effect, or "" when there is none.

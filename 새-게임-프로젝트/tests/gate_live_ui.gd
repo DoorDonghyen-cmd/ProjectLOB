@@ -206,7 +206,8 @@ func run() -> void:
 	await mount(old)
 	var old_upgrade: String = str(old.gate_options().filter(func(id): return id != "production")[0])
 	await tap("Option_" + old_upgrade); await tap("Apply")
-	check(old.gate_ready() and find("Option_bag") == null and find("Apply").disabled, "no paid service offered without the run economy")
+	# 2026-11-29: with no paid service the 재정비 step is skipped and the inspector's button departs.
+	check(old.gate_ready() and find("Option_bag") == null and (find("Apply") as Button).text == "출발" and not find("Apply").disabled, "no paid service offered without the run economy · the button departs")
 	await capture("legacy_service_1280x800")
 	await tap("GateExit")
 	var wait_from := Time.get_ticks_msec()

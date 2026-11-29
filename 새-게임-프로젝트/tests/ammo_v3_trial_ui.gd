@@ -233,6 +233,81 @@ func check_encounters(v3, live) -> void:
 	var grown: String = v3._encounter_grow()
 	check(not grown.is_empty() and Content.Growth.level(grown, Content.AMMO) == 1 and v3.model.s.deck.has(grown) and v3.model.s.deck.size() == before.size() and not SpecialHand.is_basic(grown), "수리소: one owned special grows a step (%s)" % grown)
 
+## 탄창 자동 성장 (2026-11-29, `ammo_v3` 6): one more slot from the region a magazine takes a third
+## special, so the basic room stays; older v3 runs keep their magazine.
+func check_magazine(hs: Dictionary) -> void:
+	# Version 6 runs (복장별 탄창 replaced the growth from version 8 on).
+	var early: Dictionary = hs.duplicate(true)
+	early.ammo_v3 = AmmoV3.MAGAZINE_VERSION
+	early.hand_region = SpecialHand.INSERT_REGION - 1
+	var later: Dictionary = hs.duplicate(true)
+	later.hand_region = SpecialHand.INSERT_REGION
+	var older: Dictionary = later.duplicate(true)
+	older.ammo_v3 = AmmoV3.MAGAZINE_VERSION - 1
+	check(AmmoV3.MAGAZINE_REGION == SpecialHand.INSERT_REGION and Content.capacity(later) == Content.capacity(early) + 1 and Content.capacity(older) == Content.capacity(early), "the magazine grows a slot with the third special, older runs keep theirs (%d → %d, older %d)" % [Content.capacity(early), Content.capacity(later), Content.capacity(older)])
+	check(Content.capacity(later) - SpecialHand.inserts(later) == Content.capacity(early) - SpecialHand.inserts(early), "the basic room stays the same (%d)" % (Content.capacity(early) - SpecialHand.inserts(early)))
+
+## 관문 정리 (2026-11-29, `ammo_v3` 7): at most six cards — 탄창 확장 · 급탄 기구 first, a family's
+## A/B kept together, older runs keep every candidate; the 탄창 확장 mod adds slots and saves.
+func check_gate_tidy(hs: Dictionary) -> void:
+	var Gates = load("res://redesign/gate_upgrades.gd")
+	var st: Dictionary = hs.duplicate(true)
+	st.erase("v3_mastery")
+	st.gate_mods = {}
+	# Version 7 runs (the six-card gate with 탄창 확장).
+	st.ammo_v3 = AmmoV3.GATE_VERSION
+	var full: Array = Gates.options(st, true) + ["mastery_basic"]
+	var shown: Array = Gates.curate(st, full)
+	var split := false
+	for id in shown:
+		if str(id).ends_with("_a") and not shown.has(str(id).trim_suffix("_a") + "_b"): split = true
+	check(shown.size() <= AmmoV3.GATE_CARDS and shown.slice(0, 2) == ["magazine", "cadence"] and not split and shown.filter(func(id): return AmmoV3.is_mastery_option(str(id))).size() <= AmmoV3.GATE_MASTERY_CARDS, "the gate shows at most six cards, 탄창 · 급탄 first (%s from %s)" % [str(shown), str(full)])
+	var older: Dictionary = st.duplicate(true)
+	older.ammo_v3 = AmmoV3.GATE_VERSION - 1
+	check(Gates.curate(older, full) == full and not Gates.options(older, true).has("magazine"), "older runs keep every gate candidate and no 탄창 확장")
+	var turned: Array = []
+	for region in [0, 1]:
+		var crowded: Dictionary = st.duplicate(true)
+		crowded.region = region
+		crowded.gate_mods = {"magazine": 2, "cadence": 2}
+		turned.append(Gates.curate(crowded, Gates.options(crowded, true)))
+	check(turned[0] != turned[1] and turned.all(func(list): return list.has("efficiency") or list.has("chain")), "저발열 · 연쇄 take turns when the pair is done (%s)" % str(turned))
+	var grown: Dictionary = st.duplicate(true)
+	grown.gate_mods = {"magazine": 2}
+	check(Content.capacity(grown) == Content.capacity(st) + 2 and Gates.valid(grown) and Content.heat_limit(grown) == Content.heat_limit(st) + 2 * AmmoV3.GATE_MAGAZINE_HEAT and Gates.summary("magazine", grown) == "탄창 %d칸 · 열 한계 %d" % [Content.capacity(grown), Content.heat_limit(grown)] and Gates.summary("magazine", st, true).begins_with("탄창 %d칸" % (Content.capacity(st) + 1)), "탄창 확장 adds a slot and its heat per level, and saves")
+
+## 복장별 탄창 · 관문 한 질문 (2026-11-29, `ammo_v3` 8): the outfit fixes the magazine (and its one
+## trait) for the run, nothing grows it in the run; the gate asks 급탄 or a 계열 숙련 (four cards at most).
+func check_outfits(hs: Dictionary) -> void:
+	var Gates = load("res://redesign/gate_upgrades.gd")
+	var base: Dictionary = hs.duplicate(true)
+	base.ammo_v3 = AmmoV3.OUTFIT_VERSION
+	base.outfit = "work"
+	base.hand_region = SpecialHand.INSERT_REGION
+	var plain: Dictionary = base.duplicate(true)
+	plain.ammo_v3 = AmmoV3.MAGAZINE_VERSION - 1
+	var rows: Array = []
+	var right := true
+	for outfit in Content.OUTFITS:
+		var st: Dictionary = base.duplicate(true)
+		st.outfit = outfit
+		var old: Dictionary = plain.duplicate(true)
+		old.outfit = outfit
+		right = right and Content.capacity(st) == Content.capacity(old) + int(AmmoV3.OUTFIT_MAGAZINE[outfit]) 			and Content.heat_limit(st) == Content.heat_limit(old) + int(AmmoV3.OUTFIT_HEAT.get(outfit, 0)) 			and SpecialHand.hand_size(st) == SpecialHand.hand_size(old) + int(AmmoV3.OUTFIT_HAND.get(outfit, 0)) 			and Content.reload_modifier(st) == Content.reload_modifier(old) and AmmoV3.outfit_reload(st) == int(AmmoV3.OUTFIT_RELOAD.get(outfit, 0))
+		rows.append("%s %d" % [outfit, Content.capacity(st)])
+	check(right and AmmoV3.OUTFIT_MAGAZINE.size() == Content.OUTFITS.size(), "every outfit sets its magazine and trait (%s)" % ", ".join(rows))
+	check(AmmoV3.magazine_bonus(base) == 0 and not Gates.options(base, true).has("magazine"), "nothing grows the magazine in the run (no 3구역 +1, no 탄창 확장)")
+	var st: Dictionary = base.duplicate(true)
+	st.erase("v3_mastery")
+	st.gate_mods = {}
+	var full: Array = Gates.options(st, true) + ["mastery_basic"]
+	var shown: Array = Gates.curate(st, full)
+	check(shown.size() <= 4 and shown[0] == "cadence" and not shown.any(func(id): return id in ["drive", "chain", "conduction", "mastery_basic", "magazine"]) and shown.slice(1).all(func(id): return AmmoV3.is_mastery_option(str(id))), "the gate asks 급탄 or a 계열 숙련 (%s)" % str(shown))
+	var spike: Dictionary = st.duplicate(true)
+	spike.gun = "amplifier"
+	var spike_shown: Array = Gates.curate(spike, Gates.options(spike, true))
+	check(spike_shown[0] == "efficiency" and not spike_shown.has("cadence"), "스파이크 (no 급탄) is offered 저발열 약실 instead (%s)" % str(spike_shown))
+
 func check_rules() -> void:
 	var v3 = Preview.build_fight("single", 0, 0)
 	if not check(v3 != null, "a v3 fight starts"): return
@@ -333,6 +408,9 @@ func check_rules() -> void:
 	check_rare(hs)
 	check_starters()
 	check_encounters(v3, live)
+	check_magazine(hs)
+	check_gate_tidy(hs)
+	check_outfits(hs)
 	# Offers: old families come in as their v3 card, and only v3 cards are offered.
 	check(AmmoV3.translate("precise_p2", Content.AMMO) == "twin" and AmmoV3.translate("vent", Content.AMMO) == "brake" and AmmoV3.translate("disrupt", Content.AMMO) == "jam" and AmmoV3.translate("bypass_g1", Content.AMMO) == "pierce_g1" and AmmoV3.translate("pierce_p1", Content.AMMO) == "pierce_p1", "old families translate to v3 cards")
 	var merged: Array = AmmoV3.translate_offers(["precise", "precise_p2", "cool"], Content.AMMO, 3)

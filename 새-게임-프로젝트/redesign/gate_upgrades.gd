@@ -6,7 +6,7 @@ const Roles=preload("res://redesign/combat_roles.gd")
 const MAX_LEVEL := 2
 const Growth = preload("res://redesign/core_growth.gd")
 const GrowthV2 = preload("res://redesign/growth_structure.gd")
-const NAMES := {"thermal":"축열 변환기", "chain":"연쇄 격발기", "production":"전용 탄약 생산권", "growth":"코어 성장 확장", "cadence":"급탄 기구 확장", "efficiency":"저발열 약실", "conduction":"전이 회로 확장", "mastery":"탄종 숙련", "mastery_basic":"일반탄 숙련", "mastery_support":"보조 숙련", "drive":"구동 강화"}
+const NAMES := {"thermal":"축열 변환기", "chain":"연쇄 격발기", "production":"전용 탄약 생산권", "growth":"코어 성장 확장", "cadence":"급탄 기구 확장", "efficiency":"저발열 약실", "conduction":"전이 회로 확장", "mastery":"탄종 숙련", "mastery_basic":"일반탄 숙련", "mastery_support":"보조 숙련", "drive":"구동 강화", "magazine":"탄창 확장"}
 
 static func level(state: Dictionary, id: String) -> int:
 	if Ammo.AmmoV3.is_mastery_option(id): return Ammo.AmmoV3.mastery_now(state, id)
@@ -21,7 +21,7 @@ static func name_of(id: String, state: Dictionary) -> String:
 static func tagline(id: String, state: Dictionary) -> String:
 	if Ammo.AmmoV3.is_mastery_option(id):
 		return "%s 카드 전부 · 갈래를 정하면 다시 골라 강화" % str(Ammo.AMMO.get(Ammo.AmmoV3.parse_option(state, id)[0], {}).get("name", ""))
-	return str({"thermal":"냉각한 열을 첫 발의 피해로", "chain":"처치할수록 남은 탄이 강하게", "production":"선택한 특수탄을 덱의 주력으로", "cadence":"한 번에 더 많은 탄을 선택", "efficiency":"같은 열로 더 오래 사격", "conduction":"처치 전이의 대상 수를 확장", "drive":"장착한 구동을 키움", "mastery":"주력 계열을 키움", "mastery_support":"지원 계열을 키움", "mastery_basic":"일반탄을 키움"}.get(id, ""))
+	return str({"thermal":"냉각한 열을 첫 발의 피해로", "chain":"처치할수록 남은 탄이 강하게", "production":"선택한 특수탄을 덱의 주력으로", "cadence":"한 번에 더 많은 탄을 선택", "efficiency":"같은 열로 더 오래 사격", "conduction":"처치 전이의 대상 수를 확장", "drive":"장착한 구동을 키움", "mastery":"주력 계열을 키움", "mastery_support":"지원 계열을 키움", "mastery_basic":"일반탄을 키움", "magazine":"한 탄창에 더 많은 탄"}.get(id, ""))
 
 static func charge_limit(state: Dictionary) -> int:
 	return [0, 6, 10][clampi(level(state,"thermal"),0,MAX_LEVEL)]
@@ -54,7 +54,10 @@ static func basics(deck: Array) -> Array:
 
 static func options(state: Dictionary, late_growth: bool = false) -> Array:
 	var result: Array = []
-	for id in (["cadence","efficiency","conduction","chain"] if Roles.enabled(state) else ["thermal","chain"]):
+	# 탄환 v3 관문 정리: 탄창 확장 joins 급탄 기구 as the 총기 개조 pair (curate keeps six cards).
+	# 복장별 탄창 (ammo_v3 8): the magazine is the outfit's, so only version 7 runs offer 탄창 확장.
+	var gun_mods: Array = (["magazine"] if Ammo.AmmoV3.tidy_gate(state) and not Ammo.AmmoV3.outfit_magazines(state) else []) + ["cadence","efficiency","conduction","chain"]
+	for id in (gun_mods if Roles.enabled(state) else ["thermal","chain"]):
 		if id=="cadence" and state.get("gun","")=="amplifier":continue
 		if id=="conduction" and Roles.builds(state) and not Ammo.active_parts(state).any(func(part):return part in ["volley_drive","siege_drive"]):continue
 		if level(state,id)<MAX_LEVEL: result.append(id)
@@ -67,6 +70,58 @@ static func options(state: Dictionary, late_growth: bool = false) -> Array:
 	# 파츠 등급 v3: the gate sets direction only; 생산권 overlaps the 공방 탄종 교체.
 	if basics(state.deck).size()>=3 and not specimens(state.deck).is_empty() and not Ammo.PartsV3.enabled(state): result.append("production")
 	if late_growth and not GrowthV2.enabled(state) and Growth.enabled(state) and level(state,"growth")<Growth.MAX_UPGRADES and (not Roles.builds(state) or Ammo.active_parts(state).any(func(part):return part in ["volley_drive","siege_drive","thermal_drive"])): result.append("growth")
+	return result
+
+## 탄환 v3 관문 정리 (ammo_v3.gd GATE_VERSION): at most GATE_CARDS cards. 총기 개조 탄창 확장 · 급탄
+## 기구 first, then up to GATE_MASTERY_CARDS 계열 숙련 cards (the families in order, a family's A/B kept
+## together), 구동 강화, then the rest — 저발열 약실 and 연쇄 격발기 take turns by region.
+static func curate(state: Dictionary, options: Array) -> Array:
+	if not Ammo.AmmoV3.tidy_gate(state): return options
+	if Ammo.AmmoV3.outfit_magazines(state): return _gun_or_family(state, options)
+	var result: Array = options.filter(func(id): return id in ["magazine", "cadence"])
+	var mastery: Array = []
+	var family_cards := {}
+	for id in options.filter(func(option): return Ammo.AmmoV3.is_mastery_option(str(option))):
+		var card := str(Ammo.AmmoV3.parse_option(state, str(id))[0])
+		if not family_cards.has(card): family_cards[card] = []
+		family_cards[card].append(id)
+	for card in family_cards:
+		if mastery.size() + family_cards[card].size() > Ammo.AmmoV3.GATE_MASTERY_CARDS: break
+		mastery.append_array(family_cards[card])
+	result.append_array(mastery)
+	if options.has("drive"): result.append("drive")
+	var turn: Array = ["efficiency", "chain"] if posmod(int(state.get("region", 0)), 2) == 0 else ["chain", "efficiency"]
+	var rest: Array = ["mastery_basic"] + turn + ["conduction"]
+	for id in options:
+		if not rest.has(id) and not result.has(id) and not Ammo.AmmoV3.is_mastery_option(str(id)): rest.append(id)
+	for id in rest:
+		if result.size() >= Ammo.AmmoV3.GATE_CARDS: break
+		if options.has(id) and not result.has(id): result.append(id)
+	return result
+
+## 복장별 탄창 (ammo_v3 8, 사용자 "관문에서 해야 할 게 너무 많게 느껴지기는 하네"): the gate asks one
+## question — the gun (급탄 기구, 저발열 약실 once it is done) or a 계열 숙련 (up to three cards, a
+## family's A/B together). 구동 ★ is the 공방's (it stars every equipped part); 일반탄 숙련 · 연쇄 격발기 ·
+## 전이 회로 stay out unless nothing else is left.
+static func _gun_or_family(state: Dictionary, options: Array) -> Array:
+	var result: Array = []
+	for id in ["cadence", "efficiency"]:
+		if options.has(id):
+			result.append(id)
+			break
+	var families := {}
+	for id in options.filter(func(option): return Ammo.AmmoV3.is_mastery_option(str(option))):
+		var card := str(Ammo.AmmoV3.parse_option(state, str(id))[0])
+		if not families.has(card): families[card] = []
+		families[card].append(id)
+	var mastery: Array = []
+	for card in families:
+		if mastery.size() + families[card].size() > Ammo.AmmoV3.GATE_MASTERY_CARDS: break
+		mastery.append_array(families[card])
+	result.append_array(mastery)
+	for id in ["efficiency", "drive", "chain", "mastery_basic", "conduction"]:
+		if result.size() >= 2: break
+		if options.has(id) and not result.has(id): result.append(id)
 	return result
 
 ## v2 drive growth (gate choice).
@@ -118,7 +173,9 @@ static func summary(id: String, state: Dictionary, next: bool = false) -> String
 			var now := GrowthV2.mastery(state, GrowthV2.mastery_family(state))
 			return "%s 숙련 Lv%d → Lv%d" % [GrowthV2.family_name(state), now, now + 1] if next else "%s 숙련 Lv%d" % [GrowthV2.family_name(state), now]
 		"mastery_basic": return "일반탄 피해 +%d" % (1 if next else GrowthV2.mastery(state, "basic"))
-		"cadence": return "한 번에 쏠 발수 +%d"%level(copy,id)
+		# 탄환 v3 관문 정리: the real numbers (탄창 7칸 → 8칸, 한 번에 2발 → 3발).
+		"cadence": return "한 번에 %d발" % preload("res://redesign/magazine_trial.gd").pulse(copy) if Ammo.AmmoV3.tidy_gate(state) else "한 번에 쏠 발수 +%d"%level(copy,id)
+		"magazine": return "탄창 %d칸 · 열 한계 %d" % [Ammo.capacity(copy), Ammo.heat_limit(copy)]
 		"efficiency": return "탄마다 기본 열 −%d"%level(copy,id) if level(copy,id)>0 else "탄마다 기본 열 그대로"
 		"conduction": return "처치 뒤 피해를 넘기는 대상 %d기"%(1+level(copy,id))
 		"growth": return "성장 상한 %d → %d" % [Growth.limit(state),Growth.limit(copy)] if next else "성장 상한 %d단계" % Growth.limit(state)
@@ -134,6 +191,7 @@ static func description(id: String, state: Dictionary = {}) -> String:
 		"mastery": return "주력 계열 공격탄의 타격당 피해 +1(한 번만 맞히는 탄은 +2). 나중에 얻는 같은 계열 탄에도 적용됩니다."
 		"mastery_basic": return "덱에 보유한 일반탄의 첫 타격 피해가 +1 증가합니다."
 		"cadence": return "한 번에 쏠 수 있는 발수가 1발 늘어납니다."
+		"magazine": return "탄창이 1칸, 열 한계가 %d 늘어납니다. 과열 전에 한 발 더 쏘고, 장약을 실을 자리도 늘어납니다." % Ammo.AmmoV3.GATE_MAGAZINE_HEAT
 		"efficiency": return "모든 탄의 기본 열 −1(최소 1). 이어 쏠 때 붙는 추가 열은 그대로입니다."
 		"conduction": return "연쇄·돌파 구동이 처치 뒤 피해를 넘기는 대상이 1기 늘어납니다."
 		"growth": return "성장 코어의 상한을 2단계 높입니다. 이후 전투에서 기존 성장 조건을 달성하고 승리하면 추가로 성장합니다."
@@ -148,7 +206,8 @@ static func caution(id: String, state: Dictionary = {}) -> String:
 		"mastery_support": return "지원탄 계열 하나에만 적용 · 최대 4단계"
 		"mastery": return "주력 계열에만 적용 · 최대 4단계"
 		"mastery_basic": return "보유한 일반탄에 적용 · 이번 원정에 유지"
-		"cadence": return "최대 2회"
+		"cadence": return "총기 개조 · 빠르게 쏘기 · 최대 2회"
+		"magazine": return "총기 개조 · 길게 쏘기 · 최대 2회"
 		"efficiency": return "최대 2회"
 		"conduction": return "연쇄·돌파 구동에만 적용"
 		"growth": return "즉시 피해 증가 없음 · 다른 관문 개조 대신 선택 · 코어를 바꿔도 상한 유지"
@@ -158,7 +217,7 @@ static func caution(id: String, state: Dictionary = {}) -> String:
 
 static func active_summary(state: Dictionary) -> String:
 	var lines: PackedStringArray = []
-	for id in ["thermal","chain","growth","cadence","efficiency","conduction"]:
+	for id in ["thermal","chain","growth","magazine","cadence","efficiency","conduction"]:
 		if level(state,id)>0: lines.append(NAMES[id]+" · "+summary(id,state))
 	var mastery := Ammo.AmmoV3.mastery_summary(state, Ammo.AMMO) if Ammo.AmmoV3.enabled(state) else ""
 	if not mastery.is_empty(): lines.append("숙련 " + mastery)
@@ -170,7 +229,7 @@ static func valid(state: Dictionary) -> bool:
 	for id in mods:
 		if id == "growth":
 			if not Growth.enabled(state) or not whole(mods[id],1,Growth.MAX_UPGRADES): return false
-		elif id in ["cadence","efficiency","conduction"]:
+		elif id in ["cadence","efficiency","conduction","magazine"]:
 			if not Roles.enabled(state) or not whole(mods[id],1,MAX_LEVEL):return false
 		elif id not in ["thermal","chain"] or not whole(mods[id],1,MAX_LEVEL): return false
 	if not whole(state.get("gate_charge",0),0,charge_limit(state)): return false
