@@ -1,0 +1,356 @@
+{
+  "status": "user-approved palette; production integrated; native UI and regression checks passed",
+  "completed_local": "2026-11-22T00:02:29.774173+09:00",
+  "palette": {
+    "common": "#a3aea8",
+    "rare": "#62b9ef",
+    "epic": "#d5af68"
+  },
+  "textures": [
+    {
+      "grade": 0,
+      "kind": "panel",
+      "source": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\C_0.png",
+      "source_sha256": "bc5ed0cbb9aa645dce80196d9d4213acc53a4f633c74c0f6c0947e1dad931a65",
+      "operation": "rows0:48 +66:74",
+      "file": "새-게임-프로젝트\\assets\\ui\\part_cards_20261121\\0_panel.png",
+      "size": [
+        64,
+        56
+      ],
+      "sha256": "834759c990d64dd5d595aa4744c76e115f94fddddcf9958fce2b529c1567ac4b"
+    },
+    {
+      "grade": 0,
+      "kind": "footer",
+      "source": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\C_0.png",
+      "source_sha256": "bc5ed0cbb9aa645dce80196d9d4213acc53a4f633c74c0f6c0947e1dad931a65",
+      "operation": "rows54:74",
+      "file": "새-게임-프로젝트\\assets\\ui\\part_cards_20261121\\0_footer.png",
+      "size": [
+        64,
+        20
+      ],
+      "sha256": "803b88737d795db8e7a741e9e6170328f965cde010e87fbc4bf1d1b078bb69df"
+    },
+    {
+      "grade": 1,
+      "kind": "panel",
+      "source": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\C_1.png",
+      "source_sha256": "b9589ce275da4824b82e27d0d04f6884e68c7c7c2626612939ffd5d517b5b333",
+      "operation": "rows0:48 +66:74",
+      "file": "새-게임-프로젝트\\assets\\ui\\part_cards_20261121\\1_panel.png",
+      "size": [
+        64,
+        56
+      ],
+      "sha256": "166cd4fa38b41ea5e2e915bcae548428e80ef370080665d976097f592cb98660"
+    },
+    {
+      "grade": 1,
+      "kind": "footer",
+      "source": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\C_1.png",
+      "source_sha256": "b9589ce275da4824b82e27d0d04f6884e68c7c7c2626612939ffd5d517b5b333",
+      "operation": "rows54:74",
+      "file": "새-게임-프로젝트\\assets\\ui\\part_cards_20261121\\1_footer.png",
+      "size": [
+        64,
+        20
+      ],
+      "sha256": "83efea37d05fcf264eb090ad51cc1f712d97077bb40ba1a7f8bb6a7dd2032100"
+    },
+    {
+      "grade": 2,
+      "kind": "panel",
+      "source": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\D_2.png",
+      "source_sha256": "b51570d9741f4e50effcf3b18268b508f2acfebd3f7fc8e13623444e2f639334",
+      "operation": "rows0:48 +66:74",
+      "file": "새-게임-프로젝트\\assets\\ui\\part_cards_20261121\\2_panel.png",
+      "size": [
+        64,
+        56
+      ],
+      "sha256": "4f2bf1d9fd003d83ad6f734763cd1c5e1857e5b59dd4943f8f71df643f53fe9f"
+    },
+    {
+      "grade": 2,
+      "kind": "footer",
+      "source": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\D_2.png",
+      "source_sha256": "b51570d9741f4e50effcf3b18268b508f2acfebd3f7fc8e13623444e2f639334",
+      "operation": "rows54:74",
+      "file": "새-게임-프로젝트\\assets\\ui\\part_cards_20261121\\2_footer.png",
+      "size": [
+        64,
+        20
+      ],
+      "sha256": "cc5c5e7d97c693aa31826a0c288d1f57792ca1811fa03576eb06a373316230b7"
+    }
+  ],
+  "unchanged_part_icons": 104,
+  "runtime_baseline_changes": [
+    {
+      "file": "새-게임-프로젝트/redesign/foundry_workers.gd",
+      "before": "b5fd5c5c955a32a13261252e2d4d44c631192f42cde2d8197d6d15bff5164d7e",
+      "after": "e794d26083e9980e8ba9ce7f7f1d23e1d5755cccb9f0c7586c105b75a317b1b5"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/part_card_view.gd",
+      "before": "6e9273f4690eef342768be4235d10ce947c7a3cd3133230382e2f4ffd40073ff",
+      "after": "6b43f3aefccc3a242ce244ac53a9e0364c6f0f02089be5a160f11f42468cb71c"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/shop_terminal_live.gd",
+      "before": "678ee999631172ce08aae814b83b2e6efeef5d2ec52a4644c154115a03a6614b",
+      "after": "3199f475711fd1a89cab7fc271ee128d8601b5492d35b6d821bc4b11d5a6d7f1"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/build/part_mount_view.gd",
+      "before": "feaaab2c92a43f78cfc81ee57e579dc5ff2b2bd6e589608b6c3dbffc609683de",
+      "after": "31eb07a62004e3b0d81f99dd78ab1173b62e4f3b803d508a75080565b01ae293"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/build/part_mount.tscn",
+      "before": "a9bd775dfadbedcd4f3108090aff6c9a61c09c030a4ea5ac15fc9a1ad9413fa0",
+      "after": "3faeaf5becb69106ee0a76a5a9f2fde2ed6e0abf99fc3e60135a2151f1581792"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/build/part_slot.tscn",
+      "before": "56574b2b8f8e59848b97411a378fece2755c5a796d30ed4edeeeb6bd53b38849",
+      "after": "d34756ebe22a2f610d9f6723497ef6b4f540321a43d30abf95d6201537db7f42"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/rewards/screen.gd",
+      "before": "c3eccceed6d4294e2573fd7a22d5d0f27d728f063594be9bf7c2cbb508af956c",
+      "after": "bba9cb4a24ecf79fd6edbc41aacee34941a7511299173d9e3695a4e80feacbc7"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/rewards/screen.tscn",
+      "before": "35ce4d464425885633c7d4b541e5d345ee402e4ffa1ce9937703359944422b4c",
+      "after": "a27c23d645595aaf3f530f734f40c7f04bed83ccf43a79e84c814884b2811d66"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/samples/shop_counter_review/offer.gd",
+      "before": "105f2b01ebdf92c03ba9820dc334cc95d7a19069d96a9d6e9753a18efd8e8308",
+      "after": "b5bee18770027f2268ef7a0d675ac6023f41fc535975f00c05c2bdce88095fb6"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/ui/epic_reveal.gd",
+      "before": "f39d4980fc714da08442528eb3b111a525d85bdd2603084cb85ce9653eb7c8d8",
+      "after": "60f4c2e9531c171d01fdce9deb730ff441ad401a8eacfaa171ef6a13a5f5cd23"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/ui/part_grade_frame.gd",
+      "before": "e7e391e4b6516e2847477074a0f4f06aee8aa11b41edb64dcf660a097022f785",
+      "after": "59540463fded27c71cf12e3ba4c93a327ee062c7109170f61405a03668f953fa"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/ui/part_grade_style.gd",
+      "before": "6a3ff3e0f7e292a5ce915ac04e423f23423e8f1bbcc55d6485096f62759c4214",
+      "after": "ece2f7529a8e07e9d2622a1af53263dc7df94c719e433164cb06869c9e836194"
+    }
+  ],
+  "unrelated_change_preserved": [
+    {
+      "file": "새-게임-프로젝트/redesign/foundry_workers.gd",
+      "before": "b5fd5c5c955a32a13261252e2d4d44c631192f42cde2d8197d6d15bff5164d7e",
+      "after": "e794d26083e9980e8ba9ce7f7f1d23e1d5755cccb9f0c7586c105b75a317b1b5"
+    }
+  ],
+  "unrelated_note": "foundry_workers.gd differs from the task baseline; this task did not patch it. Do not claim the entire runtime was unchanged.",
+  "protected_files_unchanged": [
+    "새-게임-프로젝트/redesign/campaign_content.gd",
+    "새-게임-프로젝트/redesign/campaign.gd",
+    "새-게임-프로젝트/redesign/content.gd",
+    "새-게임-프로젝트/redesign/forecast.gd",
+    "새-게임-프로젝트/redesign/model.gd"
+  ],
+  "runtime_sources": [
+    {
+      "file": "새-게임-프로젝트/redesign/part_card_view.gd",
+      "sha256": "6b43f3aefccc3a242ce244ac53a9e0364c6f0f02089be5a160f11f42468cb71c"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/shop_terminal_live.gd",
+      "sha256": "3199f475711fd1a89cab7fc271ee128d8601b5492d35b6d821bc4b11d5a6d7f1"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/build/part_mount_view.gd",
+      "sha256": "31eb07a62004e3b0d81f99dd78ab1173b62e4f3b803d508a75080565b01ae293"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/build/part_mount.tscn",
+      "sha256": "3faeaf5becb69106ee0a76a5a9f2fde2ed6e0abf99fc3e60135a2151f1581792"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/build/part_slot.tscn",
+      "sha256": "d34756ebe22a2f610d9f6723497ef6b4f540321a43d30abf95d6201537db7f42"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/rewards/screen.gd",
+      "sha256": "bba9cb4a24ecf79fd6edbc41aacee34941a7511299173d9e3695a4e80feacbc7"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/rewards/screen.tscn",
+      "sha256": "a27c23d645595aaf3f530f734f40c7f04bed83ccf43a79e84c814884b2811d66"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/samples/shop_counter_review/offer.gd",
+      "sha256": "b5bee18770027f2268ef7a0d675ac6023f41fc535975f00c05c2bdce88095fb6"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/ui/epic_reveal.gd",
+      "sha256": "60f4c2e9531c171d01fdce9deb730ff441ad401a8eacfaa171ef6a13a5f5cd23"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/ui/part_grade_frame.gd",
+      "sha256": "59540463fded27c71cf12e3ba4c93a327ee062c7109170f61405a03668f953fa"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/ui/part_grade_style.gd",
+      "sha256": "ece2f7529a8e07e9d2622a1af53263dc7df94c719e433164cb06869c9e836194"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/ui/part_card_skin.gd",
+      "sha256": "a8d7bf782120dd36d63bd928deafcf81fa123e3332977dbcddd3a4e758d99d15"
+    }
+  ],
+  "checks": [
+    {
+      "suite": "printed_cards",
+      "checks": 174,
+      "failures": 0,
+      "source": "qa_runtime/part_cards_release_20261121/ui/out.log",
+      "file": "logs/printed_cards/stdout.log",
+      "sha256": "2eed80990908a8a2e599e761577a5c920fd9eec287e8807a7c8dfef2c4963eaa"
+    },
+    {
+      "suite": "authored_scenes",
+      "checks": 17,
+      "failures": 0,
+      "source": "qa_runtime/part_cards_release_20261121/scenes/out.log",
+      "file": "logs/authored_scenes/stdout.log",
+      "sha256": "6496a05f52074967c5d117b92b4b9afda3d615343d16a8ed371472f88934a593"
+    },
+    {
+      "suite": "part_grades_v3_ui",
+      "checks": 44,
+      "failures": 0,
+      "source": "qa_runtime/current_ui_checks/20261121_235527/part_grades_v3_ui/qa_runtime/part_grades_20261119/ui/stdout.log",
+      "file": "logs/part_grades_v3_ui/stdout.log",
+      "sha256": "19bdb43ae6247f102da64656162397ef442cf8289445e5ab7d87c80c967adfc5"
+    },
+    {
+      "suite": "build_live_ui",
+      "checks": 146,
+      "failures": 0,
+      "source": "qa_runtime/current_ui_checks/20261121_235527/build_live_ui/qa_runtime/build_live/stdout.log",
+      "file": "logs/build_live_ui/stdout.log",
+      "sha256": "43ce3efd3e8f232ea2fb2cc1ad229805e67c4af85983fa21740e1d766255c9ef"
+    },
+    {
+      "suite": "shop_terminal_live_runner",
+      "checks": 428,
+      "failures": 0,
+      "source": "qa_runtime/current_ui_checks/20261121_234453/shop_terminal_live_runner/qa_runtime/shop_terminal_live/stdout.log",
+      "file": "logs/shop_terminal_live_runner/stdout.log",
+      "sha256": "cb5b71dd7ae4b205f20ab6d86d4c73e0918c6439169222bea32cc04d04cc71ba"
+    },
+    {
+      "suite": "part_strip_ui",
+      "checks": 74,
+      "failures": 0,
+      "source": "qa_runtime/current_ui_checks/20261121_234453/part_strip_ui/qa_runtime/part_strip_ui/stdout.log",
+      "file": "logs/part_strip_ui/stdout.log",
+      "sha256": "64657e207a11535d2e98f1711eede01c0b4eebeb001a739b5615a7723cc692ef"
+    },
+    {
+      "suite": "part_slots_ui",
+      "checks": 117,
+      "failures": 0,
+      "source": "qa_runtime/current_ui_checks/20261121_234936/part_slots_ui/qa_runtime/part_slots_ui/stdout.log",
+      "file": "logs/part_slots_ui/stdout.log",
+      "sha256": "5947eb05d468f310372a354df7d71ae5e3323ad70347c8baf18d0df09b7adf1a"
+    },
+    {
+      "suite": "workshop_standard_ui",
+      "checks": 2072,
+      "failures": 0,
+      "source": "qa_runtime/current_ui_checks/20261121_234936/workshop_standard_ui/qa_runtime/ui_standard_20261104/stdout.log",
+      "file": "logs/workshop_standard_ui/stdout.log",
+      "sha256": "d3f1c90a73f22ce6f379176b017ea987cafa1653581e1f65407be3a907f3111a"
+    },
+    {
+      "suite": "place_roles_ui",
+      "checks": 72,
+      "failures": 0,
+      "source": "qa_runtime/current_ui_checks/20261121_235157/place_roles_ui/qa_runtime/place_roles_20261119/ui/stdout.log",
+      "file": "logs/place_roles_ui/stdout.log",
+      "sha256": "727cdd05c59442eaab896e63527bc5b413bc89fea065865540c489e6c36d9da4"
+    },
+    {
+      "suite": "reward_flow_production_ui",
+      "checks": 312,
+      "failures": 0,
+      "source": "qa_runtime/current_ui_checks/20261121_235157/reward_flow_production_ui/qa_runtime/reward_flow_production/ui/stdout.log",
+      "file": "logs/reward_flow_production_ui/stdout.log",
+      "sha256": "a4d1e212ea46854a1133479572149edf093884329b7de925e6fa485caafb4ef1"
+    },
+    {
+      "suite": "prototype_hud",
+      "checks": 11564,
+      "failures": 0,
+      "source": "qa_runtime/combat_hud_20261031/prototype_20261101/ui/stdout.log",
+      "file": "logs/prototype_hud/stdout.log",
+      "sha256": "342736d998ac223eb8a15ece7a8813155cee0f121f648438b5d3cc75725dd2b3"
+    }
+  ],
+  "pictures": [
+    {
+      "source": "qa_runtime/part_cards_release_20261121/ui/after_0_1170x540.png",
+      "file": "reward_1170x540.png",
+      "sha256": "66cd4553606bb4234b73acb926c24680dbaf59137bc8150a815a9d6f3ff92893"
+    },
+    {
+      "source": "qa_runtime/part_cards_release_20261121/ui/after_1_844x390.png",
+      "file": "reward_844x390.png",
+      "sha256": "ad917e99f1518751252689d9bd96e78e0a12c616db1dfb4dbb1b211a6f0d538d"
+    },
+    {
+      "source": "qa_runtime/part_cards_release_20261121/ui/workbench_after_844x390.png",
+      "file": "workbench_844x390.png",
+      "sha256": "6a11df74c09092de51a873424c60b672cfa0ae7ee6e2fc5bb852424abc8090e3"
+    },
+    {
+      "source": "qa_runtime/current_ui_checks/20261121_235527/part_grades_v3_ui/qa_runtime/part_grades_20261119/ui/build_grades_1280x800.png",
+      "file": "stored_parts_1280x800.png",
+      "sha256": "8106fd8df6a1a9bc4f13e6826e720f0140346372133d81a2264894f0462f0f2e"
+    },
+    {
+      "source": "qa_runtime/current_ui_checks/20261121_234453/shop_terminal_live_runner/qa_runtime/shop_terminal_live/stock_1170x540.png",
+      "file": "shop_1170x540.png",
+      "sha256": "601beed15fccb74699fb1afb188eaf2f128ddcf663508054a83bf73cb7b6722c"
+    },
+    {
+      "source": "qa_runtime/current_ui_checks/20261121_235157/place_roles_ui/qa_runtime/place_roles_20261119/ui/part_tune_844x390.png",
+      "file": "workshop_844x390.png",
+      "sha256": "30c2eaf3392f449485c9c432cb4b840bcb40e938ed7461b70fb11d272240455f"
+    },
+    {
+      "source": "docs/qa/reports/part_card_epic_amber_2026-11-21/overview.png",
+      "file": "approved_mockup.png",
+      "sha256": "b9cfbe9a32e74af047a48e4556f276a5bbc5b822e0691f30a5861bde8d563857"
+    },
+    {
+      "source": "qa_runtime/part_cards_release_20261121/ui/native_caption_states.png",
+      "file": "native_caption_states.png",
+      "sha256": "3e9fd2d07334244e486632aa5e7a5d2d34aa8d184c0967e82f9f6b368c9f0bfd"
+    }
+  ],
+  "before_comparison": "Current executable with Style.printed=false, same artwork and model; not a byte-exact historical build.",
+  "not_verified": [
+    "physical Galaxy S26",
+    "human rarity recognition or collecting desire",
+    "new gameplay balance conclusions"
+  ],
+  "scope": "Appearance, detail rarity color/text, authored representative faces, native Button caption overlay; geometry, prices, controls and save data unchanged by this task."
+}

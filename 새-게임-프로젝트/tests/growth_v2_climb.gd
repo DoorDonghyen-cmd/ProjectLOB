@@ -24,10 +24,23 @@ const TAG_PREFERRED := {
 ## the next volley. The solver minimises the player's own actions, so it walks into forced
 ## cooling (over half of its enemy actions); this policy is the one that pays for cooling.
 func careful_path(c) -> Array:
-	var m = solver.clone(c.model)
+	return careful_path_from(c, solver.clone(c.model))
+
+## Set while a tool choice looks ahead, so the look-ahead plays without tools.
+var tools_lookahead := false
+
+## The careful play on `m` (mutated). Split out so a tool choice can play the rest of the fight ahead.
+func careful_path_from(c, m) -> Array:
 	var path: Array = []
+	var use_tools := OS.get_environment("QA_TOOLS") == "use" and not tools_lookahead
 	for step in range(400):
 		if m.s.phase != "ready": break
+		# 정비 도구 (QA_TOOLS=use, 2026-11-17, docs/direction/field-tools.md §8): before the usual choice.
+		if use_tools:
+			var tool_item := tool_choice(c, m, path.is_empty())
+			if not tool_item.is_empty() and m.use_tool(int(tool_item.slot), tool_item.get("picks", [])):
+				path.append(tool_item)
+				continue
 		var item: Dictionary = {}
 		if m.can_emergency_resupply(): item = {"action": "emergency"}
 		elif m.s.magazine.is_empty(): item = {"action": "reload"}
@@ -46,6 +59,12 @@ func careful_path(c) -> Array:
 			if item.is_empty():
 				var cooled = solver.clone(m)
 				item = {"action": "cool"} if int(m.s.heat) > 0 and cooled.cool_magazine() and cooled.s.phase != "lost" else {"action": "fire", "rounds": 1}
+		# 냉각 분사기 replaces a cooling that would cost an enemy action.
+		if use_tools and str(item.action) == "cool":
+			var spray: int = m.s.get("tools", []).find("cooling_spray")
+			if spray >= 0 and m.use_tool(spray):
+				path.append({"action": "tool", "slot": spray, "tool": "cooling_spray"})
+				continue
 		var ok := false
 		match str(item.action):
 			"emergency": ok = m.emergency_resupply()
@@ -59,6 +78,59 @@ func careful_path(c) -> Array:
 			if not m.cool_magazine(): break
 		path.append(item)
 	return path
+
+## The measurement policy for 정비 도구 (field-tools.md §8): 제동 앵커 when an enemy would reach the
+## player within two enemy actions or a shell within one; 비상 탄창 on the first action of an elite or
+## boss fight, the two hardest-hitting attack rounds first. 냉각 분사기 is decided in careful_path.
+func tool_choice(c, m, opening: bool) -> Dictionary:
+	var FieldTools = m.FieldTools
+	var tools: Array = m.s.get("tools", [])
+	if tools.is_empty(): return {}
+	var anchor: int = tools.find("brake_anchor")
+	if anchor >= 0 and FieldTools.usable(m.s, "brake_anchor", m.Content):
+		var close := false
+		for enemy in m.s.enemies:
+			if int(enemy.hp) > 0 and int(enemy.distance) <= 2 * maxi(1, int(enemy.speed)): close = true
+		for shell in m.Ranged.active(m.s):
+			if int(shell.distance) <= m.Ranged.PROJECTILE_SPEED: close = true
+		if close: return {"action": "tool", "slot": anchor, "tool": "brake_anchor"}
+	var magazine: int = tools.find("emergency_magazine")
+	var big_fight: bool = str(c.node().get("kind", "")) == "boss" or c.node().get("elite", false)
+	if magazine >= 0 and opening and big_fight and FieldTools.usable(m.s, "emergency_magazine", m.Content):
+		# Judged like a player reading the forecast (2026-11-18): play the rest of the fight ahead for
+		# each pair of distinct special rounds, keep the best only if it beats not using the tool.
+		# The first measurement put the two hardest hitters in front blindly and lost enemy actions
+		# to earlier overheating in 6 of 12 paired fights.
+		var best: Dictionary = {}
+		var best_cost: int = fight_cost(c, m)
+		var seen := {}
+		var candidates: Array = []
+		for position in FieldTools.special_positions(m.s, m.Content):
+			var id := str(m.s.draw[position])
+			if seen.has(id): continue
+			seen[id] = true
+			candidates.append(position)
+		candidates = candidates.slice(0, 7)
+		for i in range(candidates.size()):
+			for j in range(candidates.size()):
+				if i == j: continue
+				var trial = solver.clone(m)
+				if not trial.use_tool(magazine, [candidates[i], candidates[j]]): continue
+				var cost: int = fight_cost(c, trial)
+				if cost < best_cost:
+					best_cost = cost
+					best = {"action": "tool", "slot": magazine, "tool": "emergency_magazine", "picks": [candidates[i], candidates[j]]}
+		return best
+	return {}
+
+## Enemy actions the careful play needs to end the fight from `m` without tools (a loss counts high).
+func fight_cost(c, m) -> int:
+	var ahead = solver.clone(m)
+	var start := int(ahead.s.turns)
+	tools_lookahead = true
+	careful_path_from(c, ahead)
+	tools_lookahead = false
+	return int(ahead.s.turns) - start + (1000 if str(ahead.s.phase) == "lost" else 0) + (500 if str(ahead.s.phase) == "ready" else 0)
 
 func checked_previous_path(c) -> Array:
 	if OS.get_environment("QA_NAIVE") == "careful": return careful_path(c)
@@ -170,7 +242,7 @@ func _run() -> void:
 	if difficulty > 0: c.profile.ascension = difficulty
 	c.start(run_gun, run_seed, difficulty, "balanced", 4, outfit_id, true)
 	if not growth or late: c.model.s.erase("growth_structure_version")
-	# QA_TAGS=1: tag-based rounds and parts prototype (tag_build.gd), as chosen in 등반 설정.
+	# QA_TAGS=1: tag-based rounds and parts prototype (tag_build.gd), as chosen in 원정 설정.
 	var tags := OS.get_environment("QA_TAGS") == "1"
 	# QA_OVERHEAT=0: without the 11-11 overheat cost. QA_OVERHEAT_EXTRA=n: try another size.
 	if OS.get_environment("QA_OVERHEAT") == "0": c.model.s.erase("overheat_version")

@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://redesign/samples/part_grade_concept_20261121/gallery.gd" id="1"]
+[ext_resource type="Script" path="res://redesign/samples/part_grade_concept_20261121/card.gd" id="2"]
+
+[node name="PartGradeConcept" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Common" type="Control" parent="."]
+offset_left = 88.0
+offset_top = 136.0
+offset_right = 216.0
+offset_bottom = 284.0
+scale = Vector2(2, 2)
+script = ExtResource("2")
+grade = 0
+part_id = "magazine_tail"
+
+[node name="Rare" type="Control" parent="."]
+offset_left = 512.0
+offset_top = 136.0
+offset_right = 640.0
+offset_bottom = 284.0
+scale = Vector2(2, 2)
+script = ExtResource("2")
+grade = 1
+part_id = "third_striker"
+
+[node name="Epic" type="Control" parent="."]
+offset_left = 936.0
+offset_top = 136.0
+offset_right = 1064.0
+offset_bottom = 284.0
+scale = Vector2(2, 2)
+script = ExtResource("2")
+grade = 2
+part_id = "siege_drive"

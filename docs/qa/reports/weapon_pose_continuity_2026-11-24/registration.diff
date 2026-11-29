@@ -1,0 +1,24 @@
+--- turn-start/weapon_actor.gd
++++ after/weapon_actor.gd
+@@ -227,14 +227,14 @@
+ 	var body_scale: float = frame.scale
+ 	var hand_position: Vector2 = FOOT + (frame.grip - frame.foot) * body_scale
+ 	var anchor: Vector2 = weapon.grip
+-	if frame.has("support") and (weapon_size_multiplier != 1.0 or level_shot):
++	if level_shot:
+ 		anchor = anchor.lerp(weapon.support, 0.5)
+-		if level_shot:
+-			# Match the midpoint of the actual hands, including narrower outfits.
+-			hand_position += (frame.support - frame.grip) * body_scale * 0.5
+-			held_angle = angle * 0.25 + kick * 0.4
+-		else:
+-			hand_position += (anchor - weapon.grip).rotated(held_angle) * factor
++		# Only the level firing hold uses the midpoint of the measured hands.
++		hand_position += (frame.support - frame.grip) * body_scale * 0.5
++		held_angle = angle * 0.25 + kick * 0.4
++	# In a lowered/venting hold, the forward hand can slide along the fore-end.
++	# Scale around the actual rear wrist instead of an unscaled midpoint that
++	# moves the grip away from the hand when the combat weapon is enlarged.
+ 	var result := Transform2D(held_angle, Vector2.ONE * factor * weapon_size_multiplier, 0.0, hand_position)
+ 	result.origin -= result.basis_xform(anchor)
+ 	return result

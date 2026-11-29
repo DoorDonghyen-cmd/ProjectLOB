@@ -3,6 +3,8 @@ extends RefCounted
 const City = preload("res://scripts/core/map_generator.gd")
 const Ammo = preload("res://redesign/content.gd")
 const BuildGuide = preload("res://redesign/build_guide.gd")
+const World = preload("res://redesign/world_regions.gd")
+const Patrol = preload("res://redesign/patrol_roster.gd")
 const RouteMap = preload("res://redesign/route_map.gd")
 const Residential = preload("res://redesign/residential_roster.gd")
 const Discovery = preload("res://redesign/ammo_discovery.gd")
@@ -10,10 +12,10 @@ const START_CREDITS := 30
 const Acquisition = preload("res://redesign/ammo_acquisition.gd")
 const Rhythm = preload("res://redesign/combat_rhythm.gd")
 const ROUTE_REWARD_BONUS := 6
-const REGIONS := ["section_a", "section_b", "section_c", "section_d", "section_e"]
-## 보급 선호(2026-11-08 디렉터 결정): 현재 탄창 등반은 첫 보상에서 다섯 계열을 모두 보여
+const REGIONS := ["section_a", "section_b", "section_c", "section_d", "section_e", "section_a"]
+## 보급 선호(2026-11-08 디렉터 결정): 현재 탄창 원정은 첫 보상에서 다섯 계열을 모두 보여
 ## 주므로 선호가 후보를 바꾸지 못한다(11-06 비교에서 4선호 결과 동일). 정식 해금을 다시 설계할
-## 때까지 기록실·등반 설정·무기 상세에서 숨긴다. 데이터·해금 기록은 저장에 그대로 남는다.
+## 때까지 기록실·원정 설정·무기 상세에서 숨긴다. 데이터·해금 기록은 저장에 그대로 남는다.
 const SUPPLY_PREFERENCE_VISIBLE := false
 const LOADOUTS := {
 	"balanced": {"name": "코어·무기 맞춤", "deck": Ammo.START_DECK},
@@ -24,9 +26,10 @@ const LOADOUTS := {
 
 static func info(region: int, map_version: int = 1) -> Dictionary:
 	var data: Dictionary = City.section_info(REGIONS[region]).duplicate(true)
-	if map_version >= 2: data.floors = RouteMap.LENGTHS[region]
-	data.name = ["승강장·주거 통로", "축열 주조장", "우수 정원", "귀족 거주구", "중앙 통제구"][region]
-	data.brief = ["우리 동네를 다시 잠그는 명령은 정상에서 내려옵니다.", "열은 충분합니다. 닫힌 분기로는 닿지 않을 뿐입니다.", "열린 격리문 너머에도 사람이 남아 있습니다.", "닫힌 저택의 불빛 아래, 중앙으로 통하는 길을 찾으세요.", "중앙의 차단 명령을 해제하고 현장 제어권을 여세요."][region]
+	if map_version >= 2: data.floors = World.LENGTHS[region] if map_version >= World.VERSION else RouteMap.LENGTHS[region]
+	data.name = ["승강장·주거 통로", "축열 주조장", "우수 정원", "귀족 거주구", "중앙 통제구", "주거 통제구"][region]
+	if map_version >= World.VERSION: data.name = World.NAMES[region]
+	data.brief = ["우리 동네를 다시 잠그는 명령은 정상에서 내려옵니다.", "열은 충분합니다. 닫힌 분기로는 닿지 않을 뿐입니다.", "열린 격리문 너머에도 사람이 남아 있습니다.", "닫힌 저택의 불빛 아래, 중앙으로 통하는 길을 찾으세요.", "중앙의 차단 명령을 해제하고 현장 제어권을 여세요.", "비어 있다는 주거 구역에 경비 기계만 남아 있습니다."][region]
 	return data
 
 static func rng(seed_value: int, salt: int) -> RandomNumberGenerator:
@@ -55,7 +58,7 @@ static func nodes(region: int, seed_value: int, map_version: int = 1) -> Array:
 	if map_version >= 2:
 		var generated := RouteMap.generate(region, seed_value, map_version)
 		for item in generated:
-			if item.kind == "shop": item.name = ["승강장 잡화점", "주조장 고물상", "정원 교역소", "회랑 물자상", "관측대 상점"][region] if map_version >= 3 else preload("res://redesign/city_story.gd").SHOPS[region].place
+			if item.kind == "shop": item.name = ["승강장 잡화점", "주조장 고물상", "정원 교역소", "회랑 물자상", "관측대 상점", "통제구 보급 단말기"][region] if map_version >= 3 else preload("res://redesign/city_story.gd").SHOPS[region].place
 			if item.kind == "boss" and region == 4: item.name = "중앙 제어실 관문"
 		return generated
 	var result: Array = []
@@ -116,7 +119,7 @@ static func hint(node: Dictionary) -> String:
 		"supply": return "공개된 탄환 중 1장 보급"
 		"bypass": return "전투 없이 이동 · 기록 1개 발견"
 		"event":
-			return {"siphon": "전력 잔류 · 크레딧과 접근 거리 교환", "archive": "기록 신호 · 자료 또는 탄환 회수", "salvage": "부품 신호 · 탄환을 크레딧으로 교환"}[node.event]
+			return {"siphon": "전력 잔류 · 크레딧과 접근 거리 교환", "archive": "기록 신호 · 자료 또는 탄환", "salvage": "부품 신호 · 탄환을 크레딧으로 교환"}.get(str(node.event), "사람과 설비가 남긴 흔적")
 	return ""
 
 static func _enemy(row: Array, boss_name: String = "") -> Dictionary:
@@ -224,11 +227,15 @@ static func encounter_pack(node: Dictionary, seed_value: int, gun: String, diffi
 		rows=preload("res://redesign/foundry_workers.gd").revise(rows)
 		rows=preload("res://redesign/central_guard.gd").revise(rows)
 	if roster_version >= Rhythm.VERSION: rows = Rhythm.rows(node, rows)
+	rows = Patrol.rows(node, rows)
 	var enemies: Array = []
 	for i in range(rows.size()):
 		var row: Array = rows[i]
 		var enemy := _enemy(row, str(node.name) if boss and i == 0 else "")
 		if residential: Residential.identify(enemy, boss and i == 0)
+		if int(node.get("map_version",1)) >= World.VERSION and region == 0 and boss and i == 0:
+			enemy.species = Patrol.Chief.ID
+			enemy.name = "철판 대장"
 		if roster_version >= 5: preload("res://redesign/residential_challenges.gd").identify(enemy, row)
 		if roster_version >= 7:
 			if region == 0: preload("res://redesign/slum_roster.gd").identify(enemy)
@@ -324,8 +331,10 @@ static func lesson(node: Dictionary, state: Dictionary) -> String:
 	# hand-loading training; the first fights say what matters with an auto-loaded magazine.
 	if preload("res://redesign/magazine_trial.gd").enabled(state):
 		match int(node.get("floor", 0)):
-			1: return "기본탄만으로 싸웁니다 · 과열 전에 냉각하세요"
-			2: return "장갑 · 철갑탄이 뚫고, 화상은 장갑을 무시합니다"
+			1:
+				if int(state.get("mixed_start_version", 0)) > 0 or state.get("mixed_opening_trial", false): return "탄마다 효과가 다릅니다 · 과열 전에 냉각하세요"
+				return "일반탄만으로 싸웁니다 · 과열 전에 냉각하세요"
+			2: return "장갑 · 관통이 뚫고, 화상은 장갑을 무시합니다"
 			3: return "원거리 적 · 먼저 처치하거나 날아오는 탄을 요격하세요"
 			4, 5: return "증원이 뒤따릅니다 · 열은 다음 탄창에도 남습니다"
 			6: return "전열 뒤에도 증원 · 탄약을 남겨 두세요"
@@ -333,29 +342,37 @@ static func lesson(node: Dictionary, state: Dictionary) -> String:
 	match int(node.get("floor", 0)):
 		1: return "충격 → 소이 장전 · 소이가 먼저 발사" if opening_pair(state) == ["bore", "push"] else "연타 → 증폭 장전 · 증폭이 먼저 발사"
 		2: return "장갑 돌파 · 관통으로 뚫거나 화상·밀치기로 시간을 버세요"
-		3: return "원거리 준비 · 먼저 처치하거나 발사된 압력탄을 요격하세요"
+		3: return "원거리 준비 · 먼저 처치하거나 발사된 발사체를 요격하세요"
 		4, 5: return "증원 대기 · 열은 다음 탄창에도 남습니다"
 		6: return "전열 뒤에도 증원 · 다음 탄창과 압축 자원을 남겨두세요"
 	return ""
 
-static func eligible_parts(gun: String, discovery_version: int = 0, focus_version: int = 0) -> Array:
+static func eligible_parts(gun: String, discovery_version: int = 0, focus_version: int = 0, state: Dictionary = {}) -> Array:
 	var result: Array = []
 	for id in Ammo.PARTS:
 		if id == "none": continue
 		if id == "third_striker" and focus_version == 0: continue
+		if Ammo.STARTER_PARTS.has(id) and not Ammo.collectible_drives(state): continue
 		if Ammo.accepts_part(gun, id): result.append(id)
 	return Discovery.parts(result) if discovery_version >= 1 else result
+
+static func obtainable_parts(gun: String, discovery_version: int, focus_version: int, state: Dictionary) -> Array:
+	var parts := eligible_parts(gun, discovery_version, focus_version, state)
+	var build_engine = preload("res://redesign/build_engine.gd")
+	if not build_engine.enabled(state): parts = parts.filter(func(id): return not build_engine.NEW_PARTS.has(id))
+	parts = parts.filter(func(id): return preload("res://redesign/tag_build.gd").offerable(state, id))
+	return parts.filter(func(id): return preload("res://redesign/part_tuning.gd").offerable(state, id))
 
 static func part_grade_weights(node: Dictionary) -> Array:
 	if node.get("elite", false): return [20, 50, 30]
 	return [55, 35, 10] if int(node.get("region", 0)) == 0 else [45, 40, 15]
 
-static func pick_part(candidates: Array, node: Dictionary, random: RandomNumberGenerator) -> String:
+static func pick_part(candidates: Array, node: Dictionary, random: RandomNumberGenerator, state: Dictionary = {}) -> String:
 	# Draw a grade before drawing a part, so adding content does not dilute rarity.
 	# Missing grades are renormalized after ownership/discovery/role filtering.
-	var weights := part_grade_weights(node)
+	var weights := Ammo.PartsV3.grade_weights(node) if Ammo.PartsV3.enabled(state) else part_grade_weights(node)
 	var pools: Array = [[], [], []]
-	for id in candidates: pools[Ammo.part_grade(str(id))].append(id)
+	for id in candidates: pools[Ammo.part_grade(str(id), state)].append(id)
 	var total := 0
 	for grade in range(3):
 		if not pools[grade].is_empty(): total += int(weights[grade])
@@ -377,17 +394,13 @@ static func offers(node: Dictionary, seed_value: int, revision: int, gun: String
 	var ammo_id: String = unseen_ammo[0] if not unseen_ammo.is_empty() else ammo_choices[0]
 	ammo_id = advanced_offer(ammo_id, node, rng(seed_value, int(node.id) + 2900 + revision * 37))
 	if discovery_version >= 2: ammo_id = Ammo.Variants.offer(ammo_id, Ammo.AMMO, rng(seed_value, int(node.id) + 4700 + revision * 37), node)
-	var parts: Array = eligible_parts(gun, discovery_version, focus_version)
-	# Build engine parts appear only in runs started with it (build_engine.gd).
-	if not preload("res://redesign/build_engine.gd").enabled(state): parts = parts.filter(func(id): return not preload("res://redesign/build_engine.gd").NEW_PARTS.has(id))
-	# Tag build runs offer tag parts instead of the round-specific additive parts; other runs never see tag parts.
-	parts = parts.filter(func(id): return preload("res://redesign/tag_build.gd").offerable(state, id))
-	# 11-11 part fixes (part_tuning.gd): 야전 압축기 has no use in magazine combat.
-	parts = parts.filter(func(id): return preload("res://redesign/part_tuning.gd").offerable(state, id))
+	var parts := obtainable_parts(gun, discovery_version, focus_version, state)
 	# v2: the gun already carries its drive; do not offer the same drive as a part.
 	var innate := Ammo.innate_engine(state)
 	if not innate.is_empty(): parts.erase(innate)
 	for id in owned: parts.erase(id)
+	# 파츠 등급 v3: 에픽 are rare — none in shops or before the 3구역 elites (part_grades_v3.gd).
+	if Ammo.PartsV3.enabled(state) and not Ammo.PartsV3.epic_in_offers(node): parts = parts.filter(func(id): return Ammo.part_grade(str(id), state) != Ammo.PartsV3.EPIC)
 	var unseen: Array = []
 	var repeated: Array = []
 	for id in parts:
@@ -397,25 +410,54 @@ static func offers(node: Dictionary, seed_value: int, revision: int, gun: String
 	repeated = shuffle(repeated, random)
 	var selected: Array = []
 	var pool: Array = unseen + repeated
+	var new_parts := Ammo.collectible_drives(state)
+	var first_shop: bool = revision == 0 and int(node.get("region", 0)) == 0 and not node.get("elite", false)
+	var starter_offer: bool = new_parts and first_shop and not (seen + owned).any(func(id): return Ammo.STARTER_PARTS.has(id))
+	var introduce_drive: bool = new_parts and int(node.get("region", 0)) >= 1 and revision == 0
+	introduce_drive = introduce_drive and not (seen + owned).any(func(id): return Ammo.DRIVE_PARTS.has(id)) and not Ammo.PartsV3.enabled(state)
+	const Conditional = preload("res://redesign/conditional_parts.gd")
+	var first_conditional_shop: bool = Conditional.introduction(state) and node.get("kind", "") == "shop" and int(node.get("region", 0)) == 1 and revision == 0
+	first_conditional_shop = first_conditional_shop and not (owned + seen).any(func(id): return Conditional.LABELS.has(id))
 	while not pool.is_empty() and selected.size() < 2:
 		# Never repeat a seen part while an unseen candidate remains.
 		var candidates: Array = pool.filter(func(id): return not seen.has(id))
 		if candidates.is_empty(): candidates = pool.duplicate()
-		if revision == 0 and int(node.get("region", 0)) == 0 and not node.get("elite", false):
-			var modules := candidates.filter(func(id): return not Ammo.is_core_part(id))
+		if first_shop:
+			var modules := candidates.filter(func(id): return not Ammo.DRIVE_PARTS.has(id) if new_parts else not Ammo.is_core_part(id))
 			if not modules.is_empty(): candidates = modules
+		if selected.is_empty() and Conditional.fire_combo_enabled(state) and first_conditional_shop and candidates.has(Conditional.PART) and choices.family(state) == "bore":
+			candidates.erase(Conditional.CONTROL)
+			candidates.erase(Conditional.HEAT)
 		if not selected.is_empty():
-			var different := candidates.filter(func(id): return choices.role(id) != choices.role(str(selected[0])) if builds else BuildGuide.family(id) != BuildGuide.family(str(selected[0])))
-			if not different.is_empty(): candidates = different
+			var conditional := candidates.filter(func(id): return Conditional.LABELS.has(id)) if first_conditional_shop and not Conditional.LABELS.has(selected[0]) else []
+			if not conditional.is_empty():
+				var signature := Conditional.PART if choices.family(state) == "bore" else Conditional.CONTROL
+				candidates = [signature] if conditional.has(signature) else conditional
+			else:
+				var different := candidates.filter(func(id): return choices.role(id, state) != choices.role(str(selected[0]), state) if builds else BuildGuide.family(id) != BuildGuide.family(str(selected[0])))
+				if not different.is_empty(): candidates = different
 		else:
 			var compatible := choices.modules(candidates,state) if builds else Discovery.modules(candidates, equipped) if discovery_version >= 1 else preload("res://redesign/build_affinity.gd").candidates(candidates,equipped,true)
-			if not compatible.is_empty(): candidates = compatible
+			if new_parts and not first_shop:
+				var specialist := compatible.filter(func(id): return not Ammo.STARTER_PARTS.has(id))
+				if not specialist.is_empty() and not node.get("elite", false): compatible = specialist
+			# 후반 고착 풀기 (2026-11-23): on new runs the first slot keeps to the fitting list only half the
+			# time (its own random stream, so the rest of the offer is drawn as before).
+			var keep_fit := true
+			if Ammo.PartsV3.spread_offers(state): keep_fit = rng(seed_value, int(node.id) + 7411 + revision * 37).randi_range(1, 100) <= Ammo.PartsV3.FIT_SLOT_PERCENT
+			if not compatible.is_empty() and keep_fit: candidates = compatible
 		# An early public offer exposes the positional build; later shops keep the pool.
-		if builds and selected.is_empty() and revision==0 and int(node.get("region",0))==0 and candidates.has(choices.signature(state)) and not seen.has(choices.signature(state)):
+		if starter_offer and selected.is_empty():
+			var starter_choices := pool.filter(func(id): return id in ["reload_vent", "magazine_tail"])
+			if not starter_choices.is_empty(): candidates = starter_choices
+		elif introduce_drive and (selected.size() == 1 or first_conditional_shop) and not selected.any(func(id): return Ammo.DRIVE_PARTS.has(id)):
+			var drives := pool.filter(func(id): return Ammo.DRIVE_PARTS.has(id))
+			if not drives.is_empty(): candidates = drives
+		elif builds and not Ammo.PartsV3.spread_offers(state) and selected.is_empty() and revision==0 and int(node.get("region",0))==0 and candidates.has(choices.signature(state)) and not seen.has(choices.signature(state)):
 			candidates=[choices.signature(state)]
 		elif not builds and focus_version == 1 and selected.is_empty() and revision == 0 and int(node.get("region", 0)) == 0 and pool.has("third_striker") and not seen.has("third_striker"):
 			candidates = ["third_striker"]
-		var picked: String = pick_part(candidates, node, random)
+		var picked: String = pick_part(candidates, node, random, state)
 		selected.append(picked)
 		pool.erase(picked)
 	var result: Array = [{"id": ammo_id, "type": "ammo", "price": 24 if Ammo.grade(ammo_id) == 1 else 12, "sold": false}]

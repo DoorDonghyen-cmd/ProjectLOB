@@ -12,7 +12,16 @@
     "godot-nodes-scenes": "27beea0d3994e6bc502f9dc3fb6089afcdc083e41790a4cf6a7d32314e079e3d",
     "godot-tilemap": "2b29349a728e0b708b5090d99372892597bfe37df6d071211ca8fb1cd15c46d5",
     "godot-shaders": "15bf46f7b0af586f026c1bb58beaeba2579009b70398f43859b7ab286a45e63e",
-    "impeccable": "a18a12b0fe210e1aae781df177eb9fda914767bd9e18f2575abd757905f42c76"
+    "impeccable": "a18a12b0fe210e1aae781df177eb9fda914767bd9e18f2575abd757905f42c76",
+    "audio-design": "07131f744096c60a086c9e0909d4e089d0cdd1c841d1ac1e3ce0c1de4f487557",
+    "godot-audio": "2420098f8b039440ab924d4c0caeb4607dc05e2f9173278e2986074a19e3d26f",
+    "godot-export": "a422270fe2f8be96c6b58645220e8e39ac6e645a4b338be7d40c783e8ae26c0e",
+    "steam-publish": "f362958be126e28ff9492a2a588afbca1213e56b0cd450355253f73db1ba20f7",
+    "ui-craft": "075524f76fb4199447bc9bcff19b620b397f7d520d6aceb5f8a557eced28897f",
+    "fx-craft": "8abd8a4b5c474c0488c051f4d1e59731f714b91a85fb96f066a506c6aeee7c43",
+    "generate2dsprite": "d8ded32b646f60392005275156480fdd4a5a114ea86a5c05cdaf2c532d8522e5",
+    "video2dsprite": "008dc053646270e42e0da2f904dc45b87f46253665bfc63f44e8841c1a56e84d",
+    "generate2dmedia": "4e909076a753719980130a0dd3510a9ba960da320330c36a4f596ffc8a3472eb"
   },
   "sources": {
     "new_gamedev_skills": {
@@ -83,25 +92,27 @@
     }
   },
   "commands": {
-    "pixel_editor": "PIXEL_EDITOR.cmd",
+    "pixel_editor": "tools/launchers/art/PIXEL_EDITOR.cmd",
     "pixel_tool_check": "python tools/check_art_tooling.py",
     "godot_mcp_check": "node tools/check_godot_mcp.mjs",
     "impeccable_probe": "D:/ProjectLoB/.tools/impeccable/bin/0.1.11/impeccable.exe engine-probe",
-    "pixellab_connect_after_signup": "CONNECT_PIXELLAB.cmd",
+    "pixellab_connect_after_signup": "tools/launchers/art/CONNECT_PIXELLAB.cmd",
     "pixellab_auth_check": "node tools/check_pixellab_mcp.mjs",
-    "pixeloe": "PIXELOE.cmd",
-    "pixelfx": "PIXELFX.cmd",
-    "pixelfx_gallery": "OPEN_PIXELFX.cmd",
+    "pixeloe": "tools/launchers/art/PIXELOE.cmd",
+    "pixelfx": "tools/launchers/art/PIXELFX.cmd",
+    "pixelfx_gallery": "tools/launchers/art/OPEN_PIXELFX.cmd",
     "pixel_tools_install": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/install_pixel_tools.ps1",
-    "pixel_tools_check": "python tools/check_pixel_tools.py"
+    "pixel_tools_check": "python tools/check_pixel_tools.py",
+    "steam_art_check": "D:/ProjectLoB/.tools/steam-art-skills/venv/Scripts/python.exe -X utf8 tools/check_steam_art_skills.py --label <new-label>"
   },
   "pixellab": {
-    "status": "connected_in_current_session",
+    "status": "historical_connection_not_revalidated",
     "token_env_var": "LOB_PIXELLAB_API_KEY",
     "secret_stored": true,
     "auth_source": "Windows user environment via http_headers_helper",
     "tool_count": 97,
-    "checked_on": "2026-10-03"
+    "checked_on": "2026-10-03",
+    "availability_note": "The 2026-10-03 connection record is historical; availability/account readiness is not revalidated by the 2026-11-24 skill installation."
   },
   "config": "D:\\ProjectLoB\\.codex\\config.toml",
   "config_paths": [
@@ -134,5 +145,229 @@
     "runtime_generation": "2026-10-03 PixelLab Pixen: 8 generations integrated into Godot battle; 32 trial generations remaining, USD 20 credits. Provenance: assets/art/pixel_20261003/provenance.json. RGBA + rendered UI verified.",
     "pixellab": "qa_runtime/art_tooling/pixellab_mcp.json",
     "pixel_tools": "qa_runtime/pixel_tools_20261105/report.json"
+  },
+  "reviewed_on": "2026-11-24",
+  "steam_art_skills": {
+    "installed_on": "2026-11-24",
+    "source": "D:\\ProjectLoB\\worktrees\\core-redesign\\.agents\\skills",
+    "discovery_mirror": "D:\\ProjectLoB\\.agents\\skills",
+    "project_override": "docs/direction/skill-integration.md",
+    "art_quality": "docs/direction/steam-art-quality.md",
+    "validator_environment": "D:/ProjectLoB/.tools/steam-art-skills/venv",
+    "validator_dependency": "PyYAML==6.0.3",
+    "skills": {
+      "audio-design": {
+        "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+        "commit": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+        "license": "Apache-2.0",
+        "upstream_skill_sha256": "ad31e41ac14d10a4dfa89403dc96632fcda21bd1710017210846afcd7b52fd5d",
+        "local_files": {
+          "LICENSE.upstream": "cfa7880110b25e430c58fa705947d0a4e38df792a08a82601ce444add4fef2e0",
+          "SKILL.md": "07131f744096c60a086c9e0909d4e089d0cdd1c841d1ac1e3ce0c1de4f487557",
+          "references/adaptive-music.md": "009352dde03611e1b633558b5b5268d3785ca1416211376b7fda3717c137a27d"
+        }
+      },
+      "godot-audio": {
+        "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+        "commit": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+        "license": "Apache-2.0",
+        "upstream_skill_sha256": "191b743fbaca3ebc4fcb30d39aa15b39eb64052dd4e5594e961624ade05e9f56",
+        "local_files": {
+          "LICENSE.upstream": "cfa7880110b25e430c58fa705947d0a4e38df792a08a82601ce444add4fef2e0",
+          "SKILL.md": "2420098f8b039440ab924d4c0caeb4607dc05e2f9173278e2986074a19e3d26f",
+          "assets/check_audio_buses.gd": "697fefe5791d2ca3cc2dd3aecd106802a503bc5328a590cee449353da7011083",
+          "references/buses-and-effects.md": "49a9bd9829d584b316e749e8bc890032d38febf67e8da2d05732b89b59796918"
+        }
+      },
+      "godot-export": {
+        "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+        "commit": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+        "license": "Apache-2.0",
+        "upstream_skill_sha256": "0861e1d9204c33110f8f729b221641584ec43a76b028da7ada7a34f6aa2137b3",
+        "local_files": {
+          "LICENSE.upstream": "cfa7880110b25e430c58fa705947d0a4e38df792a08a82601ce444add4fef2e0",
+          "SKILL.md": "a422270fe2f8be96c6b58645220e8e39ac6e645a4b338be7d40c783e8ae26c0e",
+          "references/presets-and-cli.md": "5b325bdcb9e972b764dcda5bdc533486dd9b2c7d5facce587f9376ece84e0551"
+        }
+      },
+      "steam-publish": {
+        "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+        "commit": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+        "license": "Apache-2.0",
+        "upstream_skill_sha256": "997f46efe8f63a1865fecd1b5b188279fefbe864c734418adeedf3ed778d3373",
+        "local_files": {
+          "LICENSE.upstream": "cfa7880110b25e430c58fa705947d0a4e38df792a08a82601ce444add4fef2e0",
+          "SKILL.md": "f362958be126e28ff9492a2a588afbca1213e56b0cd450355253f73db1ba20f7",
+          "references/steampipe-build-scripts.md": "2012ff0174c8c195df312dca10cec43a1102effa35c17036b874fce95ae77664",
+          "scripts/check_steam_build.py": "56c6e8a7b17bf35181fce3424c663c91a65720b8dd34f3115e6f5cc3a21f3e90"
+        }
+      },
+      "ui-craft": {
+        "repo": "twglhk/gamedev-agent-skills",
+        "commit": "1a6de03b29c204bb4244d023800b48285cc8394d",
+        "license": "MIT",
+        "upstream_skill_sha256": "1a5e4fe591cd5556b3d8f447e2335b1b0fa1f0ba7d2e43f4f4b0a0e97afd2545",
+        "local_files": {
+          "LICENSE.upstream": "a1f2df40b29299dfa1c9bb5c75939a17921fbb736ebc240c0ca93021675ca8da",
+          "SKILL.md": "075524f76fb4199447bc9bcff19b620b397f7d520d6aceb5f8a557eced28897f",
+          "references/rubric.md": "aef5fff82904f388a6e60fa40a3d02bc4f7922a62ee665e5a051066c1424a987",
+          "scripts/contrast.py": "72c332a1cab4b3ad1dc48770d19d83b2d3683f72cd367e88e155e050940eb355"
+        }
+      },
+      "fx-craft": {
+        "repo": "twglhk/gamedev-agent-skills",
+        "commit": "1a6de03b29c204bb4244d023800b48285cc8394d",
+        "license": "MIT",
+        "upstream_skill_sha256": "da5d89457a08812d74173836ed6c4ba9d5f5f9263f7b7b345d333d43e16d017f",
+        "local_files": {
+          "LICENSE.upstream": "a1f2df40b29299dfa1c9bb5c75939a17921fbb736ebc240c0ca93021675ca8da",
+          "SKILL.md": "8abd8a4b5c474c0488c051f4d1e59731f714b91a85fb96f066a506c6aeee7c43",
+          "references/perf.md": "3063977845465f1e256813c71c89e9bb0d423283a5bab744152f22d15f11eec0",
+          "references/rubric.md": "c953c40e9dd47943d188c68c0a85d88a139f028638df974331d1976b47f0ac3d",
+          "references/shaders.md": "b7712e614296de31c1ec70a8e1441d047c59fc99c44d951e61d7d41a4809e606",
+          "references/sound.md": "50d83227b5bbc24b991536da4992db6e0ab0793c6b71dcb035a7044199c0a920",
+          "references/vfx.md": "772d805c65e58035624589a2c9376948150f16d570b142830c3c31afb66720a6",
+          "scripts/capture.py": "e50019b54f237475df91a8c5f5b996e808d4e219651ddb581e1654e3a9479891",
+          "scripts/measure.py": "844621286a34238e15e95a7f667a94c3ed9ff24c4648dd1ef1da19cedbaf69e4"
+        }
+      },
+      "generate2dsprite": {
+        "repo": "0x0funky/agent-sprite-forge",
+        "commit": "25203d03900b46b444bdd72a75768c33d1895ad6",
+        "license": "MIT",
+        "upstream_skill_sha256": "3ba3668cda66df6099f6b80a31a963bd5bb40036ee7d8a472f87f888f64c52c9",
+        "local_files": {
+          "LICENSE.upstream": "c28206e1df8aab6a8dbb231b4ea234c26b090d116faaac0c93ce17b11a18f46b",
+          "SKILL.md": "d8ded32b646f60392005275156480fdd4a5a114ea86a5c05cdaf2c532d8522e5",
+          "agents/openai.yaml": "96abbd7716be93d80ed70b0f76d04be6762a5d5d8f3bda8e9f6a58410f6d6425",
+          "references/action-recipes.md": "28cce3a363ea8e8a9b3ee463878f5cf259848a47412ce6d2132afe3776e33e62",
+          "references/animation-planning.md": "fda350b7636239a002130781906cbf28809a4e97276e82b182800efeeb9682d9",
+          "references/character-animation.md": "5a679848f390262ef6aeed05c7add6b959fd0c4f3a82fc4e5328f5043c22b4ee",
+          "references/engine-export.md": "0d2db0cfaae4cfbf02c253a4633ecb8aeb5885db1bbdf96942250f5d7edd76c6",
+          "references/frames-and-clips.md": "e80b1811976fb8a0f895c519f6276d88fb738c55eed03728fb2d6176420893b6",
+          "references/hibit.md": "49dbc8f4af5d53b2022b41adc8b985c8a6444b558912edba155c152e822d5a6a",
+          "references/master-still.md": "42916a65991687d87a612eaf1276680057841d7f4b7d865d7c9e10db8a4ef549",
+          "references/modes.md": "5836599ce82ccf5e3d33640f20c9489a42efce579f4b53dfc14bd0c7b2f22af2",
+          "references/palette-and-pixels.md": "5f7728625ba66689c3faca7bc742709c0513be33134f9e5a8556d917714146ff",
+          "references/pixel-looks.md": "9442e316398432ab6cad873698bf6d63295faf56f8b192ec79adc0a781402104",
+          "references/processing.md": "98f5edf014fd5db5c2e35f56a9415f40140a3df540cf80cc7015046342104d23",
+          "references/prompt-rules.md": "5fc6f50c0234d620fd8c0fc1004514e9cebddae95d5c0cb78b99d3730e185296",
+          "references/runtime-integration.md": "02699ce63804a4c073f859456d7619b1dc373b2043ea0392eec29d4d48cce8f5",
+          "references/video-handoff.md": "01d8be6c31be5952f4526b6f52940d5446c0b8499f21a6b887501fd80b446133",
+          "scripts/assemble_frames.py": "816bff71a5b870940a191f80291300faeba765fd9eb30be46ebcd1f2544b69a4",
+          "scripts/build_animation_clips.py": "5655629f9c42ff8b1ed3be54fceae638a9e5ee3f8c7e04e92b19043284d62c66",
+          "scripts/export_engine.py": "a62530f3f538f2c45721ea501f36ca7ce55afee263b67b8b715d01747392e436",
+          "scripts/forge_core.py": "d51d790cf0ce9c649df90c501ab7ebd4c2946cecd4bfb9b7e99979c2e937b8b8",
+          "scripts/forge_hibit.py": "786d8a3cb99bcb829870d0f7438f72b0df7cf0ce2db6723e6df4057e4f5d2848",
+          "scripts/forge_index.py": "cd250dc4ef3f45563e50d2af04ec15f3c6216b2bf8bb1af3d932f048bb853352",
+          "scripts/forge_matte.py": "fab8940d3a85e6665130b9ea98a3cabad253b8755c2ad7eb11d1a1b3ce65cf38",
+          "scripts/forge_palette.py": "fd62e77ccc2d41c2ad50152d51048f5c9f18a3f94f8064247f5c721821607ebe",
+          "scripts/forge_pixelgrid.py": "fdb000dad20bf4d40723a95c51a6dbbd77f06375f27e82106f5d3ce937eb89a9",
+          "scripts/fx_pixelfx.py": "e63a7e3c860666a7d9b0666118708c88fc203f6693dddbb5b2863ad1d3c973d2",
+          "scripts/generate2dsprite.py": "43c377af67643ec281087b546721e20fa9476d8ade863e7049509dea2599841d",
+          "scripts/hibit_fx.py": "8aaa1e7e4f6b5aea482eaa7de2af05b54cd6806cae5bc33b117797bc271016a9",
+          "scripts/make_anchor_layout.py": "67ffc353686189ee99be2816bdb8bec72b4e82e7c4ae45a1f418f6a069e6c85c",
+          "scripts/make_layout_guide.py": "0ade5e947aedd895a8f7ba12b65a5d8a1b505c92873b47b0f29074983711928e",
+          "scripts/master_still.py": "aebe193ba9d5609c33e54fac1f6e1805f127a0619ccbe407707d1928ebcce4bc",
+          "scripts/palette_tool.py": "1d4515be9a59fc7dbce9fcf60b25fc045ee463f06f87340108f25047f11f7a71",
+          "scripts/pixel_look.py": "a0dcf4f513c1e9bacbd562e53b655434e3c5b459ccba936076c3abcb9c9430cc",
+          "scripts/pixel_reduce.py": "dcfa614389671ca4b1168d4ffe9ea7dbbf94e37bfbd73e54afad46cc15b342cf",
+          "scripts/plan_guide.py": "d8c44aeef62fa222d69bacb73ee1aa8b913f226eb5f6e07881c16c2aec061f91",
+          "scripts/scale_frames.py": "95d80701642bb991cce8a1bec3b8e68e0fe9b75178f438ff8bccaa83e774c4af",
+          "scripts/sheet_qc.py": "dfcb544580694a57792a29279d45b85ae6d59eb7cbd0b7db828062c475d20049",
+          "references/schemas/common.schema.json": "8670fd7e6a745d4d0d05cbb24a8e0b5e39fc9c84b657acdf33af95a991e37645",
+          "references/schemas/host.schema.json": "a7f8809c5cfae507e5e6d24327d7695f2075393e222ec6f95f7cc38eb3caa413",
+          "references/schemas/sprite.schema.json": "7fe39a49d8903f9b3353ef916438f0e6f10d45dc57bc391a269dde773136980f"
+        }
+      },
+      "video2dsprite": {
+        "repo": "0x0funky/agent-sprite-forge",
+        "commit": "25203d03900b46b444bdd72a75768c33d1895ad6",
+        "license": "MIT",
+        "upstream_skill_sha256": "3a48a73b379173e541d1197d1d46bd6893215708670772504d79a438554b9108",
+        "local_files": {
+          "LICENSE.upstream": "c28206e1df8aab6a8dbb231b4ea234c26b090d116faaac0c93ce17b11a18f46b",
+          "SKILL.md": "008dc053646270e42e0da2f904dc45b87f46253665bfc63f44e8841c1a56e84d",
+          "agents/openai.yaml": "dece9eba589275a3b9d1204182e0f91389da28fd3047347cdfd65edae24a9fe2",
+          "references/animation-review.md": "30fb3b9f210ade94415cd3bb09ea2bde29d11dc99dc9be12246401ee3f5b3b40",
+          "references/finishing.md": "2b1aa386c65fd1564cdf3ed7d8ae846829adebacc908a70a3eed0ce665cdea75",
+          "references/matte.md": "d3ff00667a13742d037b939caa02a1d465a89b444a232cc461ecf93988bd3ef7",
+          "references/motion-prompts.md": "e40b771d98a953fb4449abbd153bdd5a2dc01507e5f979cdae44e3f224713b30",
+          "references/packed-alpha-runtime.js": "502e66001776ea59c7ba811a3bcc6159522ed0e258e9ef4eb8680822b163d229",
+          "references/pipeline.md": "2d04bf5eea46c60b7fe9ba5c59f24aac8567d3417cc8f0a869a5a0fab7463073",
+          "references/prompt-rules.md": "a12effc45dd44f34744e09cee8353cc89c2bd359c7d6fcf3dc7113e92e664e9d",
+          "references/sprite-set.md": "f8d84c5218ea3d669532c30750a81c114fe7abdbddde3d7bb34ba8119463e92f",
+          "scripts/animation_review.py": "2f07845a77416694bee3a21b55289069dc56682f2baddba8baf71aaa67bc833c",
+          "scripts/colour_lock.py": "3e79fc1f168b03292e9a8220cfeb98d4c7e5d3e05e0d0940be2c76b8e4a8f828",
+          "scripts/engine_export.py": "00b9d0a506dccce657db655d70d166597209082d09d4be7bdaa41b91253971c1",
+          "scripts/finish_frames.py": "5fb4ed30c209d7d53e8f357b30c57c6681a533f00ca6e545c71e975b47fe31a8",
+          "scripts/forge_av.py": "cc1121fc07ed065fdd1c8223fc179fbafe91f1c5ba7e77d790eab54f0f9436b0",
+          "scripts/forge_core.py": "d51d790cf0ce9c649df90c501ab7ebd4c2946cecd4bfb9b7e99979c2e937b8b8",
+          "scripts/forge_hibit.py": "786d8a3cb99bcb829870d0f7438f72b0df7cf0ce2db6723e6df4057e4f5d2848",
+          "scripts/forge_index.py": "cd250dc4ef3f45563e50d2af04ec15f3c6216b2bf8bb1af3d932f048bb853352",
+          "scripts/forge_matte.py": "fab8940d3a85e6665130b9ea98a3cabad253b8755c2ad7eb11d1a1b3ce65cf38",
+          "scripts/forge_palette.py": "fd62e77ccc2d41c2ad50152d51048f5c9f18a3f94f8064247f5c721821607ebe",
+          "scripts/forge_pixelgrid.py": "fdb000dad20bf4d40723a95c51a6dbbd77f06375f27e82106f5d3ce937eb89a9",
+          "scripts/forge_schema.py": "fc3a6efd4f94161a00d0d71d8e823c5ecb9f14fcf7b14598210937d8666b50c6",
+          "scripts/gait_loop.py": "20bd437c911890f74e7cb90e39cafd0397069dd5842d57aaa48a2e28aefbdfe6",
+          "scripts/pixel_motion.py": "b9405549195507e1d3a9a49b04c8e904c181c6110eb4d62e6240d313f72e325c",
+          "scripts/prepare_i2v_input.py": "959cd1d30e0a0fcfcf0f025f66ae744321edc8993754c5feae10c052c66c26b2",
+          "scripts/register_clip.py": "83baf727f0327b10b054c283071ca9fd65cd8255b0b13dc07296be748a38b14f",
+          "scripts/retime.py": "e9cd81c3acfa44a960a847e04aee0bb36370997b3e9608d319bb6305ebd29e65",
+          "scripts/sprite_set.py": "32088016c7ccee05789166bd6780c71cf042a0dc9a4b7accc60ed1d3ea8056bc",
+          "scripts/validate_animation.py": "c633e8eeda6b91b4a13729c05c196a8fc6ac065da42a3cb9487714cfc2e50208",
+          "scripts/video2dsprite.py": "bb2390cd17d9940428fb6ca589cb4163f24e76c55c234b30f7e2d75ab60447ba",
+          "references/runtime/forge-runtime.mjs": "38f296216c20b67638c458c44c57b9abe975a2c49314170021a822762bf7cd59",
+          "references/runtime/packed-alpha-webgl.mjs": "3f59dfa25ab7167f26baf67044bea545e21795e9d1a15eed90285ff3f988994f",
+          "references/schemas/common.schema.json": "8670fd7e6a745d4d0d05cbb24a8e0b5e39fc9c84b657acdf33af95a991e37645",
+          "references/schemas/host.schema.json": "a7f8809c5cfae507e5e6d24327d7695f2075393e222ec6f95f7cc38eb3caa413",
+          "references/schemas/video.schema.json": "0121fb1ca8c46958d365fdf2fad9be8f13f6d6b11d0e4e879448c3c167d5aed1"
+        }
+      },
+      "generate2dmedia": {
+        "repo": "0x0funky/agent-sprite-forge",
+        "commit": "25203d03900b46b444bdd72a75768c33d1895ad6",
+        "license": "MIT",
+        "upstream_skill_sha256": "70fd8b2341cbb611ba4ca57834aff3a686d3b60cc6cfc68b459659d090e66000",
+        "local_files": {
+          "LICENSE.upstream": "c28206e1df8aab6a8dbb231b4ea234c26b090d116faaac0c93ce17b11a18f46b",
+          "SKILL.md": "4e909076a753719980130a0dd3510a9ba960da320330c36a4f596ffc8a3472eb",
+          "agents/openai.yaml": "fbe52fb263c8461508c82b5306c06f810896a0fb09829e80fa1c94f32cc52ab0",
+          "references/api-usage.md": "abe160ce9a344bd1c376a5a74501f965ccb53fc44a4159f5f07441277bfd93f0",
+          "references/capabilities.json": "c42c75a3bc10d258af3eea2d7f13b3c90a225163b3882d13aed75d99998b55b0",
+          "references/cli-routes.md": "7bdb92c790b3a71610c5387d68c91b8f74078e5789131fb78a1279f0484e14c7",
+          "references/prices.json": "f301a1c69b5863072408c43fd82cb19b1043bfc9ee2fa48e6a307ccaab96de23",
+          "references/provider-survey.md": "e4fc1dfb86dd9d7633febed9b2e390179f7af8725e329fa351f5251a6e9b6f8b",
+          "references/route-media.md": "f7aa8ca15d1899a0555220f45e0be7ab4fc6c7002dc09cfe102ebd7a04f8f998",
+          "scripts/cli_media.py": "89b22e160aa46aeceabbe7bd05fc603a49771aaaba26ccd23d1a113128dd01c5",
+          "scripts/forge_doctor.py": "93c28001065f45fc5369739db75c64763f4de37e2b1abda11c56f1b9a409ea12",
+          "scripts/forge_index.py": "cd250dc4ef3f45563e50d2af04ec15f3c6216b2bf8bb1af3d932f048bb853352",
+          "scripts/generate_media.py": "86cbbf53ce6e76c1681fe47b536d149f175badb9549c0bbd45d00549ed551486",
+          "scripts/media_config.py": "2fa07a90225ef7b1132464ddcb76dfe7a67b436ed8c3ed555c12802205f1acd1",
+          "scripts/media_ledger.py": "b6b2802cdec0d652683100914c4b5eb5592597afd22db2aa8ed02241b63aaf44",
+          "scripts/media_mp4.py": "db913daf99e759be85f33babfdd20706edcc5d9efa17c7ce2551c74107abe163",
+          "scripts/media_providers.py": "dd39e04b360bdd04032f1e3b4810fada53e17543f0c218f6f690c9ae1d277ff6",
+          "scripts/route_media.py": "5f920b3c8f37118e144f40c1c021cba87b691413cd83cb4dc5437ad500df6562",
+          "references/agent-profiles/README.md": "97786d1d3e44b0a2d014bf44f9194b35676b069b5edc0f92a8fdc3d76900db7a",
+          "references/agent-profiles/video-agent.md": "ab9cb82947c41562cf6314f1768495035aa6b3241ad0a426426f56e9ba956a06",
+          "references/schemas/common.schema.json": "8670fd7e6a745d4d0d05cbb24a8e0b5e39fc9c84b657acdf33af95a991e37645",
+          "references/schemas/host.schema.json": "a7f8809c5cfae507e5e6d24327d7695f2075393e222ec6f95f7cc38eb3caa413",
+          "references/schemas/media.schema.json": "33b18c4745de7d60b448065387f4929a123bbaaea302f0a6dbdfc8364baf9d63"
+        }
+      }
+    },
+    "offline_smoke": "qa_runtime/steam_art_skills_20261124/smoke2/result.json",
+    "doctor": "qa_runtime/steam_art_skills_20261124/doctor.json",
+    "limits": [
+      "No paid media generation or provider authentication tested.",
+      "FFmpeg/ffprobe not on PATH; video conversion unverified.",
+      "Aseprite MCP not installed; existing LibreSprite retained.",
+      "FX Unix/macOS performance guard needs a Windows path before use."
+    ]
+  },
+  "project_role_sha256": {
+    "00-project-manager": "2628d47ef5886db65913273591c3456f5af21f3d986f97fce10ce6154d34f25c",
+    "08-art-resource-manager": "fc1a409f35f62362507014b486edef896424b430e399e067cbfc3f6940dae62d",
+    "15-gameplay-qa-lead": "c073caa24948ef01bf14eadb85f76ddfe0c8c499e908a7cd85c9748be9b4c442"
   }
 }

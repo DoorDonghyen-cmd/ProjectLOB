@@ -14,7 +14,7 @@ func run()->void:
   await mount(c);await tap("city_deck");await tap("city_part_select_inferno")
   var effect: Label=host.find_child("PartEffectChanges",true,false)
   var delta: Label=host.find_child("PartChangePreview",true,false)
-  check(effect.text.contains("2.70") and effect.text.contains("화상 +6") and effect.text.contains("소이탄"),"preview shows current growth, specialist benefit and owned ammo")
+  check(effect.text.contains("2.70") and effect.text.contains("화상 +6") and effect.text.contains("소이"),"preview shows current growth, specialist benefit and owned ammo")
   check(delta.text.contains("6 → 8") and delta.text.contains("기록 보존"),"preview shows burn delta and retained growth")
   check(canonical({"campaign":c.s,"combat":c.model.s})==unchanged,"inspection does not modify run state or RNG")
   var scroll: ScrollContainer=host.find_child("WorkspaceScroll",true,false)

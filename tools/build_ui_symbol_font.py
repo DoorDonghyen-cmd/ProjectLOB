@@ -15,6 +15,10 @@ PATTERNS={
  '↑':["...#...","..###..",".#.#.#.","...#...","...#...","...#..."],
  '↓':["...#...","...#...","...#...",".#.#.#.","..###..","...#..."],
  '…':["#.#.#"],
+ # 2026-11-15 font audit: these three fell back to the OS font (smooth glyphs among pixel text).
+ '↗':["..#####",".....##","....#.#","...#..#","..#....",".#.....","#......"],
+ '✓':["......#",".....#.","#...#..",".#.#...","..#...."],
+ '★':["....#....","...###...","#########",".#######.","..#####..",".##...##.","##.....##"],
 }
 def build():
  fb=FontBuilder(16,isTTF=True)
@@ -25,7 +29,7 @@ def build():
   name='uni%04X'%ord(c) if c else '.notdef'
   pen=TTGlyphPen(None)
   width=max(map(len,rows),default=6)
-  top=8 if c not in ['−','…'] else 5 if c=='−' else 2
+  top=8 if c not in ['−','…','✓'] else 5 if c=='−' else 6 if c=='✓' else 2
   for y,row in enumerate(rows):
    for x,pixel in enumerate(row):
     if pixel!='#':continue

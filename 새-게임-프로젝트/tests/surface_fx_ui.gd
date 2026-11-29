@@ -43,7 +43,9 @@ func post_draw() -> void:
 			check(pixels(image,Rect2(spark-Vector2(5,5),Vector2(10,10)),Color("df9460"))>=2,"visible embers travel from enemy, not muzzle "+key)
 	var readouts:Array=[]
 	if phase==0 and b.surface_profile.metal and b.surface_profile.contact and not b.reduced_feedback:
-		check(pixels(image,Rect2(global*point-Vector2(75,55),Vector2(150,110)),Color("d9c99f"))>=4,"metal ricochets visible outside digits "+key)
+		var piercing:bool=b.surface_profile.get("armor_contact","")=="pierce"
+		var metal_color:=Color("e0c89b") if piercing else Color("d9c99f")
+		check(pixels(image,Rect2(global*point-Vector2(75,55),Vector2(150,110)),metal_color)>=4,("forward armor puncture visible outside digits " if piercing else "metal ricochets visible outside digits ")+key)
 	for item in b.damage_popup_layout():
 		var bounds:Rect2=global*item.bounds
 		var area:=Rect2(bounds.position,Vector2(bounds.size.x,maxf(1,bounds.size.y-18)))

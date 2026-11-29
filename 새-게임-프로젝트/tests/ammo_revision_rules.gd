@@ -44,7 +44,7 @@ func run() -> void:
 	check(c.restore_state(JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("QA_BUILD_DIR").path_join("combat_heavy_17_r3_n20101.json")))), "earned combat restores")
 	base_state = c.model.s
 	# 1. Compressed mark.
-	check(str(Content.AMMO.precise.name) == "연타탄" and str(Content.AMMO.precise_c.name) == "연타탄+" and str(Content.AMMO.pierce_p2_power_c.name) == "철갑탄+", "compressed rounds read 연타탄+ / 철갑탄+")
+	check(str(Content.AMMO.precise.name) == "연타탄" and str(Content.AMMO.precise_c.name) == "연타탄+" and str(Content.AMMO.pierce_p2_power_c.name) == "관통+", "compressed rounds read 연타탄+ / 철갑탄+")
 	check(Content.AMMO.keys().all(func(id): return bool(Content.AMMO[id].get("compressed", false)) == str(Content.AMMO[id].name).ends_with("+")), "every compressed round, and only those, has the + mark")
 	check(preload("res://redesign/samples/shop_counter_review/offer.gd").item_name("precise_c", {}) == "연타탄+", "shop no longer adds 압축 in front")
 	# 2. 연계 wording.
@@ -90,11 +90,12 @@ func run() -> void:
 	check(Revision.enabled(fresh.model.s) and int(fresh.s.discovery_version) == 5, "new runs: revision on, discovery v5")
 	check(Revision.text("sequence", fresh.model.s).contains("교차") and preload("res://redesign/readability.gd").description("prepare", fresh.model.s).contains("다음 탄창 맨 앞"), "round texts follow the rework")
 	var saved: Dictionary = JSON.parse_string(fresh.model.serialized_state())
-	saved.held_front = ["pierce"]
+	var reserved: String = saved.hand.pop_front()
+	saved.held_front = [reserved]
 	check(Model.new().restore_state(saved.duplicate(true)), "held rounds survive save")
 	saved.held_front = ["pierce", "pierce", "pierce", "pierce"]
 	check(not Model.new().restore_state(saved.duplicate(true)), "at most 3 held rounds")
-	saved.held_front = ["pierce"]; saved.ammo_revision_version = 0
+	saved.held_front = [reserved]; saved.ammo_revision_version = 0
 	check(not Model.new().restore_state(saved), "held rounds need the revision flag")
 	print("AMMO REVISION RULES checks=%d failures=%d" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)

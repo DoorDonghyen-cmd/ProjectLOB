@@ -1,0 +1,166 @@
+[
+  {
+    "bought": "tag_burning_mult",
+    "closest": 30,
+    "equipped": true,
+    "fires": 4,
+    "gun": "single",
+    "kind": "part",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [
+      {
+        "damage": 14,
+        "id": "detonate",
+        "parts": {
+          "tag_burning_mult": 200
+        }
+      }
+    ],
+    "shots": 10,
+    "spent": 30,
+    "turns": 12
+  },
+  {
+    "bought": "bore_c",
+    "closest": 28,
+    "equipped": false,
+    "fires": 5,
+    "gun": "single",
+    "kind": "ammo",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [],
+    "shots": 9,
+    "spent": 24,
+    "turns": 10
+  },
+  {
+    "bought": "",
+    "closest": 30,
+    "equipped": false,
+    "fires": 4,
+    "gun": "single",
+    "kind": "hold",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [],
+    "shots": 10,
+    "spent": 0,
+    "turns": 12
+  },
+  {
+    "bought": "tag_burning_mult",
+    "closest": 28,
+    "equipped": true,
+    "fires": 6,
+    "gun": "burst",
+    "kind": "part",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [
+      {
+        "damage": 1,
+        "id": "bore",
+        "parts": {
+          "tag_burning_mult": 200
+        }
+      },
+      {
+        "damage": 15,
+        "id": "detonate_c",
+        "parts": {
+          "tag_burning_mult": 200
+        }
+      }
+    ],
+    "shots": 16,
+    "spent": 30,
+    "turns": 14
+  },
+  {
+    "bought": "bore_c",
+    "closest": 28,
+    "equipped": false,
+    "fires": 5,
+    "gun": "burst",
+    "kind": "ammo",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [],
+    "shots": 12,
+    "spent": 24,
+    "turns": 11
+  },
+  {
+    "bought": "",
+    "closest": 28,
+    "equipped": false,
+    "fires": 6,
+    "gun": "burst",
+    "kind": "hold",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [],
+    "shots": 16,
+    "spent": 0,
+    "turns": 14
+  },
+  {
+    "bought": "tag_burning_mult",
+    "closest": 26,
+    "equipped": true,
+    "fires": 7,
+    "gun": "heavy",
+    "kind": "part",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [
+      {
+        "damage": 16,
+        "id": "pierce",
+        "parts": {
+          "tag_burning_mult": 200
+        }
+      },
+      {
+        "damage": 4,
+        "id": "arc",
+        "parts": {
+          "tag_burning_mult": 200
+        }
+      }
+    ],
+    "shots": 16,
+    "spent": 30,
+    "turns": 13
+  },
+  {
+    "bought": "bore_c",
+    "closest": 20,
+    "equipped": false,
+    "fires": 11,
+    "gun": "heavy",
+    "kind": "ammo",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [],
+    "shots": 25,
+    "spent": 24,
+    "turns": 22
+  },
+  {
+    "bought": "",
+    "closest": 26,
+    "equipped": false,
+    "fires": 8,
+    "gun": "heavy",
+    "kind": "hold",
+    "node": 10603,
+    "phase": "reward",
+    "proc": [],
+    "shots": 20,
+    "spent": 0,
+    "turns": 17
+  }
+]

@@ -1,8 +1,14 @@
-[gd_resource type="Theme" load_steps=14 format=3]
+[gd_resource type="Theme" load_steps=16 format=3]
 
 [ext_resource type="Font" path="res://redesign/combat_pixel_font.tres" id="1"]
 
 [ext_resource type="Script" path="res://redesign/ui/button_frame.gd" id="button_frame"]
+
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_normal.tres" id="steel_normal"]
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_hover.tres" id="steel_hover"]
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_pressed.tres" id="steel_pressed"]
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_disabled.tres" id="steel_disabled"]
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_focus.tres" id="steel_focus"]
 
 [sub_resource type="StyleBoxFlat" id="Action"]
 script = ExtResource("button_frame")
@@ -205,81 +211,8 @@ content_margin_right = 14.0
 
 content_margin_bottom = 0.0
 
-[sub_resource type="StyleBoxFlat" id="Primary"]
-script = ExtResource("button_frame")
-brass_face = true
-
-bg_color = Color(0.745098, 0.639216, 0.419608, 1.0)
-
-border_color = Color(0.894118, 0.827451, 0.658824, 1.0)
 
 
-
-
-
-
-
-
-
-
-
-content_margin_left = 14.0
-
-content_margin_top = 0.0
-
-content_margin_right = 14.0
-
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxFlat" id="PrimaryHover"]
-script = ExtResource("button_frame")
-
-bg_color = Color(0.803922, 0.709804, 0.501961, 1.0)
-
-border_color = Color(0.894118, 0.827451, 0.658824, 1.0)
-
-
-
-
-
-
-
-
-
-
-
-content_margin_left = 14.0
-
-content_margin_top = 0.0
-
-content_margin_right = 14.0
-
-content_margin_bottom = 0.0
-
-[sub_resource type="StyleBoxFlat" id="PrimaryPressed"]
-script = ExtResource("button_frame")
-
-bg_color = Color(0.615686, 0.529412, 0.356863, 1.0)
-
-border_color = Color(0.894118, 0.827451, 0.658824, 1.0)
-
-
-
-
-
-
-
-
-
-
-
-content_margin_left = 14.0
-
-content_margin_top = 0.0
-
-content_margin_right = 14.0
-
-content_margin_bottom = 0.0
 
 [resource]
 
@@ -366,27 +299,15 @@ EquipmentSelected/colors/font_hover_pressed_color = Color(0.882353, 0.862745, 0.
 EquipmentSelected/colors/font_disabled_color = Color(0.470588, 0.490196, 0.423529, 1.0)
 
 EquipmentPrimary/base_type = &"Button"
-
-EquipmentPrimary/styles/normal = SubResource("Primary")
-
-EquipmentPrimary/styles/hover = SubResource("PrimaryHover")
-
-EquipmentPrimary/styles/pressed = SubResource("PrimaryPressed")
-
-EquipmentPrimary/styles/hover_pressed = SubResource("PrimaryPressed")
-
-EquipmentPrimary/styles/disabled = SubResource("Disabled")
-
-EquipmentPrimary/styles/focus = SubResource("Focus")
-
-EquipmentPrimary/colors/font_color = Color(0.094118, 0.105882, 0.082353, 1.0)
-
-EquipmentPrimary/colors/font_hover_color = Color(0.094118, 0.105882, 0.082353, 1.0)
-
-EquipmentPrimary/colors/font_pressed_color = Color(0.094118, 0.105882, 0.082353, 1.0)
-
-EquipmentPrimary/colors/font_hover_pressed_color = Color(0.094118, 0.105882, 0.082353, 1.0)
-
-EquipmentPrimary/colors/font_focus_color = Color(0.094118, 0.105882, 0.082353, 1.0)
-
-EquipmentPrimary/colors/font_disabled_color = Color(0.470588, 0.490196, 0.423529, 1.0)
+EquipmentPrimary/colors/font_color = Color(0.894118, 0.866667, 0.792157, 1)
+EquipmentPrimary/colors/font_hover_color = Color(0.945098, 0.913725, 0.831373, 1)
+EquipmentPrimary/colors/font_pressed_color = Color(0.807843, 0.772549, 0.698039, 1)
+EquipmentPrimary/colors/font_hover_pressed_color = Color(0.807843, 0.772549, 0.698039, 1)
+EquipmentPrimary/colors/font_focus_color = Color(0.945098, 0.913725, 0.831373, 1)
+EquipmentPrimary/colors/font_disabled_color = Color(0.384314, 0.411765, 0.392157, 1)
+EquipmentPrimary/styles/normal = ExtResource("steel_normal")
+EquipmentPrimary/styles/hover = ExtResource("steel_hover")
+EquipmentPrimary/styles/pressed = ExtResource("steel_pressed")
+EquipmentPrimary/styles/hover_pressed = ExtResource("steel_pressed")
+EquipmentPrimary/styles/disabled = ExtResource("steel_disabled")
+EquipmentPrimary/styles/focus = ExtResource("steel_focus")

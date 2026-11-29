@@ -65,8 +65,10 @@ static func random_analyze(state: Dictionary, include_reload: bool = false, canc
 	var recent: Array = source_model._recent_part_sources() if state.phase == "ready" else []
 	var rounds: Array = source_model._recent_part_rounds() if state.phase == "ready" else []
 	var previous_round: String = str(rounds.back()) if not rounds.is_empty() else ""
+	var after_swap := source_model.first_attack_after_swap()
 	var key := JSON.stringify([state.get("combat_revision", 0), state.get("ammo_cycle", 0), state.gun, Content.equipped_parts(state), state.get("capacity_bonus", 0), state.get("prepared", []), state.floor, state.phase, state.enemies, state.get("reinforcements", []), state.buff, state.push_left, stack, recent, previous_round, state.get("heat", 0), state.get("legacy_reload_penalty", 0), state.get("projectiles", []), state.get("projectile_serial", 0), state.get("previous_kill", false), state.get("engine",{}), include_reload])
 	key += JSON.stringify([state.get("reserve_version",0),state.get("emergency_version",0),state.get("emergency_uses",0),state.get("hand",[]),state.get("draw",[])])
+	key += JSON.stringify([state.get("recycle_version",0),state.get("discard",[]),state.get("rng_state","")])
 	key += JSON.stringify([state.get("gate_mods",{}),state.get("gate_charge",0),state.get("gate_chain",0),state.get("growth_version",0)])
 	key += JSON.stringify([state.get("sustained_version",0),state.get("sustained_attacks",0)])
 	key += JSON.stringify([state.get("magazine_trial_version",0), state.get("weapon_magazine_version",0), action_rounds])
@@ -76,6 +78,9 @@ static func random_analyze(state: Dictionary, include_reload: bool = false, canc
 	key += JSON.stringify(state.get("balance_version",0))
 	key += JSON.stringify(state.get("enemy_pattern_version",0))
 	key += JSON.stringify(state.get("boss_skills_version",0))
+	key += JSON.stringify([state.get("ember_pursuit_version", 0), state.get("tag_build_version", 0)])
+	key += JSON.stringify([state.get("ammo_revision_version", 0), state.get("held_front", [])])
+	key += JSON.stringify([state.get("growth_structure_version", 0), state.get("mastery", {}), state.get("launch_balance_version", 0), after_swap])
 	cache_lock.lock()
 	if key == cached_key:
 		var cached := cached_result.duplicate(true)
@@ -90,13 +95,18 @@ static func random_analyze(state: Dictionary, include_reload: bool = false, canc
 	var heat_limit := Content.heat_limit(state)
 	var branches: Array = [{"state": initial, "p": 1.0, "peak": int(state.get("heat", 0))}]
 	var shots: Array = []
-	for id in stack.slice(0, mini(stack.size(), action_rounds) if action_rounds > 0 else stack.size()):
-		var source := Content.source_id(str(id))
-		var context := {"first": recent.is_empty(), "last": shots.size() == stack.size() - 1, "triad": recent.size() >= 2 and recent[-1] != recent[-2] and source != recent[-1] and source != recent[-2]}
-		if action_rounds > 0: context.last_attack = not stack.slice(shots.size()+1).any(func(round_id): return Content.is_attack(str(round_id)))
+	var pending := stack.duplicate()
+	var shot_limit := action_rounds if action_rounds > 0 else stack.size()
+	while not pending.is_empty() and shots.size() < shot_limit:
+		var id: String = pending.pop_front()
+		var source := Content.source_id(id)
+		var context := {"first": recent.is_empty(), "last": pending.is_empty(), "triad": recent.size() >= 2 and recent[-1] != recent[-2] and source != recent[-1] and source != recent[-2]}
+		if action_rounds > 0: context.last_attack = not pending.any(func(round_id): return Content.is_attack(str(round_id)))
 		context.previous_round = previous_round
+		context.after_swap = after_swap
 		context.fired_count = recent.size()
 		context.sequence_count = Content.prior_kind_count(recent, str(id))
+		context.recent_sources = recent
 		context.profile = Model.shot_profile(str(id), state)
 		context.forecast_minimal = true
 		var merged: Dictionary = {}
@@ -142,10 +152,21 @@ static func random_analyze(state: Dictionary, include_reload: bool = false, canc
 				if actual.overheated: shot.overheat_probability += probability
 				if int(actual.get("kill_cooled", 0)) > 0: shot.part_probabilities.reclaimer += probability
 				if bool(actual.get("part_hot", false)): shot.part_probabilities.ember_core += probability
-				if int(actual.get("chain_cooled", 0)) > 0: shot.part_probabilities["chain_sink"] = float(shot.part_probabilities.get("chain_sink", 0)) + probability
+				if int(actual.get("chain_cooled", 0)) > 0 or actual.get("part_effects", []).any(func(effect): return effect.id == "chain_sink"):
+					shot.part_probabilities["chain_sink"] = float(shot.part_probabilities.get("chain_sink", 0)) + probability
+				for part in actual.get("conditional_parts", {}):
+					shot.part_probabilities[part] = float(shot.part_probabilities.get(part, 0)) + probability
+				for part in actual.get("starter_effects", {}):
+					shot.part_probabilities[part] = float(shot.part_probabilities.get(part, 0)) + probability
+				if actual.has("reload_vent"):
+					shot.part_probabilities.reload_vent = float(shot.part_probabilities.get("reload_vent", 0.0)) + probability
+				if int(actual.get("fire_combo", 0)) > 0:
+					shot.fire_combo_probability = float(shot.get("fire_combo_probability", 0.0)) + probability
+					shot.fire_combo = actual.fire_combo
 				if actual.get("prepared_rounds", []).size() > Content.multiplier(state): shot.part_probabilities["indexer"] = float(shot.part_probabilities.get("indexer", 0)) + probability
 				if int(actual.get("interrupted", 0)) > 0 or int(actual.get("transferred", 0)) > 0 or int(actual.get("sequence_bonus", 0)) > 0 or not actual.get("prepared_rounds", []).is_empty(): shot.effect_probability += probability
 				if not actual.get("prepared_rounds", []).is_empty(): shot.prepared_rounds = actual.prepared_rounds.duplicate()
+				if actual.get("held", false): shot.held = true
 				var impact_target := int(actual.get("target", target))
 				if actual.has("wreckage_hit"): shot.wreckage_probability = float(shot.get("wreckage_probability", 0.0)) + probability
 				if not target_stats.has(impact_target): target_stats[impact_target] = {"target": impact_target, "probability": 0.0, "damage_min": int(actual.damage), "damage_max": int(actual.damage)}
@@ -166,7 +187,11 @@ static func random_analyze(state: Dictionary, include_reload: bool = false, canc
 			if Ranged.is_projectile(int(candidate.target)): shot.intercept_probability += float(candidate.probability)
 		if int(shot.heat_min) == 1000000: shot.heat_min = 0
 		shots.append(shot)
+		# Reserving rounds is independent of the random target on branches that still fire.
+		if shot.get("held", false):
+			for held_id in shot.prepared_rounds: pending.erase(held_id)
 		previous_round = str(id)
+		if Content.is_attack(id): after_swap = false
 		recent.append(source)
 		branches = merged.values()
 	var enemies: Array = state.enemies.duplicate(true)
@@ -190,7 +215,8 @@ static func random_analyze(state: Dictionary, include_reload: bool = false, canc
 		copy.s = branch.state.duplicate(true)
 		copy.forecast_only = true
 		var turns_before := int(copy.s.turns)
-		var fired: int = stack.size() - copy.s.magazine.size()
+		var newly_held: int = copy.s.get("held_front", []).size() - initial.get("held_front", []).size()
+		var fired: int = stack.size() - copy.s.magazine.size() - newly_held
 		var hot := int(copy.s.get("heat", 0)) >= heat_limit
 		var detail: Dictionary = copy.finish_fire() if not stack.is_empty() else {}
 		var forced: Dictionary = detail.get("forced_cooling", {}) if Model.MagazineTrial.enabled(state) else detail.get("forced_reload", {})
@@ -240,6 +266,7 @@ static func _fork_shot_state(state: Dictionary) -> Dictionary:
 	copy.discard = state.discard.duplicate(false)
 	copy.field_compression = state.get("field_compression", {}).duplicate(false)
 	copy.prepared = state.get("prepared", []).duplicate(false)
+	if state.has("held_front"): copy.held_front = state.held_front.duplicate(false)
 	copy.engine = state.get("engine",Model.Engines.fresh()).duplicate(true)
 	# Each random target owns its zones; a sibling branch must not inherit its fire.
 	if state.has("fire_zones"): copy.fire_zones = state.fire_zones.duplicate(true)
@@ -252,6 +279,7 @@ static func _fork_shot_state(state: Dictionary) -> Dictionary:
 static func _shot_branch_key(state: Dictionary) -> Array:
 	var key: Array = [state.magazine.size(), int(state.push_left), int(state.get("heat", 0)), int(state.get("legacy_reload_penalty", 0)), bool(state.get("previous_kill", false)), int(state.buff.get("dmg", 0)), int(state.buff.get("dmg_left", 0)), bool(state.buff.get("persistent", false)), JSON.stringify(state.buff)]
 	key.append(state.get("prepared", []).duplicate())
+	key.append(state.get("held_front", []).duplicate())
 	key.append_array([state.get("sustained_version",0),state.get("sustained_attacks",0)])
 	key.append(JSON.stringify(state.get("engine",{})))
 	key.append(JSON.stringify(state.get("fire_zones",[])))
@@ -260,6 +288,7 @@ static func _shot_branch_key(state: Dictionary) -> Array:
 		key.append_array([int(enemy.hp), int(enemy.def), int(enemy.distance), int(enemy.get("burn", 0)), int(enemy.get("focus_hits", 0)), int(enemy.get("barrier", 0)), int(enemy.get("stance_def", 0)), int(enemy.get("jammed", 0)), bool(enemy.get("disrupted", false))])
 		key.append(int(enemy.get("exposure_left",0)))
 		key.append_array([int(enemy.get("slow_left",0)),bool(enemy.get("slow_used",false))])
+		key.append_array([bool(enemy.get("ember_pursuit_used", false)), bool(enemy.get("control_pursuit_used", false))])
 		if enemy.has("wreckage"): key.append(int(enemy.wreckage))
 		if enemy.has("shield_open_left"): key.append(int(enemy.shield_open_left))
 	for projectile in state.get("projectiles", []):
@@ -295,7 +324,7 @@ static func reload_consequence(result: Dictionary) -> String:
 	if result.get("phase", "") in ["won", "reward"]: return ""
 	if int(result.get("launches", 0)) > 0: return "적 발사"
 	for shot in result.get("projectiles", []):
-		if int(shot.hp) > 0 and Ranged.arrival(shot) <= 1: return "압력탄 임박"
+		if int(shot.hp) > 0 and Ranged.arrival(shot) <= 1: return "발사체 임박"
 	return ""
 
 static func _reload_ranges(branches: Array) -> Dictionary:
@@ -377,7 +406,7 @@ static func outcome(shot: Dictionary) -> String:
 	if shot.get("intercept", false): return "요격"
 	if shot.get("random", false): return "%d~%d" % [shot.damage_min, shot.damage_max]
 	if not shot.hit: return "빗나감"
-	if int(shot.get("blocked_hits", 0)) > 0 and int(shot.damage) == 0: return "배리어 −%d" % int(shot.blocked_hits)
+	if int(shot.get("blocked_hits", 0)) > 0 and int(shot.damage) == 0: return "배리어 −%d" % int(shot.get("barrier_removed", shot.blocked_hits))
 	if int(shot.damage) == 0: return "도탄"
 	if int(shot.hp) == 0: return "처치"
 	return "−%d · HP %d" % [shot.damage, shot.hp]
@@ -392,6 +421,41 @@ static func burn_ticks_for_shot(forecast: Dictionary, shot_index: int) -> int:
 			ticks += 1
 	return ticks
 
+static func conditional_note(shot: Dictionary) -> String:
+	if not shot.get("random", false):
+		return Model.ConditionalParts.description(shot.get("math", {}).get("conditional_parts", {}))
+	var labels: PackedStringArray = []
+	for part in Model.ConditionalParts.LABELS:
+		var chance := float(shot.get("part_probabilities", {}).get(part, 0.0))
+		if chance > 0.0: labels.append("%s %d%%" % [Model.ConditionalParts.LABELS[part], roundi(chance * 100.0)])
+	return " · ".join(labels)
+
+static func fire_combo_chance(shot: Dictionary) -> float:
+	if shot.get("random", false): return clampf(float(shot.get("fire_combo_probability", 0.0)), 0.0, 1.0)
+	return 1.0 if shot.get("math", {}).has("fire_combo") else 0.0
+
+static func fire_combo_note(shot: Dictionary) -> String:
+	var chance := fire_combo_chance(shot)
+	if chance <= 0.0: return ""
+	var amount := int(shot.get("fire_combo", shot.get("math", {}).get("fire_combo", 0)))
+	var label := "화염 연계 +%d" % amount
+	return label if chance >= 0.999999 else "%s · %d%%" % [label, clampi(roundi(chance * 100.0), 1, 99)]
+
+## Slot positions before firing, including rounds reserved for the next magazine.
+static func fire_combo_slots(stack: Array, shots: Array) -> Dictionary:
+	var notes := {}
+	var slots := range(stack.size())
+	for shot in shots:
+		if slots.is_empty(): break
+		var slot: int = slots.pop_front()
+		var note := fire_combo_note(shot)
+		if not note.is_empty(): notes[slot] = {"label": note, "certain": fire_combo_chance(shot) >= 0.999999}
+		if shot.get("held", false):
+			for id in shot.get("prepared_rounds", []):
+				var held_slot: int = slots.find_custom(func(index): return stack[index] == id)
+				if held_slot >= 0: slots.remove_at(held_slot)
+	return notes
+
 static func note(forecast: Dictionary, shot_index: int) -> String:
 	if shot_index < 0 or shot_index >= forecast.get("shots", []).size(): return ""
 	var shot: Dictionary = forecast.shots[shot_index]
@@ -399,12 +463,14 @@ static func note(forecast: Dictionary, shot_index: int) -> String:
 	var wreckage_chance := float(shot.get("wreckage_probability", 0.0))
 	if wreckage_chance > 0.0: return "잔해 명중 %d%%" % roundi(wreckage_chance * 100.0)
 	if float(shot.get("intercept_probability", 0)) >= 0.999999: return "확정 요격"
+	var conditional := conditional_note(shot)
+	if not conditional.is_empty(): return conditional
 	if shot.get("random", false):
 		if str(shot.id) in ["prepare", "disrupt", "spread", "sequence"]:
 			return "%s %d%%" % [{"prepare": "예약", "disrupt": "차단", "spread": "화상 이동", "sequence": "탄종 연계"}[str(shot.id)], floori(minf(1.0, float(shot.get("effect_probability", 0)) + 0.0000001) * 100)]
 		return "후열 무작위" if str(shot.id) == "bypass" else "무작위 표적"
 	if not shot.get("prepared_rounds", []).is_empty(): return "다음 패 예약 %d장" % shot.prepared_rounds.size()
-	if int(shot.get("interrupted", 0)) > 0: return "준비 정지 %d턴" % shot.interrupted
+	if int(shot.get("interrupted", 0)) > 0: return "준비 정지 %d행동" % shot.interrupted
 	if int(shot.get("transferred", 0)) > 0: return "화상 %d 이동" % shot.transferred
 	if int(shot.get("sequence_bonus", 0)) > 0: return "탄종 연계 +%d" % shot.sequence_bonus
 	if str(shot.id) in ["prepare", "disrupt", "spread", "sequence"]: return "조건 없음 · 추가 효과 0"
@@ -416,11 +482,11 @@ static func note(forecast: Dictionary, shot_index: int) -> String:
 	if int(shot.get("chase_bonus", 0)) > 0: return "처치 연계 +%d" % shot.chase_bonus
 	if int(shot.get("blocked_hits", 0)) > 0:
 		if int(shot.get("burn_added", 0)) > 0:
-			return "보호막 너머 화상 %d/턴 · %d턴" % [int(shot.burn_tick), int(shot.burn)]
+			return "보호막 너머 화상 %d/행동 · %d행동" % [int(shot.burn_tick), int(shot.burn)]
 		if shot.has("shield_rule"):
 			if int(shot.barrier_removed) == 0: return "차폐 유지 · 노출 대기"
 			return "차폐 −%d칸%s" % [int(shot.barrier_removed), " · 본체 노출" if int(shot.barrier) == 0 else ""]
-		return "배리어 −%d%s" % [int(shot.blocked_hits), " · HP −%d" % int(shot.damage) if int(shot.damage) > 0 else ""]
+		return "배리어 −%d%s" % [int(shot.get("barrier_removed", shot.blocked_hits)), " · HP −%d" % int(shot.damage) if int(shot.damage) > 0 else ""]
 	if int(shot.get("focus_damage", 0)) > 0: return "집중 +%d" % shot.focus_damage
 	var boosted := int(shot.get("math", {}).get("boost", 0)) > 0 or int(shot.get("math", {}).get("factor", 1)) > 1
 	var secondary: Array = shot.get("secondary", [])
@@ -457,6 +523,10 @@ static func is_combo_link(forecast: Dictionary, shot_index: int) -> bool:
 	if forecast.shots[shot_index].get("random", false): return forecast.shots[shot_index].get("boosted", false)
 	var shot: Dictionary = forecast.shots[shot_index]
 	var previous: Dictionary = forecast.shots[shot_index - 1]
+	var conditional: Dictionary = shot.get("math", {}).get("conditional_parts", {})
+	if previous.target == shot.target:
+		if conditional.has(Model.ConditionalParts.PART) and int(previous.get("burn_added", 0)) > 0: return true
+		if conditional.has(Model.ConditionalParts.CONTROL) and (int(previous.get("slowed", 0)) > 0 or int(previous.get("interrupted", 0)) > 0): return true
 	return int(shot.get("math", {}).get("boost", 0)) > 0 or int(shot.get("math", {}).get("factor", 1)) > 1 or int(shot.get("detonation", 0)) > 0 or int(shot.get("chase_bonus", 0)) > 0 or (int(previous.get("armor_removed", 0)) > 0 and int(previous.target) == int(shot.target))
 
 static func summary(forecast: Dictionary) -> String:
@@ -518,14 +588,14 @@ static func compact_summary(forecast: Dictionary) -> String:
 	var result_text := "%s · 처치 %d · 전열 %d" % [damage_text, kills, survivors]
 	var incoming := Ranged.active(forecast)
 	if not incoming.is_empty():
-		result_text += " · 압력탄 %d턴" % Ranged.arrival(incoming[0])
+		result_text += " · 발사체 %d행동" % Ranged.arrival(incoming[0])
 		nearest = mini(nearest, int(incoming[0].distance))
 	if not forecast.get("deployments", []).is_empty():
 		result_text += " · 증원 +%d" % forecast.deployments.size()
 	if str(forecast.get("phase", "")) == "lost":
 		result_text += " · 탄약 소진" if forecast.get("loss_reason","") == "ammo" else " · 충돌"
 	elif nearest < 99999:
-		result_text += " · 최근접 %dm" % nearest
+		result_text += " · 가장 가까운 적 %dm" % nearest
 	else:
 		result_text += " · 전투 종료"
 	return result_text

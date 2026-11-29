@@ -54,6 +54,6 @@ if (action === 'gallery') {
   if (result.error) console.error(result.error.message);
   process.exit(result.status ?? 1);
 } else {
-  console.log('PIXELFX.cmd list [search words]\nPIXELFX.cmd render impacts/bullet-impact --sheet\nPIXELFX.cmd check impacts/bullet-impact\nOPEN_PIXELFX.cmd  (gallery on 127.0.0.1:8766)');
+  console.log('tools/launchers/art/PIXELFX.cmd list [search words]\ntools/launchers/art/PIXELFX.cmd render impacts/bullet-impact --sheet\ntools/launchers/art/PIXELFX.cmd check impacts/bullet-impact\ntools/launchers/art/OPEN_PIXELFX.cmd  (gallery on 127.0.0.1:8766)');
   if (!['help', '--help', '-h'].includes(action)) process.exitCode = 1;
 }

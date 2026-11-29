@@ -134,7 +134,8 @@ func show_details(offer: Dictionary, state: Dictionary, credits: int) -> void:
 		var view = Card.new()
 		view.setup(id, 1, state)
 		var stat := Data.primary_stat(id, state)
-		%Effect.text = "%s %s  ·  열 %s\n%s" % [stat.label, stat.value, Data.heat_label(id, state), view.effect_text()]
+		var heat := "" if str(Data.AMMO[id].effect) == "cool" else "  ·  열 " + Data.heat_label(id, state)
+		%Effect.text = "%s %s%s\n%s" % [stat.label, stat.value, heat, view.effect_text()]
 		view.free()
 		%Owned.text = "보유 %d장  ·  탄약 %d / %d" % [state.deck.count(id), state.deck.size(), run.model.deck_limit()]
 	else:
@@ -153,6 +154,11 @@ func show_details(offer: Dictionary, state: Dictionary, credits: int) -> void:
 	elif full:
 		outcome = "보유 탄과 교체"
 	%Outcome.text = outcome
+	# 승천 3 (ascension.gd): name the surcharge in the checkout.
+	var Ascension = preload("res://redesign/ascension.gd")
+	if not sold and Ascension.enabled(run.s) and Ascension.total(int(run.s.difficulty), "price_percent") > 0:
+		var surcharge: int = price - Ascension.base_price(price, int(run.s.difficulty))
+		if surcharge > 0: %Outcome.text += " · 승천 +%d Cr" % surcharge
 	%Balance.text = "현재 잔액 %d Cr" % credits if sold or duplicate else "결제 후 %d Cr" % (credits - price) if affordable else "%d Cr 부족" % (price - credits)
 	%Balance.add_theme_color_override("font_color", Color("dfd8ba") if affordable or sold or duplicate else Color("df9274"))
 	%Buy.text = "구매 완료" if sold else "구매"

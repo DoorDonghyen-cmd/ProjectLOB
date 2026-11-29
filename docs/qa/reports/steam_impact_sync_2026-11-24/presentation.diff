@@ -1,0 +1,86 @@
+--- turn-start/battle_view.gd
++++ after/battle_view.gd
+@@ -28,7 +28,7 @@
+ ## 증폭 박자 (2026-11-16): how long an amplified hit shows its plain value before the final number.
+ const AMPLIFY_SECONDS := 0.11
+ const NUMBER_MARKS := false
+-## Presentation feel (2026-11-17): hit flash, sparks and shake, all on the wall clock.
++## Short contact beats use the local presentation clock, not the machine's render time.
+ const HIT_FLASH_MS := 50
+ const FAST_HIT_TINT := Color(1.45, 1.35, 1.2, 1.0)
+ const SPARK_SECONDS := 0.16
+@@ -64,10 +64,14 @@
+ var damage_anchors: Dictionary = {}
+ var pulse := 0.0
+ var readout_shown_at := 0
++## Speed-scaled contact clock: holds with hitstop, without stretching the final flash/shake
++## through the cinematic slow motion used by falling chunks and actors.
++var contact_time := 0.0
++var contact_started := -100.0
+ ## Scene-clock seconds for impact effects, and the impact time of the current readouts.
+ var impact_time := 0.0
+ var impact_started := -100.0
+-var shake_at := -100000
++var shake_at := -100.0
+ var shake_strength := 0.0
+ ## Finish break (2026-11-17): chunks thrown from each body the finishing shot destroys.
+ var finish_breaks: Array = []
+@@ -116,7 +120,7 @@
+ 
+ func shake_offset() -> Vector2:
+ 	if shake_strength <= 0.0 or fast_forward or not actor_motion_enabled(): return Vector2.ZERO
+-	var step := int((Time.get_ticks_msec() - shake_at) / 30)
++	var step := floori((contact_time - shake_at) / 0.03)
+ 	if step < 0 or step >= SHAKE_STEPS.size(): return Vector2.ZERO
+ 	return Vector2(roundf(shake_strength * (1.0 if speed_scale >= 0.9 else 0.5) * float(SHAKE_STEPS[step])), 0)
+ 
+@@ -164,6 +168,8 @@
+ 	# Impact effects run on the scene clock: frozen in a hit stop, 0.18× in the finish slow
+ 	# motion, and scaled by the combat speed like every other animation (2026-11-17).
+ 	impact_time += delta * visual_clock_scale() / maxf(speed_scale, 0.01)
++	if visual_clock_scale() > 0.0:
++		contact_time += delta / maxf(speed_scale, 0.01)
+ 	if int(actor_clock * 8.0) != previous_frame or not finish_breaks.is_empty() or impact_time - impact_started < SPARK_SECONDS: queue_redraw()
+ 
+ @export var minimum_battle_height: float = 264.0
+@@ -188,6 +194,8 @@
+ 	finish_focus=Vector2.ZERO
+ 	finish_frame=Rect2()
+ 	damage_popups.clear()
++	shake_strength = 0.0
++	contact_started = contact_time - 1.0
+ 	hit_hp_before.clear()
+ 	damage_anchors.clear()
+ 	wreckage_impact = false
+@@ -448,7 +456,7 @@
+ 	return false
+ 
+ func hit_flashing(index: int) -> bool:
+-	if Time.get_ticks_msec() - readout_shown_at >= HIT_FLASH_MS: return false
++	if fast_forward or not actor_motion_enabled() or contact_time - contact_started >= HIT_FLASH_MS / 1000.0: return false
+ 	return damage_popups.any(func(entry): return int(entry.target) == index and int(entry.amount) > 0)
+ 
+ ## Warm metal sparks thrown back toward the shooter from the struck body (2026-11-17).
+@@ -670,10 +678,11 @@
+ func _set_damage_popups(result: Dictionary) -> void:
+ 	damage_popups = _damage_entries(result)
+ 	readout_shown_at = Time.get_ticks_msec()
++	contact_started = contact_time
+ 	impact_started = impact_time
+ 
+-## 증폭 박자: seconds since the readout appeared, on the wall clock so impact holds and the finish
+-## beat do not stretch it.
++## The existing number swap follows the rising audio cue's 0.11s landing in real time.
++## Keep it independent of hitstop and the final slow motion.
+ func amplify_elapsed() -> float:
+ 	return (Time.get_ticks_msec() - readout_shown_at) / 1000.0
+ 
+@@ -1250,7 +1259,7 @@
+ 		var landed := damage_popups.any(func(entry): return int(entry.get("amount", 0)) > 0 and str(entry.get("kind", "")) == "shot")
+ 		var strength := 3.0 if finish_active else 3.0 if kills > 0 and volley_kills >= 2 else 2.0 if kills > 0 or damage_popups.any(func(entry): return int(entry.get("emphasis", 0)) >= 2) else 1.0 if last_shot or landed else 0.0
+ 		if strength > 0.0:
+-			shake_at = Time.get_ticks_msec(); shake_strength = strength
++			shake_at = contact_time; shake_strength = strength
+ 		for entry in damage_popups:
+ 			var index := int(entry.target)
+ 			if not entry.kill or index < 0 or index >= enemies.size(): continue

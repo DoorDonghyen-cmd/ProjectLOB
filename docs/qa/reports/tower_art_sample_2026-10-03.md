@@ -11,7 +11,7 @@
 - [대표 화면 1280×900](tower_art_sample_2026-10-03_assets/tower_battle_1280x900.png)
 - [1280×800](tower_art_sample_2026-10-03_assets/tower_battle_1280x800.png), [1008×630](tower_art_sample_2026-10-03_assets/tower_battle_1008x630.png), [1440×630](tower_art_sample_2026-10-03_assets/tower_battle_1440x630.png)
 - [발사 준비](tower_art_sample_2026-10-03_assets/tower_battle_ready.png), [실제 발사 후](tower_art_sample_2026-10-03_assets/tower_battle_after_fire.png)
-- 실행: 저장소 루트 [PLAY_TOWER_SAMPLE.cmd](../../../PLAY_TOWER_SAMPLE.cmd). R로 초기 샘플 복원, 종료 버튼 또는 Esc로 종료한다. 기존 PLAY.cmd는 기존 캠페인을 실행한다.
+- 실행: [PLAY_TOWER_SAMPLE.cmd](../../../tools/launchers/previews/PLAY_TOWER_SAMPLE.cmd). R로 초기 샘플 복원, 종료 버튼 또는 Esc로 종료한다. 기존 PLAY.cmd는 기존 캠페인을 실행한다.
 
 실제 모델의 증폭 → 연발 → 철갑 3발이 미리 장전된 편집 상태에서 시작한다. 순서/탄환을 바꾸거나 장전 확정 → 발사를 누를 수 있다. 초기 예측은 A 처치, B HP16→9이며 실제 발사 후 A가 사라지고 B HP9, 접근 거리17m가 되는 것을 확인했다. 모든 수치와 카드는 기존 엔진/모델/UI가 표시한다.
 

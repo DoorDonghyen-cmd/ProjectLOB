@@ -1,0 +1,189 @@
+{
+  "created": "2026-11-19/20",
+  "tool": "image_gen imagegen with actual reference image inputs",
+  "status": "main-game integration; internally reviewed at 1280x800 and 844x390; user preference and device review pending",
+  "generation": {
+    "slum_background": {
+      "prompt": "Create a production background for this existing SIDE-VIEW dystopian pixel-art game. Landscape 16:9 composition. Reference 1 sets the game's chunky pixel cluster craftsmanship, muted blue-gray/olive shadows, warm amber practical lamps, flat side-view battle staging. Reference 2 shows the human scale/materials only: do not draw any people. NEW LOWER-CLASS SLUM RESIDENTIAL WALKWAY, visibly poorer and more makeshift than reference 1. Ramshackle low one-to-three-story dwellings made from patched corrugated iron, salvaged wood planks, worn canvas awnings, brick retaining walls, improvised stovepipes and thick residential heating pipes. Warm amber lamps in some occupied doorways, a few hanging cloths and cans as quiet lived-in details. Rust and brown are restrained material accents, atmosphere remains cold blue-gray. Foreground is one straight flat horizontal walkable raised metal/wood catwalk, continuous across full width at 77% of image height; modest structural thickness below. The lowest 20% contains dark supporting struts/underfloor, not a second playable lane. Keep the combat band above this walkway uncluttered, especially the bottom third center and right: no large props blocking the fighting line. Left side has a small warm covered stair entrance at ground level but no huge building in foreground. Behind are layered shanty dwellings climbing up the inside of an enormous tower, deep desaturated haze and a few distant heavy vertical structural beams; NO modern skyscraper skyline, no lush garden, no pristine sci-fi panels, no readable text or signage, no people/monsters/weapons/UI. Broad intentional chunky square pixel clusters, simplified material planes, stepped silhouettes, no dense tiny scratches, gradients, optical blur, glossy painted illustration or grain. Match reference pixel-art aesthetic and straight side-on stage. Opaque full background.",
+      "reference_files": [
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b",
+          "size": [
+            1672,
+            941
+          ]
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/slum_20261021/gunner_states.png",
+          "sha256": "8fd3cd8765e08bc01d27c60c78bc899df5fb9fa32cc35a6bc3ede9c59ea3c547",
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "source_file": {
+        "path": "docs/art/source-backups/six_regions_20261119/slum_background.png",
+        "sha256": "aa5bad3d27db6e2b764e9e4c7f185c3e8836d2da521b476ee9931119a773ab8a",
+        "size": [
+          1672,
+          941
+        ]
+      }
+    },
+    "slum_boss_idle": {
+      "prompt": "Create ONE new full-body HUMAN BOSS sprite for the existing side-view pixel game. Transparent background. Reference 1 and 2 are subordinate human enemy sprites: match chunky muted pixel clusters, material-colored selective contours, broad cloth/steel planes, LEFT-facing three-quarter side view, adult proportions and boots planted on same flat ground. Reference 3 provides world palette only. NEW DISTINCTIVE SCRAP-ARMORED BANDIT CHIEFTAIN, not a robot, not one of those reference soldiers enlarged. Broad stocky human silhouette: patched long charcoal-brown work coat, faded ochre shoulder cloth, visibly human face partly covered by dull rust scarf, a battered low iron mining helmet with a chipped asymmetric brim. His left forward arm braces a heavy narrow rectangular salvaged furnace-door shield slanted beside his shoulder, held off-center toward LEFT, faded brick-red paint patch and iron rivets on the shield. RIGHT arm holds a short blunt crowbar/wrecking tool down behind the shield, NOT a gun or giant sword. Heavy strapped work boots, leather belt with one small brass latch and a rolled dirty canvas pack; no extravagant ornaments, spikes, skulls or magic. He is human and his legs/arms are cloth/leather with only strapped-on salvaged metal armor, no exposed robotic joints. Pose: standing braced, slight forward lean ready to charge toward LEFT. Head and boots fully visible, no cropping. Main body about twice shield width, not hidden entirely behind shield. Keep recognizable boss identity even when rendered about 125 pixels tall. Intentional chunky pixel-art construction, restrained dark edges, 12-20 broad material colors, no anti-aliased smooth illustration, no pure-black continuous cartoon outline, no noisy dithering, no ground or cast shadow baked in, no labels/UI. Exactly one character, centered with transparent margins.",
+      "reference_files": [
+        {
+          "path": "새-게임-프로젝트/assets/art/slum_20261021/plate_states.png",
+          "sha256": "448c32aeeac1e021a3410b3328c88b09f1965e381683bf3275c9234f8f3f6ec4",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/slum_20261021/leader_states.png",
+          "sha256": "b34d239170af58a9e3b0499a02e6717d2dec1c1dd660cb2f98d7374afe0ce323",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b",
+          "size": [
+            1672,
+            941
+          ]
+        }
+      ],
+      "source_file": {
+        "path": "docs/art/source-backups/six_regions_20261119/slum_boss_idle.png",
+        "sha256": "4a48551f0dc5017d64b2be19273319e2928703f2c69348dcf6ed6e7faf8c370d",
+        "size": [
+          1247,
+          1261
+        ]
+      }
+    },
+    "slum_boss_prepare": {
+      "prompt": "Edit reference 1 into ONE alternate CHARGE PREPARATION POSE of exactly the same human scrap-armored boss for the existing pixel game. Transparent background. Preserve face, scarf, chipped mining helmet, ochre shoulder cloth, patched long charcoal-brown coat, the exact tall furnace-door shield with faded brick-red patch, crowbar, strapped boots, stocky adult anatomy, materials, palette and pixel cluster scale. Reference 2 is style only. Facing LEFT, full body on a flat ground line. Boss crouches and leans LEFT behind the shield in his forward left hand, shield tilted forward for a shoulder charge; his right arm pulls the crowbar back slightly at waist height. A clearly lower, tense silhouette, but keep both boots planted and visible. No extra shield/arms/tools, no new gear, no muzzle flash, no text, no effects, no ground shadow. Single character, centered with generous transparent margins. Crisp stepped broad pixel clusters, selective material-colored edges; avoid continuous pure-black outline, smooth gradients or noisy detail. This must register as the SAME CHARACTER, not a redesign.",
+      "reference_files": [
+        {
+          "path": "docs/art/source-backups/six_regions_20261119/slum_boss_idle.png",
+          "sha256": "4a48551f0dc5017d64b2be19273319e2928703f2c69348dcf6ed6e7faf8c370d",
+          "size": [
+            1247,
+            1261
+          ]
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/slum_20261021/plate_states.png",
+          "sha256": "448c32aeeac1e021a3410b3328c88b09f1965e381683bf3275c9234f8f3f6ec4",
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "source_file": {
+        "path": "docs/art/source-backups/six_regions_20261119/slum_boss_prepare.png",
+        "sha256": "49c9116cf50c15c27810ff9b78166adbe3604d471599914751810b3a14b20c27",
+        "size": [
+          1536,
+          1024
+        ]
+      }
+    }
+  },
+  "export": {
+    "tool": "tests/six_region_art_prepare.gd (Godot Image)",
+    "alpha": "0.82 cutout then trim",
+    "sampling": "nearest; idle 68px and prepare 56px native height; displayed at 2x before compact-viewport actor factor",
+    "semantic_edit": "none during technical export; two poses generated as separate images"
+  },
+  "runtime": [
+    {
+      "path": "새-게임-프로젝트/assets/art/six_regions_20261119/slum_boss_idle.png",
+      "sha256": "c292d8b5574f2a6a32f84db8d5fc2f1fd19bb18916aaeb645fe7b8d33541e7b4",
+      "size": [
+        69,
+        68
+      ]
+    },
+    {
+      "path": "새-게임-프로젝트/assets/art/six_regions_20261119/slum_boss_prepare.png",
+      "sha256": "1a9fd8712592c4cf161ded9b3fe902b93fbae565a111c33ec746eddb3051d2be",
+      "size": [
+        87,
+        56
+      ]
+    },
+    {
+      "path": "새-게임-프로젝트/assets/art/six_regions_20261119/slum_lower.png",
+      "sha256": "aa5bad3d27db6e2b764e9e4c7f185c3e8836d2da521b476ee9931119a773ab8a",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  ],
+  "registration": {
+    "background": "redesign/ascent_background.gd, map>=6 region0; floor_y740; one painting reused across three height bands",
+    "boss": "redesign/slum_art.gd and slum_battle_view.gd; foot-centered polygon at native image bottom, scale2",
+    "machines": "redesign/campaign_hud/patrol_view.gd, existing pixel_art.gd actors.tres"
+  },
+  "unchanged_recovered_machines": [
+    {
+      "path": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/wall_grouped_v2.png",
+      "sha256": "049c4e339d8665f34d16dffeae80d24741eb9bb43ea682e1fe33b4599190e5a6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/runner_grouped_v2.png",
+      "sha256": "e823ed75bb2c0a757f51a8812268693ffcf3cc46881c33b223a34787c56bdfa6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/evader_grouped_v2.png",
+      "sha256": "ac276424efcf53acc7688722b67f69091eb30f914c48fc5be4bb510211c21312",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/caster_grouped_v2.png",
+      "sha256": "7b696bd1ab719ed2f387e6cf9d4770a8f15211572fb52d820a71388f9708339a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/absorber_grouped_v2.png",
+      "sha256": "b3b15f5566de161cb99582a6d3f1a35942efa7bbb99b2e1f375bc3023ebe3827",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/stance_grouped_v2.png",
+      "sha256": "5c0c16b02552f87bb373b0be97f275e474545b57179193a4aedf2e6cbc995654",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  ]
+}

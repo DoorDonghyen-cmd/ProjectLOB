@@ -15,6 +15,10 @@ const REMAP := {"5cdddc": GOLD, "8fb0b0": MUTED, "e4f2ee": IVORY}
 
 static func apply(overlay: Control) -> void:
 	if not is_instance_valid(overlay) or overlay.is_queued_for_deletion(): return
+	# Map windows keep the map's own metal skin (pipe_map/material.gd); only the card layout applies.
+	if overlay.theme != null and overlay.theme.resource_path.contains("pipe_map"):
+		if overlay.get_meta("card", false): card(overlay)
+		return
 	overlay.theme = THEME
 	var controls: Array = [overlay]
 	controls.append_array(overlay.find_children("*", "Control", true, false))
@@ -45,9 +49,12 @@ static func card(overlay: Control) -> void:
 	var plate := Panel.new()
 	plate.name = "WorkspaceCard"
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var map: bool = overlay.theme != null and overlay.theme.resource_path.contains("pipe_map")
+	var base: Color = Color("0e130e") if map else BACKGROUND
+	var rule: Color = Color("555c4c") if map else RULE
 	var surface := StyleBoxFlat.new()
-	surface.bg_color = Color(BACKGROUND.r, BACKGROUND.g, BACKGROUND.b, 0.98)
-	surface.border_color = RULE
+	surface.bg_color = Color(base.r, base.g, base.b, 0.98)
+	surface.border_color = rule
 	surface.set_border_width_all(1)
 	surface.border_width_top = 2
 	surface.set_expand_margin_all(16)
@@ -57,7 +64,7 @@ static func card(overlay: Control) -> void:
 	margin.move_child(plate, 0)
 	var clear := StyleBoxFlat.new()
 	clear.bg_color = Color(0, 0, 0, 0)
-	clear.border_color = RULE
+	clear.border_color = rule
 	clear.border_width_bottom = 1
 	clear.content_margin_bottom = 10
 	header.add_theme_stylebox_override("panel", clear)

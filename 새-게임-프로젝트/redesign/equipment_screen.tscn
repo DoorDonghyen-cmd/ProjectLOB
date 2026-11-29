@@ -94,7 +94,7 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 24
-text = "등반 장비"
+text = "원정 장비"
 size_flags_horizontal = 3
 
 [node name="Location" type="Label" parent="Margin/Layout/Header" ]
@@ -108,7 +108,7 @@ theme_override_colors/font_color = Color(0.647059, 0.635294, 0.580392, 1.0)
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 48)
-text = "등반 설정"
+text = "원정 설정"
 
 
 [node name="SelectionScroll" type="ScrollContainer" parent="Margin/Layout"]
@@ -274,7 +274,7 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 24
-text = "기본 작업복"
+text = "해진 작업복"
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -334,7 +334,7 @@ theme_type_variation = &"EquipmentChoice"
 custom_minimum_size = Vector2(0, 78)
 size_flags_vertical = 3
 toggle_mode = true
-metadata/caption = "기본 작업복"
+metadata/caption = "해진 작업복"
 
 [node name="Content" type="HBoxContainer" parent="Margin/Layout/SelectionScroll/SelectionLayout/Stage/OutfitSelection/OutfitScroll/OutfitList/outfit_select_work"]
 layout_mode = 1
@@ -369,7 +369,7 @@ mouse_filter = 2
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 max_lines_visible = 2
-text = "기본 작업복"
+text = "해진 작업복"
 
 
 [node name="Stats" type="Label" parent="Margin/Layout/SelectionScroll/SelectionLayout/Stage/OutfitSelection/OutfitScroll/OutfitList/outfit_select_work/Content/Copy"]
@@ -692,7 +692,7 @@ visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 16
-text = "등반 중 가방 최대 10장"
+text = "원정 중 가방 최대 10장"
 autowrap_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.65, 0.66, 1)
 
@@ -909,7 +909,7 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 16
-text = "리벳  /  기본 작업복"
+text = "리벳  /  해진 작업복"
 size_flags_horizontal = 3
 vertical_alignment = 1
 theme_override_colors/font_color = Color(0.647059, 0.635294, 0.580392, 1.0)
@@ -918,7 +918,7 @@ theme_override_colors/font_color = Color(0.647059, 0.635294, 0.580392, 1.0)
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("action_theme")
-text = "등반 시작  ›"
+text = "원정 시작  ›"
 custom_minimum_size = Vector2(250, 54)
 
 [node name="Edge" type="Control" parent="Margin/Layout/Footer/loadout_back"]

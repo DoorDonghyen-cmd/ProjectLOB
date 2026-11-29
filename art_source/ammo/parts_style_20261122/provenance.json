@@ -1,0 +1,16 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "purpose": "Match the current approved weapon-style parts; visual redesign only",
+  "reference_roles": {
+    "old_ammo": "새-게임-프로젝트/assets/art/ammo_quiet_20261031/rounds.png; identity only",
+    "approved_parts": "art_source/parts/weapon_style_20261121/batch_01.png; material and pixel clusters",
+    "seed": "batch_01.png; first six new cartridges, reference for follow-up families"
+  },
+  "sources": ["batch_01.png", "batch_02.png", "batch_03.png", "batch_04.png"],
+  "prompts": ["batch_01_prompt.txt", "batch_02_prompt.txt", "batch_03_prompt.txt", "batch_04_prompt.txt"],
+  "batch_02_initial_attempt": "Image generation output was rejected by the image safety system (illicit false positive on fictional game art); no output used. Retried with explicitly nonfunctional videogame inventory scope.",
+  "unused": "batch_03 cell 0 is retired thermal (current content canonicalizes it to bore); draft exports preserved outside the game in retired_unused. batch_04 cells 2 through 5 are spacing placeholders, not exported. 19 active visual families / 38 game PNGs.",
+  "normalization": "Pinned PixelOE 1.0.1; connected alpha body extraction, preserve aspect, then post-size RGB median-cut without dithering; 14x28/card max20 colors, 12x24/small max16 colors; binary alpha and source retained",
+  "restrictions": "No content/model/price/save/balance changes; do not introduce a new ammunition rarity system",
+  "status": "New art internally reviewed; user taste and physical mobile read remain unverified"
+}

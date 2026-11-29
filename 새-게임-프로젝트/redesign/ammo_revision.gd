@@ -14,10 +14,13 @@ static func enabled(state: Dictionary) -> bool:
 	return int(state.get("ammo_revision_version", 0)) == VERSION
 
 static func text(id: String, state: Dictionary) -> String:
-	if not enabled(state): return ""
 	var family := str(preload("res://redesign/content.gd").source_id(id))
-	if family == "sequence": return "쏘면 교차 사격 단계 +%d(최대 +3). 뒤이어 쏘는 다른 종류 공격탄의 교차 피해가 커집니다." % SEQUENCE_STEP
-	if family == "prepare": return "바로 뒤의 탄 %d발을 빼 두었다가 다음 탄창 맨 앞에 넣습니다(최대 %d발 보관). 강한 탄을 아끼거나 과열 직전의 탄을 미룰 때 씁니다." % [maxi(1, preload("res://redesign/content.gd").effect_value(id, state)), HELD_LIMIT]
+	# 손패 빌드 v2 (hand_build.gd): 예약탄 grows the next loading hand.
+	if family == "prepare" and int(state.get("special_hand_version", 0)) >= 2:
+		return "다음 장전 손패 +%d장(최대 +%d). 탄창의 탄을 붙잡아 두지 않습니다." % [maxi(1, preload("res://redesign/content.gd").effect_value(id, state)), 2]
+	if not enabled(state): return ""
+	if family == "sequence": return "교차 사격 단계 +%d(최대 +3). 다음에 다른 탄종의 공격탄을 쏘면 타격당 해당 단계만큼 추가 피해." % SEQUENCE_STEP
+	if family == "prepare": return "뒤의 탄 %d발을 다음 탄창 맨 앞으로 예약. 최대 %d발 보관." % [maxi(1, preload("res://redesign/content.gd").effect_value(id, state)), HELD_LIMIT]
 	return ""
 
 static func valid(state: Dictionary) -> bool:

@@ -80,7 +80,7 @@ func run() -> void:
 		c.model._record("load",{"load_order":c.model.s.magazine.duplicate(),"whole_magazine":true})
 		await mount(c);await tap("Select2");await tap("EjectToggle")
 		check(c.model.s.magazine == ["basic_p2","charge","pierce_p2"],"live ejection aligns the main round as third")
-		check(host.campaign_hud.combo_label.text.contains("3번째 철갑탄 ×3"),"HUD explains the aligned payoff")
+		check(host.campaign_hud.combo_label.text.contains("3번째 관통 ×3"),"HUD explains the aligned payoff")
 		await capture("aligned_844x390")
 		await drag_one();await tap("Fire");await tap("Fire")
 		check(c.model._recent_part_rounds().size() == 2,"two partial fire inputs retain ordinal")

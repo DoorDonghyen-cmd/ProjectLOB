@@ -56,7 +56,7 @@ func _run() -> void:
 				await visible_foundry("boss_command_%d"%resolution.x)
 	screen._debug_foundry("burst","boss",false);await settle()
 	await replay_reload()
-	check(screen.model.s.enemies[0].def==6 and screen.battle_view.challenge_intent(0).contains("1턴"),"two-turn reload communicates imminent command")
+	check(screen.model.s.enemies[0].def==6 and screen.battle_view.challenge_intent(0).contains("1행동"),"two-turn reload communicates imminent command")
 	print("FOUNDRY UI COMPLETE checks=%d failures=%d"%[checks,failures])
 	screen.queue_free();await process_frame
 	quit(0 if failures==0 else 1)

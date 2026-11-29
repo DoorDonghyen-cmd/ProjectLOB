@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-25",
+  "branch": "prototype/core-redesign",
+  "commit": "0d7aff982c0819d054a7fd1a1265ef1e80258e45",
+  "state": "isolated comparison; human playtest pending; no production timing switch",
+  "interval_seconds": 3,
+  "checks": {
+    "rules": {
+      "checks": 43,
+      "failures": []
+    },
+    "native_ui": {
+      "checks": 133,
+      "failures": [],
+      "runs": [
+        {
+          "extra": 0,
+          "gun": "single",
+          "phase": "ready",
+          "timed": false,
+          "turns": 1
+        },
+        {
+          "extra": 1,
+          "gun": "single",
+          "phase": "ready",
+          "timed": true,
+          "turns": 2
+        },
+        {
+          "extra": 0,
+          "gun": "amplifier",
+          "phase": "ready",
+          "timed": false,
+          "turns": 1
+        },
+        {
+          "extra": 1,
+          "gun": "amplifier",
+          "phase": "ready",
+          "timed": true,
+          "turns": 2
+        },
+        {
+          "extra": 0,
+          "gun": "deadbolt",
+          "phase": "ready",
+          "timed": false,
+          "turns": 1
+        },
+        {
+          "extra": 1,
+          "gun": "deadbolt",
+          "phase": "ready",
+          "timed": true,
+          "turns": 2
+        }
+      ]
+    },
+    "existing_hud": 11564,
+    "existing_hud_failures": 0,
+    "native_exit_probe": "exit 0, empty stderr",
+    "native_ui_final_stderr": "empty"
+  },
+  "resolutions": [
+    "1280x800",
+    "1920x1080"
+  ],
+  "trial_seeds": {
+    "route": 731042,
+    "draw": "731043"
+  },
+  "storage": "qa_runtime/magazine_pressure_20261125/interactive",
+  "protected_production_sources": [
+    {
+      "path": "redesign/model.gd",
+      "before": "a483ba0c09bd39fe3edd10fd3f62a3f0f9dd00cfb0d199d3c0eb82ffea1cae13",
+      "after": "a483ba0c09bd39fe3edd10fd3f62a3f0f9dd00cfb0d199d3c0eb82ffea1cae13",
+      "unchanged": true
+    },
+    {
+      "path": "redesign/screen.gd",
+      "before": "ff6d1f32554eec6bdf72555ab0e8becfc50dc71d8fe1341d6ea580bdd2638364",
+      "after": "ff6d1f32554eec6bdf72555ab0e8becfc50dc71d8fe1341d6ea580bdd2638364",
+      "unchanged": true
+    },
+    {
+      "path": "redesign/campaign_hud/combat.gd",
+      "before": "9074ba85eb5e6973d232db3eb7d9893758bc4e06decd53e5fd17907f0f5770bd",
+      "after": "9074ba85eb5e6973d232db3eb7d9893758bc4e06decd53e5fd17907f0f5770bd",
+      "unchanged": true
+    },
+    {
+      "path": "redesign/campaign_hud/combat.tscn",
+      "before": "59c30f1836b4531193ee0245ab2bc69a956b0947aea5e003175d376006bbfa18",
+      "after": "59c30f1836b4531193ee0245ab2bc69a956b0947aea5e003175d376006bbfa18",
+      "unchanged": true
+    },
+    {
+      "path": "project.godot",
+      "before": "091385b018c14d9bbfec7ae945299c9959dc909ade45e92648378539dd86181c",
+      "after": "091385b018c14d9bbfec7ae945299c9959dc909ade45e92648378539dd86181c",
+      "unchanged": true
+    },
+    {
+      "path": "redesign/samples/combat_weapon_magazine.gd",
+      "before": "46056a5e8d61ed6aa5c6bdd14557807f8f79556dfe428741e2245f0f03987f38",
+      "after": "c54de2dba96b548fe2b9978accb6a44bb36570940a37b289dafe12fa32acee71",
+      "unchanged": false
+    }
+  ],
+  "sources": [
+    {
+      "path": "새-게임-프로젝트/redesign/samples/magazine_pressure/clock.gd",
+      "sha256": "cf8e96506fb42c86f89406733bc1efdeff3100cb5e2e71f86d9185bf716b99d9"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/magazine_pressure/hud.gd",
+      "sha256": "31fabad0bd3c28740171896f0497667004f516aa0f9c852ef06b792840b97774"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/magazine_pressure/hud.tscn",
+      "sha256": "bc94fe4e336bf3ac96ee7af17197225d8a0f8b6e2b35fd776f9f5db07f9216d5"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/magazine_pressure/model.gd",
+      "sha256": "fcb5dc85b11a6213bdf8ef6cb8063a2f6487c1868b61cee8eca2a9a9316735df"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/magazine_pressure/preview.gd",
+      "sha256": "91917cd69a22755015bdc60ef4ead4457065d0238dfeaefd5619b5829da9e027"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/magazine_pressure/preview.tscn",
+      "sha256": "a7dcf27e84f88c8e9fc29aeb51ac280e54a61db2dbbb172d08696127ca86d9f7"
+    },
+    {
+      "path": "새-게임-프로젝트/tests/magazine_pressure_rules.gd",
+      "sha256": "dbdd0ab362a96846ed2d856e1d2a418915af5a4d7b5aad2d86f4763be7785561"
+    },
+    {
+      "path": "새-게임-프로젝트/tests/magazine_pressure_ui.gd",
+      "sha256": "b2ad8c43ec47c2db821badde6a4a824e78acfcff6bc224b679299f07e550ea39"
+    },
+    {
+      "path": "tools/play_magazine_pressure.ps1",
+      "sha256": "670e35fe48bb62eb7e50c6f6729d9dd32201b99631e26322b41252afb3e732f2"
+    },
+    {
+      "path": "tools/run_magazine_pressure.ps1",
+      "sha256": "6ba9d6754a17c19f68b45669eec1dd720b713598048156c83bab45a2de12d565"
+    },
+    {
+      "path": "tools/launchers/previews/PLAY_MAGAZINE_PRESSURE.cmd",
+      "sha256": "009064faf4390f51818ca27053b4c51277e3e75b116c90c1d007188020386bff"
+    }
+  ],
+  "artifacts": [
+    "setup",
+    "ready",
+    "ready_1920",
+    "active_before_wait",
+    "active_after_wait",
+    "reload_planning",
+    "detail_paused",
+    "idle_contact_loss",
+    "idle_burn_win"
+  ],
+  "pending": [
+    "human tension versus forced rapid input",
+    "full campaign and late builds",
+    "continuous-time movement option",
+    "Steam install, Deck and sustained performance"
+  ],
+  "existing_unresolved": "workbench extra-work price/header 4 prior failures, not changed here"
+}

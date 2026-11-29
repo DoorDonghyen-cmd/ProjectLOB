@@ -2,7 +2,7 @@ extends Node
 ## Observe public UI and accepted commands. Never execute, retry or delay a command.
 signal transaction_shown(event: Dictionary)
 const Response=preload("res://redesign/ui/interaction_response.gd")
-const COMMANDS:=["buy","reroll","buy_compressor","reward","gate","gate_production","gate_copy","gate_bag","shop_refine","shop_compress","tune","equip","replace_part","resolve"]
+const COMMANDS:=["buy","sell_part","boss_supply","reroll","buy_compressor","reward","gate","gate_production","gate_copy","gate_bag","shop_refine","shop_compress","tune","equip","replace_part","resolve"]
 var host
 var last_motion:=""
 var transactions:Array=[]

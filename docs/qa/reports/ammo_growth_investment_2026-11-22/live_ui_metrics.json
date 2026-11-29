@@ -1,0 +1,3990 @@
+{
+  "checks": 1410,
+  "failures": [],
+  "screens": [
+    {
+      "final": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]",
+      "label": "workbench_1280x800",
+      "texts": [
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (24.0, 18.0), S: (138.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "정비 공방"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Budget",
+          "onscreen": true,
+          "rect": "[P: (843.0, 26.0), S: (171.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr   보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Exit",
+          "onscreen": true,
+          "rect": "[P: (1026.0, 12.0), S: (146.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "작업 없이 나가기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Menu",
+          "onscreen": true,
+          "rect": "[P: (1184.0, 12.0), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "메뉴"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab1",
+          "onscreen": true,
+          "rect": "[P: (24.0, 68.0), S: (116.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab5",
+          "onscreen": true,
+          "rect": "[P: (152.0, 68.0), S: (116.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "파츠 개조"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (936.0, 140.0), S: (304.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (936.0, 180.0), S: (304.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key0",
+          "onscreen": true,
+          "rect": "[P: (936.0, 204.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value0",
+          "onscreen": true,
+          "rect": "[P: (1017.0, 204.0), S: (223.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "2 → 4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key1",
+          "onscreen": true,
+          "rect": "[P: (936.0, 228.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value1",
+          "onscreen": true,
+          "rect": "[P: (1017.0, 228.0), S: (223.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2 → 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key2",
+          "onscreen": true,
+          "rect": "[P: (936.0, 252.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value2",
+          "onscreen": true,
+          "rect": "[P: (1017.0, 252.0), S: (223.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2 → +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key3",
+          "onscreen": true,
+          "rect": "[P: (936.0, 276.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value3",
+          "onscreen": true,
+          "rect": "[P: (1017.0, 276.0), S: (223.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발 → 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Detail",
+          "onscreen": true,
+          "rect": "[P: (936.0, 300.0), S: (304.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (995.0, 328.0), S: (93.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Apply",
+          "onscreen": true,
+          "rect": "[P: (1100.0, 328.0), S: (140.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화하기 · 15 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (16.0, 660.0), S: (1248.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약 19 / 26"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (24.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (24.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 2 · ×8"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (164.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (164.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 3 · ×4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (304.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (304.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (444.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (444.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1×2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (575.5, 726.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (575.5, 746.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "행동당 화상 2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (724.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (724.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×2"
+        }
+      ],
+      "viewport": "[P: (0.0, 0.0), S: (1280.0, 800.0)]",
+      "window": "(1280, 800)"
+    },
+    {
+      "final": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]",
+      "label": "growth_1280x800",
+      "texts": [
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (24.0, 18.0), S: (138.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "정비 공방"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Budget",
+          "onscreen": true,
+          "rect": "[P: (843.0, 26.0), S: (171.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr   보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Exit",
+          "onscreen": true,
+          "rect": "[P: (1026.0, 12.0), S: (146.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "작업 없이 나가기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Menu",
+          "onscreen": true,
+          "rect": "[P: (1184.0, 12.0), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "메뉴"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab1",
+          "onscreen": true,
+          "rect": "[P: (24.0, 68.0), S: (116.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab5",
+          "onscreen": true,
+          "rect": "[P: (152.0, 68.0), S: (116.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "파츠 개조"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (936.0, 140.0), S: (292.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (936.0, 180.0), S: (292.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key0",
+          "onscreen": true,
+          "rect": "[P: (936.0, 204.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value0",
+          "onscreen": true,
+          "rect": "[P: (1017.0, 204.0), S: (211.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "1 → 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key1",
+          "onscreen": true,
+          "rect": "[P: (936.0, 228.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value1",
+          "onscreen": true,
+          "rect": "[P: (1017.0, 228.0), S: (211.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2 → 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key2",
+          "onscreen": true,
+          "rect": "[P: (936.0, 252.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value2",
+          "onscreen": true,
+          "rect": "[P: (1017.0, 252.0), S: (211.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2 → +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key3",
+          "onscreen": true,
+          "rect": "[P: (936.0, 276.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value3",
+          "onscreen": true,
+          "rect": "[P: (1017.0, 276.0), S: (211.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발 → 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Detail",
+          "onscreen": true,
+          "rect": "[P: (936.0, 300.0), S: (292.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다.\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (995.0, 328.0), S: (93.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Apply",
+          "onscreen": true,
+          "rect": "[P: (1100.0, 328.0), S: (140.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화하기 · 15 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (16.0, 660.0), S: (1248.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약 19 / 26"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (24.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (24.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 2 · ×8"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (164.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (164.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 3 · ×4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (304.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (304.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (444.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (444.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1×2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (575.5, 726.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (575.5, 746.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "행동당 화상 2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (724.0, 726.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (724.0, 746.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×2"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (196.0, 198.0), S: (804.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Close",
+          "onscreen": true,
+          "rect": "[P: (1012.0, 192.0), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "닫기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Caption",
+          "onscreen": true,
+          "rect": "[P: (204.0, 250.5), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (204.0, 322.5), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (204.0, 342.5), S: (136.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 0/2 · 1발\n위력 1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell00",
+          "onscreen": true,
+          "rect": "[P: (372.0, 264.0), S: (408.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell01",
+          "onscreen": true,
+          "rect": "[P: (804.0, 264.0), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell02",
+          "onscreen": true,
+          "rect": "[P: (860.0, 264.0), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell10",
+          "onscreen": true,
+          "rect": "[P: (372.0, 292.0), S: (408.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell11",
+          "onscreen": true,
+          "rect": "[P: (804.0, 292.0), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell12",
+          "onscreen": true,
+          "rect": "[P: (860.0, 292.0), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell20",
+          "onscreen": true,
+          "rect": "[P: (372.0, 320.0), S: (408.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell21",
+          "onscreen": true,
+          "rect": "[P: (804.0, 320.0), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell22",
+          "onscreen": true,
+          "rect": "[P: (860.0, 320.0), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell30",
+          "onscreen": true,
+          "rect": "[P: (372.0, 348.0), S: (408.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell31",
+          "onscreen": true,
+          "rect": "[P: (804.0, 348.0), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell32",
+          "onscreen": true,
+          "rect": "[P: (860.0, 348.0), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Caption",
+          "onscreen": true,
+          "rect": "[P: (940.0, 250.5), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "결과 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (940.0, 322.5), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (940.0, 342.5), S: (136.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 1/2 · 1발\n위력 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "SourceText",
+          "onscreen": true,
+          "rect": "[P: (196.0, 400.0), S: (438.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "원본 / 발\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Text",
+          "onscreen": true,
+          "rect": "[P: (646.0, 400.0), S: (438.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다.\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (196.0, 488.0), S: (888.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화할 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Previous",
+          "onscreen": true,
+          "rect": "[P: (196.0, 508.0), S: (44.0, 48.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "<"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_basic_p2",
+          "onscreen": true,
+          "rect": "[P: (248.0, 508.0), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄 · 위력 2 · 8발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_basic_p3",
+          "onscreen": true,
+          "rect": "[P: (431.0, 508.0), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄 · 위력 3 · 4발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_pierce_p1",
+          "onscreen": true,
+          "rect": "[P: (614.0, 508.0), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄 · 위력 1 · 1발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_precise_p1",
+          "onscreen": true,
+          "rect": "[P: (797.0, 508.0), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄 · 위력 1 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_bore_starter",
+          "onscreen": true,
+          "rect": "[P: (980.0, 508.0), S: (111.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_arc_starter",
+          "onscreen": true,
+          "rect": "[P: (1103.0, 508.0), S: (111.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Next",
+          "onscreen": true,
+          "rect": "[P: (1040.0, 508.0), S: (44.0, 48.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": ">"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cost",
+          "onscreen": true,
+          "rect": "[P: (196.0, 578.0), S: (664.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr · 보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (872.0, 564.0), S: (80.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Confirm",
+          "onscreen": true,
+          "rect": "[P: (964.0, 564.0), S: (120.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 확정"
+        }
+      ],
+      "viewport": "[P: (0.0, 0.0), S: (1280.0, 800.0)]",
+      "window": "(1280, 800)"
+    },
+    {
+      "final": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]",
+      "label": "workbench_1170x540",
+      "texts": [
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (24.0, 18.0), S: (138.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "정비 공방"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Budget",
+          "onscreen": true,
+          "rect": "[P: (733.0, 26.0), S: (171.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr   보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Exit",
+          "onscreen": true,
+          "rect": "[P: (916.0, 12.0), S: (146.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "작업 없이 나가기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Menu",
+          "onscreen": true,
+          "rect": "[P: (1074.0, 12.0), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "메뉴"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab1",
+          "onscreen": true,
+          "rect": "[P: (24.0, 68.0), S: (116.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab5",
+          "onscreen": true,
+          "rect": "[P: (152.0, 68.0), S: (116.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "파츠 개조"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (826.0, 140.0), S: (304.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (826.0, 180.0), S: (304.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key0",
+          "onscreen": true,
+          "rect": "[P: (826.0, 204.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value0",
+          "onscreen": true,
+          "rect": "[P: (907.0, 204.0), S: (223.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "2 → 4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key1",
+          "onscreen": true,
+          "rect": "[P: (826.0, 228.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value1",
+          "onscreen": true,
+          "rect": "[P: (907.0, 228.0), S: (223.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2 → 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key2",
+          "onscreen": true,
+          "rect": "[P: (826.0, 252.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value2",
+          "onscreen": true,
+          "rect": "[P: (907.0, 252.0), S: (223.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2 → +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key3",
+          "onscreen": true,
+          "rect": "[P: (826.0, 276.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value3",
+          "onscreen": true,
+          "rect": "[P: (907.0, 276.0), S: (223.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발 → 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Detail",
+          "onscreen": true,
+          "rect": "[P: (826.0, 300.0), S: (304.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (885.0, 326.0), S: (93.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Apply",
+          "onscreen": true,
+          "rect": "[P: (990.0, 326.0), S: (140.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화하기 · 15 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (16.0, 400.0), S: (1138.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약 19 / 26"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (24.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (24.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 2 · ×8"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (164.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (164.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 3 · ×4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (304.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (304.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (444.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (444.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1×2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (575.5, 466.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (575.5, 486.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "행동당 화상 2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (724.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (724.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×2"
+        }
+      ],
+      "viewport": "[P: (0.0, 0.0), S: (1170.0, 540.0)]",
+      "window": "(1170, 540)"
+    },
+    {
+      "final": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]",
+      "label": "growth_1170x540",
+      "texts": [
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (24.0, 18.0), S: (138.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "정비 공방"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Budget",
+          "onscreen": true,
+          "rect": "[P: (733.0, 26.0), S: (171.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr   보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Exit",
+          "onscreen": true,
+          "rect": "[P: (916.0, 12.0), S: (146.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "작업 없이 나가기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Menu",
+          "onscreen": true,
+          "rect": "[P: (1074.0, 12.0), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "메뉴"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab1",
+          "onscreen": true,
+          "rect": "[P: (24.0, 68.0), S: (116.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab5",
+          "onscreen": true,
+          "rect": "[P: (152.0, 68.0), S: (116.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "파츠 개조"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (826.0, 140.0), S: (292.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (826.0, 180.0), S: (292.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key0",
+          "onscreen": true,
+          "rect": "[P: (826.0, 204.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value0",
+          "onscreen": true,
+          "rect": "[P: (907.0, 204.0), S: (211.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "1 → 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key1",
+          "onscreen": true,
+          "rect": "[P: (826.0, 228.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value1",
+          "onscreen": true,
+          "rect": "[P: (907.0, 228.0), S: (211.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2 → 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key2",
+          "onscreen": true,
+          "rect": "[P: (826.0, 252.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value2",
+          "onscreen": true,
+          "rect": "[P: (907.0, 252.0), S: (211.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2 → +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key3",
+          "onscreen": true,
+          "rect": "[P: (826.0, 276.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value3",
+          "onscreen": true,
+          "rect": "[P: (907.0, 276.0), S: (211.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발 → 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Detail",
+          "onscreen": true,
+          "rect": "[P: (826.0, 300.0), S: (292.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다.\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (885.0, 326.0), S: (93.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Apply",
+          "onscreen": true,
+          "rect": "[P: (990.0, 326.0), S: (140.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화하기 · 15 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (16.0, 400.0), S: (1138.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약 19 / 26"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (24.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (24.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 2 · ×8"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (164.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (164.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 3 · ×4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (304.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (304.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (444.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (444.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1×2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (575.5, 466.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (575.5, 486.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "행동당 화상 2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (724.0, 466.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (724.0, 486.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×2"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (141.0, 68.0), S: (804.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Close",
+          "onscreen": true,
+          "rect": "[P: (957.0, 62.0), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "닫기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Caption",
+          "onscreen": true,
+          "rect": "[P: (149.0, 120.5), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (149.0, 192.5), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (149.0, 212.5), S: (136.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 0/2 · 1발\n위력 1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell00",
+          "onscreen": true,
+          "rect": "[P: (317.0, 134.0), S: (408.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell01",
+          "onscreen": true,
+          "rect": "[P: (749.0, 134.0), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell02",
+          "onscreen": true,
+          "rect": "[P: (805.0, 134.0), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell10",
+          "onscreen": true,
+          "rect": "[P: (317.0, 162.0), S: (408.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell11",
+          "onscreen": true,
+          "rect": "[P: (749.0, 162.0), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell12",
+          "onscreen": true,
+          "rect": "[P: (805.0, 162.0), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell20",
+          "onscreen": true,
+          "rect": "[P: (317.0, 190.0), S: (408.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell21",
+          "onscreen": true,
+          "rect": "[P: (749.0, 190.0), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell22",
+          "onscreen": true,
+          "rect": "[P: (805.0, 190.0), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell30",
+          "onscreen": true,
+          "rect": "[P: (317.0, 218.0), S: (408.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell31",
+          "onscreen": true,
+          "rect": "[P: (749.0, 218.0), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell32",
+          "onscreen": true,
+          "rect": "[P: (805.0, 218.0), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Caption",
+          "onscreen": true,
+          "rect": "[P: (885.0, 120.5), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "결과 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (885.0, 192.5), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (885.0, 212.5), S: (136.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 1/2 · 1발\n위력 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "SourceText",
+          "onscreen": true,
+          "rect": "[P: (141.0, 270.0), S: (438.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "원본 / 발\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Text",
+          "onscreen": true,
+          "rect": "[P: (591.0, 270.0), S: (438.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다.\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (141.0, 358.0), S: (888.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화할 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Previous",
+          "onscreen": true,
+          "rect": "[P: (141.0, 378.0), S: (44.0, 48.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "<"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_basic_p2",
+          "onscreen": true,
+          "rect": "[P: (193.0, 378.0), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄 · 위력 2 · 8발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_basic_p3",
+          "onscreen": true,
+          "rect": "[P: (376.0, 378.0), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄 · 위력 3 · 4발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_pierce_p1",
+          "onscreen": true,
+          "rect": "[P: (559.0, 378.0), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄 · 위력 1 · 1발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_precise_p1",
+          "onscreen": true,
+          "rect": "[P: (742.0, 378.0), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄 · 위력 1 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_bore_starter",
+          "onscreen": true,
+          "rect": "[P: (925.0, 378.0), S: (111.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_arc_starter",
+          "onscreen": true,
+          "rect": "[P: (1048.0, 378.0), S: (111.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Next",
+          "onscreen": true,
+          "rect": "[P: (985.0, 378.0), S: (44.0, 48.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": ">"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cost",
+          "onscreen": true,
+          "rect": "[P: (141.0, 448.0), S: (664.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr · 보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (817.0, 434.0), S: (80.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Confirm",
+          "onscreen": true,
+          "rect": "[P: (909.0, 434.0), S: (120.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 확정"
+        }
+      ],
+      "viewport": "[P: (0.0, 0.0), S: (1170.0, 540.0)]",
+      "window": "(1170, 540)"
+    },
+    {
+      "final": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]",
+      "label": "workbench_844x390",
+      "texts": [
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (24.0, 12.0), S: (138.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "정비 공방"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Budget",
+          "onscreen": true,
+          "rect": "[P: (407.0, 20.0), S: (171.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr   보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Exit",
+          "onscreen": true,
+          "rect": "[P: (590.0, 6.0), S: (146.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "작업 없이 나가기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Menu",
+          "onscreen": true,
+          "rect": "[P: (748.0, 6.0), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "메뉴"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab1",
+          "onscreen": true,
+          "rect": "[P: (24.0, 54.0), S: (100.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab5",
+          "onscreen": true,
+          "rect": "[P: (136.0, 54.0), S: (100.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "파츠 개조"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (530.0, 66.0), S: (262.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (530.0, 106.0), S: (262.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key0",
+          "onscreen": true,
+          "rect": "[P: (530.0, 130.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value0",
+          "onscreen": true,
+          "rect": "[P: (611.0, 130.0), S: (181.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "2 → 4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key1",
+          "onscreen": true,
+          "rect": "[P: (530.0, 154.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value1",
+          "onscreen": true,
+          "rect": "[P: (611.0, 154.0), S: (181.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2 → 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key2",
+          "onscreen": true,
+          "rect": "[P: (530.0, 178.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value2",
+          "onscreen": true,
+          "rect": "[P: (611.0, 178.0), S: (181.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2 → +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key3",
+          "onscreen": true,
+          "rect": "[P: (530.0, 202.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value3",
+          "onscreen": true,
+          "rect": "[P: (611.0, 202.0), S: (181.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발 → 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Detail",
+          "onscreen": true,
+          "rect": "[P: (530.0, 226.0), S: (262.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (559.0, 184.0), S: (93.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Apply",
+          "onscreen": true,
+          "rect": "[P: (664.0, 184.0), S: (140.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화하기 · 15 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (16.0, 258.0), S: (812.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약 19 / 26"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (24.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (24.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 2 · ×8"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (164.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (164.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 3 · ×4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (304.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (304.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (444.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (444.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1×2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (575.5, 324.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (575.5, 344.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "행동당 화상 2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (724.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (724.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×2"
+        }
+      ],
+      "viewport": "[P: (0.0, 0.0), S: (844.0, 390.0)]",
+      "window": "(844, 390)"
+    },
+    {
+      "final": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (0.0, 0.0)]",
+      "label": "growth_844x390",
+      "texts": [
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (24.0, 12.0), S: (138.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "정비 공방"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Budget",
+          "onscreen": true,
+          "rect": "[P: (407.0, 20.0), S: (171.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr   보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Exit",
+          "onscreen": true,
+          "rect": "[P: (590.0, 6.0), S: (146.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "작업 없이 나가기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Menu",
+          "onscreen": true,
+          "rect": "[P: (748.0, 6.0), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "메뉴"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab1",
+          "onscreen": true,
+          "rect": "[P: (24.0, 54.0), S: (100.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab5",
+          "onscreen": true,
+          "rect": "[P: (136.0, 54.0), S: (100.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "파츠 개조"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (530.0, 66.0), S: (262.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (530.0, 106.0), S: (262.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key0",
+          "onscreen": true,
+          "rect": "[P: (530.0, 130.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value0",
+          "onscreen": true,
+          "rect": "[P: (611.0, 130.0), S: (181.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "1 → 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key1",
+          "onscreen": true,
+          "rect": "[P: (530.0, 154.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value1",
+          "onscreen": true,
+          "rect": "[P: (611.0, 154.0), S: (181.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2 → 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key2",
+          "onscreen": true,
+          "rect": "[P: (530.0, 178.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value2",
+          "onscreen": true,
+          "rect": "[P: (611.0, 178.0), S: (181.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2 → +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key3",
+          "onscreen": true,
+          "rect": "[P: (530.0, 202.0), S: (69.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value3",
+          "onscreen": true,
+          "rect": "[P: (611.0, 202.0), S: (181.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발 → 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Detail",
+          "onscreen": true,
+          "rect": "[P: (530.0, 226.0), S: (262.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다.\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (559.0, 184.0), S: (93.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Apply",
+          "onscreen": true,
+          "rect": "[P: (664.0, 184.0), S: (140.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화하기 · 15 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (16.0, 258.0), S: (812.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약 19 / 26"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (24.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (24.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 2 · ×8"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (164.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (164.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 3 · ×4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (304.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (304.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (444.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (444.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1×2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (575.5, 324.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (575.5, 344.0), S: (129.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "행동당 화상 2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (724.0, 324.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (724.0, 344.0), S: (112.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해 1 · ×2"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (32.0, 37.5), S: (696.0, 32.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Close",
+          "onscreen": true,
+          "rect": "[P: (740.0, 31.5), S: (72.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "닫기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Caption",
+          "onscreen": true,
+          "rect": "[P: (40.0, 90.0), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (40.0, 162.0), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (40.0, 182.0), S: (136.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 0/2 · 1발\n위력 1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell00",
+          "onscreen": true,
+          "rect": "[P: (208.0, 103.5), S: (292.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell01",
+          "onscreen": true,
+          "rect": "[P: (524.0, 103.5), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell02",
+          "onscreen": true,
+          "rect": "[P: (580.0, 103.5), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell10",
+          "onscreen": true,
+          "rect": "[P: (208.0, 131.5), S: (292.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell11",
+          "onscreen": true,
+          "rect": "[P: (524.0, 131.5), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "0/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell12",
+          "onscreen": true,
+          "rect": "[P: (580.0, 131.5), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell20",
+          "onscreen": true,
+          "rect": "[P: (208.0, 159.5), S: (292.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell21",
+          "onscreen": true,
+          "rect": "[P: (524.0, 159.5), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "+2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell22",
+          "onscreen": true,
+          "rect": "[P: (580.0, 159.5), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell30",
+          "onscreen": true,
+          "rect": "[P: (208.0, 187.5), S: (292.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell31",
+          "onscreen": true,
+          "rect": "[P: (524.0, 187.5), S: (32.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell32",
+          "onscreen": true,
+          "rect": "[P: (580.0, 187.5), S: (48.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "→ 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Caption",
+          "onscreen": true,
+          "rect": "[P: (660.0, 90.0), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "결과 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (660.0, 162.0), S: (136.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (660.0, 182.0), S: (136.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "성장 1/2 · 1발\n위력 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "SourceText",
+          "onscreen": true,
+          "rect": "[P: (32.0, 239.5), S: (380.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "원본 / 발\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Text",
+          "onscreen": true,
+          "rect": "[P: (424.0, 239.5), S: (380.0, 35.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "선택한 1발을 강화합니다.\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (32.0, 238.5), S: (780.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화할 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Previous",
+          "onscreen": true,
+          "rect": "[P: (32.0, 258.5), S: (44.0, 48.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "<"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_basic_p2",
+          "onscreen": true,
+          "rect": "[P: (84.0, 258.5), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄 · 위력 2 · 8발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_basic_p3",
+          "onscreen": true,
+          "rect": "[P: (267.0, 258.5), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "일반탄 · 위력 3 · 4발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_pierce_p1",
+          "onscreen": true,
+          "rect": "[P: (450.0, 258.5), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "철갑탄 · 위력 1 · 1발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_precise_p1",
+          "onscreen": true,
+          "rect": "[P: (633.0, 258.5), S: (171.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "연타탄 · 위력 1 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_bore_starter",
+          "onscreen": true,
+          "rect": "[P: (816.0, 258.5), S: (111.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "소이탄 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_arc_starter",
+          "onscreen": false,
+          "rect": "[P: (939.0, 258.5), S: (111.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "전격탄 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Next",
+          "onscreen": true,
+          "rect": "[P: (768.0, 258.5), S: (44.0, 48.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": ">"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cost",
+          "onscreen": true,
+          "rect": "[P: (32.0, 328.5), S: (556.0, 16.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 15 Cr · 보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (600.0, 314.5), S: (80.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Confirm",
+          "onscreen": true,
+          "rect": "[P: (692.0, 314.5), S: (120.0, 44.0)]",
+          "scale": "(1.0, 1.0)",
+          "screen_px": 16.0,
+          "text": "강화 확정"
+        }
+      ],
+      "viewport": "[P: (0.0, 0.0), S: (844.0, 390.0)]",
+      "window": "(844, 390)"
+    },
+    {
+      "final": "[X: (2.0, 0.0), Y: (0.0, 2.0), O: (0.0, 0.0)]",
+      "label": "workbench_2160x1032",
+      "texts": [
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (48.0, 36.0), S: (276.0, 64.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 64.0,
+          "text": "정비 공방"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Budget",
+          "onscreen": true,
+          "rect": "[P: (1286.0, 52.0), S: (342.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "강화 15 Cr   보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Exit",
+          "onscreen": true,
+          "rect": "[P: (1652.0, 24.0), S: (292.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "작업 없이 나가기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Menu",
+          "onscreen": true,
+          "rect": "[P: (1968.0, 24.0), S: (144.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "메뉴"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab1",
+          "onscreen": true,
+          "rect": "[P: (48.0, 136.0), S: (232.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab5",
+          "onscreen": true,
+          "rect": "[P: (304.0, 136.0), S: (232.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "파츠 개조"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 280.0), S: (584.0, 64.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 64.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 360.0), S: (584.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key0",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 408.0), S: (138.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value0",
+          "onscreen": true,
+          "rect": "[P: (1634.0, 408.0), S: (422.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "2 → 4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key1",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 456.0), S: (138.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value1",
+          "onscreen": true,
+          "rect": "[P: (1634.0, 456.0), S: (422.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "0/2 → 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key2",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 504.0), S: (138.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value2",
+          "onscreen": true,
+          "rect": "[P: (1634.0, 504.0), S: (422.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "+2 → +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key3",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 552.0), S: (138.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value3",
+          "onscreen": true,
+          "rect": "[P: (1634.0, 552.0), S: (422.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "19발 → 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Detail",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 600.0), S: (584.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "선택한 1발을 강화합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (1590.0, 604.0), S: (186.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "선택 취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Apply",
+          "onscreen": true,
+          "rect": "[P: (1800.0, 604.0), S: (280.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "강화하기 · 15 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (32.0, 752.0), S: (2096.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "보유 탄약 19 / 26"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (48.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (48.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 2 · ×8"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (328.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (328.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 3 · ×4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (608.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (608.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 1 · ×1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (888.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "연타탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (888.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 1×2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (1151.0, 884.0), S: (258.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "소이탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (1151.0, 924.0), S: (258.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "행동당 화상 2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (1448.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "전격탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (1448.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 1 · ×2"
+        }
+      ],
+      "viewport": "[P: (0.0, 0.0), S: (1080.0, 516.0)]",
+      "window": "(2160, 1032)"
+    },
+    {
+      "final": "[X: (2.0, 0.0), Y: (0.0, 2.0), O: (0.0, 0.0)]",
+      "label": "growth_2160x1032",
+      "texts": [
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (48.0, 36.0), S: (276.0, 64.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 64.0,
+          "text": "정비 공방"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Budget",
+          "onscreen": true,
+          "rect": "[P: (1286.0, 52.0), S: (342.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "강화 15 Cr   보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Exit",
+          "onscreen": true,
+          "rect": "[P: (1652.0, 24.0), S: (292.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "작업 없이 나가기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Menu",
+          "onscreen": true,
+          "rect": "[P: (1968.0, 24.0), S: (144.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "메뉴"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab1",
+          "onscreen": true,
+          "rect": "[P: (48.0, 136.0), S: (232.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Tab5",
+          "onscreen": true,
+          "rect": "[P: (304.0, 136.0), S: (232.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "파츠 개조"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 280.0), S: (584.0, 64.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 64.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 360.0), S: (584.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key0",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 408.0), S: (138.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value0",
+          "onscreen": true,
+          "rect": "[P: (1634.0, 408.0), S: (422.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "1 → 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key1",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 456.0), S: (138.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value1",
+          "onscreen": true,
+          "rect": "[P: (1634.0, 456.0), S: (422.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "0/2 → 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key2",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 504.0), S: (138.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value2",
+          "onscreen": true,
+          "rect": "[P: (1634.0, 504.0), S: (422.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "+2 → +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Key3",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 552.0), S: (138.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Value3",
+          "onscreen": true,
+          "rect": "[P: (1634.0, 552.0), S: (422.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "19발 → 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Detail",
+          "onscreen": true,
+          "rect": "[P: (1472.0, 600.0), S: (584.0, 70.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "선택한 1발을 강화합니다.\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (1590.0, 604.0), S: (186.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "선택 취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Apply",
+          "onscreen": true,
+          "rect": "[P: (1800.0, 604.0), S: (280.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "강화하기 · 15 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (32.0, 752.0), S: (2096.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "보유 탄약 19 / 26"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (48.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (48.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 2 · ×8"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (328.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "일반탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (328.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 3 · ×4"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (608.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (608.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 1 · ×1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (888.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "연타탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (888.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 1×2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (1151.0, 884.0), S: (258.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "소이탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (1151.0, 924.0), S: (258.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "행동당 화상 2 · ×2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (1448.0, 884.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "전격탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (1448.0, 924.0), S: (224.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해 1 · ×2"
+        },
+        {
+          "font_size": 32,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (192.0, 112.0), S: (1608.0, 64.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 64.0,
+          "text": "탄환 강화"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Close",
+          "onscreen": true,
+          "rect": "[P: (1824.0, 100.0), S: (144.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "닫기"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Caption",
+          "onscreen": true,
+          "rect": "[P: (208.0, 217.0), S: (272.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "선택 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (208.0, 361.0), S: (272.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (208.0, 401.0), S: (272.0, 70.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "성장 0/2 · 1발\n위력 1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell00",
+          "onscreen": true,
+          "rect": "[P: (544.0, 244.0), S: (816.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "피해"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell01",
+          "onscreen": true,
+          "rect": "[P: (1408.0, 244.0), S: (64.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "1"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell02",
+          "onscreen": true,
+          "rect": "[P: (1520.0, 244.0), S: (96.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "→ 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell10",
+          "onscreen": true,
+          "rect": "[P: (544.0, 300.0), S: (816.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "성장 단계"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell11",
+          "onscreen": true,
+          "rect": "[P: (1408.0, 300.0), S: (64.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "0/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell12",
+          "onscreen": true,
+          "rect": "[P: (1520.0, 300.0), S: (96.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "→ 1/2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell20",
+          "onscreen": true,
+          "rect": "[P: (544.0, 356.0), S: (816.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "열"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell21",
+          "onscreen": true,
+          "rect": "[P: (1408.0, 356.0), S: (64.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "+2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell22",
+          "onscreen": true,
+          "rect": "[P: (1520.0, 356.0), S: (96.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "→ +2"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell30",
+          "onscreen": true,
+          "rect": "[P: (544.0, 412.0), S: (816.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "보유 탄약"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell31",
+          "onscreen": true,
+          "rect": "[P: (1408.0, 412.0), S: (64.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cell32",
+          "onscreen": true,
+          "rect": "[P: (1520.0, 412.0), S: (96.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "→ 19발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Caption",
+          "onscreen": true,
+          "rect": "[P: (1680.0, 217.0), S: (272.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "결과 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Name",
+          "onscreen": true,
+          "rect": "[P: (1680.0, 361.0), S: (272.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "철갑탄"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Count",
+          "onscreen": true,
+          "rect": "[P: (1680.0, 401.0), S: (272.0, 70.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "성장 1/2 · 1발\n위력 3"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "SourceText",
+          "onscreen": true,
+          "rect": "[P: (192.0, 516.0), S: (876.0, 70.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "원본 / 발\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Text",
+          "onscreen": true,
+          "rect": "[P: (1092.0, 516.0), S: (876.0, 70.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "선택한 1발을 강화합니다.\n관통 5만큼 장갑을 무시합니다."
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Title",
+          "onscreen": true,
+          "rect": "[P: (192.0, 692.0), S: (1776.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "강화할 탄환"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Previous",
+          "onscreen": true,
+          "rect": "[P: (192.0, 732.0), S: (88.0, 96.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "<"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_basic_p2",
+          "onscreen": true,
+          "rect": "[P: (296.0, 732.0), S: (342.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "일반탄 · 위력 2 · 8발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_basic_p3",
+          "onscreen": true,
+          "rect": "[P: (662.0, 732.0), S: (342.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "일반탄 · 위력 3 · 4발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_pierce_p1",
+          "onscreen": true,
+          "rect": "[P: (1028.0, 732.0), S: (342.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "철갑탄 · 위력 1 · 1발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_precise_p1",
+          "onscreen": true,
+          "rect": "[P: (1394.0, 732.0), S: (342.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "연타탄 · 위력 1 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_bore_starter",
+          "onscreen": true,
+          "rect": "[P: (1760.0, 732.0), S: (222.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "소이탄 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Material_arc_starter",
+          "onscreen": true,
+          "rect": "[P: (2006.0, 732.0), S: (222.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "전격탄 · 2발"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Next",
+          "onscreen": true,
+          "rect": "[P: (1880.0, 732.0), S: (88.0, 96.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": ">"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cost",
+          "onscreen": true,
+          "rect": "[P: (192.0, 872.0), S: (1328.0, 32.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "강화 15 Cr · 보유 120 Cr"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Cancel",
+          "onscreen": true,
+          "rect": "[P: (1544.0, 844.0), S: (160.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "취소"
+        },
+        {
+          "font_size": 16,
+          "missing": "",
+          "name": "Confirm",
+          "onscreen": true,
+          "rect": "[P: (1728.0, 844.0), S: (240.0, 88.0)]",
+          "scale": "(2.0, 2.0)",
+          "screen_px": 32.0,
+          "text": "강화 확정"
+        }
+      ],
+      "viewport": "[P: (0.0, 0.0), S: (1080.0, 516.0)]",
+      "window": "(2160, 1032)"
+    }
+  ]
+}

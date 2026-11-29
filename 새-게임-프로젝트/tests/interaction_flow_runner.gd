@@ -206,7 +206,7 @@ func run() -> void:
 	await tap("city_part_select_overbore")
 	var effects := screen.find_child("PartEffectChanges", true, false) as Label
 	var costs := screen.find_child("PartCostChanges", true, false) as Label
-	check(effects != null and costs != null and effects.text.contains("잃음  교전마다 현장 압축 +1회") and costs.text.contains("해제  탄창 −2칸") and effects.text.contains("얻음  피해·관통 +2"), "comparison exposes gain, lost rule, and released penalty")
+	check(effects != null and costs != null and effects.text.contains("잃음  교전마다 현장 압축 +1회") and costs.text.contains("대가 사라짐  탄창 −2칸") and effects.text.contains("얻음  피해·관통 +2"), "comparison exposes gain, lost rule, and released penalty")
 	await capture("parts_compare")
 	await tap("city_deck_equip_overbore")
 	check(screen.campaign.is_equipped("overbore") and not screen.campaign.is_equipped("field_press") and screen.campaign.s.parts.has("field_press"), "atomic replacement preserves removed part")

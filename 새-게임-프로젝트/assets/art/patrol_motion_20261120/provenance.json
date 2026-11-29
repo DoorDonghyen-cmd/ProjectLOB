@@ -1,0 +1,369 @@
+{
+  "date": "2026-11-20",
+  "tool": "image_gen.imagegen",
+  "scope": "region 3 patrol ground movement; no game rule/legacy atlas edits",
+  "technical_export": "tools/bake_patrol_motion.gd",
+  "review": "internal native screen/motion review; user preference and Galaxy physical device pending",
+  "actors": {
+    "artillery": {
+      "generation": {
+        "prompt": "PRODUCTION sprite-sheet edit for the existing side-view pixel-art game. Reference 1 is the exact character identity, coarse square pixel clusters, dark blue-gray steel palette, muted rust-red panels, amber indicator lights and 3/4 SIDE VIEW FACING LEFT to preserve. Reference 2 (robot dog 4-frame sheet) is the motion-sheet layout and matching simplicity reference only; do NOT copy its anatomy. Output ONE transparent PNG, a perfectly regular TWO-BY-TWO GRID of FOUR equal cells, reading top-left, top-right, bottom-left, bottom-right. One SAME full character in each cell, same scale, head/torso registration and ground line. No change of view/direction. Generous transparent padding inside each cell; no overlap/cropping. This is a four-key walk LOOP, not a design lineup. Upper body proportions/materials, armor panel layout and lights stable across frames. Four poses must differ in LEG ARTICULATION, not horizontal placement or uniform squashing/stretching. Closed loop 0 contact, 1 passing, 2 opposite contact, 3 opposite passing. Big simple pixel blocks, 18-24ish restrained colors, no antialiasing or gradients, no extra scratches or outlines, no motion blur, no ground shadow, no background, no text/numbers/grid lines. SUBJECT: reference's low broad angular SIX-LEGGED MECHANICAL ARTILLERY WALKER, blue-gray armored hood with small amber slit high on it, large engine side hub glowing warm amber, rust-red angular side braces, a long solid cannon-like snout/barrel projecting LEFT, blunt upward rear exhaust/tail. Preserve its low crab/spider machinery silhouette and the reference weapon placement; no dog face, no biological legs, no humanoid torso. CRAWL LEFT with alternating tripod groups: contact0 front/middle/rear support paws spread on ground, passing1 the other group of articulated legs folds and steps under the low rigid chassis, contact2 opposite support group forward and planted, passing3 first group swings back toward contact0. Distinct readable mechanical joint angles and foot placement while the rigid cannon and upper chassis stay steady. Do not simply duplicate the reference four times; limb poses must change. All cannon tips, rear exhaust and feet within cells.",
+        "referenced_image_paths": [
+          "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/actor_cohesion_20261005/stance_grouped_v2.png",
+          "C:/Users/mdyt7/.codex/generated_images/01a1789c-be59-7010-8fa6-bc275448732f/exec-657f08bb-9c1b-4118-81ee-772ef8b8193a.png"
+        ],
+        "transparent_background": true,
+        "output_hint": "Generated images are saved to C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f as C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f\\exec-cd4f0fc7-96cd-4afd-85d7-be4453636eea.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      },
+      "registration": {
+        "anchor": [
+          56,
+          72
+        ],
+        "bounds": [
+          [
+            19,
+            26,
+            75,
+            46
+          ],
+          [
+            19,
+            26,
+            74,
+            46
+          ],
+          [
+            19,
+            26,
+            73,
+            46
+          ],
+          [
+            19,
+            26,
+            74,
+            46
+          ],
+          [
+            23,
+            26,
+            69,
+            46
+          ]
+        ],
+        "cell": [
+          112,
+          72
+        ],
+        "height": 46,
+        "kind": "stance",
+        "scale": 2,
+        "source_cells": [
+          641,
+          613
+        ],
+        "source_size": [
+          1283,
+          1226
+        ],
+        "uniform_scale": 0.127777777777778,
+        "weights": [
+          1.2,
+          0.8,
+          1.2,
+          0.8
+        ]
+      },
+      "files": {
+        "docs/art/source-backups/patrol_motion_20261120/artillery.png": "a6327f773578671e4d83699351f6e89e016fcc1732d80b3a60901711e6ddec62",
+        "새-게임-프로젝트/assets/art/actor_cohesion_20261005/stance_grouped_v2.png": "5c0c16b02552f87bb373b0be97f275e474545b57179193a4aedf2e6cbc995654",
+        "새-게임-프로젝트/assets/art/patrol_motion_20261120/artillery.png": "0e257489cb6c5ffac985194b74ba511d2f056c7684a978b236c2334e54e6b9c8",
+        "새-게임-프로젝트/assets/art/patrol_motion_20261120/artillery_frames.tres": "ff155157b7cbd69eca23e14fe51cdbc392503fcedc76df182728514f01b85670"
+      },
+      "transform": "alpha >= 0.8 cutout; regular 2x2 split; one uniform nearest ratio per sheet; fixed sheet X and common feet; original idle + 4 generated walk poses",
+      "references": [
+        {
+          "tool_input": "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/actor_cohesion_20261005/stance_grouped_v2.png",
+          "preserved": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/stance_grouped_v2.png",
+          "sha256": "5c0c16b02552f87bb373b0be97f275e474545b57179193a4aedf2e6cbc995654"
+        },
+        {
+          "tool_input": "C:/Users/mdyt7/.codex/generated_images/01a1789c-be59-7010-8fa6-bc275448732f/exec-657f08bb-9c1b-4118-81ee-772ef8b8193a.png",
+          "preserved": "docs/art/source-backups/patrol_motion_20261120/hound.png",
+          "sha256": "c1a17bd241c799c0ce84b39d0f89e280e45779b5a5e7ca0aecad338c12d3e57d"
+        }
+      ]
+    },
+    "guard": {
+      "generation": {
+        "prompt": "PRODUCTION sprite-sheet edit for the existing side-view pixel-art game. Reference 1 is the exact character identity, coarse square pixel clusters, dark blue-gray steel palette, muted rust-red panels, amber indicator lights and 3/4 SIDE VIEW FACING LEFT to preserve. Reference 2 (robot dog 4-frame sheet) is the motion-sheet layout and matching simplicity reference only; do NOT copy its anatomy. Output ONE transparent PNG, a perfectly regular TWO-BY-TWO GRID of FOUR equal cells, reading top-left, top-right, bottom-left, bottom-right. One SAME full character in each cell, same scale, head/torso registration and ground line. No change of view/direction. Generous transparent padding inside each cell; no overlap/cropping. This is a four-key walk LOOP, not a design lineup. Upper body proportions/materials, armor panel layout and lights stable across frames. Four poses must differ in LEG ARTICULATION, not horizontal placement or uniform squashing/stretching. Closed loop 0 contact, 1 passing, 2 opposite contact, 3 opposite passing. Big simple pixel blocks, 18-24ish restrained colors, no antialiasing or gradients, no extra scratches or outlines, no motion blur, no ground shadow, no background, no text/numbers/grid lines. SUBJECT: reference's very broad humanoid HEAVY GUARD ROBOT, squat helmet with horizontal amber visor, wide rust-colored shoulder plates, large dark-blue rectangular torso chest/armored plate, TWO thick articulated legs, heavy flat boots, and two blocky armored arms held low. It is a pure robot, no human face/flesh, no new weapon or detachable shield. HEAVY WALK LEFT: frame0 near boot forward planted, far boot back and shoulder weight slightly ahead; frame1 near boot rolls back and lifts minimally as opposite knee moves through; frame2 opposite boot forward planted, arms counter-swing a small amount; frame3 near knee swings through to contact0. Deliberate short steps, dense weight, no hopping or floating, one or two boots planted in every frame. Arm/shoulder mass moves coherently with legs while torso volume and visor height barely change.",
+        "referenced_image_paths": [
+          "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/actor_cohesion_20261005/wall_grouped_v2.png",
+          "C:/Users/mdyt7/.codex/generated_images/01a1789c-be59-7010-8fa6-bc275448732f/exec-657f08bb-9c1b-4118-81ee-772ef8b8193a.png"
+        ],
+        "transparent_background": true,
+        "output_hint": "Generated images are saved to C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f as C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f\\exec-1f403837-9172-4256-95e9-ae24a6f8dcc4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      },
+      "registration": {
+        "anchor": [
+          40,
+          80
+        ],
+        "bounds": [
+          [
+            16,
+            26,
+            48,
+            54
+          ],
+          [
+            16,
+            27,
+            50,
+            53
+          ],
+          [
+            12,
+            27,
+            51,
+            53
+          ],
+          [
+            14,
+            26,
+            52,
+            54
+          ],
+          [
+            12,
+            26,
+            51,
+            54
+          ]
+        ],
+        "cell": [
+          80,
+          80
+        ],
+        "height": 54,
+        "kind": "wall",
+        "scale": 2,
+        "source_cells": [
+          641,
+          613
+        ],
+        "source_size": [
+          1283,
+          1226
+        ],
+        "uniform_scale": 0.1,
+        "weights": [
+          1.4,
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "files": {
+        "docs/art/source-backups/patrol_motion_20261120/guard.png": "67d9203eccf03592f8fe50885da2ddfb6f49b00bc7c916d9886ab2adc1349c86",
+        "새-게임-프로젝트/assets/art/actor_cohesion_20261005/wall_grouped_v2.png": "049c4e339d8665f34d16dffeae80d24741eb9bb43ea682e1fe33b4599190e5a6",
+        "새-게임-프로젝트/assets/art/patrol_motion_20261120/guard.png": "206a1c22b454e38ae59331d8123c9b1751a1c20041b4aca68a7ea7cdda74ac97",
+        "새-게임-프로젝트/assets/art/patrol_motion_20261120/guard_frames.tres": "88d7da18d4aed2de5117452abadbdaf9cb6595394bd8397325b04a6caeab4744"
+      },
+      "transform": "alpha >= 0.8 cutout; regular 2x2 split; one uniform nearest ratio per sheet; fixed sheet X and common feet; original idle + 4 generated walk poses",
+      "references": [
+        {
+          "tool_input": "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/actor_cohesion_20261005/wall_grouped_v2.png",
+          "preserved": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/wall_grouped_v2.png",
+          "sha256": "049c4e339d8665f34d16dffeae80d24741eb9bb43ea682e1fe33b4599190e5a6"
+        },
+        {
+          "tool_input": "C:/Users/mdyt7/.codex/generated_images/01a1789c-be59-7010-8fa6-bc275448732f/exec-657f08bb-9c1b-4118-81ee-772ef8b8193a.png",
+          "preserved": "docs/art/source-backups/patrol_motion_20261120/hound.png",
+          "sha256": "c1a17bd241c799c0ce84b39d0f89e280e45779b5a5e7ca0aecad338c12d3e57d"
+        }
+      ]
+    },
+    "hound": {
+      "generation": {
+        "prompt": "Edit the referenced pixel-art robot dog into a PRODUCTION FOUR-FRAME WALK CYCLE SPRITE SHEET for the same side-view game. Reference 1 is the exact character and style to preserve: dark desaturated blue-gray steel plates, three rectangular cargo blocks across its back with muted rust-red straps, small amber eye, segmented raised tail, FOUR mechanical articulated legs, head facing LEFT. Do not redesign it or add decoration. Reference 2 is its actual gameplay background, use only for matching coarse pixel clusters and restrained palette; draw NO background. Output ONE transparent PNG in a precisely regular 2 by 2 GRID of FOUR equal cells, reading order top-left, top-right, bottom-left, bottom-right. SAME scale, head/torso/tail registration and ground baseline in every cell; full character fully inside each cell with generous clear padding and no inter-cell overlap. Orthographic side-view, no turning. Articulate the legs for a grounded mechanical diagonal trot to the LEFT, not stretching the whole sprite: frame 0 front-near paw forward planted, rear-near paw back planted, far legs reverse; frame 1 near legs passing under torso, lifted paws clear; frame 2 reverse contacts, front-near paw back, rear-near forward, far pair reverse; frame 3 opposite passing pose returning toward frame0. Four paws clearly distinguished and stable mechanical joints. The body stays almost level, heavy cargo mass not bouncing or changing size. Keep reference's large square pixel blocks and simple material planes; limited 18-24ish muted colors, no smooth gradient, no anti-aliasing, no glossy 3D, no photorealism, no fine scratches, no motion blur or trails, no text, numbers, dividers, grids drawn as marks, floor lines, cast shadows, glow around silhouette, duplicate extra legs, cropped feet. This is an animation sheet, four consistent views of ONE SAME ROBOT, not a concept lineup. Transparent background.",
+        "referenced_image_paths": [
+          "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/actor_cohesion_20261005/runner_grouped_v2.png",
+          "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png"
+        ],
+        "transparent_background": true,
+        "output_hint": "Generated images are saved to C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f as C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f\\exec-657f08bb-9c1b-4118-81ee-772ef8b8193a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      },
+      "registration": {
+        "anchor": [
+          48,
+          72
+        ],
+        "bounds": [
+          [
+            15,
+            21,
+            67,
+            51
+          ],
+          [
+            14,
+            21,
+            68,
+            51
+          ],
+          [
+            14,
+            21,
+            67,
+            51
+          ],
+          [
+            14,
+            21,
+            66,
+            51
+          ],
+          [
+            14,
+            21,
+            66,
+            51
+          ]
+        ],
+        "cell": [
+          96,
+          72
+        ],
+        "height": 51,
+        "kind": "runner",
+        "scale": 2,
+        "source_cells": [
+          641,
+          613
+        ],
+        "source_size": [
+          1283,
+          1226
+        ],
+        "uniform_scale": 0.119158878504673,
+        "weights": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "files": {
+        "docs/art/source-backups/patrol_motion_20261120/hound.png": "c1a17bd241c799c0ce84b39d0f89e280e45779b5a5e7ca0aecad338c12d3e57d",
+        "새-게임-프로젝트/assets/art/actor_cohesion_20261005/runner_grouped_v2.png": "e823ed75bb2c0a757f51a8812268693ffcf3cc46881c33b223a34787c56bdfa6",
+        "새-게임-프로젝트/assets/art/patrol_motion_20261120/hound.png": "db97bdeea190e7249127e68640633bde96ecc0582a257f1a57b1576faeb7a6a0",
+        "새-게임-프로젝트/assets/art/patrol_motion_20261120/hound_frames.tres": "3885e8633c575997c9e9a8ba8871b4f20c1a1069baaebea42f4bc5a85636bc42"
+      },
+      "transform": "alpha >= 0.8 cutout; regular 2x2 split; one uniform nearest ratio per sheet; fixed sheet X and common feet; original idle + 4 generated walk poses",
+      "references": [
+        {
+          "tool_input": "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/actor_cohesion_20261005/runner_grouped_v2.png",
+          "preserved": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/runner_grouped_v2.png",
+          "sha256": "e823ed75bb2c0a757f51a8812268693ffcf3cc46881c33b223a34787c56bdfa6"
+        },
+        {
+          "tool_input": "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "preserved": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b"
+        }
+      ]
+    },
+    "strider": {
+      "generation": {
+        "prompt": "PRODUCTION sprite-sheet edit for the existing side-view pixel-art game. Reference 1 is the exact character identity, coarse square pixel clusters, dark blue-gray steel palette, muted rust-red panels, amber indicator lights and 3/4 SIDE VIEW FACING LEFT to preserve. Reference 2 (robot dog 4-frame sheet) is the motion-sheet layout and matching simplicity reference only; do NOT copy its anatomy. Output ONE transparent PNG, a perfectly regular TWO-BY-TWO GRID of FOUR equal cells, reading top-left, top-right, bottom-left, bottom-right. One SAME full character in each cell, same scale, head/torso registration and ground line. No change of view/direction. Generous transparent padding inside each cell; no overlap/cropping. This is a four-key walk LOOP, not a design lineup. Upper body proportions/materials, armor panel layout and lights stable across frames. Four poses must differ in LEG ARTICULATION, not horizontal placement or uniform squashing/stretching. Closed loop 0 contact, 1 passing, 2 opposite contact, 3 opposite passing. Big simple pixel blocks, 18-24ish restrained colors, no antialiasing or gradients, no extra scratches or outlines, no motion blur, no ground shadow, no background, no text/numbers/grid lines. SUBJECT: the reference's tall OSTRICH-LIKE TWO-LEGGED MECHANICAL PATROLLER, long narrow down-curved neck, small beaked metal head and one amber eye, small upright shoulder sensor, compact round engine body with rust side panel and warm central hub, TWO long jointed legs with flat wide feet. Preserve this exact distinctive long neck and body; do not turn it into a dog, dinosaur, bird with feathers or person. WALK LEFT: frame0 near leg extends forward planted, far leg back; frame1 near knee bends and foot lifts/passes under hip while far foot supports; frame2 near leg back planted and far leg forward; frame3 far knee bends/passes while near foot supports. Large clear scissoring of the two legs with at least one foot on ground in every frame. Heavy stable torso, neck may counter-tilt a few pixels but does not resize. Both feet and neck fully inside each cell.",
+        "referenced_image_paths": [
+          "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/actor_cohesion_20261005/evader_grouped_v2.png",
+          "C:/Users/mdyt7/.codex/generated_images/01a1789c-be59-7010-8fa6-bc275448732f/exec-657f08bb-9c1b-4118-81ee-772ef8b8193a.png"
+        ],
+        "transparent_background": true,
+        "output_hint": "Generated images are saved to C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f as C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f\\exec-7d3dc1e8-01da-49be-b1ac-0ddf0ef6ae5f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+      },
+      "registration": {
+        "anchor": [
+          40,
+          80
+        ],
+        "bounds": [
+          [
+            21,
+            26,
+            38,
+            54
+          ],
+          [
+            20,
+            27,
+            46,
+            53
+          ],
+          [
+            19,
+            27,
+            37,
+            53
+          ],
+          [
+            23,
+            26,
+            44,
+            54
+          ],
+          [
+            19,
+            26,
+            36,
+            54
+          ]
+        ],
+        "cell": [
+          80,
+          80
+        ],
+        "height": 54,
+        "kind": "evader",
+        "scale": 2,
+        "source_cells": [
+          641,
+          613
+        ],
+        "source_size": [
+          1283,
+          1226
+        ],
+        "uniform_scale": 0.101694915254237,
+        "weights": [
+          1.1,
+          0.9,
+          1.1,
+          0.9
+        ]
+      },
+      "files": {
+        "docs/art/source-backups/patrol_motion_20261120/strider.png": "bd2fac69cfa2162b857dcb539725fb0fcdf281b7f1121775a3bdef69c5f42f9c",
+        "새-게임-프로젝트/assets/art/actor_cohesion_20261005/evader_grouped_v2.png": "ac276424efcf53acc7688722b67f69091eb30f914c48fc5be4bb510211c21312",
+        "새-게임-프로젝트/assets/art/patrol_motion_20261120/strider.png": "ae7c4c6ddc9a639e87dd912c7a1f5b9572905240a773dd786ae45fd4397f1c87",
+        "새-게임-프로젝트/assets/art/patrol_motion_20261120/strider_frames.tres": "78a9392b2d6f9a4d9ab1caaa097fd5e429bf1ed5d15acf88e351b20dbf3ca8b8"
+      },
+      "transform": "alpha >= 0.8 cutout; regular 2x2 split; one uniform nearest ratio per sheet; fixed sheet X and common feet; original idle + 4 generated walk poses",
+      "references": [
+        {
+          "tool_input": "D:/ProjectLoB/worktrees/core-redesign/새-게임-프로젝트/assets/art/actor_cohesion_20261005/evader_grouped_v2.png",
+          "preserved": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/evader_grouped_v2.png",
+          "sha256": "ac276424efcf53acc7688722b67f69091eb30f914c48fc5be4bb510211c21312"
+        },
+        {
+          "tool_input": "C:/Users/mdyt7/.codex/generated_images/01a1789c-be59-7010-8fa6-bc275448732f/exec-657f08bb-9c1b-4118-81ee-772ef8b8193a.png",
+          "preserved": "docs/art/source-backups/patrol_motion_20261120/hound.png",
+          "sha256": "c1a17bd241c799c0ce84b39d0f89e280e45779b5a5e7ca0aecad338c12d3e57d"
+        }
+      ]
+    }
+  }
+}

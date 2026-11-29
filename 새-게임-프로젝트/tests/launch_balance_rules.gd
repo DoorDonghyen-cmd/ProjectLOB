@@ -53,6 +53,33 @@ func volley(m, count: int) -> Array:
 	check(m.fire(), "volley fires")
 	return m.s.history.back().detail.get("results", [])
 
+func check_central_escorts() -> void:
+	var campaign := Campaign.new()
+	campaign.start("burst", 17, 0, "balanced", 4, "carrier", true)
+	campaign.s.region = 4
+	for kind in ["early_elite", "late_elite", "boss"]:
+		var rooms := campaign.current_nodes().filter(func(room):
+			if kind == "boss": return room.kind == "boss"
+			return room.get("elite", false) and (int(room.floor) >= 5) == (kind == "late_elite"))
+		if rooms.is_empty():
+			check(false, "a central encounter exists: " + kind)
+			continue
+		var room: Dictionary = rooms[0]
+		campaign.s.floor = room.floor
+		campaign.s.node = room.id
+		campaign._begin_combat(room)
+		var state: Dictionary = campaign.model.s
+		var original := Campaign.Content.encounter_pack(room, 17, "burst", 0, 0, int(campaign.s.roster_version), int(campaign.s.combat_revision))
+		var reference := {"enemies":original.active, "reinforcements":original.reserve, "magazine_build_version":state.magazine_build_version}
+		Model.MagazineBuild.strengthen(reference, "boss" if kind == "boss" else "elite")
+		var source: Array = reference.enemies + reference.reinforcements
+		var actual: Array = state.enemies + state.reinforcements
+		for i in range(actual.size()):
+			var expected := int(source[i].max_hp)
+			if kind == "late_elite" and actual[i].species == Model.Central.HEAVY:
+				expected = ceili(expected * Model.Central.LATE_ELITE_ESCORT_HP_FACTOR)
+			check(int(actual[i].hp) == expected and int(actual[i].max_hp) == expected and actual[i].def == source[i].def, "only heavy escorts in late elites receive adjusted HP")
+
 func run() -> void:
 	if not ProjectSettings.globalize_path("user://").replace("\\", "/").contains("/qa_runtime/"): quit(2); return
 	# New runs carry the flag; saves keep it; unknown versions are rejected.
@@ -63,9 +90,11 @@ func run() -> void:
 	check(Model.new().restore_state(saved.duplicate(true)), "flag survives save")
 	saved.launch_balance_version = Launch.VERSION + 1
 	check(not Model.new().restore_state(saved), "unknown launch balance version rejected")
-	# 리와인더 carries 돌파 in these runs; earlier saves keep 열압; other guns keep their drive.
-	check(Content.innate_engine(fresh.model.s) == "siege_drive" and Content.gun_engine("rewinder", false) == "thermal_drive", "리와인더: 돌파 in new runs, 열압 before")
+	# The latest runs start without a drive. The two earlier versions keep their mapping.
+	check(Content.innate_engine(fresh.model.s).is_empty(), "new 리와인더 starts without a drive")
 	var earlier: Dictionary = fresh.model.s.duplicate(true)
+	earlier.growth_structure_version = 1
+	check(Content.innate_engine(earlier) == "siege_drive", "a launch-era save keeps 돌파")
 	earlier.erase("launch_balance_version")
 	check(Content.innate_engine(earlier) == "thermal_drive", "a save without the flag keeps 열압")
 	for gun in Content.GUNS:
@@ -126,5 +155,15 @@ func run() -> void:
 		if int(hard_hp[i]) != ceili(int(base_hp[i]) * 1.16): scaled = false
 	check(scaled, "난도 5, first region: every enemy, reserve included, has +16% HP (rounded up)")
 	check(old_hp == base_hp, "runs without the flag keep enemy HP at any 난도")
+	check_central_escorts()
+	var spike = fight("amplifier", ["basic_p2", "basic_p2", "basic_p2"])
+	spike.s.heat = 0
+	spike.s.enemies[0].hp = 1
+	spike.s.fire_heat_trial.rounds = 3
+	var single_shot: Dictionary = preload("res://redesign/forecast.gd").analyze(spike.s, true)
+	var spike_shots := volley(spike, 3)
+	check(spike_shots.size() == 1 and single_shot.shots.size() == 1 and int(spike_shots[0].hp) == 0, "Spike fires one round even when the first target dies and an old budget requests three")
+	check(spike.s.magazine == ["basic_p2", "basic_p2"] and single_shot.enemies == spike.s.enemies, "Spike preserves the next two rounds and its forecast matches")
+	check(not Model.FireHeatTrial.range_enabled(spike.s), "Spike offers no salvo range input")
 	print("LAUNCH BALANCE RULES checks=%d failures=%d" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)

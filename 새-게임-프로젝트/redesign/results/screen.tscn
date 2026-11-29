@@ -119,7 +119,7 @@ theme_override_constants/separation = 15
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.62, 0.60, 1)
-text = "도전 결과"
+text = "원정 결과"
 
 [node name="ResultTitle" type="Label" parent="Frame/Record/Stack/Outcome"]
 unique_name_in_owner = true
@@ -202,14 +202,14 @@ size_flags_vertical = 4
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.62, 0.60, 1)
-text = "장착 코어"
+text = "장착 파츠 · 3개"
 
 [node name="CoreName" type="Label" parent="Frame/Record/Stack/Body/Summary/Core/Copy"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.93, 0.88, 0.84, 1)
-text = "화상 증폭 코어"
+text = "선두 격발기 · 후미 지지대 · 확장 방열판"
 autowrap_mode = 3
 
 [node name="Round" type="HBoxContainer" parent="Frame/Record/Stack/Body/Summary"]
@@ -251,7 +251,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(0.93, 0.88, 0.84, 1)
-text = "압축 소이탄"
+text = "압축 소이"
 autowrap_mode = 3
 
 
@@ -274,7 +274,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.93, 0.88, 0.84, 1)
 theme_override_font_sizes/font_size = 32
-text = "도전 기록"
+text = "원정 기록"
 
 [node name="Travel" type="Label" parent="Frame/Record/Stack/Body/Details"]
 unique_name_in_owner = true
@@ -309,15 +309,26 @@ text = "최종 덱  27발"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.62, 0.60, 1)
-text = "기본탄 · 소이탄 · 기폭탄"
+text = "일반탄 · 소이 · 기폭탄"
 autowrap_mode = 3
 
-[node name="DetailsButton" type="Button" parent="Frame/Record/Stack"]
+[node name="RecordActions" type="HBoxContainer" parent="Frame/Record/Stack"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="DetailsButton" type="Button" parent="Frame/Record/Stack/RecordActions"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 custom_minimum_size = Vector2(132, 46)
 text = "상세 기록  +"
+
+[node name="CombatLogExport" type="Button" parent="Frame/Record/Stack/RecordActions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+custom_minimum_size = Vector2(0, 46)
+text = "전투 로그 저장"
 
 [node name="ActionRule" type="ColorRect" parent="Frame/Record/Stack"]
 layout_mode = 2
@@ -334,7 +345,7 @@ unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(109, 50)
 theme = ExtResource("action_theme")
-text = "새 도전"
+text = "새 원정"
 
 [node name="Archive" type="Button" parent="Frame/Record/Stack/ActionsBar"]
 unique_name_in_owner = true

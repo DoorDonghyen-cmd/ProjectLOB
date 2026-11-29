@@ -5,7 +5,7 @@ const Card = preload("res://redesign/ammo_card_view.gd")
 const Readability = preload("res://redesign/readability.gd")
 const TABS := {"all": "전체 보유", "hand": "손패", "loaded": "장전", "draw": "뽑을 탄", "discard": "사용한 탄"}
 const HINTS := {
-	"all": "이번 등반에서 보유한 탄환 · 같은 탄은 수량으로 표시합니다.",
+	"all": "이번 원정에서 보유한 탄환 · 같은 탄은 수량으로 표시합니다.",
 	"hand": "지금 장전에 사용할 수 있는 탄환입니다.",
 	"loaded": "왼쪽부터 발사 순서 · 장전한 탄은 손패 수에서 제외합니다.",
 	"draw": "재장전할 때 이 더미부터 뽑습니다. 목록은 발사·추첨 순서가 아닙니다.",
@@ -85,13 +85,13 @@ func select_tab(key: String) -> void:
 	status.text=""
 	if not state.get("field_compression",{}).is_empty(): status.text="임시 압축 · 원본 2장은 장전한 압축탄에 포함되며 사용 후 돌아옵니다."
 	if not state.get("field_compression",{}).is_empty() and preload("res://redesign/ammo_reserve.gd").enabled(state): status.text="임시 압축 · 개별 회수 불가 · 재장전 배출 시 원본 2장은 사용함으로, 코어 반환 없음"
-	if not Content.uses_ammo_cards(state): status.text+=" 이전 등반 · 기본탄 %d발 별도 보급"%int(state.get("supply",0))
+	if not Content.uses_ammo_cards(state): status.text+=" 이전 원정 · 일반탄 %d발 별도 보급"%int(state.get("supply",0))
 	if preload("res://redesign/ammo_reserve.gd").enabled(state):
 		var reserve = preload("res://redesign/ammo_reserve.gd")
 		var remaining: int = reserve.remaining(state)
 		var summary := "휴대 %d/%d장 · 손패 상한 %d장 · 이번 전투 남은 탄 %d장" % [state.deck.size(), reserve.limit(state), Content.hand_capacity(state), remaining]
 		if reserve.emergency_enabled(state):
-			summary += "\n공격탄 소진 시 비상 기본탄 4발 · 보급마다 추가 대기 +1턴 · 이번 전투 보급 %d회" % int(state.get("emergency_uses",0))
+			summary += "\n공격탄 소진 시 비상 일반탄 4발 · 보급마다 추가 대기 +1턴 · 이번 전투 보급 %d회" % int(state.get("emergency_uses",0))
 			summary += "\n보급탄은 이번 전투 한정 · 전체 보유에 추가되지 않음 · 사용함 재사용 없음"
 		else: summary += "\n사용함 재사용 없음 · 전부 소진하면 패배, 남은 화상은 끝까지 진행"
 		status.text = summary + ("\n" + status.text if not status.text.is_empty() else "")

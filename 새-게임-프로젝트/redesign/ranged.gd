@@ -4,12 +4,27 @@ const TARGET_BASE := 10000
 const PREPARE_TURNS := 2
 const PROJECTILE_SPEED := 6
 const BossSkills = preload("res://redesign/boss_skills.gd")
+const Noble = preload("res://redesign/noble_house.gd")
+const Central = preload("res://redesign/central_guard.gd")
+const Foundry = preload("res://redesign/foundry_workers.gd")
+const GardenRoster = preload("res://redesign/garden_roster.gd")
+const Ascension = preload("res://redesign/ascension.gd")
 
 static func is_gatekeeper(enemy: Dictionary) -> bool:
 	return str(enemy.get("species", "")) == "closure_watch"
 
 static func is_projectile(target: int) -> bool:
 	return target >= TARGET_BASE
+
+static func normalize_legacy_burn(state: Dictionary) -> void:
+	# Old zero-damage incendiary hits could ignite pressure rounds. They never
+	# process burn ticks; remove only that unsupported status on the restore copy.
+	var projectiles = state.get("projectiles", [])
+	if not projectiles is Array: return
+	for projectile in projectiles:
+		if not projectile is Dictionary or projectile.get("kind", "") != "pressure": continue
+		if _integer(projectile.get("hp"), 0, 1) and _integer(projectile.get("burn"), 1, 6):
+			projectile.burn = 0
 
 static func target_id(projectile: Dictionary) -> int:
 	return TARGET_BASE + int(projectile.uid)
@@ -24,22 +39,28 @@ static func entity(state: Dictionary, target: int) -> Dictionary:
 static func active(state: Dictionary) -> Array:
 	return state.get("projectiles", []).filter(func(p): return int(p.hp) > 0)
 
+static func marquis_pressure_due(enemies: Array, projectiles: Array) -> bool:
+	if projectiles.any(func(projectile): return int(projectile.hp) > 0): return true
+	return enemies.any(func(enemy):
+		return (enemy.get("species", "") == Noble.PRESSURE and int(enemy.hp) > 0
+			and int(enemy.get("jammed", 0)) == 0 and enemy.ranged_phase == "prepare" and int(enemy.ranged_left) == 1))
+
 static func arrival(projectile: Dictionary) -> int:
 	return ceili(float(projectile.distance) / PROJECTILE_SPEED)
 
 static func intent(enemy: Dictionary) -> String:
-	if int(enemy.get("jammed", 0)) > 0: return "차단 %d턴 · 준비 정지" % int(enemy.jammed)
+	if int(enemy.get("jammed", 0)) > 0: return "차단 %d행동 · 준비 정지" % int(enemy.jammed)
 	if is_gatekeeper(enemy):
 		match str(enemy.ranged_phase):
-			"burst": return "연속 발사 · 다음 압력탄 1턴"
-			"guard": return "개방까지 %d턴" % int(enemy.ranged_left)
-			"waiting": return "압력탄 비행 · 개방"
-			"recover": return "개방 유지 %d턴" % int(enemy.ranged_left)
-		return ("압력탄 2연발 %d턴" if BossSkills.salvo(enemy) else "압력탄 발사 %d턴") % int(enemy.ranged_left)
+			"burst": return "연속 발사 · 다음 탄 1행동"
+			"guard": return "개방까지 %d행동" % int(enemy.ranged_left)
+			"waiting": return "탄 비행 · 개방"
+			"recover": return "개방 유지 %d행동" % int(enemy.ranged_left)
+		return ("2연발 준비 %d행동" if BossSkills.salvo(enemy) else "발사 준비 %d행동") % int(enemy.ranged_left)
 	match str(enemy.get("ranged_phase", "prepare")):
 		"waiting": return "탄 비행 중"
-		"recover": return "회복 1턴"
-	return "발사까지 %d턴" % int(enemy.get("ranged_left", PREPARE_TURNS))
+		"recover": return "회복 1행동"
+	return "발사까지 %d행동" % int(enemy.get("ranged_left", PREPARE_TURNS))
 
 static func advance(state: Dictionary, tick: int, record_events: bool = true) -> Array:
 	var events: Array = []
@@ -66,8 +87,8 @@ static func advance(state: Dictionary, tick: int, record_events: bool = true) ->
 			enemy.ranged_left = 1
 		if phase == "recover":
 			enemy.ranged_phase = "prepare"
-			enemy.ranged_left = PREPARE_TURNS
-			if record_events: events.append({"kind": "ranged_recover", "turn": tick, "target": i, "phase": "prepare", "left": PREPARE_TURNS})
+			enemy.ranged_left = int(enemy.get("ranged_rearm", PREPARE_TURNS))
+			if record_events: events.append({"kind": "ranged_recover", "turn": tick, "target": i, "phase": "prepare", "left": int(enemy.ranged_left)})
 			continue
 		if not active(state).is_empty(): continue
 		enemy.ranged_left = maxi(0, int(enemy.ranged_left) - 1)
@@ -139,8 +160,22 @@ static func valid_state(state: Dictionary) -> bool:
 	if not state.get("projectiles", []) is Array or state.get("projectiles", []).size() > (2 if salvo_source >= 0 else 1): return false
 	if not _integer(state.get("projectile_serial", 0), 0, 1000000): return false
 	if state.has("loss_reason") and state.loss_reason not in ["", "projectile", "ammo"]: return false
+	var marquis_pattern: bool = state.enemies.any(Noble.timed_marquis)
 	var shooters := 0
 	for enemy in state.enemies + state.get("reinforcements", []):
+		if enemy.has("ranged_rearm"):
+			if str(enemy.kind) != "spitter": return false
+			var expected_rearm: int
+			match enemy.get("species", ""):
+				Noble.PRESSURE: expected_rearm = Noble.PRESSURE_REARM_ACTIONS
+				Central.ARTILLERY: expected_rearm = Central.FIRST_PATROL_REARM_ACTIONS
+				Foundry.PRESSURE: expected_rearm = Foundry.rearm_actions()
+				GardenRoster.PRESSURE:
+					if int(state.get("encounter_id", 0)) / 10000 != 2: return false
+					expected_rearm = GardenRoster.PATROL_REARM_ACTIONS
+				_: return false
+			expected_rearm = Ascension.rearm(expected_rearm, Ascension.level_of(state), int(state.get("ascension_region", 0)))
+			if not _integer(enemy.ranged_rearm, expected_rearm, expected_rearm): return false
 		if str(enemy.kind) != "spitter": continue
 		shooters += 1
 		if is_gatekeeper(enemy):
@@ -154,7 +189,16 @@ static func valid_state(state: Dictionary) -> bool:
 			continue
 		if enemy.speed != 0 or enemy.get("ranged_phase", "") not in ["prepare", "waiting", "recover"]: return false
 		var phase := str(enemy.ranged_phase)
-		if not _integer(enemy.get("ranged_left", -1), 0 if phase == "waiting" else 1, 2 if phase == "prepare" else (0 if phase == "waiting" else 1)): return false
+		var maximum := 1
+		match phase:
+			"waiting": maximum = 0
+			"prepare":
+				maximum = PREPARE_TURNS
+				if int(state.get("projectile_serial", 0)) > 0:
+					maximum = int(enemy.get("ranged_rearm", PREPARE_TURNS))
+				elif marquis_pattern and enemy.get("species", "") == Noble.PRESSURE:
+					maximum = Noble.MARQUIS_PRESSURE_OPENING
+		if not _integer(enemy.get("ranged_left", -1), 0 if phase == "waiting" else 1, maximum): return false
 	if shooters > 1: return false
 	var ids: Array = []
 	for projectile in state.get("projectiles", []):

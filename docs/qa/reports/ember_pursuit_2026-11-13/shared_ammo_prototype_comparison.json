@@ -1,0 +1,1151 @@
+[
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 10,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 4,
+            "detonate": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 1,
+          "shots": 8,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 10,
+          "turns": 9
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 3,
+            "detonate": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 8
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 10,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 4,
+            "detonate": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 10
+        }
+      }
+    },
+    "gun": "single",
+    "next_node": 10201,
+    "reward_node": 10101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 9
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 2,
+            "detonate": 1,
+            "pierce": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 6,
+          "turns": 5
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 11,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 3,
+            "detonate": 1,
+            "pierce": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 7,
+          "turns": 5
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 8,
+          "turns": 9
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 2,
+            "detonate": 1,
+            "pierce": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 1,
+          "shots": 6,
+          "turns": 5
+        }
+      }
+    },
+    "gun": "single",
+    "next_node": 10301,
+    "reward_node": 10201.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 12,
+          "turns": 11
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 5,
+            "detonate": 1,
+            "pierce": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 10,
+          "turns": 9
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 11,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 2,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 10
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 13,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 1,
+            "pierce": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 10,
+          "turns": 10
+        }
+      }
+    },
+    "gun": "single",
+    "next_node": 10401,
+    "reward_node": 10301.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "arc": {
+        "control": {
+          "hits": {},
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 9,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 5,
+            "detonate": 1
+          },
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 1,
+          "shots": 7,
+          "turns": 5
+        }
+      },
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 9,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 5,
+            "detonate": 1
+          },
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 7,
+          "turns": 5
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 8
+        },
+        "part": {
+          "hits": {
+            "bore": 3,
+            "pierce": 2
+          },
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 5,
+          "turns": 4
+        }
+      }
+    },
+    "gun": "single",
+    "next_node": 20201,
+    "reward_node": 20101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 3,
+          "shots": 10,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 5,
+            "bypass": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 3,
+          "picked_fired": 3,
+          "shots": 7,
+          "turns": 5
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 10,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 3,
+            "bypass": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 5,
+          "turns": 5
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 10,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 4,
+            "pierce": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 1,
+          "shots": 6,
+          "turns": 5
+        }
+      }
+    },
+    "gun": "single",
+    "next_node": 10201,
+    "reward_node": 10101.0,
+    "seed": 23.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 3,
+          "shots": 13,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 4,
+            "bypass": 1,
+            "detonate": 1,
+            "pierce": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 10,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 14,
+          "turns": 13
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "bypass": 1,
+            "detonate": 1,
+            "pierce": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 10,
+          "turns": 10
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 3,
+          "shots": 13,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 3,
+            "bypass": 1,
+            "detonate": 1,
+            "pierce": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 9,
+          "turns": 9
+        }
+      }
+    },
+    "gun": "single",
+    "next_node": 10701,
+    "reward_node": 10601.0,
+    "seed": 23.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 13,
+          "turns": 13
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 5,
+            "detonate": 2
+          },
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 12,
+          "turns": 11
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2
+          },
+          "nearest": 29,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 13,
+          "turns": 10
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 14,
+          "turns": 11
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 1,
+          "shots": 13,
+          "turns": 11
+        }
+      }
+    },
+    "gun": "burst",
+    "next_node": 10201,
+    "reward_node": 10101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 14,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 5,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 12,
+          "turns": 12
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 12,
+          "turns": 10
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 15,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2,
+            "pierce": 2
+          },
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 13,
+          "turns": 10
+        }
+      }
+    },
+    "gun": "burst",
+    "next_node": 10301,
+    "reward_node": 10201.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 16,
+          "turns": 16
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 5,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 14,
+          "turns": 11
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 29,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 14,
+          "turns": 12
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 16,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2,
+            "pierce": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 15,
+          "turns": 15
+        }
+      }
+    },
+    "gun": "burst",
+    "next_node": 10401,
+    "reward_node": 10301.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 23,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 22,
+          "turns": 19
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 5,
+            "detonate": 2
+          },
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 12,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 22,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 23,
+          "turns": 17
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 4
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 21,
+          "turns": 17
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 1,
+          "shots": 13,
+          "turns": 10
+        }
+      }
+    },
+    "gun": "heavy",
+    "next_node": 10201,
+    "reward_node": 10101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 24,
+          "turns": 20
+        },
+        "part": {
+          "hits": {
+            "bore": 5,
+            "detonate": 1,
+            "pierce": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 8,
+          "turns": 5
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 25,
+          "turns": 20
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 25,
+          "turns": 20
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 15,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "bore": 4,
+            "detonate": 1,
+            "pierce": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 8,
+          "turns": 4
+        }
+      }
+    },
+    "gun": "heavy",
+    "next_node": 10301,
+    "reward_node": 10201.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore": {
+        "control": {
+          "hits": {},
+          "nearest": 22,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 29,
+          "turns": 24
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 5,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 22,
+          "phase": "reward",
+          "picked_buffed": 4,
+          "picked_fired": 4,
+          "shots": 28,
+          "turns": 24
+        }
+      },
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 17,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 38,
+          "turns": 42
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 5,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 21,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 26,
+          "turns": 22
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 25,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 25,
+          "turns": 20
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 4,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 17,
+          "turns": 13
+        }
+      }
+    },
+    "gun": "heavy",
+    "next_node": 10401,
+    "reward_node": 10301.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "arc": {
+        "control": {
+          "hits": {},
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 14,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "arc": 2,
+            "bore": 7,
+            "detonate": 2,
+            "pierce": 2
+          },
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 2,
+          "picked_fired": 2,
+          "shots": 14,
+          "turns": 10
+        }
+      },
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 15,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 5,
+          "shots": 13,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 8,
+            "detonate": 2,
+            "pierce": 1
+          },
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 5,
+          "picked_fired": 5,
+          "shots": 13,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 12,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 23,
+          "turns": 18
+        },
+        "part": {
+          "hits": {
+            "arc": 1,
+            "bore": 3,
+            "detonate": 2,
+            "pierce": 2
+          },
+          "nearest": 21,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 9,
+          "turns": 4
+        }
+      }
+    },
+    "gun": "heavy",
+    "next_node": 20201,
+    "reward_node": 20101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore": {
+        "control": {
+          "hits": {},
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 20,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "arc": 3,
+            "bore": 8,
+            "detonate": 1,
+            "pierce": 2
+          },
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 4,
+          "picked_fired": 4,
+          "shots": 15,
+          "turns": 10
+        }
+      },
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 5,
+          "shots": 23,
+          "turns": 17
+        },
+        "part": {
+          "hits": {
+            "arc": 3,
+            "bore": 8,
+            "detonate": 1,
+            "pierce": 2
+          },
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 5,
+          "picked_fired": 5,
+          "shots": 15,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 19,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 26,
+          "turns": 19
+        },
+        "part": {
+          "hits": {
+            "arc": 3,
+            "bore": 6,
+            "detonate": 1,
+            "pierce": 2
+          },
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 13,
+          "turns": 9
+        }
+      }
+    },
+    "gun": "heavy",
+    "next_node": 20602,
+    "reward_node": 20502.0,
+    "seed": 17.0
+  }
+]

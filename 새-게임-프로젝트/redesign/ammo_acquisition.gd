@@ -25,7 +25,7 @@ static func first_options(seed_value: int, gun: String, parts: Array, loadout: S
 static func replaceable(deck: Array) -> Array:
 	var result: Array = []
 	for id in deck:
-		if Ammo.source_id(str(id)) == "basic" and not Ammo.is_compressed(str(id)) and not result.has(id): result.append(id)
+		if Ammo.source_id(str(id)) == "basic" and not Ammo.is_upgraded(str(id)) and not result.has(id): result.append(id)
 	result.sort_custom(func(a,b): return Ammo.AMMO[a].dmg < Ammo.AMMO[b].dmg)
 	return result
 

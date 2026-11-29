@@ -39,6 +39,9 @@ func _draw_reinforcement_actor(index: int, rect: Rect2) -> void:
 
 func human_frame(index: int) -> int:
 	var enemy: Dictionary = enemies[index]
+	# A turn-based warning remains visible when optional motion is disabled.
+	if str(enemy.species)=="slum_chieftain":
+		return 1 if (pattern_motion.has(index) and str(pattern_motion[index].stage) in ["brace","travel"]) or int(enemy.get("rush_phase",0)) in [1,2] else 0
 	if not actor_motion_enabled() or fast_forward: return 0
 	if firing_human == index or attacking_indices.has(index): return 2
 	if str(enemy.species) == Slum.LEADER:
@@ -51,12 +54,30 @@ func human_frame(index: int) -> int:
 func concept_rect(index: int) -> Rect2:
 	if not Slum.human(enemies[index]): return super.concept_rect(index)
 	var pose := HumanArt.pose(str(enemies[index].species),human_frame(index))
-	var bounds := Rect2(pose.uv[0],Vector2.ZERO)
-	for point in pose.uv: bounds=bounds.expand(point)
-	return Rect2((enemy_feet(index)+_actor_offset(index)+(bounds.position-pose.anchor)*pose.scale).round(),bounds.size*pose.scale)
+	var points := human_pose_points(index,pose)
+	var bounds := Rect2(points[0],Vector2.ZERO)
+	for point in points: bounds=bounds.expand(point)
+	return Rect2((enemy_feet(index)+bounds.position).round(),bounds.size)
+
+func _actor_offset(index: int) -> Vector2:
+	return Vector2.ZERO if Slum.human(enemies[index]) else super._actor_offset(index)
+
+func human_pose_points(index: int, pose: Dictionary) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	var moving := actor_motion_enabled() and not fast_forward
+	var impulse := super._actor_offset(index) if moving else Vector2.ZERO
+	var death := pulse if moving and int(enemies[index].hp)<=0 else 0.0
+	for point in pose.uv:
+		var local: Vector2=(point-pose.anchor)*float(pose.scale)
+		if moving and str(enemies[index].species)=="slum_chieftain" and int(enemies[index].hp)>0:
+			var motion: Dictionary=pattern_motion.get(index,{"stage":"rest" if int(enemies[index].get("rush_phase",0))==3 else "","progress":0.0})
+			local=PatternMotion.chief_vertex(local,float(pose.height),str(motion.stage),float(motion.progress))
+		# Leave neutral art bit-for-bit registered; only an actual hit/death bends the polygon.
+		points.append(CombatActorMotion.human_vertex(local,impulse,death,float(pose.height)) if not impulse.is_zero_approx() or death>0.0 else local)
+	return points
 
 func enemy_head_y(index: int) -> float:
-	if Slum.human(enemies[index]): return enemy_feet(index).y-float(HumanArt.REGISTRATION[str(enemies[index].species)].height)
+	if Slum.human(enemies[index]): return enemy_feet(index).y-float(HumanArt.pose(str(enemies[index].species),human_frame(index)).height)
 	return super.enemy_head_y(index)
 
 func enemy_hud_width(index: int) -> float:
@@ -82,9 +103,7 @@ func _draw_enemy_actor(index: int, foot: Vector2, lift: float, stride: float) ->
 		human_sprites[index] = sprite
 	var actor: Polygon2D = human_sprites[index]
 	var pose := HumanArt.pose(str(enemies[index].species),human_frame(index))
-	var points := PackedVector2Array()
-	for point in pose.uv: points.append((point-pose.anchor)*pose.scale)
-	actor.polygon = points
+	actor.polygon = human_pose_points(index,pose)
 	actor.uv = pose.uv
 	actor.texture = pose.texture
 	actor.position = (finish_camera()*(foot+_actor_offset(index))).round()
@@ -95,12 +114,36 @@ func _draw_enemy_actor(index: int, foot: Vector2, lift: float, stride: float) ->
 	actor.show()
 
 func _after_advance_tick(events: Array) -> void:
+	for index in pattern_motion:pattern_motion[index]={"stage":"settle","progress":0.0}
+	if not pattern_motion.is_empty() and actor_motion_enabled() and not fast_forward:
+		await _animate(0.16,func(t: float):
+			for index in pattern_motion:pattern_motion[index].progress=t
+		)
+	pattern_motion.clear()
 	# Hold the firing key pose while the actual projectile launch is presented.
 	for event in events:
 		if str(event.kind)=="projectile_launch" and Slum.human(enemies[int(event.source)]):
 			firing_human=int(event.source)
 	await super._after_advance_tick(events)
 	firing_human=-1
+
+func _before_enemy_movement(events: Array) -> void:
+	await super._before_enemy_movement(events)
+	for event in events:
+		if str(event.kind)!="move":continue
+		var index:=int(event.target)
+		if str(enemies[index].get("species",""))!="slum_chieftain":continue
+		# Replay each real move receipt, including stationary preparation/recovery
+		# inside a multi-action reload. This never changes the model's clock.
+		var previous:=int(enemies[index].rush_phase)
+		enemies[index].rush_phase=(previous+1)%4
+		if previous==2 and float(event.from)>float(event.to):
+			pattern_motion[index]={"stage":"brace","progress":0.0}
+	if not pattern_motion.is_empty() and actor_motion_enabled() and not fast_forward:
+		await _animate(0.16,func(t: float):
+			for index in pattern_motion:pattern_motion[index].progress=t
+		)
+	for index in pattern_motion:pattern_motion[index]={"stage":"travel","progress":0.0}
 
 func actor_pick_rect(index: int) -> Rect2:
 	if Slum.human(enemies[index]): return concept_rect(index)

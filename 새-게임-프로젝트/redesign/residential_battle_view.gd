@@ -7,6 +7,10 @@ var challenge_target := -1
 var pulled_target := -1
 var pulled_amount := 0
 
+func surface_material(index: int) -> String:
+	if index>=0 and index<enemies.size() and Challenges.named(enemies[index]):return "metal"
+	return super.surface_material(index)
+
 func challenge_intent(index: int) -> String:
 	var enemy: Dictionary = enemies[index]
 	if int(enemy.get("jammed",0)) > 0: return "준비 정지 · %d턴" % int(enemy.jammed)
@@ -14,8 +18,8 @@ func challenge_intent(index: int) -> String:
 		match str(enemy.ranged_phase):
 			"guard": return "문판 닫힘 · 장갑 %d · %d턴" % [int(enemy.def),int(enemy.ranged_left)]
 			"prepare": return ("문판 열림 · 2연발 %d턴" if Ranged.BossSkills.salvo(enemy) else "문판 열림 · 장갑 0 · 발사 %d턴") % int(enemy.ranged_left)
-			"burst": return "연속 발사 · 다음 압력탄 1턴"
-			"waiting": return "압력탄 요격 · 본체 무방비"
+			"burst": return "연속 발사 · 다음 탄 1행동"
+			"waiting": return "탄 비행 · 본체 무방비"
 			"recover": return "회복 중 · 장갑 0 · %d턴" % int(enemy.ranged_left)
 	var escorts := _alive_indices().filter(func(i): return i != index).size()
 	var action := "지휘" if str(enemy.get("species",""))=="slum_leader" else "공명"

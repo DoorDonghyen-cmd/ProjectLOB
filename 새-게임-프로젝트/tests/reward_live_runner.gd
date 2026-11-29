@@ -131,7 +131,8 @@ func run() -> void:
 	var outgoing := str(view().cards.keys()[0])
 	await tap("ammo_replace_" + outgoing)
 	var exchange_face := field("Confirm").get_theme_stylebox("normal") as StyleBoxFlat
-	check(exchange_face.bg_color.is_equal_approx(Color("252b23")) and exchange_face.get_content_margin(SIDE_LEFT) == claim_padding, "exchange uses dark iron and keeps reward padding")
+	# 2026-11-14 button roles: exchanging gains a round here, so it is the same brass 받기 face.
+	check(field("Confirm").theme_type_variation == &"Claim" and exchange_face.get_content_margin(SIDE_LEFT) == claim_padding, "exchange uses the reward brass and keeps reward padding")
 	check_bounds()
 	await capture("exchange_1008x454")
 	var same_view = view()

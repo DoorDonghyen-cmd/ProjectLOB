@@ -1,0 +1,48 @@
+[
+  {
+    "branches": {
+      "bore_c": {
+        "hits": {},
+        "nearest": 27,
+        "phase": "reward",
+        "picked_buffed": 0,
+        "picked_fired": 3,
+        "shots": 10,
+        "turns": 10
+      },
+      "credits": {
+        "hits": {},
+        "nearest": 30,
+        "phase": "reward",
+        "picked_buffed": 0,
+        "picked_fired": 0,
+        "shots": 10,
+        "turns": 10
+      },
+      "detonate": {
+        "hits": {
+          "bore": 1,
+          "detonate": 1
+        },
+        "nearest": 27,
+        "phase": "reward",
+        "picked_buffed": 1,
+        "picked_fired": 1,
+        "shots": 10,
+        "turns": 10
+      }
+    },
+    "new_options": [
+      "bore_c",
+      "detonate",
+      "pierce"
+    ],
+    "next": 10201,
+    "node": 10101.0,
+    "old_options": [
+      "bore_c",
+      "pierce",
+      "spread"
+    ]
+  }
+]

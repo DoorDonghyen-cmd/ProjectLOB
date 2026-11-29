@@ -105,7 +105,9 @@ func _run() -> void:
 	check(screen.find_child("PipeMapScreen", true, false) != null, "city map visible")
 
 	# Android/system Back behavior closes a modal first, then returns to the title without deleting the run.
-	await press("settings")
+	# 2026-11-14: map 설정 opens from the map 메뉴.
+	await press("menu")
+	await press("map_menu_settings")
 	var cancel := InputEventAction.new()
 	cancel.action = "ui_cancel"
 	cancel.pressed = true

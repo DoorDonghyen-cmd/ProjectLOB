@@ -1,0 +1,224 @@
+{
+  "date": "2026-11-24",
+  "engine": "Godot 4.7 stable, Compatibility, RTX 4060 Ti",
+  "owned_runtime": [
+    {
+      "file": "새-게임-프로젝트/redesign/campaign_hud/line_readout.gd",
+      "before": "1303962e3eee131f6c2a5095b62f0652ebbbadef654563e50bc37bdcea83afd6",
+      "after": "dbf5358c79fb59fa46524b34671b197c42b081e3bc375b02fcdbd9e52fbcde5a"
+    },
+    {
+      "file": "새-게임-프로젝트/redesign/campaign_hud/patrol_view.gd",
+      "before": "ce29d110d578e399744d582a5910cf6605b4452d839fa312cda03961145c81da",
+      "after": "da63bebc4c781caf9968efb106a5c4dda489db0e72b9d6d32c5a0f5835631aac"
+    }
+  ],
+  "regional_and_special_cases": 30,
+  "ui_checks": {
+    "1920x1080": 320,
+    "1280x800": 313,
+    "844x390": 321
+  },
+  "hud_checks": 11564,
+  "hp_tiers_checks": 1950,
+  "patrol_motion_checks": 417,
+  "depth_pixel_probes": {
+    "1920x1080": {
+      "actual": {
+        "pixels": 5340,
+        "ratio": 0.989513108614232,
+        "visible": 5284
+      },
+      "focus": 2,
+      "wrong_depth": {
+        "pixels": 5340,
+        "ratio": 0.36310861423221,
+        "visible": 1939
+      }
+    },
+    "1280x800": {
+      "actual": {
+        "pixels": 1142,
+        "ratio": 0.975481611208406,
+        "visible": 1114
+      },
+      "focus": 2,
+      "wrong_depth": {
+        "pixels": 1142,
+        "ratio": 0.449211908931699,
+        "visible": 513
+      }
+    },
+    "844x390": {
+      "actual": {
+        "pixels": 384,
+        "ratio": 0.989583333333333,
+        "visible": 380
+      },
+      "focus": 2,
+      "wrong_depth": {
+        "pixels": 384,
+        "ratio": 0.893229166666667,
+        "visible": 343
+      }
+    }
+  },
+  "number_changes": [
+    {
+      "case": "region_0_boss",
+      "before": {
+        "0": 1,
+        "1": 2,
+        "2": 3,
+        "3": 4
+      },
+      "after": {
+        "0": 1,
+        "1": 2,
+        "2": 3,
+        "3": 4
+      }
+    },
+    {
+      "case": "region_1_boss",
+      "before": {
+        "0": 3,
+        "1": 1,
+        "2": 2
+      },
+      "after": {
+        "0": 3,
+        "1": 1,
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "case": "region_2_boss",
+      "before": {
+        "0": 3,
+        "2": 2,
+        "3": 4
+      },
+      "after": {
+        "0": 3,
+        "1": 1,
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "case": "region_3_boss",
+      "before": {},
+      "after": {
+        "0": 3,
+        "3": 4
+      }
+    },
+    {
+      "case": "region_4_boss",
+      "before": {
+        "0": 3,
+        "1": 1,
+        "2": 2,
+        "3": 4
+      },
+      "after": {
+        "0": 3,
+        "1": 1,
+        "2": 2,
+        "3": 4
+      }
+    },
+    {
+      "case": "region_5_boss",
+      "before": {
+        "0": 2,
+        "2": 3
+      },
+      "after": {
+        "0": 2,
+        "1": 1,
+        "2": 3,
+        "3": 4
+      }
+    },
+    {
+      "case": "earned_final",
+      "before": {
+        "0": 3,
+        "1": 1,
+        "2": 2,
+        "3": 4
+      },
+      "after": {
+        "0": 3,
+        "1": 1,
+        "2": 2,
+        "3": 4
+      }
+    }
+  ],
+  "existing_monster_assets_unchanged": 166,
+  "failures": [],
+  "copies": [
+    {
+      "source": "before_1920x1080/region_5_boss_ready.png",
+      "copy": "patrol_before.png",
+      "sha256": "2f29a9b9786d5499ab140439ba8f4b23aaf5cb1768ef6c5399a3bca1a2008341"
+    },
+    {
+      "source": "after_1920x1080/region_5_boss_ready.png",
+      "copy": "patrol_after.png",
+      "sha256": "c9d73b2b222b538647e87f409ab1f852977ca3be82a650076e287ed9fd607de4"
+    },
+    {
+      "source": "before_1920x1080/region_5_boss_hover.png",
+      "copy": "patrol_hover_before.png",
+      "sha256": "e1df5cd9c7fce5bacccc23652b2276266ded093966dec46e1b7d56e2ae8f8b13"
+    },
+    {
+      "source": "after_1920x1080/region_5_boss_hover.png",
+      "copy": "patrol_hover_after.png",
+      "sha256": "031fba1886bd9afb662df4b24d5e4ed07167ec9b4bdaa852bafbd248c1065e42"
+    },
+    {
+      "source": "after_1920x1080/region_5_boss_depth_correct.png",
+      "copy": "depth_pixels_after.png",
+      "sha256": "0f68ddba4c24b4e5d3ef302bb2c54e537bd0489958719dfab86e3f6a77adbc3e"
+    },
+    {
+      "source": "after_1920x1080/region_5_boss_depth_wrong.png",
+      "copy": "depth_wrong_sample.png",
+      "sha256": "5612c5967b6132e17909adddd6b52edaf624c3ac8a4c91a568152543c6fada03"
+    },
+    {
+      "source": "after_1280x800/region_3_boss_hover.png",
+      "copy": "noble_hover.png",
+      "sha256": "4dd1f1f0a5c665e8b43dd663d85cf6b2dfb5708c0950a24d535cd47bd1c624ad"
+    },
+    {
+      "source": "after_1920x1080/wreckage_after_fire.png",
+      "copy": "wreckage_after.png",
+      "sha256": "af6057d036345a0283fc63271cd2db1cc9ccc80f1c81d8c5f820095720015af6"
+    },
+    {
+      "source": "after_844x390/region_5_boss_ready.png",
+      "copy": "small_ready.png",
+      "sha256": "212b80ab489bbdc0c1a38906e2b1850881a283fc00566e53e51f0e601d86e298"
+    },
+    {
+      "source": "after_1920x1080/earned_final_hover.png",
+      "copy": "earned_final_hover.png",
+      "sha256": "210f3da03dd81e9d935b7d9b99712d7185d75481353683bb3bbbab49363490fe"
+    }
+  ],
+  "limits": [
+    "Regional factories and corpse/single-target stress fixtures are not earned-route balance evidence",
+    "earned_final restores an actual previously acquired inventory/save",
+    "Pixel match is for opaque pixels in the tested boss/escort overlap, with HP rectangles excluded; not a UX score",
+    "wrong-depth image is a controlled z-order regression sample, not the original release screenshot",
+    "844x390 and 1280x800 are native Windows tests, not physical mobile/Steam Deck results",
+    "No human usability acceptance or sustained-performance measurement"
+  ]
+}

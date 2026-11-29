@@ -21,7 +21,33 @@ func touch_button(button: Button) -> void:
 		await process_frame
 	await settle()
 
+## Core keys only (2026-11-14): 보유 탄약·현장 기록 moved into 메뉴 (파츠 장착 stays a key), 상세 is a touch on
+## the product, and 교체 선택 is the 구매 key itself when the bag is full. The old key names
+## still work here and take the new route, so each check below exercises what a player touches.
+const MENU_ROUTES := {"Bag": "shop_bag", "LogTab": "shop_story"}
+
 func touch_key(key: String) -> void:
+	if MENU_ROUTES.has(key):
+		check(not field(key).visible, "%s is no longer a shop key" % key)
+		await touch_key("Tools")
+		var item := screen.workspace_overlay.find_child(MENU_ROUTES[key], true, false) as Button if is_instance_valid(screen.workspace_overlay) else null
+		check(item != null, "shop menu offers " + key)
+		await touch_button(item)
+		return
+	if key == "Details":
+		check(not field(key).visible, "상세 is no longer a shop key")
+		var product := field("ItemName") as Control
+		var point: Vector2 = product.get_global_transform_with_canvas() * (product.size * 0.5)
+		for down in [true, false]:
+			var event := InputEventScreenTouch.new()
+			event.index = 0; event.position = point; event.pressed = down
+			root.push_input(event, true)
+			await process_frame
+		await settle()
+		return
+	if key == "Replace":
+		check(not field(key).visible and field("Buy").text == "교체 구매", "a full bag turns 구매 into 교체 구매")
+		key = "Buy"
 	var button := field(key) as Button
 	check(is_instance_valid(button), "button exists " + key)
 	await touch_button(button)
@@ -60,6 +86,57 @@ func load_save() -> Campaign:
 	check(saved.restore(), "isolated autosave restores")
 	return saved
 
+func check_field_shop() -> void:
+	var earned := OS.get_environment("QA_BUILD_DIR").path_join("entry_burst_17_r2.json")
+	var run := Campaign.new()
+	if not run.restore_state(JSON.parse_string(FileAccess.get_file_as_string(earned))):
+		check(false, "field shop test has a restorable map state")
+		return
+	run.s.shopless_wins = 3
+	run.s.credits = 75
+	var route: Array = run.choices().map(func(n): return n.id)
+	var visited: Array = run.s.visited.duplicate()
+	await set_size(Vector2i(844, 390))
+	screen.campaign = run; screen.model = run.model; screen.page = "run"
+	screen.redraw()
+	await settle()
+	var terminal := screen.find_child("FieldShop", true, false) as Button
+	check(terminal != null and terminal.visible and root.get_visible_rect().encloses(terminal.get_global_rect()), "map exposes the field terminal at 844x390")
+	await touch_button(terminal)
+	if not run.field_shop_active() or shop() == null:
+		check(false, "map button opens the real terminal")
+		return
+	check(field("Title").text == "보급 단말기" and not field("Reroll").visible and not field("LogTab").visible and not field("Charge").visible, "field terminal shows restricted stock and services")
+	check(run.s.offers.size() == 2 and run.s.offers.all(func(offer): return offer.type == "part" and not Data.DRIVE_PARTS.has(offer.id) and Data.part_grade(offer.id, run.model.s) in [0, 1]), "two ordinary or high-grade part offers")
+	check(load_save().field_shop_active(), "an open terminal restores")
+	await capture("field_supply_844x390")
+	shop().select_offer(1)
+	await settle()
+	check(run.s.offers[1].id == "radiator" and int(run.s.offers[1].price) == 18 and not field("Buy").disabled, "a high-heat earned deck has a buyable common heat-limit option")
+	shop().select_offer(0)
+	await touch_key("Buy")
+	var bought: String = run.s.offers[0].id
+	check(run.is_equipped(bought) and run.s.credits == 45 and load_save().field_shop_purchased(), "single purchase equips and is saved")
+	shop().select_offer(1)
+	check(field("Buy").disabled and not run.buy(1) and not run.reroll(), "a second purchase and reroll are rejected")
+	await touch_key("Leave")
+	check(run.s.phase == "map" and run.s.visited == visited and run.choices().map(func(n): return n.id) == route, "leaving reuses the exact map route")
+	check(not run.field_shop_ready() and not load_save().field_shop_ready(), "consumed signal cannot reopen after reload")
+	run.s.shopless_wins = 3
+	check(run.open_field_shop() and run.leave() and run.s.credits == 45 and not run.field_shop_ready(), "leaving without a purchase keeps credits and consumes the visit")
+	run.s.shopless_wins = 3
+	run.s.credits = 22
+	screen.redraw()
+	await settle()
+	await touch_button(screen.find_child("FieldShop", true, false) as Button)
+	check(run.field_shop_active(), "the restocked terminal opens")
+	if not run.field_shop_active(): return
+	check(field("Buy").disabled, "the high-grade stock is unaffordable at 22 Cr")
+	shop().select_offer(1)
+	await capture("field_supply_radiator_844x390")
+	await touch_key("Buy")
+	check(run.s.credits == 4 and run.is_equipped("radiator") and load_save().is_equipped("radiator"), "the 18 Cr radiator equips, charges once and restores")
+
 func run() -> void:
 	var save_path := ProjectSettings.globalize_path("user://").replace("\\", "/")
 	if not save_path.contains("/qa_runtime/shop_terminal_live/"):
@@ -82,7 +159,8 @@ func run() -> void:
 			check(false, "modern map uses live CRT console")
 			quit(1)
 			return
-		terminal_bounds(["Details", "Reroll", "Bag", "Tools", "Leave", "LogTab"])
+		terminal_bounds(["Reroll", "Tools", "Leave"])
+		for hidden in ["Details", "Bag", "LogTab", "Replace"]: check(not field(hidden).visible, "core keys only, no " + hidden)
 		check(screen.main_scroll.get_v_scroll_bar().max_value <= screen.main_scroll.get_v_scroll_bar().page, "stock fits without outer scroll")
 		check(field("ConsoleWallet").text == "75 Cr", "real credits on side controls")
 		check(field("Balance").get_theme_font_size("font_size") == 32, "checkout balance uses a full pixel-font step")
@@ -91,7 +169,8 @@ func run() -> void:
 		check(buy_rect.end.y <= field("PartsButton").get_global_rect().position.y, "purchase is first physical action")
 		check(not field("StockTab").visible, "shopping needs no duplicate stock tab")
 		# Growth structure v2 (2026-11-10): the compressor slot is 구동 정비 for guns with a built-in drive.
-		check(field("Charge").visible == (screen.campaign.model.GrowthV2.enabled(screen.campaign.model.s) and extent.x >= 1000) and (not field("Charge").visible or field("Charge").text.contains("구동")), "magazine campaign: old compression charge hidden, 구동 정비 in v2")
+		var state: Dictionary = screen.campaign.model.s
+		check(field("Charge").visible == (not screen.campaign.Ammo.tunable_drive(state).is_empty() and extent.x >= 1000) and (not field("Charge").visible or field("Charge").text.contains("구동")), "drive service appears once a drive is available")
 		await capture("stock_%dx%d" % [extent.x, extent.y])
 		screen.campaign.s.credits = 0
 		shop().refresh()
@@ -200,7 +279,7 @@ func run() -> void:
 	var size_before: int = screen.model.s.deck.size()
 	shop().refresh()
 	await settle()
-	check(field("Buy").disabled and not field("Replace").disabled, "full deck has a legal exchange")
+	check(not field("Buy").disabled and field("Buy").text == "교체 구매", "full deck has a legal exchange on the purchase key")
 	await touch_key("Replace")
 	check(field("ReplaceOverlay").visible and field("Confirm").disabled, "exchange waits for choice")
 	field("Leave").grab_focus()
@@ -229,16 +308,55 @@ func run() -> void:
 	check(compact_display.encloses(pane.get_node("%Slots").get_global_rect()), "compact parts mount stays in the viewport")
 	await capture("parts_1008x454")
 	await touch_button(pane.stored_buttons["opening"])
+	check(field("PartsButton").text.contains("판매") and pane.get_node("%PartDismantle").text == "판매 +10 Cr", "shop exposes the sale on the part mount")
 	await touch_button(pane.get_node("%PartDismantle"))
-	var prompt: Node = screen.find_child("PartDismantleConfirmation", true, false)
+	var prompt: Node = screen.find_child("PartSaleConfirmation", true, false)
+	await capture("sell_stored_1008x454")
 	await touch_button(prompt.find_child("DialogCancel", true, false))
-	check(parts_pane() == pane and screen.campaign.s.parts.has("opening"), "dismantle cancel keeps the same workbench and part")
+	check(parts_pane() == pane and screen.campaign.s.parts.has("opening") and screen.campaign.s.credits == 75, "sale cancel keeps the same part and balance")
 	await touch_button(pane.get_node("%PartDismantle"))
-	prompt = screen.find_child("PartDismantleConfirmation", true, false)
+	prompt = screen.find_child("PartSaleConfirmation", true, false)
 	await touch_button(prompt.find_child("DialogConfirm", true, false))
-	check(parts_pane() == pane and not pane.stored_buttons.has("opening"), "dismantle refreshes the storage list in place")
-	check(field("ConsoleWallet").text == "85 Cr" and not load_save().s.parts.has("opening"), "dismantle updates the terminal and autosave")
+	check(parts_pane() == pane and not pane.stored_buttons.has("opening"), "sale refreshes the storage list in place")
+	check(field("ConsoleWallet").text == "85 Cr" and not load_save().s.parts.has("opening"), "sale updates the terminal and autosave")
+	await set_size(Vector2i(844, 390))
+	await touch_key("PartsButton")
+	pane = parts_pane()
+	var active_slots: HBoxContainer = pane.get_node("%Slots")
+	await touch_button(active_slots.get_child(1))
+	check(pane.selected_id == "radiator" and pane.get_node("%PartDismantle").is_visible_in_tree()
+		and pane.get_node("%Apply").is_visible_in_tree(), "equipped part can be sold or removed in the short layout")
+	await touch_button(pane.get_node("%PartDismantle"))
+	prompt = screen.find_child("PartSaleConfirmation", true, false)
+	check(prompt != null and prompt.find_children("*", "Label", true, false).any(func(label): return label.text.contains("판매 시 장착 해제")),
+		"selling an equipped part shows that it will be removed")
+	await capture("sell_equipped_844x390")
+	await touch_button(prompt.find_child("DialogConfirm", true, false))
+	check(screen.campaign.equipped_parts() == ["volley_drive"] and screen.model.s.equipped_parts == ["volley_drive"]
+		and screen.campaign.s.credits == 95 and not screen.campaign.sell_part("radiator"), "sale removes the active effect and pays exactly once")
+	var sold_save := load_save()
+	check(sold_save.equipped_parts() == ["volley_drive"] and not sold_save.s.parts.has("radiator") and sold_save.s.credits == 95, "active sale survives a reload")
 	await escape()
+	await set_size(Vector2i(1008, 454))
+	await enter_shop(0, "carrier", "burst", true)
+	var tags = preload("res://redesign/tag_build.gd")
+	screen.model.s.ember_pursuit_version = screen.model.ConditionalParts.VERSION
+	screen.campaign.s.parts.append(tags.SHARED_FIRE)
+	check(screen.campaign.equip(tags.SHARED_FIRE), "shop can equip the fire combo part")
+	screen.campaign.s.offers[0] = {"id":"detonate", "type":"ammo", "price":12, "sold":false}
+	shop().select_offer(0)
+	check(field("Effect").text.split("\n")[1].contains("다른 화염탄 뒤 직접 피해 +1"), "compact terminal surfaces the pairing above the regular effect line")
+	await capture("fire_combo_shop_1008x454")
+	screen.campaign.s.offers[1] = {"id":tags.SHARED_FIRE, "type":"part", "price":30, "sold":false}
+	screen.model.s.deck = ["bore", "bore_c", "basic_p2"]
+	shop().select_offer(1)
+	check(field("Effect").text.contains("기폭탄 필요"), "shop names the missing family before purchase")
+	screen.model.s.deck.append("detonate_c")
+	shop().refresh()
+	check(field("Effect").text.contains("소이·기폭탄 보유"), "compressed partner counts as a distinct fire family")
+	screen.campaign.s.offers[2] = {"id":tags.SHARED_SINGLE, "type":"part", "price":30, "sold":false}
+	shop().select_offer(2)
+	check(field("Effect").text.contains("적용 탄환 3장"), "shop counts eligible cartridges and excludes basic rounds")
 	await set_size(Vector2i(1280, 800))
 
 	for region in range(5):
@@ -256,6 +374,23 @@ func run() -> void:
 	screen._resume()
 	await settle()
 	check(shop() != null and not screen.campaign.modern_places() and shop().field("LegacyServices").visible, "continued legacy save retains its original shop services")
+	var legacy = shop()
+	var legacy_offer: String = str(screen.campaign.s.offers[0].id)
+	await touch_button(legacy.field("Details"))
+	var readout = preload("res://redesign/readability.gd")
+	check(legacy.field("RulesText").text == "\n".join(readout.shop_ammo_lines(legacy_offer, screen.model.s)), "legacy shop uses the concise ammo summary")
+	await touch_button(legacy.field("CloseOverlay"))
+	screen.campaign.s.parts.append("opening")
+	var legacy_credits: int = int(screen.campaign.s.credits)
+	await touch_button(legacy.field("Manage"))
+	pane = parts_pane()
+	await touch_button(pane.stored_buttons["opening"])
+	await touch_button(pane.get_node("%PartDismantle"))
+	prompt = screen.find_child("PartSaleConfirmation", true, false)
+	await touch_button(prompt.find_child("DialogConfirm", true, false))
+	check(legacy.field("Wallet").text == "%d Cr" % (legacy_credits + 10) and not load_save().s.parts.has("opening"), "legacy shop refreshes and saves the sale")
+	await escape()
+	await check_field_shop()
 
 	screen.queue_free()
 	await process_frame

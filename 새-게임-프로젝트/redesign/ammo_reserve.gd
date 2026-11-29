@@ -6,6 +6,23 @@ const INVENTORY_VERSION := 1
 const EMERGENCY_VERSION := 1
 const EMERGENCY_ROUND := "basic_p2"
 const EMERGENCY_COUNT := 4
+const SHUFFLE_VERSION := 1
+const RECYCLE_VERSION := 1
+
+static func recycling(state: Dictionary) -> bool:
+	return int(state.get("recycle_version", 0)) == RECYCLE_VERSION
+
+static func spent(state: Dictionary) -> int:
+	return int(state.get("spent_rounds", 0)) if recycling(state) else state.discard.size()
+
+static func recycle_available(state: Dictionary, attack: Callable) -> bool:
+	if not recycling(state) or state.phase != "ready": return false
+	for zone in ["hand", "draw", "magazine", "plan", "held_front"]:
+		if state.get(zone, []).any(func(id): return attack.call(str(id))): return false
+	return not state.discard.is_empty()
+
+static func shuffles_all(state: Dictionary) -> bool:
+	return int(state.get("draw_shuffle_version", 0)) == SHUFFLE_VERSION or state.get("mixed_opening_trial", false)
 
 static func emergency_enabled(state: Dictionary) -> bool:
 	return enabled(state) and int(state.get("emergency_version", 0)) == EMERGENCY_VERSION
@@ -17,7 +34,7 @@ static func remaining(state: Dictionary) -> int:
 	return state.deck.size() + generated_count(state) - state.discard.size()
 
 static func emergency_available(state: Dictionary, attack: Callable) -> bool:
-	if not emergency_enabled(state) or state.phase not in ["plan", "ready"]: return false
+	if recycling(state) or not emergency_enabled(state) or state.phase not in ["plan", "ready"]: return false
 	for zone in ["hand", "draw", "magazine", "plan", "held_front"]:
 		for id in state.get(zone, []):
 			if attack.call(str(id)): return false

@@ -10,7 +10,7 @@ func _ready() -> void:
 		node("Help").disconnect("pressed",connection.callable)
 	node("Help").pressed.connect(func():
 		hud.close_menu()
-		show_detail("총기 비교",weapon_hint()+"\n\n첫 교전은 현재 새 도전의 시작 구성입니다.\n정예·관문은 같은 20장 덱과 제3 격발기를 쓰는 비교 구성입니다. 자연 획득 경로를 재현한 판은 아닙니다.\n메뉴의 다음 총기로 데드볼트·리와인더·래칫을 비교합니다.\n\n황동 자물쇠 ×3 = 강화·봉인탄\n청록 테두리 = 이번 사격\n빨강 = 빼내기 선택\n\n현재 총기 외형은 비교용 공용 외형입니다."))
+		show_detail("총기 비교",weapon_hint()+"\n\n첫 교전은 현재 새 원정의 시작 구성입니다.\n정예·관문은 같은 20장 덱과 제3 격발기를 쓰는 비교 구성입니다. 자연 획득 경로를 재현한 판은 아닙니다.\n메뉴의 다음 총기로 데드볼트·리와인더·래칫을 비교합니다.\n\n황동 자물쇠 ×3 = 강화·봉인탄\n청록 테두리 = 이번 사격\n빨강 = 빼내기 선택\n\n현재 총기 외형은 비교용 공용 외형입니다."))
 	board.shot_started.connect(func(_result):
 		# The shared feedback spends one displayed occurrence at shot start.
 		for i in range(hud.feedback.shots_shown): node("Seal%d"%i).hide())

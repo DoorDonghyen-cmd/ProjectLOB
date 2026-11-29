@@ -73,6 +73,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_combat_ui_stage1.p
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_combat_ui_stage1.ps1 -Mode navigation
 ```
 
-[시안 실행](../../../OPEN_COMBAT_UI_STUDY.cmd)은 별도 저장 경로에서 A로 시작하며 상단 버튼으로 B/근접 상황을 바꾼다. 씬 원본은 `redesign/samples/combat_ui_stage1_a.tscn`, `combat_ui_stage1_b.tscn`이며 주요 배치는 런타임에서 새로 만들지 않는다. 데이터·문구·상태만 `combat_ui_stage1.gd`에서 연결한다.
+[시안 실행](../../../tools/launchers/previews/OPEN_COMBAT_UI_STUDY.cmd)은 별도 저장 경로에서 A로 시작하며 상단 버튼으로 B/근접 상황을 바꾼다. 씬 원본은 `redesign/samples/combat_ui_stage1_a.tscn`, `combat_ui_stage1_b.tscn`이며 주요 배치는 런타임에서 새로 만들지 않는다. 데이터·문구·상태만 `combat_ui_stage1.gd`에서 연결한다.
 
 미검증: 사용자 미감/이해도, 실제 모바일 터치와 지속 FPS/기기 발열, 큰 글씨 설정, 다른 총기별 탄창 용량·덱 구성/순서 편집, 새로운 접근/발열/발사체 규칙, 후반 진행. 시안은 완성된 본편 UI나 밸런스 해결 결과가 아니다. APK·커밋·푸시·외부 게시 없음.

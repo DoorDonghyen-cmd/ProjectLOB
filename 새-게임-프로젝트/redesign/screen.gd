@@ -16,13 +16,14 @@ const CombatWorkbench = preload("res://redesign/combat_workbench.tscn")
 const CompressionPairButton = preload("res://redesign/compression_pair_button.gd")
 const Readability = preload("res://redesign/readability.gd")
 const RunInsight = preload("res://redesign/run_insight.gd")
-const Campaign = preload("res://redesign/campaign.gd")
+const Campaign = preload("res://redesign/live_campaign.gd")
 const CampaignUI = preload("res://redesign/campaign_ui.gd")
 const CampaignContent = preload("res://redesign/campaign_content.gd")
 const WeaponView = preload("res://redesign/weapon_view.gd")
 const Preferences = preload("res://redesign/preferences.gd")
 const ReadableUI = preload("res://redesign/ui_readability.gd")
 const CommonWindows = preload("res://redesign/common/windows.gd")
+const CombatLog = preload("res://redesign/combat_log.gd")
 const SAVE := "user://chain_run_v2.json"
 const BG := Color("03141a")
 const PANEL := Color("04181e")
@@ -40,6 +41,9 @@ var difficulty_option: SpinBox
 var page := "menu"
 var save_enabled := true
 var debug_session := false
+var comparison_save_path := ""
+var comparison_campaign_script: Script
+var comparison_return: Callable
 var native_ui_scale: Dictionary = {}
 var resize_pending := false
 var body: VBoxContainer
@@ -76,9 +80,9 @@ var content_margin: MarginContainer
 var workspace_overlay: Control
 var selected_weapon_id := "single"
 var selected_loadout_id := "balanced"
-## 등반 설정: tag-based rounds and parts prototype (tag_build.gd) for the next new run.
+## 원정 설정: tag-based rounds and parts prototype (tag_build.gd) for the next new run.
 var selected_tag_build := false
-var selected_outfit_id := "carrier"
+var selected_outfit_id := "work"
 var selected_difficulty := 0
 var preparation_training := false
 var preparation_seed := ""
@@ -97,6 +101,14 @@ func _ready() -> void:
 	forecast_worker.completed.connect(_forecast_completed)
 	RenderingServer.set_default_clear_color(BG)
 	preferences.load_preferences()
+	# 화면 (2026-11-24): the saved window mode, size and vsync; F11 / Alt+Enter on any screen.
+	var display := preload("res://redesign/display_settings.gd").new()
+	display.name = "DisplaySettings"
+	display.preferences = preferences
+	add_child(display)
+	display.apply(preferences.data)
+	# 게임패드: A presses, B goes back (Godot's defaults were keyboard only).
+	preload("res://redesign/pad_input.gd").ensure()
 	add_child(feedback)
 	feedback.configure(preferences.data)
 	add_child(interactions)
@@ -155,6 +167,7 @@ func _resize_ui() -> void:
 	redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _pad_focus_fallback(event): return
 	if is_instance_valid(campaign_hud): return
 	if not event.is_action_pressed("ui_cancel"):
 		return
@@ -175,6 +188,74 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if page != "menu":
 		_to_menu()
+
+## An open workspace keeps d-pad/arrow focus inside it (2026-11-25, Steam Deck audit): Tab already
+## cycled inside (_workspace_focus_chain), but a direction found the nearest button anywhere and
+## walked onto the map behind. A neighbour outside is replaced by the nearest one inside in that
+## direction; with none, focus stays.
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(workspace_overlay) or not workspace_overlay.is_visible_in_tree(): return
+	var owner := get_viewport().gui_get_focus_owner()
+	if owner == null or not workspace_overlay.is_ancestor_of(owner): return
+	var sides := {"ui_up": SIDE_TOP, "ui_down": SIDE_BOTTOM, "ui_left": SIDE_LEFT, "ui_right": SIDE_RIGHT}
+	for action in sides:
+		if not event.is_action_pressed(action, true): continue
+		var next := owner.find_valid_focus_neighbor(sides[action])
+		if next != null and workspace_overlay.is_ancestor_of(next): return
+		var inside := _nearest_focus_inside(workspace_overlay, owner, sides[action])
+		if inside != null: inside.grab_focus()
+		get_viewport().set_input_as_handled()
+		return
+
+func _nearest_focus_inside(scope: Node, from: Control, side: Side) -> Control:
+	var direction: Vector2 = {SIDE_TOP: Vector2.UP, SIDE_BOTTOM: Vector2.DOWN, SIDE_LEFT: Vector2.LEFT, SIDE_RIGHT: Vector2.RIGHT}[side]
+	var origin := from.get_global_rect().get_center()
+	var best: Control = null
+	var best_score := INF
+	for item in scope.find_children("*", "Control", true, false):
+		var control := item as Control
+		if control == from or not control.is_visible_in_tree() or control.focus_mode != Control.FOCUS_ALL: continue
+		if control is BaseButton and (control as BaseButton).disabled: continue
+		var offset := control.get_global_rect().get_center() - origin
+		var along := offset.dot(direction)
+		if along <= 1.0: continue
+		var score := along + absf(offset.cross(direction)) * 2.0
+		if score < best_score:
+			best_score = score
+			best = control
+	return best
+
+## Gamepad and keyboard reach (2026-11-25, Steam Deck audit): the map and the reward screen
+## opened with nothing focused, so the d-pad did nothing. When nothing holds focus, the first
+## d-pad/arrow/accept press focuses the screen's natural target (the chosen card or place, else
+## its main action) instead; mouse and touch players never see a focus frame from this.
+func _pad_focus_fallback(event: InputEvent) -> bool:
+	if get_viewport().gui_get_focus_owner() != null: return false
+	if not ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept", "ui_focus_next"].any(func(action): return event.is_action_pressed(action)): return false
+	var target := default_focus()
+	if target == null: return false
+	target.grab_focus()
+	get_viewport().set_input_as_handled()
+	return true
+
+## The control a pad user starts from: inside the open workspace or window if there is one.
+func default_focus() -> Control:
+	var scope: Node = body if body != null else self
+	if is_instance_valid(workspace_overlay): scope = workspace_overlay
+	for i in range(get_child_count() - 1, -1, -1):
+		var child := get_child(i)
+		if child.has_meta("lob_modal") and child is CanvasItem and (child as CanvasItem).visible:
+			scope = child
+			break
+	var candidates: Array = scope.find_children("*", "BaseButton", true, false).filter(func(b):
+		var button := b as BaseButton
+		return button.is_visible_in_tree() and not button.disabled and button.focus_mode != Control.FOCUS_NONE)
+	if candidates.is_empty(): return null
+	for button in candidates:
+		if (button as BaseButton).button_pressed: return button
+	for button in candidates:
+		if str(button.name) in ["Confirm", "Apply"] or str(button.name).begins_with("city_enter_"): return button
+	return candidates[0]
 
 func _style(color: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -286,6 +367,13 @@ func _forecast_completed() -> void:
 	if not busy and page == "run" and model.s.phase in ["plan", "ready"] and (campaign == null or campaign.s.phase == "combat"):
 		redraw()
 
+## The music scene for what the screen shows (presentation_feedback.gd scene_music, 2026-11-24).
+func music_key() -> String:
+	if page != "run" or campaign == null: return "title"
+	if str(campaign.s.phase) == "won" or campaign.restoration_pending(): return "ending"
+	if str(campaign.s.phase) == "combat": return "boss" if str(campaign.node().get("kind", "")) == "boss" else "combat"
+	return "map"
+
 func _sync_ui_scale() -> void:
 	var window := get_window()
 	var combat: bool = page == "run" and campaign != null and campaign.magazine_enabled() and campaign.s.phase == "combat"
@@ -321,6 +409,7 @@ func redraw() -> void:
 		feedback.configure(preferences.data)
 		presentation_speed = preferences.motion_scale()
 	_sync_ui_scale()
+	feedback.scene_music(music_key())
 	main_scroll.visible = not new_combat
 	if new_combat:
 		forecast_worker.cancel_request()
@@ -338,6 +427,11 @@ func redraw() -> void:
 	if previous_notice != null:
 		remove_child(previous_notice)
 		previous_notice.queue_free()
+	if page != "run" or (campaign != null and city_ui.shows_results(campaign)):
+		var equipment_notice := get_node_or_null("EquipmentAcquiredNotice")
+		if equipment_notice != null:
+			remove_child(equipment_notice)
+			equipment_notice.queue_free()
 	# Plan/ready and hand edits share a screen; only navigation changes fade in.
 	var stage := page
 	if page == "run":
@@ -490,17 +584,23 @@ func _reset_scroll() -> void:
 		main_scroll.scroll_horizontal = 0
 
 func _menu() -> void:
-	var city_probe = Campaign.new()
-	var city_saved: bool = city_probe.restore()
+	var city_probe = _resume_campaign()
+	var city_saved := city_probe != null
+	if not city_saved: city_probe = Campaign.new()
 	var training_probe = Model.new()
-	var training_saved: bool = training_probe.restore_run(SAVE)
+	var training_saved: bool = comparison_save_path.is_empty() and training_probe.restore_run(SAVE)
 	var title = preload("res://redesign/title_screen.tscn").instantiate()
 	title.custom_minimum_size = Vector2(0,ReadableUI.available(self).size.y)
 	body.add_child(title)
 	title.bind_screen(self, city_probe, city_saved, training_saved)
+	if not comparison_save_path.is_empty():
+		title.get_node("%new_run_setup").text = "비교 선택으로  ›"
 
 func _open_preparation(training: bool = false) -> void:
 	if busy:
+		return
+	if comparison_return.is_valid():
+		comparison_return.call_deferred()
 		return
 	preparation_training = training
 	if training and selected_weapon_id in Content.WeaponRoles.KINDS: selected_weapon_id="single"
@@ -516,6 +616,9 @@ func _remember_preparation_seed() -> void:
 func _loadout_screen() -> void:
 	var probe = Campaign.new()
 	probe.restore()
+	if not preparation_training and not preferences.dev_tools():
+		if not Campaign.Equipment.weapon_owned(probe.profile, selected_weapon_id): selected_weapon_id = "single"
+		if not Campaign.Equipment.outfit_owned(probe.profile, selected_outfit_id): selected_outfit_id = "work"
 	if not probe.profile.unlocks.has(selected_loadout_id): selected_loadout_id = "balanced"
 	selected_difficulty = clampi(selected_difficulty, 0, int(probe.profile.ascension))
 	if preparation_seed.is_empty(): preparation_seed = str(int(Time.get_unix_time_from_system()) % 1000000)
@@ -536,7 +639,7 @@ func _request_start(id: String, same_seed: bool) -> void:
 	if not active.restore() or (bool(active.s.get("settled", false)) and not active.restoration_pending()):
 		_start(id, same_seed)
 		return
-	_confirmation("진행 중인 등반 교체", "%s · %s 진행이 저장되어 있습니다.\n새 %s 등반으로 교체할까요?" % [active.region_info().name, Content.GUNS[active.s.gun].name, Content.GUNS[id].name], "NewRunConfirmation", "새 등반 시작", "계속 보관", _start.bind(id, same_seed))
+	_confirmation("진행 중인 원정 교체", "%s · %s 진행이 저장되어 있습니다.\n새 %s 원정으로 교체할까요?" % [active.region_info().name, Content.GUNS[active.s.gun].name, Content.GUNS[id].name], "NewRunConfirmation", "새 원정 시작", "계속 보관", _start.bind(id, same_seed))
 
 func _start(id: String, same_seed: bool) -> void:
 	if busy: return
@@ -552,10 +655,25 @@ func _start(id: String, same_seed: bool) -> void:
 		var tags_before: bool = same_seed and campaign != null and int(campaign.model.s.get("tag_build_version", 0)) == 1
 		var progress = Campaign.new()
 		progress.restore()
+		if not same_seed and not preferences.dev_tools():
+			if not Campaign.Equipment.weapon_owned(progress.profile, id) or not Campaign.Equipment.outfit_owned(progress.profile, outfit): return
 		if same_seed and debug_session: progress.profile = campaign.profile.duplicate(true)
 		var magazine_mode: bool = campaign.magazine_enabled() if same_seed and campaign != null else true
+		# 승천 (ascension.gd, 2026-11-15): every new run climbs its gun's ladder; a same-seed
+		# retry keeps the rules of the run it repeats.
+		var ladder: bool = preload("res://redesign/ascension.gd").enabled(campaign.s) if same_seed and campaign != null else true
+		# 특수탄 손패 장전 (2026-11-27): every new run loads its specials by hand; a same-seed retry
+		# keeps the loading of the run it repeats.
+		var hand_loading: bool = campaign.special_hand_enabled() if same_seed and campaign != null and campaign.has_method("special_hand_enabled") else true
+		# 탄환 v3 (2026-11-28 정식): every new hand-loading run carries the v3 cards; a retry keeps its set.
+		var ammo_v3: bool = int(campaign.model.s.get("ammo_v3", 0)) > 0 if same_seed and campaign != null else true
 		campaign = progress
 		campaign.start(id, run_seed, difficulty, loadout, map_version, outfit, magazine_mode)
+		if ladder: campaign.begin_ascension()
+		if hand_loading and not selected_tag_build and not (same_seed and tags_before): campaign.enable_special_hand(ammo_v3)
+		# 파츠 등급 v3 (2026-11-20): the single part list is the game; the developer-only tag trial runs
+		# as a comparison on the rules before v3 (it keeps its own part list and growth).
+		if magazine_mode and (tags_before if same_seed else selected_tag_build): campaign.model.s.erase("parts_version")
 		if magazine_mode and (tags_before if same_seed else selected_tag_build): campaign.model.s.tag_build_version = preload("res://redesign/tag_build.gd").VERSION
 		model = campaign.model
 		debug_session = debug_session and same_seed
@@ -575,15 +693,22 @@ func _start(id: String, same_seed: bool) -> void:
 
 func _resume() -> void:
 	if busy: return
-	var probe = Campaign.new()
-	if full_game_enabled and probe.restore() and (not probe.s.settled or probe.restoration_pending()):
+	var probe = _resume_campaign()
+	if full_game_enabled and probe != null and probe.can_resume():
+		for id in probe.s.get("equipment_awards", []):
+			if not equipment_notified.has(id): equipment_notified.append(id)
 		campaign = probe
 		model = campaign.model
-		debug_session = false
+		debug_session = not comparison_save_path.is_empty()
 		page = "run"
 		redraw()
 		return
-	_resume_training()
+	if comparison_save_path.is_empty(): _resume_training()
+
+func _resume_campaign():
+	var isolated := not comparison_save_path.is_empty()
+	var probe = comparison_campaign_script.new() if isolated else Campaign.new()
+	return probe if (probe.restore(comparison_save_path) if isolated else probe.restore()) else null
 
 func _resume_training() -> void:
 	if busy: return
@@ -637,10 +762,10 @@ func _combat_projectile_details(target_id: int) -> void:
 	if busy: return
 	var projectile: Dictionary = model.target_entity(target_id)
 	if projectile.is_empty(): return
-	var column := _dialog("압력탄", true)
+	var column := _dialog("발사체", true)
 	column.name = "ProjectileDetails"
-	_label(column, "%dm · 도달 %d턴 · HP 1" % [projectile.distance, preload("res://redesign/ranged.gd").arrival(projectile)], 24)
-	_label(column, "가장 가까워지면 다음 탄으로 자동 요격합니다. 스플린터도 확정 요격합니다.\n본체를 처치해도 이미 발사된 탄은 남습니다. 0m 도달 시 패배합니다.\n과열로 강제 재장전하는 동안에도 압력탄은 매 턴 6m씩 이동합니다.", 19)
+	_label(column, "도달 %d행동 · HP 1" % preload("res://redesign/ranged.gd").arrival(projectile), 24)
+	_label(column, "가장 가까운 표적이면 다음 공격탄으로 요격합니다.\n발사자를 처치해도 남으며, 플레이어에게 도달하면 패배합니다.\n재장전·냉각 중에도 이동합니다.", 19)
 
 func _reload_forecast_text(prediction: Dictionary) -> String:
 	if model.s.phase == "plan" and model.s.plan.is_empty():
@@ -758,7 +883,7 @@ func _combat() -> void:
 		battle_view.proximity_warning_enabled = true
 		# Campaign depth includes shops/events and comes from the selected node,
 		# unlike the combat model's encounter index or the number of visited rooms.
-		battle_view.set_route_background(int(campaign.s.region), int(campaign.s.floor), int(campaign.region_info().floors))
+		battle_view.set_route_background(int(campaign.s.region), int(campaign.s.floor), int(campaign.region_info().floors),int(campaign.s.get("map_version",1)))
 	battle_view.inspection_enabled = not busy
 	layout.get_node("%BattleHost").add_child(battle_view)
 	# Give the stage the recovered hand space and part of the spare tall-screen
@@ -938,7 +1063,7 @@ func _combat() -> void:
 	details_button.custom_minimum_size=Vector2(96,36)
 	details_button.autowrap_mode=TextServer.AUTOWRAP_OFF
 	details_button.add_theme_font_size_override("font_size",_font_scaled(18))
-	details_button.tooltip_text="카드를 길게 눌러도 상세를 확인할 수 있습니다. 확인은 턴을 소모하지 않습니다."
+	details_button.tooltip_text="길게 눌러 상세 보기 · 적 행동 없음"
 
 	ammo_inspector = layout.get_node("%AmmoInspector") as Label
 	ammo_inspector.add_theme_font_size_override("font_size", _font_scaled(17))
@@ -1083,7 +1208,7 @@ func _combat() -> void:
 		if model.can_emergency_resupply():
 			var emergency := Forecast.emergency_now(model.s)
 			var risk := Forecast.reload_consequence(emergency)
-			var supply_text := "비상 보급 · 기본탄 4발\n적 %d턴 · %s" % [int(emergency.cost), risk if not risk.is_empty() else "추가 +%d턴" % (1 + int(model.s.emergency_uses))]
+			var supply_text := "비상 보급 · 일반탄 4발\n적 %d턴 · %s" % [int(emergency.cost), risk if not risk.is_empty() else "추가 +%d턴" % (1 + int(model.s.emergency_uses))]
 			var supply_button := _button(strip, supply_text, "emergency_resupply", _emergency_resupply)
 			supply_button.custom_minimum_size = Vector2(230, 68)
 			supply_button.add_theme_font_size_override("font_size", _font_scaled(18))
@@ -1092,7 +1217,7 @@ func _combat() -> void:
 			supply_button.set_meta("temperature_after", int(emergency.temperature_after))
 			for preview_event in [supply_button.mouse_entered, supply_button.mouse_exited, supply_button.focus_entered, supply_button.focus_exited]:
 				preview_event.connect(_preview_reload_heat.call_deferred)
-			supply_button.tooltip_text = "공격탄 소진 · 위력 2 / 발열 2 기본탄 4발을 이번 전투에서만 지급합니다. 특수탄은 복구하지 않습니다.\n일반 재장전 %d턴 + 비상 보급 %d턴. 적은 매 턴 행동하며 보급 중 패배할 수 있습니다.\n장전한 지원탄은 배출하고, 미장전 지원탄은 예비로 옮겨 보급탄을 먼저 받습니다. 냉각 후 열 %d. 남은 화상만 기다리려면 냉각 대기를 선택하세요." % [model.reload_cost(), 1 + int(model.s.emergency_uses), int(emergency.temperature_after)]
+			supply_button.tooltip_text = "공격탄 소진 · 위력 2 / 발열 2 일반탄 4발을 이번 전투에서만 지급합니다. 특수탄은 복구하지 않습니다.\n일반 재장전 %d턴 + 비상 보급 %d턴. 적은 매 턴 행동하며 보급 중 패배할 수 있습니다.\n장전한 지원탄은 배출하고, 미장전 지원탄은 예비로 옮겨 보급탄을 먼저 받습니다. 냉각 후 열 %d. 남은 화상만 기다리려면 냉각 대기를 선택하세요." % [model.reload_cost(), 1 + int(model.s.emergency_uses), int(emergency.temperature_after)]
 			_primary_button(supply_button, DANGER if emergency.phase == "lost" else ACCENT)
 	if battle_view.has_signal("feedback_changed"): battle_view.feedback_changed.connect(_heat_feedback)
 	var result_row := HBoxContainer.new()
@@ -1230,7 +1355,7 @@ func _combat_steps(layout: Control) -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.autowrap_mode = TextServer.AUTOWRAP_OFF
 func _ammo_stats(id: String) -> String:
-	return Content.AMMO[id].name + " · " + Content.grade_detail(id) + "   " + Readability.stats(id, model.s, true)
+	return Content.AMMO[id].name + " · " + Content.grade_detail(id, model.s) + "   " + Readability.stats(id, model.s, true)
 
 func _candidate_outcome(id: String) -> Dictionary:
 	if not model.can_load(id):
@@ -1341,12 +1466,12 @@ func _ending() -> void:
 	_heat_report(body, model.s)
 	if not won:
 		var advice := _panel(body)
-		_label(advice, "다음 설계", 20, ACCENT)
+		_label(advice, "재도전 팁", 20, ACCENT)
 		_label(advice, RunInsight.loss_advice(model.s), 18)
 	var final_deck := _label(body, "최종 덱: " + RunInsight.deck_summary(model.s.deck), 20)
 	final_deck.name = "FinalDeckSummary"
 	var row := _row(body)
-	_button(row, "같은 시드로 다시 설계", "retry", _start.bind(str(model.s.gun), true))
+	_button(row, "같은 전투 재시작", "retry", _start.bind(str(model.s.gun), true))
 	_button(row, "총기 / 새 시드 선택", "new_run", _to_menu)
 
 func _ammo_names(ids: Array) -> String:
@@ -1415,11 +1540,23 @@ func _reserve_chip(parent: Node, id: String, title: String, count: int, is_next:
 	var text := title if is_next else title + ("×%d" % count if count > 1 else "")
 	_label(row, text, 12 if compact else 13, ACCENT if is_next else MUTED)
 
+var equipment_notified: Array = []
+
 func _persist() -> void:
 	if campaign != null: campaign.sync_combat()
+	if not comparison_save_path.is_empty():
+		if campaign != null:
+			var trial_error: Error = campaign.save(comparison_save_path)
+			save_error = "비교 저장 실패 (%d)" % trial_error if trial_error != OK else ""
+		return
 	if save_enabled and not debug_session:
 		var error: Error = campaign.save() if campaign != null else model.save_run(SAVE)
 		save_error = "자동 저장 실패 (%d) · 게임을 종료하지 말아 주세요." % error if error != OK else ""
+		if error == OK and campaign != null:
+			var awards: Array = campaign.s.get("equipment_awards", []).filter(func(id): return not equipment_notified.has(id))
+			if not awards.is_empty():
+				equipment_notified.append_array(awards)
+				_run_notice("EquipmentAcquiredNotice", Campaign.Equipment.award_text(awards))
 
 func _changed() -> void:
 	_persist()
@@ -1471,7 +1608,7 @@ func _hand_ammo_details(id: String = "") -> void:
 	var primary: Dictionary=Content.primary_stat(id,model.s)
 	details.get_node("Overview/Stats/Power").text=str(primary.label)+" "+str(primary.value)+(" · 관통 %d"%Content.penetration(id,model.s) if Content.penetration(id,model.s)>0 else "")
 	if str(Content.AMMO[id].effect)=="burn":
-		details.get_node("Overview/Stats/Power").text="매 턴 %d피해 · %d턴 · 보호막 무시"%[Content.burn_damage(model.s),Content.burn_amount(id,model.s)]
+		details.get_node("Overview/Stats/Power").text="적 행동마다 %d피해 · %d행동 · 보호막 무시"%[Content.burn_damage(model.s),Content.burn_amount(id,model.s)]
 	details.get_node("Overview/Stats/Heat").text="발열 %s · 현재 열 %d / %d"%[Content.heat_label(id,model.s),model.s.heat,Content.heat_limit(model.s)]
 	if Content.Sustained.enabled(model.s): details.get_node("Overview/Stats/Heat").text = "기본 " + details.get_node("Overview/Stats/Heat").text
 	var traits:=Content.grade_name(id)+" · 탄창 %d칸"%Content.slot_cost(id)
@@ -1636,7 +1773,7 @@ func _present(before: Dictionary, results: Array, advance_events: Array, reloadi
 	redraw()
 
 func _visual_shot(result: Dictionary) -> void:
-	feedback.shot(result)
+	feedback.shot(result, str(model.s.get("gun", "")))
 	preload("res://redesign/ui_impulse.gd").flash(find_child("fire",true,false) as Button,Color("f3cf73"))
 	var action := find_child("fire", true, false) as Button
 	if action: action.text = "연쇄 발사" if Content.chains(model.s) else "사격 중"
@@ -1648,7 +1785,7 @@ func _visual_shot(result: Dictionary) -> void:
 	preview_label.tooltip_text = str(result.text)
 
 func _visual_impact(result: Dictionary) -> void:
-	feedback.impact(result)
+	feedback.impact(result, bool(battle_view.get("finish_active")), battle_view.damage_popups.any(func(entry): return battle_view.amplifying(entry)))
 	magazine_view.show_impact()
 	magazine_view.show_pending_boost(result.get("pending_boost", {}))
 	var heat_view := find_child("HeatGauge", true, false)
@@ -1737,7 +1874,8 @@ func _combat_part_details(id: String) -> void:
 	if busy: return
 	var column := _dialog(str(Content.PARTS[id].name), true)
 	column.name = "CombatPartDetails"
-	_label(column, str(Content.PARTS[id].name), 26, PartCardView.COLORS.get(id, Content.part_grade_color(id)))
+	var part_title_color: Color = Content.part_grade_color(id, model.s) if preload("res://redesign/part_equipment_art.gd").enabled else PartCardView.COLORS.get(id, Content.part_grade_color(id, model.s))
+	_label(column, str(Content.PARTS[id].name), 26, part_title_color)
 	# Part type by gun component (2026-11-11, part_slots.gd).
 	_label(column, Content.part_grade_summary(id, model.s), 18, preload("res://redesign/part_slots.gd").color_of(id))
 	_label(column, PartFeedback.readiness(next_forecast, id), 20, ACCENT)
@@ -1808,6 +1946,13 @@ func _skip_animation() -> void:
 		feedback.skip_action()
 		battle_view.fast_forward = true
 
+## Read-only 승천 rules of the current run (map header, combat menu).
+func _ascension_rules() -> void:
+	if campaign == null or not preload("res://redesign/ascension.gd").enabled(campaign.s): return
+	var column := _dialog("승천", false)
+	column.name = "AscensionRules"
+	preload("res://redesign/ascension_view.gd").build(column, self, campaign.profile, str(campaign.s.gun), int(campaign.s.difficulty))
+
 func _dialog(title: String, compact: bool = false) -> VBoxContainer:
 	# Launch pass (2026-11-12): only the legacy hand-loading battle keeps the teal console
 	# dialog. Everything else opens the common window (workshop/shop/gate material).
@@ -1842,7 +1987,8 @@ func _workspace(title: String, subtitle: String = "") -> VBoxContainer:
 	if prior != null: workspace_return_focus = weakref(prior)
 	var overlay := PanelContainer.new()
 	overlay.name = "WorkspaceOverlay"
-	var battle_overlay: bool = page == "run" and model.s.get("phase", "") in ["plan", "ready"]
+	# Only a live fight is a battle overlay; on the map the model keeps its last "plan"/"ready" phase.
+	var battle_overlay: bool = page == "run" and model.s.get("phase", "") in ["plan", "ready"] and (campaign == null or str(campaign.s.get("phase", "")) == "combat")
 	if battle_overlay:
 		var overlay_theme := ui_theme.duplicate() as Theme
 		overlay_theme.default_font = preload("res://redesign/combat_pixel_font.tres")
@@ -1922,6 +2068,8 @@ func _workspace_focus_chain() -> void:
 func _close_workspace() -> void:
 	if is_instance_valid(workspace_overlay):
 		workspace_overlay.hide()
+		# A window opened right after (menu → 기록실) must get the name, not "WorkspaceOverlay2".
+		workspace_overlay.name = "ClosingOverlay"
 		workspace_overlay.queue_free()
 	workspace_overlay = null
 	if workspace_return_focus != null:
@@ -1951,6 +2099,29 @@ func _settings() -> void:
 		return
 	# Common window (2026-11-08): every option visible as a button instead of drop-downs.
 	CommonWindows.settings(self)
+
+func can_export_combat_log() -> bool:
+	return campaign != null and not campaign.model.s.get("history", []).is_empty()
+
+func _export_combat_log(button: Button) -> void:
+	if busy or not can_export_combat_log(): return
+	var filename := "orvask-combat-%s.json" % Time.get_datetime_string_from_system().replace(":", "-")
+	var payload := CombatLog.snapshot(campaign.s, campaign.model.s)
+	button.disabled = true
+	var error := DisplayServer.file_dialog_show("전투 로그 저장", OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS),
+		filename, false, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE, ["*.json;JSON;application/json"],
+		_finish_combat_log_export.bind(button, payload))
+	if error != OK:
+		button.disabled = false
+		button.text = "저장창 열기 실패"
+
+func _finish_combat_log_export(accepted: bool, paths: PackedStringArray, _filter: int, button: Button, payload: String) -> void:
+	var message := "전투 로그 저장"
+	if accepted and not paths.is_empty():
+		message = "저장 완료" if CombatLog.write(paths[0], payload) == OK else "저장 실패 · 다시 시도"
+	if is_instance_valid(button):
+		button.disabled = false
+		button.text = message
 
 func _part_gallery() -> void:
 	if busy:
@@ -1984,13 +2155,11 @@ func _weapon_details(id: String) -> void:
 	var spec: Dictionary = Content.weapon_spec(model.s) if page != "loadout" and model.s.get("gun", "") == id else Content.GUNS[id]
 	var whole_magazine: bool = (page == "loadout" and not preparation_training) or (page != "loadout" and campaign != null and campaign.magazine_enabled())
 	if whole_magazine:
-		spec = Content.weapon_spec({"gun":id,"weapon_version":1,"combat_revision":Content.COMBAT_REVISION}).duplicate()
-		spec.identity = {"single":"최대 2발 · 공격탄 피해 +1", "burst":"최대 3발 · 같은 적 3회 적중 시 +4", "scatter":"최대 3발 · 탄마다 무작위 표적", "heavy":"최대 3발 · 과열 뒤 1발 강행", "amplifier":"단발 효과 2배 · 처치하면 연속", "rewinder":"기본 3발 · 냉각 때 잔탄 역순", "deadbolt":"기본 3발 · 무작위 1발 ×3·봉인"}[id]
-		# Growth structure v2: the gun's built-in drive (Content.GUN_ENGINES).
-		if page == "loadout" or (campaign != null and not Content.innate_engine(model.s).is_empty()):
-			var drive := str(Content.GUN_ENGINES.get(id, ""))
-			if id == "single": spec.identity += " · 빼낸 탄은 탄창 뒤로"
-			if not drive.is_empty(): spec.identity += " · 내장 " + {"siege_drive": "돌파(단타 ×2)", "volley_drive": "연쇄(타격당 +1)", "thermal_drive": "열압(고열 ×1.5)"}[drive]
+		spec = Content.weapon_spec({"gun":id,"weapon_version":1,"combat_revision":Content.COMBAT_REVISION,"parts_version":int(model.s.get("parts_version", Content.PartsV3.VERSION)) if page != "loadout" else Content.PartsV3.VERSION}).duplicate()
+		spec.identity = {"single":"최대 2발 · 공격탄 피해 +%d" % int(spec.bonus), "burst":"최대 3발 · 같은 적 3회 적중 시 +4", "scatter":"최대 3발 · 탄마다 무작위 표적", "heavy":"최대 3발 · 과열 뒤 1발 강행", "amplifier":"단발 효과 2배 · 처치하면 연속", "rewinder":"기본 3발 · 냉각하면 남은 탄 순서 반대", "deadbolt":"기본 3발 · 무작위 1발 ×3 · 그 탄은 못 빼냄"}[id]
+		if id == "single" and (page == "loadout" or Model.GrowthV2.enabled(model.s)): spec.identity += " · 빼낸 탄은 탄창 뒤로"
+		var drive := Content.innate_engine(model.s) if page != "loadout" else ""
+		if not drive.is_empty(): spec.identity += " · 내장 " + {"siege_drive": "돌파(단타 ×2)", "volley_drive": "연쇄(타격당 +1)", "thermal_drive": "열압(고열 ×1.5)"}[drive]
 		spec.text = "덱에서 섞인 탄창을 장전합니다. 사격 뒤 적이 1행동하며 잔탄은 보존됩니다. 냉각은 적 1행동, 탄창 교체는 적 %d행동입니다. 탄을 먼저 선택해 탄창당 최대 2발을 빼낼 수 있습니다." % (maxi(2,int(spec.reload)) if page=="loadout" else model.reload_cost())
 		if page=="loadout" or int(model.s.get("fire_control_version",0))==Model.FireHeatTrial.CAMPAIGN_VERSION:
 			spec.text += "\n첫 탄부터 끌어서 발수 선택 → 사격으로 확정합니다. 냉각은 열을 0으로 낮추고 연속 발열을 끊습니다. 탄창 교체는 열과 연속 발열을 유지합니다(냉각 약실 +4 적용)."
@@ -2003,9 +2172,9 @@ func _weapon_details(id: String) -> void:
 	_label(column, spec.identity, 24, WeaponView.COLORS[id])
 	_label(column, spec.text, 19)
 	if whole_magazine:
-		_label(column, "탄창 %d칸 · 선택한 무기는 이번 등반 끝까지 유지" % (int(spec.capacity)+3 if page=="loadout" else model.capacity()),18,MUTED)
+		_label(column, "탄창 %d칸 · 선택한 무기는 이번 원정 끝까지 유지" % (int(spec.capacity)+3 if page=="loadout" else model.capacity()),18,MUTED)
 	else:
-		_label(column, "%d칸 → 최대 %d칸 · 선택한 무기는 이번 등반 끝까지 유지" % [spec.capacity, int(spec.capacity) + 2], 18, MUTED)
+		_label(column, "%d칸 → 최대 %d칸 · 선택한 무기는 이번 원정 끝까지 유지" % [spec.capacity, int(spec.capacity) + 2], 18, MUTED)
 	_label(column, spec.recommendation, 19, ACCENT)
 	if id == "scatter":
 		_label(column, "탄환마다 생존 표적을 다시 무작위 선택합니다. 연타탄의 두 타격은 같은 표적입니다. 피해가 흩어지는 비용을 큰 탄창으로 보상하며, 예측은 HP 범위와 처치 확률을 보여 줍니다.", 18)
@@ -2013,7 +2182,7 @@ func _weapon_details(id: String) -> void:
 		if whole_magazine:
 			_label(column, "과열 뒤 다음 탄 1발을 강행하며 직접 피해가 2배입니다. 강행 후에도 과열이면 강제 냉각에 적 1행동이 추가됩니다. 냉각탄으로 한계 아래로 내려오면 강제 냉각 없이 사격을 끝내고 잔탄을 보존합니다.",18)
 		elif page != "loadout" and not Content.reactor_enabled(model.s):
-			_label(column, "이전 등반 규칙 · 화상 턴당 4 / 전이 3. 새 등반부터 리액터의 과부하 연사를 사용합니다.", 18)
+			_label(column, "이전 원정 규칙 · 화상 턴당 4 / 전이 3. 새 원정부터 리액터의 과부하 연사를 사용합니다.", 18)
 		else:
 			_label(column, "열 14에 닿아도 다음 탄 1장만 강행합니다. 강행 후에도 과열이면 기본 2턴 + 냉각 2턴으로 강제 재장전합니다. 사격 1턴은 별도입니다. 냉각탄이나 처치 냉각으로 열을 14 미만으로 내리면 강제 재장전 없이 사격을 끝내고 잔탄을 보존합니다.", 18)
 			if page=="loadout" or Content.pressure_combat(model.s): _label(column, "강행 공격은 장갑 적용 전 직접 피해 ×2. 강행 자리에 냉각탄을 놓으면 화력 대신 과열을 해소할 수 있습니다.", 18)
@@ -2023,9 +2192,9 @@ func _weapon_details(id: String) -> void:
 		_label(column, "기본 피해/관통 2배 · 증폭 +4 · 충격 4m · 화상 턴당 4 · 전이 4. 타격 수와 지속 기간은 유지합니다. 주 표적 처치 시 다음 탄도 이어 쏘며, 생존 표적에서 멈춘 뒤 적이 전진합니다.", 18)
 	var loadout := selected_loadout_id if page == "loadout" else (str(campaign.s.loadout) if campaign != null else "balanced")
 	var deck: Array = Model.MagazineBuild.start_deck(id) if page == "loadout" or (campaign != null and Model.MagazineBuild.enabled(campaign.s)) else Model.Reserve.start_deck()
-	_label(column, "출발 탄환 · 기본탄 %d장" % deck.size(), 20, ACCENT)
+	_label(column, "출발 탄환 · 일반탄 %d장" % deck.size(), 20, ACCENT)
 	_label(column, RunInsight.deck_summary(deck), 18)
-	_label(column, "기본탄으로 출발 · 첫 승리 후 코어와 특수탄 선택", 18, MUTED)
+	_label(column, "일반탄으로 출발 · 첫 승리 후 코어와 특수탄 선택", 18, MUTED)
 	if CampaignContent.SUPPLY_PREFERENCE_VISIBLE: _label(column, "첫 특수탄 보급 선호 · " + CampaignContent.LOADOUTS[loadout].name, 16, MUTED)
 	_label(column, "기초 훈련에서는 무기와 관계없이 같은 순서로 탄환을 배웁니다.", 16, MUTED)
 
@@ -2050,10 +2219,17 @@ func _magazine_weapon_details(id: String, spec: Dictionary) -> void:
 	var in_run := page != "loadout"
 	var column := _dialog(str(spec.name) + " · " + str(spec.role), true)
 	column.name = "WeaponDetails"
-	for line in WEAPON_NOTES[id]: _label(column, str(line), 20, WeaponView.COLORS[id])
+	var single_spike := id == "amplifier" and (not in_run or Model.FireHeatTrial.spike_single_shot(model.s))
+	var notes: Array = WEAPON_NOTES[id].duplicate()
+	if single_spike: notes[0] = "사격 한 번에 1발"
+	# Tuned attack bonus (gun_balance_v3.gd): 리벳 names its own; others add one line when it is not 0.
+	var bonus := int(spec.get("bonus", 0))
+	if id == "single": notes[1] = "공격탄 피해 +%d" % bonus
+	elif bonus != 0: notes.append("공격탄 피해 %s%d" % ["+" if bonus > 0 else "−", absi(bonus)])
+	for line in notes: _label(column, str(line), 20, WeaponView.COLORS[id])
 	# 되감기 사격 (launch_balance.gd): new runs only.
 	if id == "rewinder" and (not in_run or Model.LaunchBalance.enabled(model.s)): _label(column, "되감은 직후 첫 공격탄의 직접 피해 ×%d" % Model.LaunchBalance.REWIND_FACTOR, 20, WeaponView.COLORS[id])
-	var drive := Content.gun_engine(id, true) if not in_run else Content.innate_engine(model.s)
+	var drive := Content.innate_engine(model.s) if in_run else ""
 	if not drive.is_empty():
 		var built_in: Label = _label(column, "내장 구동 · " + str(DRIVE_NOTES[drive]), 19, ACCENT)
 		built_in.name = "WeaponDrive"
@@ -2064,16 +2240,16 @@ func _magazine_weapon_details(id: String, spec: Dictionary) -> void:
 	var forced: int = model.forced_cooling_cost() if in_run else maxi(1, int(spec.reload)) + 1 + int(Model.Overheat.EXTRA_BY_GUN.get(id, Model.Overheat.EXTRA))
 	var numbers: Label = _label(column, "탄창 %d칸 · 열 한계 %d\n냉각 적 1행동 · 탄창 교체 적 %d행동 · 과열 냉각 적 %d행동" % [capacity, limit, swap, forced], 19)
 	numbers.name = "WeaponNumbers"
-	_label(column, str(WEAPON_TIPS[id]), 18, MUTED)
+	_label(column, "한 발로 처치할 수 있도록 증폭과 주력탄을 이어 쓰세요." if single_spike else str(WEAPON_TIPS[id]), 18, MUTED)
 
 const WEAPON_TIPS := {
-	"single": "증폭탄 바로 뒤에 큰 한 발을 두면 가장 셉니다.",
+	"single": "증폭 바로 뒤에 큰 한 발을 두면 가장 셉니다.",
 	"burst": "연타탄으로 같은 적을 빠르게 세 번 맞히세요.",
-	"scatter": "여러 적을 한꺼번에 깎는 전격탄·소이탄과 잘 맞습니다.",
+	"scatter": "여러 적을 한꺼번에 깎는 전격·소이와 잘 맞습니다.",
 	"heavy": "열을 높게 유지할수록 셉니다. 강행 자리에 화력을 둘지 냉각탄을 둘지 고르세요.",
 	"amplifier": "한 발에 처치되는 순서를 만들면 계속 이어 쏩니다.",
 	"rewinder": "가장 큰 한 발이 탄창 뒤쪽에 있을 때 냉각으로 되감아 맨 앞에서 쏘세요.",
-	"deadbolt": "봉인탄 앞에 증폭탄을 두면 ×3이 더 커집니다.",
+	"deadbolt": "봉인탄 앞에 증폭을 두면 ×3이 더 커집니다.",
 }
 
 func _inspect_slot(index: int) -> void:
@@ -2083,7 +2259,7 @@ func _inspect_slot(index: int) -> void:
 	magazine_view.queue_redraw()
 	_update_slot_actions()
 	if forecast_pending:
-		calculation_label.text = "예측 계산 중입니다. 완료되면 이 탄의 피해와 열 변화를 확인할 수 있습니다."
+		calculation_label.text = "피해·발열 계산 중…"
 	elif full_forecast.shots.is_empty():
 		calculation_label.text = Readability.explain({}) if model.s.phase == "plan" else "다음 탄창을 장전하세요."
 	elif index >= full_forecast.shots.size() or float(full_forecast.shots[index].get("used_probability", 1.0)) == 0.0:
@@ -2663,13 +2839,21 @@ func _campaign_action(command: String, value: Variant = "", extra: String = "", 
 		"departure_skip": accepted = campaign.advance_departure(true)
 		"restore_supply": accepted = campaign.restore_supply()
 		"enter": accepted = campaign.enter(int(value))
+		"field_shop":
+			accepted = campaign.open_field_shop()
+			if accepted: city_ui.shop_selection = 0
 		"reward": accepted = campaign.reward(str(value), extra)
 		"gate": accepted = campaign.gate(str(value), extra)
 		"gate_production": accepted = campaign.gate("production",extra,value if value is Array else [])
 		"gate_depart": accepted = campaign.depart_gate()
 		"gate_bag": accepted = campaign.buy_gate_bag()
 		"gate_copy": accepted = campaign.buy_gate_copy(str(value))
+		"gate_part": accepted = campaign.buy_gate_part(str(value))
 		"buy": accepted = campaign.buy(int(value), extra)
+		"tool_take": accepted = campaign.take_tool_offer(int(value))
+		"tool_leave": accepted = campaign.discard_tool_offer()
+		"buy_tool": accepted = campaign.buy_tool()
+		"boss_supply": accepted = campaign.has_method("buy_boss_supply") and campaign.buy_boss_supply(str(value))
 		"buy_compressor": accepted = campaign.buy_compressor_charge()
 		"drive_tune": accepted = campaign.tune_drive()
 		"reroll": accepted = campaign.reroll()
@@ -2678,11 +2862,12 @@ func _campaign_action(command: String, value: Variant = "", extra: String = "", 
 		"tune": accepted = campaign.tune(int(value), extra)
 		"equip": accepted = campaign.equip(str(value))
 		"replace_part": accepted = campaign.replace_part(str(value), extra)
+		"sell_part": accepted = campaign.sell_part(str(value))
 		"dismantle": accepted = campaign.dismantle(str(value))
 		"resolve": accepted = campaign.resolve(str(value), extra, replacement)
 		"leave": accepted = campaign.leave()
 	if accepted:
-		if command in ["gate_copy", "gate_bag", "gate", "gate_production", "gate_depart", "reward", "buy", "buy_compressor", "drive_tune", "shop_refine", "shop_compress", "tune", "equip", "replace_part"] or (command=="resolve" and str(value)!="skip"):
+		if command in ["gate_copy", "gate_bag", "gate_part", "gate", "gate_production", "gate_depart", "reward", "buy", "buy_tool", "tool_take", "boss_supply", "buy_compressor", "drive_tune", "shop_refine", "shop_compress", "tune", "equip", "replace_part", "sell_part"] or (command=="resolve" and str(value)!="skip"):
 			feedback.play("confirm")
 		model = campaign.model
 		selected_slot = 0
@@ -2696,13 +2881,17 @@ func _campaign_action(command: String, value: Variant = "", extra: String = "", 
 
 func _ammo_acquired_notice(id: String, replaced: bool) -> void:
 	if not is_inside_tree() or campaign == null: return
-	var prior := get_node_or_null("AmmoAcquiredNotice")
+	_run_notice("AmmoAcquiredNotice", "%s 확보 · %s · 덱 %d장" % [Content.AMMO[id].name, "보유 탄과 교체" if replaced else "한 장 추가", model.s.deck.size()])
+
+func _run_notice(key: String, message: String) -> void:
+	if not is_inside_tree(): return
+	var prior := get_node_or_null(key)
 	if prior != null:
 		remove_child(prior)
 		prior.queue_free()
 	var notice := Label.new()
-	notice.name = "AmmoAcquiredNotice"
-	notice.text = "%s 확보 · %s · 덱 %d장" % [Content.AMMO[id].name,"보유 탄과 교체" if replaced else "한 장 추가",model.s.deck.size()]
+	notice.name = key
+	notice.text = message
 	notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	notice.z_index = 190
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

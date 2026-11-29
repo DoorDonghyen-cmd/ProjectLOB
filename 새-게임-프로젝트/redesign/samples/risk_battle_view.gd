@@ -6,7 +6,8 @@ const HOT := Color("ed9167")
 const BOOST := Color("edc47a")
 const SLOW_MARK := Color("b1a7cf")
 const SLOW_SHADOW := Color("29243b")
-const MAX_SALVO_HIT_STOP := 0.12
+## 0.12 → 0.18 with kill and closing-shot pauses (magazine crescendo, 2026-11-17).
+const MAX_SALVO_HIT_STOP := 0.18
 const CombatVFX = preload("res://redesign/combat_vfx.gd")
 const Payoff = preload("res://redesign/combat_payoff.gd")
 const PartIcon = preload("res://redesign/part_icon_art.gd")
@@ -14,10 +15,12 @@ const AmmoArt = preload("res://redesign/ammo_art.gd")
 const ImpactStyle=preload("res://redesign/impact_style.gd")
 const ImpactSprite=preload("res://redesign/impact_sprite.gd")
 const Surface=preload("res://redesign/surface_feedback.gd")
+const CombatActorMotion=preload("res://redesign/combat_actor_motion.gd")
 var surface_profile:Dictionary={}
 var effect_clock:=0.0
 const FiringVFX=preload("res://redesign/firing_vfx.gd")
 const EnhancedShot=preload("res://redesign/enhanced_shot_fx.gd")
+const FireHeat=preload("res://redesign/fire_heat_trial.gd")
 var firing_profile:Dictionary={}
 var launch_origin:=Vector2.ZERO
 var launch_ready:=false
@@ -55,9 +58,12 @@ var cooling_cost := 0
 var feedback_stage := "idle"
 var thermal_release := 0.0
 var overheat_lock := 0.0
+const PatternMotion=preload("res://redesign/enemy_pattern_motion.gd")
+var pattern_motion: Dictionary={}
 
 func sync(state: Dictionary, prediction: Dictionary = {}) -> void:
 	super.sync(state, prediction)
+	pattern_motion.clear()
 	salvo_damage = 0
 	salvo_kills.clear()
 	payoff_tier = 0
@@ -132,10 +138,20 @@ func _update_heat_readout() -> void:
 	readout.add_theme_color_override("font_color", HOT if heat_debt > 0 or cooling else Color("b4c7c5"))
 
 func _recoil() -> Vector2:
-	return Vector2.ZERO if reduced_feedback else Vector2(-roundf(flash * (2.0 + shot_power * 5.0)), 0)
+	if reduced_feedback or fast_forward or hero_action != "fire": return Vector2.ZERO
+	var amplitude: float=CombatActorMotion.RECOIL.get(str(display_state.get("gun","single")),4.0)+shot_power*2.0
+	return Vector2(roundf(amplitude*CombatActorMotion.shot_recoil(flash,pulse,not damage_popups.is_empty())),0)
 
 func player_muzzle() -> Vector2:
 	return super.player_muzzle() + _recoil()
+
+func cooling_origin() -> Vector2:
+	_update_weapon_actor()
+	if is_instance_valid(weapon_viewport): return weapon_viewport.get_node("Actor").registered_vent(player_feet(),character_scale())
+	return player_muzzle()
+
+func surface_material(index: int) -> String:
+	return "body"
 
 func _draw_player(foot: Vector2) -> void:
 	super._draw_player(foot + _recoil())
@@ -174,9 +190,9 @@ func _actor_offset(index: int) -> Vector2:
 		return Vector2(roundf(8.0 * stagger), roundf(2.0 * stagger))
 	if not damage_popups.any(func(entry): return int(entry.target) == index and int(entry.amount) > 0): return Vector2.ZERO
 	# Offset the drawn body while its distance and hit anchor follow the replay.
-	var recover := 1.0 - pulse
-	var kick := 4.0 + 4.0 * maxf(impact_power, actor_hit_strength)
-	return Vector2(roundf(kick * recover * recover), 0)
+	# 4 → 6px base push (presentation feel 2026-11-17).
+	var kick := 6.0 + 4.0 * maxf(impact_power, actor_hit_strength)
+	return Vector2(roundf(kick * CombatActorMotion.impact_recovery(pulse)), 0)
 
 func _draw_enemy_ground(index: int, foot: Vector2) -> void:
 	if int(enemies[index].get("slow_left", 0)) <= 0: return
@@ -292,6 +308,10 @@ func _play_hit_stop(result: Dictionary) -> void:
 		duration = 0.08
 	elif damage >= 6 and str(impact_style.operator) in ["multiply", "add", "repeat"]:
 		duration = 0.05
+	# Kills always pause; a second kill in the same action pauses longer. The closing shot of a
+	# magazine gets a short beat of its own.
+	if damage_popups.any(func(entry): return entry.kill): duration = maxf(duration, 0.07 if volley_kills >= 2 else 0.05)
+	elif volley_size > 1 and volley_index == volley_size - 1: duration = maxf(duration, 0.04)
 	duration = minf(duration, MAX_SALVO_HIT_STOP - hit_stop_used)
 	if duration < 0.025: return
 	hit_stop_used += duration
@@ -322,6 +342,10 @@ func _after_advance_tick(_events: Array) -> void:
 func _before_enemy_movement(_events: Array) -> void:
 	pass
 
+func _enemy_movement_frame(progress: float) -> void:
+	for index in pattern_motion:
+		if str(pattern_motion[index].stage)=="travel":pattern_motion[index].progress=progress
+
 func _charge_released(_event: Dictionary) -> void:
 	pass
 
@@ -342,6 +366,7 @@ func _draw() -> void:
 				var point := (center+direction*(10+pulse*28)+Vector2(0,pulse*pulse*20)).snapped(Vector2(2,2))
 				draw_rect(Rect2(point,Vector2(4,2) if i%2==0 else Vector2(2,4)),Color(BOOST,1.0-pulse))
 	var muzzle := player_muzzle()
+	var heat_origin := cooling_origin() if cooling else muzzle
 	if charge_phase > 0 and not reduced_feedback:
 		for i in range(4):
 			var offset := Vector2.from_angle(i * PI * 0.5) * (6 + charge_phase * 22)
@@ -352,7 +377,7 @@ func _draw() -> void:
 			for i in range(5):
 				var age := fmod(heat_clock * (1.8 if cooling else 0.65) + i * 0.2, 1.0)
 				var drift := sin(age * 5 + i) * 7
-				var point := (muzzle + Vector2(-12 + drift, -4 - age * (42 if cooling else 28))).round()
+				var point := (heat_origin + Vector2(-12 + drift, -4 - age * (42 if cooling else 28))).round()
 				draw_rect(Rect2(point, Vector2(4 + floorf(age * 2) * 2, 4)), Color("a1b4b5", (1.0 - age) * 0.65))
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	if heat_debt > 0:
@@ -378,8 +403,8 @@ func _draw() -> void:
 		draw_rect(Rect2(casing, Vector2(6,3)), Color("b89a60"))
 		draw_rect(Rect2(player_feet()+Vector2(-20,1), Vector2(65,2)), Color(0.85,0.58,0.33,flash*0.3))
 	if not reduced_feedback:
-		if cooling and heat_debt > 0: CombatVFX.steam(self, muzzle, reload_progress)
-		if thermal_release > 0: CombatVFX.steam(self, muzzle, 1.0-thermal_release)
+		if cooling and heat_debt > 0: CombatVFX.steam(self, cooling_origin(), reload_progress)
+		if thermal_release > 0: CombatVFX.steam(self, cooling_origin(), 1.0-thermal_release)
 		elif cooling_puff > 0: CombatVFX.steam(self, muzzle, 1.0-cooling_puff)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
@@ -410,7 +435,7 @@ func _draw_surface_overlay(canvas: CanvasItem) -> void:
 	var surface_point:=enemy_feet(float_target)-Vector2(0,8) if surface_profile.get("ground",false) else point
 	if not reduced_feedback and not fast_forward and surface_profile.get("contact", false) and not firing_profile.is_empty():
 		EnhancedShot.draw_contact(canvas, point, pulse, firing_profile.tier, firing_profile.color, finish_camera(), firing_profile.part_powered)
-	Surface.draw(canvas,surface_point,pulse,surface_profile,reduced_feedback or fast_forward,finish_camera())
+	Surface.draw(canvas,surface_point,pulse,surface_profile,reduced_feedback or fast_forward,finish_camera(),surface_material(float_target))
 	if float_target == stagger_target and not reduced_feedback and not fast_forward:
 		var strength := _stagger_weight()
 		if strength > 0.0:
@@ -440,7 +465,7 @@ func _draw_surface_link(canvas: CanvasItem, from: Vector2, to: Vector2, packet: 
 	else:
 		_draw_link_on(canvas,from,to,kind)
 		var profile:=Surface.resolve(packet,kind)
-		Surface.draw(canvas,to,pulse,profile,reduced_feedback or fast_forward,finish_camera())
+		Surface.draw(canvas,to,pulse,profile,reduced_feedback or fast_forward,finish_camera(),surface_material(int(packet.target)))
 
 func _draw_secondary_link(from: Vector2, to: Vector2, kind: String) -> void:
 	_draw_link_on(self,from,to,kind)
@@ -578,21 +603,27 @@ func _play_advance(before: Dictionary, after: Dictionary, events: Array, reloadi
 	# ordering and partial reloads that end in victory or contact.
 	var elapsed := int(after.turns) - int(before.turns)
 	if events.is_empty() and not reloading: elapsed = 0
+	# Current magazine swaps and cooling are separate commands. A minimum
+	# two-tick swap (or a part's extra swap tick) is not legacy extra cooling.
+	var separate_swap := reloading and cooling_cost <= 0 and FireHeat.separate_reload(before)
 	reload_total = reload_base + (1 if int(before.get("heat", 0)) >= Content.heat_limit(before) else 0) + int(before.get("legacy_reload_penalty", 0)) if reloading else 0
 	if reloading and cooling_cost > 0: reload_total = cooling_cost
+	if separate_swap:
+		reload_base = maxi(1, elapsed)
+		reload_total = reload_base
 	if reloading:
 		hero_action = "cooling" if cooling_cost > 0 else "reload"
 		hero_reload_progress = 0.0
 	for tick in range(elapsed):
 		reload_tick = tick + 1 if reloading else 0
-		cooling = reloading and (cooling_cost > 0 or tick >= reload_base)
+		cooling = reloading and (cooling_cost > 0 or (not separate_swap and tick >= reload_base))
 		if reloading:
 			hero_action = "cooling" if cooling else "reload"
 			hero_reload_progress = minf(1.0, float(tick) / maxi(1, reload_base))
 		reload_progress = 0.0
 		_feedback("cooling_turn" if cooling else ("reload_turn" if reloading else "enemy_turn"), {"turn": tick, "total": reload_total, "heat": heat_debt})
 		if reloading:
-			await _animate(0.16, func(_t: float): pass)
+			await _animate(0.10, func(_t: float): pass)
 		var tick_events: Array = events.filter(func(event): return int(event.get("turn", 0)) == tick)
 		for event in tick_events:
 			if event.kind != "burn": continue
@@ -607,7 +638,7 @@ func _play_advance(before: Dictionary, after: Dictionary, events: Array, reloadi
 			impact_attribute = "fire"
 			float_color = Ammo.ATTRIBUTE_COLORS.fire
 			visual_events.append(event.duplicate(true))
-			await _impact_motion(0.32, func(t: float): pulse = t)
+			await _impact_motion(0.22 if reloading else 0.32, func(t: float): pulse = t)
 			surface_profile={}
 			float_target = -1
 			damage_popups.clear()
@@ -628,8 +659,9 @@ func _play_advance(before: Dictionary, after: Dictionary, events: Array, reloadi
 		moving_indices = moves.filter(func(event): return float(event.from) != float(event.to)).map(func(event): return int(event.target))
 		if not moves.is_empty() or reloading:
 			caption = "냉각 · 적 접근" if cooling_cost > 0 else ("추가 냉각 · 적이 한 번 더 접근" if cooling else ("재장전 · 적 접근" if reloading else "적 접근"))
-			await _animate(0.38, func(t: float):
+			await _animate(0.28 if reloading else 0.38, func(t: float):
 				var eased := t * t * (3.0 - 2.0 * t)
+				_enemy_movement_frame(t)
 				march_phase = t * TAU * 2 if not reduced_feedback else 0.0
 				reload_progress = t
 				if reloading and not cooling: hero_reload_progress = minf(1.0, float(tick + t) / maxi(1, reload_base))
@@ -649,7 +681,7 @@ func _play_advance(before: Dictionary, after: Dictionary, events: Array, reloadi
 		await _after_advance_tick(tick_events)
 		reload_progress = 1.0
 		_feedback("turn_complete", {"turn": tick, "cooling": cooling, "shown_enemies": enemies.duplicate(true)})
-		if reloading: await _animate(0.18, func(_t: float): pass)
+		if reloading: await _animate(0.10, func(_t: float): pass)
 	if reloading:
 		hero_action = "idle"
 		hero_reload_progress = 0.0
@@ -659,7 +691,7 @@ func _play_advance(before: Dictionary, after: Dictionary, events: Array, reloadi
 		_feedback("reload_complete", {"phase": after.phase, "turns": elapsed, "heat": heat_debt})
 		if not reduced_feedback and int(before.get("heat", 0)) > heat_debt:
 			thermal_release = 1.0
-			await _animate(0.32, func(t: float): thermal_release = 1.0-t)
+			await _animate(0.20, func(t: float): thermal_release = 1.0-t)
 		thermal_release = 0.0
 	elif after.phase in ["reward", "won", "lost"]:
 		heat_debt = 0

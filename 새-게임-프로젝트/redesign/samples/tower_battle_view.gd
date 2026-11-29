@@ -16,8 +16,8 @@ const AscentBackground = preload("res://redesign/ascent_background.gd")
 var background_profile: Dictionary = {}
 var weapon_viewport: SubViewport
 
-func set_route_background(route_region: int, depth: int, length: int) -> void:
-	background_profile = AscentBackground.profile(route_region, depth, length)
+func set_route_background(route_region: int, depth: int, length: int, map_version: int = 5) -> void:
+	background_profile = AscentBackground.profile(route_region, depth, length, map_version)
 	tower_texture = AscentBackground.texture(background_profile)
 	source_floor_y = float(background_profile.floor_y)
 	queue_redraw()
@@ -48,7 +48,7 @@ func sync(state: Dictionary, prediction: Dictionary = {}) -> void:
 func hero_pose() -> String:
 	if hero_action == "fire": return "recoil" if flash > 0.2 and actor_motion_enabled() else "aim"
 	if hero_action == "reload":
-		if hero_reload_progress > 0.88: return "aim"
+		if hero_reload_progress > 0.94: return "aim"
 		return "reload_open" if hero_reload_progress < 0.5 else "reload_seat"
 	if hero_action == "cooling": return "reload_open"
 	return hero_action

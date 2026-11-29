@@ -18,7 +18,7 @@ static func caller(enemy: Dictionary) -> bool:
 static func prepare(state: Dictionary, node: Dictionary) -> void:
 	if not enabled(state) or str(node.kind) != "boss": return
 	for enemy in state.enemies:
-		if int(node.region) == 0 and str(enemy.get("species", "")) == GATE:
+		if (int(node.region) == 0 or (int(node.get("map_version",1))>=6 and int(node.region)==5)) and str(enemy.get("species", "")) == GATE:
 			enemy.salvo_total = 2; enemy.salvo_left = 2
 		elif int(node.region) == 2 and str(enemy.get("species", "")) == MOTHER:
 			var selected: Array = []
@@ -51,8 +51,10 @@ static func advance(state: Dictionary, tick: int, record: bool) -> Array:
 		if record: events.append({"kind":"brood_call", "turn":tick, "target":i, "left":int(enemy.summon_left), "released":bool(enemy.summon_done)})
 	return events
 
-static func call_intent(enemy: Dictionary) -> String:
-	return " · 증원 %d턴" % int(enemy.summon_left) if caller(enemy) and not enemy.summon_done else ""
+static func call_status(enemy: Dictionary) -> String:
+	if not caller(enemy) or int(enemy.hp) <= 0: return ""
+	if enemy.summon_done: return "called"
+	return "blocked" if int(enemy.get("jammed", 0)) > 0 else "preparing"
 
 static func whole(value: Variant, lo: int, hi: int) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value) == floorf(float(value)) and value >= lo and value <= hi
@@ -68,7 +70,7 @@ static func valid(state: Dictionary) -> bool:
 			var left := 1 if phase == "burst" else 2 if phase in ["guard","prepare"] else 0
 			if not whole(enemy.get("salvo_left",-1),left,left): return false
 		if enemy.has("summon_left") or enemy.has("summon_done"):
-			if not enabled(state) or not caller(enemy) or int(enemy.get("garden_version",0)) != 1: return false
+			if not enabled(state) or not caller(enemy) or int(enemy.get("garden_version",0)) not in [1,2]: return false
 			if not whole(enemy.summon_left,0,CALL_TURNS) or not enemy.get("summon_done") is bool: return false
 			if bool(enemy.summon_done) != (int(enemy.summon_left) == 0): return false
 			mothers += 1

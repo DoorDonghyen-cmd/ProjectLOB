@@ -11,6 +11,12 @@ func find(id: String) -> Control:
 		if inside != null: return inside as Control
 	return host.find_child(id, true, false) as Control
 
+## 장착 전 비교 (2026-11-25): the build sheet's lines, or [] when the mat is too narrow for it.
+func sheet_lines() -> Array:
+	var sheet := find("BuildSheet")
+	if sheet == null or not sheet.is_visible_in_tree(): return []
+	return sheet.get_node("Lines").get_children().filter(func(l): return not l.is_queued_for_deletion()).map(func(l): return (l as Label).text)
+
 func earned(file: String):
 	var c = Campaign.new()
 	check(c.restore_state(JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("QA_BUILD_DIR").path_join(file)))), "earned state restores " + file)
@@ -36,8 +42,12 @@ func run() -> void:
 		var apply_rect := find("Apply").get_global_rect()
 		shelf.scroll_vertical = 10000
 		await settle()
-		if extent != Vector2i(1280, 800):
+		# Steam quality (2026-11-24): 540-high screens (1080p at ×2) show four stored parts without
+		# scrolling; only screens under 500 still scroll the shelf.
+		if extent in [Vector2i(1008, 454), Vector2i(844, 390)]:
 			check(shelf.scroll_vertical > 0, "short workbench scrolls the storage list " + suffix)
+		elif extent == Vector2i(2340, 1080):
+			check(shelf.scroll_vertical == 0, "1080p shelf shows the stored parts without scrolling " + suffix)
 		check(find("Slots").get_global_rect() == slots_rect and find("Apply").get_global_rect() == apply_rect, "storage scroll keeps slots and apply fixed " + suffix)
 		shelf.scroll_vertical = 0
 		await settle()
@@ -56,9 +66,16 @@ func run() -> void:
 			if not incoming.is_empty(): break
 		if check(not incoming.is_empty(), "a valid swap exists"):
 			await tap("Stored_" + incoming)
-			check(find("Apply").disabled and find("Instruction").text.contains("교체할 장착 슬롯"), "full loadout asks for a slot")
+			check(find("Apply").disabled and find("Instruction").text.contains("교체할 슬롯"), "full loadout asks for a slot")
+			await settle()
+			var wide_sheet := not sheet_lines().is_empty()
+			check(not sheet_lines().has("교체하면"), "no swap preview before a slot is chosen " + suffix)
 			await tap("Slot%d" % (equipped.find(outgoing) + 1))
 			check(not find("Apply").disabled and find("Apply").text == "교체 장착", "choosing the slot enables the swap")
+			await settle()
+			if wide_sheet:
+				var lines := sheet_lines()
+				check(lines.has("교체하면") and lines.any(func(t): return str(t).begins_with("+ ")) and lines.any(func(t): return str(t).begins_with("− ")), "swap preview names the incoming and outgoing parts " + suffix)
 			if extent in [Vector2i(1280, 800), Vector2i(2340, 1080)]: await capture("swap_" + suffix)
 			await tap("Apply")
 			check(c.is_equipped(incoming) and not c.is_equipped(outgoing) and c.s.parts.has(outgoing), "swap installs and stores the old part")
@@ -71,6 +88,9 @@ func run() -> void:
 			check(not c.is_equipped(incoming) and c.equipped_parts().size() == 4, "unequip frees a slot")
 			await tap("Stored_" + incoming)
 			check(find("Apply").text == "장착", "free slot offers equip")
+			await settle()
+			if wide_sheet: check(sheet_lines().has("장착하면") and not sheet_lines().any(func(t): return str(t).begins_with("− ")), "equip preview shows the incoming part only " + suffix)
+			if extent == Vector2i(2340, 1080): await capture("equip_preview_" + suffix)
 			await tap("Apply")
 			check(c.is_equipped(incoming) and c.equipped_parts().size() == 5, "equip fills the slot")
 		# Rules dialog sits above the workshop.

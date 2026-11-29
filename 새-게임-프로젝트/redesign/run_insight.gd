@@ -74,8 +74,8 @@ static func _part_states(id: String, state: Dictionary) -> Array:
 	before.equipped_parts.erase(id)
 	var after := before.duplicate(false)
 	after.equipped_parts = before.equipped_parts.duplicate()
-	if Content.is_core_part(id):
-		after.equipped_parts = after.equipped_parts.filter(func(p): return not Content.is_core_part(str(p)))
+	if Content.is_core_part(id, state):
+		after.equipped_parts = after.equipped_parts.filter(func(p): return not Content.is_core_part(str(p), state))
 	after.equipped_parts.append(id)
 	return [before, after]
 
@@ -118,6 +118,10 @@ static func threat_line(enemies: Array) -> String:
 	if int(data.barrier) > 0: locks.append("◆%d" % int(data.barrier))
 	if bool(data.charge): locks.append("충전")
 	if bool(data.stance): locks.append("교대 장갑")
+	var factions = preload("res://redesign/faction_combat.gd")
+	if enemies.any(func(e):return factions.supporter(e)):locks.append("후열 방호")
+	if enemies.any(func(e):return factions.heavy(e) and int(e.def)>=5):locks.append("중장갑")
+	if enemies.any(func(e):return factions.active(e) and int(e.get("garden_version",0)) in [1,2]):locks.append("도약")
 	return "적 %d기 · 장갑 최대 %d · 가장 빠른 적 도달 %d행동%s" % [data.count, data.max_armor, data.contact_turns, " · " + "/".join(locks) if not locks.is_empty() else ""]
 
 static func reward_impact(id: String, state: Dictionary, next_enemies: Array) -> String:
@@ -135,7 +139,7 @@ static func reward_impact(id: String, state: Dictionary, next_enemies: Array) ->
 			"vent": return "마지막 발 · 열 최대 %d → 피해 +%d" % [int(Content.AMMO[id].heat_spend), int(Content.AMMO[id].heat_spend) * Content.effect_value(id, state)]
 			"thermal": return "발사 전 열 %d↑ → 피해 +%d" % [Content.hot_threshold(state), Content.effect_value(id, state)]
 			"cool": return ("첫 발 고정 · 열 −%d" if Content.anchor(id) == "first" else "과열 전에 배치 · 열 −%d") % Content.effect_value(id, state)
-			"charge_hot": return "다음 공격 %s · 강화 공격 열 +3" % Content.boost_label(id, state)
+			"charge_hot": return "다음 공격 %s · 강화받은 공격 열 +3" % Content.boost_label(id, state)
 			"charge_heat": return "공격 직전 열 %d↑ → +%d · 냉각과 경쟁" % [Content.hot_threshold(state), Content.effect_value(id,state)]
 			"bore":
 				return "화상 %d피해 × %d턴 · 덱 %d장" % [Content.burn_damage(state), Content.burn_amount(id, state), state.get("deck", []).count(id) + 1]
@@ -162,7 +166,7 @@ static func reward_impact(id: String, state: Dictionary, next_enemies: Array) ->
 			"ordinary_chain": return "마지막 공격 · 앞선 다른 탄종당 +2 · 최대 +6"
 			"compression_sink": return "일반 → 압축 발열 −2 · 열 한계 %d→%d" % [Content.heat_limit(before), Content.heat_limit(after)]
 			"cooling_breech": return "탄창 %d→%d · 재장전 냉각 %d→%d" % [Content.capacity(before), Content.capacity(after), Content.reload_cooling(before), Content.reload_cooling(after)]
-			"chain_sink": return "세 번째 발 냉각 −3 · 열 한계 %d→%d" % [Content.heat_limit(before), Content.heat_limit(after)]
+			"chain_sink": return "%s · 열 한계 %d→%d" % [Content.part_spec(id, state).upside, Content.heat_limit(before), Content.heat_limit(after)]
 			"indexer": return "예약탄 뒤 %d→%d장 예약 · 뒤에 탄창 공간 필요" % [Content.effect_value("prepare", before), Content.effect_value("prepare", after)]
 			"radiator":
 				return "열 한계 %d→%d · 고열 조건 %d→%d" % [Content.heat_limit(before), Content.heat_limit(after), Content.hot_threshold(before), Content.hot_threshold(after)]
@@ -178,13 +182,13 @@ static func reward_impact(id: String, state: Dictionary, next_enemies: Array) ->
 			"supply":
 				return "탄창 %d→%d칸 · 순서 1발 확장" % [Content.capacity(before), Content.capacity(after)]
 			"coil":
-				return "소이탄 화상 %d→%d턴 · 턴당 %d피해" % [Content.burn_amount("bore", before), Content.burn_amount("bore", after), Content.burn_damage(after)]
+				return "소이 화상 %d→%d턴 · 턴당 %d피해" % [Content.burn_amount("bore", before), Content.burn_amount("bore", after), Content.burn_damage(after)]
 			"capacitor":
-				return "전격탄 전이 피해 +1 · 현재 %d장" % family_count(state, "arc")
+				return "전격 전이 피해 +1 · 현재 %d장" % family_count(state, "arc")
 			"rammer":
-				return "충격탄 밀치기·한도 +1m · 현재 %d장" % family_count(state, "push")
+				return "충격 밀치기·한도 +1m · 현재 %d장" % family_count(state, "push")
 			"sequencer":
-				return "증폭탄 강화량 +1 · 발수 유지 · 현재 %d장" % family_count(state, "charge")
+				return "증폭 강화량 +1 · 발수 유지 · 현재 %d장" % family_count(state, "charge")
 			"duplex":
 				return "연타탄 타격 +1 · 현재 %d장" % family_count(state, "precise")
 			"igniter":
@@ -194,7 +198,7 @@ static func reward_impact(id: String, state: Dictionary, next_enemies: Array) ->
 			"executioner":
 				return "HP 5 이하 적 직접 피해 +2"
 			"reserve":
-				return "패 교환 +1회 · 조합 탐색" if Content.uses_ammo_cards(state) else "탄창마다 패 교환 +1회 · 기본탄 보급 +2"
+				return "패 교환 +1회 · 조합 탐색" if Content.uses_ammo_cards(state) else "탄창마다 패 교환 +1회 · 일반탄 보급 +2"
 			"opening":
 				return "탄창 첫 발 직접 피해 +2"
 			"afterburner":
@@ -204,13 +208,13 @@ static func reward_impact(id: String, state: Dictionary, next_enemies: Array) ->
 			"overbore":
 				return "2칸 공격탄 피해 +3·관통 +2 · 탄창 −1칸"
 			"inferno":
-				return "화상 기간 +2턴 · 재장전 +1턴"
+				return "화상 기간 +2턴" if Content.PartsV3.relieved(state, id) else "화상 기간 +2턴 · 재장전 +1턴"
 			"arc_splitter":
-				return "전이 피해 +2·대상 +1 · 직접 피해 −1"
+				return "전이 피해 +2·대상 +1" if Content.PartsV3.relieved(state, id) else "전이 피해 +2·대상 +1 · 직접 피해 −1"
 			"momentum":
 				return "밀치기·한도 +2m · 직접 피해 −1"
 			"triad":
-				return "서로 다른 3번째 탄 피해 +5 · 기본탄 피해 −1"
+				return "서로 다른 3번째 탄 피해 +5 · 일반탄 피해 −1"
 	return "현재 구성에 적용"
 
 static func family_count(state: Dictionary, source: String) -> int:
@@ -234,7 +238,7 @@ static func _summary_key(id: String) -> String:
 
 static func loss_advice(state: Dictionary) -> String:
 	if state.get("loss_reason","") == "ammo":
-		return "사용한 탄은 이번 전투에 다시 나오지 않습니다. 장전한 구성을 포기하면 재장전으로 전부 배출합니다. 불필요한 교환·배출을 줄이고, 지원탄과 공격탄을 함께 사용하거나 다음 등반에서 탄약을 추가하세요."
+		return "사용한 탄은 이번 전투에 다시 나오지 않습니다. 장전한 구성을 포기하면 재장전으로 전부 배출합니다. 불필요한 교환·배출을 줄이고, 지원탄과 공격탄을 함께 사용하거나 다음 원정에서 탄약을 추가하세요."
 	var last: Dictionary = {}
 	var history: Array = state.get("history", [])
 	for index in range(history.size() - 1, -1, -1):
@@ -247,7 +251,7 @@ static func loss_advice(state: Dictionary) -> String:
 	var on_forced_reload := str(forced.get("phase", "")) == "lost"
 	var context := "과열 후 강제 재장전 중 " if on_forced_reload else ("재장전 중 " if str(last.get("action", "")) == "reload" else "")
 	if str(state.get("loss_reason", "")) == "projectile":
-		return context + "압력탄이 도달했습니다. " + ("과열 전에 냉각탄이 발사되도록 배치해 요격할 시간을 남기세요." if on_forced_reload else "비행 중인 압력탄을 먼저 요격하세요. 발사체는 원거리 적을 처치해도 남습니다.")
+		return context + "발사체가 도달했습니다. " + ("과열 전에 냉각탄이 발사되도록 배치해 요격할 시간을 남기세요." if on_forced_reload else "비행 중인 탄을 먼저 요격하세요. 발사체는 원거리 적을 처치해도 남습니다.")
 	var alive: Array = []
 	for enemy_value in state.get("enemies", []):
 		var enemy: Dictionary = enemy_value
@@ -265,11 +269,11 @@ static func loss_advice(state: Dictionary) -> String:
 	elif bool(threat.get("stance", false)) and int(threat.get("def", 0)) > 0:
 		reasons.append("장갑 0 태세가 되는 다음 턴에 강한 탄을 배치하세요.")
 	elif int(threat.get("def", 0)) >= 2:
-		reasons.append("철갑탄을 앞쪽에 두거나 관통 파츠를 준비하세요.")
+		reasons.append("관통을 앞쪽에 두거나 관통 파츠를 준비하세요.")
 	elif int(threat.get("charge_max", 0)) > 0:
 		reasons.append("충전 완료 전에 부유체를 처치할 짧은 순서를 만드세요.")
 	elif int(state.get("reloads", 0)) >= 2:
-		reasons.append("재장전 전에 처치하거나 충격탄으로 재장전 시간을 확보하세요.")
+		reasons.append("재장전 전에 처치하거나 충격으로 재장전 시간을 확보하세요.")
 	else:
-		reasons.append("충격탄으로 거리를 벌리거나 소이탄을 일찍 넣어 전진 전에 피해를 누적하세요.")
+		reasons.append("충격으로 거리를 벌리거나 소이를 일찍 넣어 전진 전에 피해를 누적하세요.")
 	return " ".join(reasons)

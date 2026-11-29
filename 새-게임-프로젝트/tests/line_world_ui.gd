@@ -5,14 +5,16 @@ func fixture_for(role: String):
  campaign.start("burst",17)
  campaign.advance_departure(true)
  var rooms: Array=campaign.current_nodes()
- var wanted: Dictionary=rooms.filter(func(room):return Data.room_kind(room)==role)[0]
+ var wanted: Dictionary=rooms.filter(func(room):
+  return not room.shortcuts.is_empty() if role=="shortcut" else Data.room_kind(room)==role
+ )[0]
  var path: Array=[wanted]
  while int(path[0].floor)>1:
   for previous in rooms:
    if previous.next.has(path[0].id):path.push_front(previous);break
  for room in path:
   check(campaign.enter(int(room.id)),"fixture follows current route")
-  if int(room.id)==int(wanted.id):break
+  if int(room.id)==int(wanted.id) and role!="shortcut":break
   match str(campaign.s.phase):
    "combat":
     for enemy in campaign.model.s.enemies:enemy.hp=0
@@ -50,6 +52,8 @@ func run()->void:
    await tap("workspace_close")
    var future: Dictionary=campaign.current_nodes().filter(func(n):return n.kind=="boss")[0]
    await tap("map_node_"+str(future.id))
+   var order: String=screen.find_child("MapRouteDetail",true,false).text
+   check(order.contains(Story.FINAL_GATE_ORDER)==(region==4),"the central order appears only on the final gate preview")
    var move_button := screen.find_child("city_enter_"+str(id),true,false) as Button
    check(not move_button.visible and move_button.disabled,"future preview has no illegal move")
    await tap("map_node_"+str(id))
@@ -58,6 +62,29 @@ func run()->void:
    var visits: int=campaign.s.visited.size()
    await tap("city_enter_"+str(id))
    check(int(campaign.s.node)==id and campaign.s.visited.size()==visits+1,"one touch enters once")
+ root.size=Vector2i(844,390);root.content_scale_size=root.size
+ var shortcut_run=fixture_for("shortcut")
+ shortcut_run.collect_lore(6)
+ await show_campaign(shortcut_run)
+ var shortcut:int=shortcut_run.node().shortcuts[0]
+ await tap("map_node_"+str(shortcut))
+ var detail:=screen.find_child("MapRouteDetail",true,false) as Label
+ check(detail.text.contains("도시 기록 1편") and detail.text.contains("전투 보상 없음"),"shortcut previews the record and the skipped fight's cost")
+ await capture("shortcut_record_844x390","city_enter_"+str(shortcut))
+ var kept_lore:Array=shortcut_run.profile.lore.duplicate()
+ kept_lore.append(1);kept_lore.sort()
+ var prior_clears:int=shortcut_run.s.clears
+ await tap("city_enter_"+str(shortcut))
+ check(shortcut_run.s.node==shortcut and shortcut_run.s.clears==prior_clears,"the shortcut still skips the fight with no clear reward")
+ var reloaded=roundtrip(shortcut_run)
+ check(reloaded.profile.lore.map(func(id):return int(id))==kept_lore,"the shortcut record is saved beside existing records")
+ screen.city_ui.archive()
+ await settle()
+ check(screen.find_child("city_lore_1",true,false)!=null and screen.find_child("city_lore_6",true,false)!=null,"new and existing records both open in the archive")
+ await tap("city_lore_1")
+ check(screen.find_child("RecordMeta",true,false).text.contains("샛길"),"archive labels the record source as a shortcut")
+ await capture("archive_shortcut_record_844x390")
+ await tap("workspace_close")
  root.size=Vector2i(1280,800);root.content_scale_size=root.size
  for role in ["supply","workshop"]:
   var campaign=fixture_for(role);await show_campaign(campaign)

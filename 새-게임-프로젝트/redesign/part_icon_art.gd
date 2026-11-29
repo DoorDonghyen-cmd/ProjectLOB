@@ -44,11 +44,28 @@ static func feet(c: CanvasItem, left: int, right: int, y: int) -> void:
 const ALIASES := {"tag_fire_add": "coil", "tag_shock_add": "capacitor", "tag_multi_add": "duplex", "tag_single_add": "lens", "tag_finisher_add": "executioner", "tag_single_mult": "siege_drive", "tag_hot_mult": "ember_core", "tag_low_mult": "executioner", "tag_control_mult": "rammer", "tag_fire_deck": "supply", "tag_fire_burn": "inferno", "tag_burning_mult": "igniter", "tag_variety": "triad", "tag_fire_growth": "tally", "tag_copy": "ordinary_chain"}
 
 static func draw(c: CanvasItem, id: String, center: Vector2, accent: Color, factor: float, pixel_step: bool = true) -> void:
+	if preload("res://redesign/part_equipment_art.gd").draw(c, id, center, factor, pixel_step): return
 	id = str(ALIASES.get(id, id))
 	var unit := (1.0 if factor < 0.75 else 2.0) if pixel_step else factor
 	c.draw_set_transform((center - SIZE * unit * 0.5).floor(), 0, Vector2.ONE * unit)
 	var accent_metal := accent.lerp(STEEL, 0.48)
 	match id:
+		"support_link":
+			metal(c, 3, 7, 10, 11)
+			metal(c, 19, 7, 10, 11)
+			pipe(c, 12, 10, 8, 5)
+			rect(c, 6, 10, 4, 4, COPPER)
+			rect(c, 22, 10, 4, 4, accent_metal)
+		"reload_vent":
+			metal(c, 3, 5, 26, 15)
+			for x in [7, 12, 17, 22]:
+				rect(c, x, 8, 3, 8, INSET)
+				rect(c, x, 8, 3, 2, accent_metal)
+		"magazine_tail":
+			metal(c, 4, 6, 6, 12)
+			metal(c, 22, 6, 6, 12)
+			metal(c, 4, 16, 24, 5)
+			metal(c, 13, 9, 6, 8, COPPER)
 		"volley_drive":
 			metal(c,3,15,26,6)
 			for x in [5,13,21]:

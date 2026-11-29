@@ -72,7 +72,7 @@ func _run() -> void:
 		screen.redraw();await settle()
 		await tap("city_compare_buy_0");await tap("ammo_replace_basic_p2")
 		check(screen.model.s.deck.size()==14 and screen.campaign.s.credits==88,"full deck replacement preserves size and charges once")
-		check(screen.find_child("ShopHint",true,false).text.contains("기본탄과 교체"),"purchase feedback matches replacement instead of append")
+		check(screen.find_child("ShopHint",true,false).text.contains("일반탄과 교체"),"purchase feedback matches replacement instead of append")
 		await shop_fixture()
 		screen.campaign.s.parts=[];screen.campaign.s.equipped_parts=[];screen.model.s.equipped_parts=[]
 		screen.city_ui.selected_part_id="none"

@@ -4,6 +4,7 @@ extends "res://tests/reward_trim_ui.gd"
 const RewardMix = preload("res://redesign/reward_mix.gd")
 const Ammo = preload("res://redesign/content.gd")
 const Focus = preload("res://redesign/focus_build.gd")
+const Tags = preload("res://redesign/tag_build.gd")
 
 func mixed(c) -> void:
 	c.model.s.reward_mix_version = RewardMix.VERSION
@@ -48,5 +49,49 @@ func run() -> void:
 			var card := find("city_reward_" + str(id)) as Control
 			check(card != null and card.is_visible_in_tree(), "card shown: %s %s" % [id, suffix])
 		await capture("reward_mix_" + suffix)
+		var shared = won_fight("combat_single_17_r2_n10101.json", false)
+		mixed(shared)
+		shared.model.s.ember_pursuit_version = Campaign.Model.ConditionalParts.VERSION
+		shared.s.parts.append(Tags.SHARED_SINGLE)
+		check(shared.equip(Tags.SHARED_SINGLE), "reward room allows equipping the shared part")
+		await mount(shared)
+		var eligible: Array = shared.reward_options().filter(func(id):return Tags.shared_match(shared.model.s, str(id)))
+		check(not eligible.is_empty(), "real reward offers a compatible round")
+		if eligible.is_empty(): continue
+		var choice: String = eligible[-1]
+		var choice_name := "city_reward_" + choice
+		var badge := find(choice_name).get_node("Quantity") as Label
+		check(badge.visible and badge.text.contains("단타 +1"), "reward flags the equipped-part connection")
+		await tap(choice_name)
+		var reward_screen := find(choice_name).get_parent().get_parent()
+		while reward_screen != null and reward_screen.get_node_or_null("%Cost") == null:
+			reward_screen = reward_screen.get_parent()
+		var effect := reward_screen.get_node("%Cost") as Label
+		check(effect.visible and effect.text.contains("단타 조준경 · 직접 피해 +1"), "selected reward names its actual bonus")
+		await capture("shared_ammo_reward_" + suffix)
+		var before: int = shared.model.s.deck.count(choice)
+		await tap("Confirm")
+		check(shared.s.phase == "map" and shared.model.s.deck.count(choice) == before + 1, "matching reward still uses normal claim and deck storage")
+		check(saved().model.s.deck.count(choice) == before + 1, "chosen matching round survives autosave")
+		var fire = won_fight("combat_heavy_17_r2_n10101.json", false)
+		mixed(fire)
+		fire.model.s.ember_pursuit_version = Campaign.Model.ConditionalParts.VERSION
+		# Control the deck so the earned reward has one missing fire family.
+		fire.model.s.deck = fire.model.s.deck.filter(func(id):return Ammo.source_id(str(id)) != "detonate")
+		fire.s.parts.append(Tags.SHARED_FIRE)
+		check(fire.equip(Tags.SHARED_FIRE), "fire part can be equipped before taking a reward")
+		var partner := ""
+		for id in fire.reward_options():
+			if Ammo.source_id(str(id)) == "detonate": partner = str(id); break
+		check(not partner.is_empty(), "the missing fire family appears in the actual reward")
+		if partner.is_empty(): continue
+		await mount(fire)
+		var partner_card := find("city_reward_" + partner)
+		var partner_badge := partner_card.get_node("Quantity") as Label
+		check(partner_badge.visible and partner_badge.text == "화염 연계", "reward marks the conditional pair")
+		await tap(str(partner_card.name))
+		await capture("fire_combo_reward_" + suffix)
+		await tap("Confirm")
+		check(fire.s.phase == "map" and saved().model.s.deck.has(partner), "public reward and save keep the selected fire partner")
 	print("REWARD MIX UI checks=%d failures=%d" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)

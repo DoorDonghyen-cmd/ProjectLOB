@@ -3,6 +3,7 @@ extends "res://redesign/rewards/screen.gd"
 const AmmoReadability = preload("res://redesign/readability.gd")
 const Engines = preload("res://redesign/damage_engines.gd")
 const PartFeedback = preload("res://redesign/part_feedback.gd")
+const SpecialBelt = preload("res://redesign/ui/special_belt_view.gd")
 
 var host
 var committed := false
@@ -19,24 +20,57 @@ func _ready() -> void:
 	%RewardRecord.pressed.connect(open_record)
 	%RewardTools.pressed.connect(open_tools)
 	present()
+	# 에픽 발견 (2026-11-21): the rare chime once when the reward shows an 에픽.
+	if cards.keys().any(func(id): return is_epic(str(id))) and host != null and "feedback" in host: host.feedback.play("equip_rare")
 
 func refresh() -> void:
 	super.refresh()
 	var boss := run.boss_loot()
 	var package := run.first_ammo_reward() and Focus.enabled(run.s)
+	var payout := run.combat_credit_receipt()
+	var cash_only := not payout.is_empty() and not package
 	var inspecting := not choosing_outgoing and not selected.is_empty() and selected != TRIM
-	%Credits.visible = not choosing_outgoing and not boss
+	%Credits.visible = not choosing_outgoing and not boss and payout.is_empty()
 	%Trade.visible = inspecting and not package and run.can_acquire_ammo(selected) and not exchange_choices().is_empty()
 	%RewardDetails.visible = inspecting
 	%RewardRecord.visible = not choosing_outgoing
 	%RewardTools.visible = not choosing_outgoing
+	if not choosing_outgoing and cards.keys().any(func(id): return is_epic(str(id))):
+		%Section.text = "에픽 발견 · 1개 선택"
+		%Section.add_theme_color_override("font_color", preload("res://redesign/ui/part_grade_style.gd").COLORS[2])
+	else: %Section.remove_theme_color_override("font_color")
 	if boss and not choosing_outgoing:
-		%Skip.text = "관문으로" if int(run.s.region) < 4 else "정상으로"
+		%Skip.text = "관문으로" if int(run.s.region) != 4 else "정상으로"
 	var receipts: PackedStringArray = []
 	if boss:
 		receipts.append("+%d Cr 수령" % run.boss_credits())
 	elif run.s.get("encounter", {}).get("stage", "") == "cleared":
 		receipts.append(str(run.s.message))
+	if cash_only:
+		%Section.text = "전투 정산"
+		%Count.text = "보유 %d Cr" % int(run.s.credits)
+		%Choices.hide()
+		%Choices.get_parent().get_node("Division").hide()
+		%Confirm.hide()
+		%Skip.text = "지도로"
+		%Item.text = "+%d Cr 수령" % int(payout.total)
+		var reserve_note := "비상 보급 사용" if payout.emergency else "잔탄 %d/%d" % [payout.reserve, payout.initial_ammo]
+		var lines: PackedStringArray = ["기본 +%d Cr" % int(payout.base), "탄약 절약 +%d Cr · %s" % [payout.efficiency, reserve_note]]
+		if int(payout.intercept) > 0: lines.append("첫 요격 +%d Cr" % int(payout.intercept))
+		if int(payout.route) > 0: lines.append("환기구 +%d Cr" % int(payout.route))
+		%Gain.text = "\n".join(lines)
+		%Fit.text = "보유 탄약 25%를 남길 때마다 +1 Cr · 최대 3 Cr"
+		%Fit.show()
+	elif not payout.is_empty():
+		receipts.append("+%d Cr · 절약 +%d" % [payout.total, payout.efficiency])
+	if run.opening_supply_active():
+		%Title.text = "첫 탄 보급"
+		%Location.text = str(run.region_info().name)
+		%Credits.hide()
+		%Skip.hide()
+		%Confirm.text = "묶음 받기"
+		%RewardRecord.hide()
+		%RewardTools.hide()
 	for id in run.model.s.get("engine", {}).get("gains", []):
 		# "단타 ×2.00 → 단타 ×2.15" reads as "… 성장 · 단타 ×2.00 → ×2.15".
 		var gain := Engines.gain_summary(run.model.s, id)
@@ -49,6 +83,27 @@ func refresh() -> void:
 	%Receipt.text = "  /  ".join(receipts)
 	%Receipt.tooltip_text = %Receipt.text
 	%Receipt.visible = not receipts.is_empty()
+	_sync_belt()
+
+## 탄띠 (ui/special_belt_view.gd) beside the section title while a round is picked: the belt with the
+## round coming in and, on a full belt, the special picked to go out.
+func _sync_belt() -> void:
+	var cap: int = run.special_capacity() if run.has_method("special_capacity") else 0
+	var header: Node = %Count.get_parent()
+	var belt: Node = header.get_node_or_null("SpecialBelt")
+	var ammo := not selected.is_empty() and Data.AMMO.has(selected) and not Data.PARTS.has(selected)
+	var shown: bool = cap > 0 and (ammo or choosing_outgoing) and not trimming and %Choices.visible
+	if not shown:
+		if belt != null: (belt as CanvasItem).hide()
+		%Count.show()
+		return
+	if belt == null:
+		belt = SpecialBelt.new()
+		header.add_child(belt)
+		header.move_child(belt, %Count.get_index() + 1)
+	(belt as CanvasItem).show()
+	belt.setup(run.model.s.deck, cap, selected, outgoing if choosing_outgoing else "")
+	%Count.hide()
 
 func claim(id: String, removed: String = "") -> void:
 	if committed or not host._campaign_action("reward", id, removed):

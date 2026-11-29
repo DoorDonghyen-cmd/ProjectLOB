@@ -73,8 +73,10 @@ func fit() -> void:
 	var item_width := 132.0 if compact() else 144.0
 	stacks_grid.columns = maxi(1, floori((safe.size.x - detail_width - 2 * padding - 26.0) / (item_width + 6.0)))
 	for item in stacks_grid.get_children():
-		item.custom_minimum_size = Vector2(item_width, 62) if compact() else Vector2(item_width, 92)
+		# Steam quality (2026-11-24): the round art at ×2 (30×58) on taller cards.
+		item.custom_minimum_size = Vector2(item_width, 62) if compact() else Vector2(item_width, 120)
 		item.get_node("Content/Icon").visible = not compact()
+		item.get_node("Content/Icon").custom_minimum_size = Vector2(30, 58)
 	ammo_text.visible = not compact()
 	ammo_hint.visible = not compact()
 
@@ -92,7 +94,7 @@ func open_tab(id: String) -> void:
 
 func refresh_summary() -> void:
 	var model = campaign.model
-	var text := "%s · 탄창 %d칸 · 탄창 교체 적 %d행동 · 탄약 %d / %d발" % [Ammo.GUNS[campaign.s.gun].name, model.capacity(), model.reload_cost(), model.s.deck.size(), model.deck_limit()]
+	var text := "%s · 탄창 %d칸 · 탄창 교체 적 %d행동 · 탄약 %d / %d발" % [Ammo.GUNS[campaign.s.gun].name, model.capacity(), model.reload_cost(), model.carried(), model.deck_limit()]
 	if Ammo.Roles.enabled(model.s): text += " · 덱 최소 %d" % campaign.minimum_deck()
 	if not campaign.magazine_enabled(): text += " · 손패 %d장 / 교환 %d" % [Ammo.hand_capacity(model.s), Ammo.exchange_capacity(model.s)]
 	%DeckSummary.text = text
@@ -118,18 +120,18 @@ func perform(command: String, value: String, extra: String) -> bool:
 	return accepted
 
 func show_rules(id: String) -> void:
-	presenter.part_details(id)
+	presenter.part_details(id, campaign.s.phase == "shop")
 
-func can_dismantle(id: String) -> bool:
-	return campaign.can_manage_parts() and campaign.s.parts.has(id) and not campaign.is_equipped(id) and str(campaign.s.phase) in ["shop", "supply"]
+func trade_part(id: String) -> void:
+	if campaign.can_sell_part(id):
+		presenter.confirm_part_sale(id, _part_trade_confirmed.bind("sell_part", id))
+	elif campaign.can_dismantle(id):
+		presenter._confirm_part_dismantle(id, _part_trade_confirmed.bind("dismantle", id))
 
-func dismantle(id: String) -> void:
-	presenter._confirm_part_dismantle(id, _dismantle_confirmed.bind(id))
-
-func _dismantle_confirmed(id: String) -> void:
-	if not ui._campaign_action("dismantle", id, "", "", false): return
+func _part_trade_confirmed(command: String, id: String) -> void:
+	if not ui._campaign_action(command, id, "", "", false): return
 	presenter.selected_part_id = ""
-	feedback_text = "%s 분해 · +10Cr" % Ammo.PARTS[id].name
+	feedback_text = str(campaign.s.message) if command == "sell_part" else "%s 분해 · +10Cr" % Ammo.PARTS[id].name
 	mount.open(campaign, "")
 	mount.parts_changed.emit()
 	refresh_summary()
@@ -156,10 +158,36 @@ func rebuild_stacks() -> void:
 		stacks_grid.add_child(item)
 		stack_buttons[str(id)] = item
 	if not counts.has(selected_ammo): selected_ammo = str(order[0]) if not order.is_empty() else ""
-	pack_label.text = "보유 탄약 %d / %d발" % [deck.size(), campaign.model.deck_limit()]
+	pack_label.text = "보유 탄약 %d / %d발" % [campaign.model.carried(), campaign.model.deck_limit()] + ("  · 특수탄 %d%s" % [campaign.model.special_count(), ("/%d" % campaign.special_capacity()) if campaign.has_method("special_capacity") and campaign.special_capacity() > 0 else ""] if campaign.model.carried() != deck.size() else "")
+	var makeup := ammo_page.get_node_or_null("DeckMakeup") as Label
+	if makeup == null:
+		makeup = Label.new()
+		makeup.name = "DeckMakeup"
+		makeup.add_theme_color_override("font_color", Color("e9c27f"))
+		makeup.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ammo_page.add_child(makeup)
+	makeup.text = deck_makeup(deck)
 	select_ammo(selected_ammo)
 	fit()
 	cells.queue_redraw()
+
+## The deck at a glance (Steam quality 2026-11-24): attack and support rounds, the average heat of a
+## round and the main round, under the round cards.
+func deck_makeup(deck: Array) -> String:
+	if deck.is_empty(): return ""
+	var attack := deck.filter(func(id): return Ammo.is_attack(str(id))).size()
+	var heat := 0.0
+	var families: Dictionary = {}
+	for id in deck:
+		heat += float(Ammo.heat_delta(str(id), campaign.model.s))
+		var family := Ammo.source_id(str(id))
+		if family != "basic" and Ammo.is_attack(str(id)): families[family] = int(families.get(family, 0)) + 1
+	var main := ""
+	for family in families:
+		if main.is_empty() or int(families[family]) > int(families[main]): main = str(family)
+	var text := "공격탄 %d · 지원탄 %d · 한 발 평균 열 +%.1f" % [attack, deck.size() - attack, heat / deck.size()]
+	if not main.is_empty(): text += " · 주력 %s %d장" % [str(Ammo.AMMO.get(main, {}).get("name", main)), int(families[main])]
+	return text
 
 func select_ammo(id: String) -> void:
 	selected_ammo = id
@@ -178,7 +206,7 @@ func select_ammo(id: String) -> void:
 
 func draw_cells(canvas: Control) -> void:
 	var total: int = campaign.model.deck_limit()
-	var used: int = campaign.model.s.deck.size()
+	var used: int = campaign.model.carried()
 	var gap := 2.0
 	var cell := clampf((canvas.size.x - gap * (total - 1)) / total, 4.0, 14.0)
 	var h := minf(canvas.size.y, 12.0)

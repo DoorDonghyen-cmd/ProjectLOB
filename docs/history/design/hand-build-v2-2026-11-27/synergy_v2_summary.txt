@@ -1,0 +1,60 @@
+baseline none: auto 28.1 best 31.8 (placement +3.7, 13%)
+part | auto gain | best gain | placement value (best-auto) | vs none | spread | top pairs (best gain, plan)
+third_striker    auto  +9.2 | best +11.5 | place  +6.0 ( +2.3) | spread 17.6 | precise+charge +28 (precise@3,charge@2, auto +32); precise+sequence +27 (precise@3,sequence@2, auto +15); precise+detonate +23 (precise@3,detonate@2, auto +15)
+inferno          auto  +4.5 | best  +8.3 | place  +7.5 ( +3.8) | spread 17.7 | bore+detonate +42 (bore@5,detonate@2, auto +20); disrupt+detonate +33 (disrupt@1,detonate@4, auto +28); push+detonate +30 (push@2,detonate@4, auto +30)
+support_link     auto  +6.2 | best  +7.4 | place  +4.8 ( +1.1) | spread 15.4 | pierce+precise +14 (pierce@2,precise@4, auto +10); precise+shatter +12 (precise@3,shatter@1, auto +8); precise+sequence +12 (precise@4,sequence@3, auto +8)
+siege_drive      auto  +6.1 | best  +7.2 | place  +4.8 ( +1.1) | spread 16.0 | pierce+sequence +19 (pierce@5,sequence@3, auto +13); pierce+bypass +19 (pierce@2,bypass@4, auto +19); pierce+arc +19 (pierce@2,arc@4, auto +19)
+volley_drive     auto  +6.6 | best  +6.6 | place  +3.7 ( -0.0) | spread  9.9 | precise+sequence +9 (precise@4,sequence@3, auto +9); precise+push +9 (precise@1,push@4, auto +9); precise+detonate +9 (precise@5,detonate@4, auto +9)
+compression_sink auto  +1.0 | best  +5.9 | place  +8.6 ( +4.9) | spread 15.6 | precise+detonate +13 (precise@5,detonate@4, auto +0); detonate+spread +13 (detonate@4,spread@7, auto +0); precise+spread +11 (precise@1,spread@7, auto +0)
+ordinary_chain   auto  +4.8 | best  +5.7 | place  +4.7 ( +1.0) | spread 12.5 | precise+spread +12 (precise@6,spread@3, auto +4); precise+shatter +12 (precise@6,shatter@1, auto +6); precise+sequence +12 (precise@6,sequence@3, auto +4)
+opening          auto  +3.0 | best  +5.4 | place  +6.0 ( +2.4) | spread 13.3 | precise+spread +8 (precise@1,spread@4, auto +8); precise+shatter +8 (precise@1,shatter@3, auto +8); precise+push +8 (precise@1,push@4, auto +8)
+lens             auto  +4.1 | best  +4.6 | place  +4.2 ( +0.5) | spread 12.6 | pierce+sequence +10 (pierce@5,sequence@3, auto +8); pierce+bypass +10 (pierce@2,bypass@4, auto +10); pierce+bore +10 (pierce@2,bore@5, auto +10)
+arc_splitter     auto  +3.0 | best  +3.4 | place  +4.1 ( +0.4) | spread 12.4 | arc+sequence +18 (arc@4,sequence@3, auto +12); arc+disrupt +18 (arc@2,disrupt@4, auto +18); precise+arc +12 (precise@1,arc@3, auto +12)
+coil             auto  +2.0 | best  +3.1 | place  +4.8 ( +1.1) | spread 12.4 | bore+detonate +14 (bore@5,detonate@2, auto +7); detonate+spread +12 (detonate@2,spread@6, auto +13); precise+bore +11 (precise@5,bore@2, auto +7)
+magazine_tail    auto  +3.1 | best  +3.0 | place  +3.6 ( -0.1) | spread 11.2 | precise+spread +6 (precise@6,spread@3, auto +9); precise+shatter +6 (precise@6,shatter@1, auto +1); precise+sequence +6 (precise@6,sequence@3, auto +8)
+duplex           auto  +2.6 | best  +2.7 | place  +3.9 ( +0.2) | spread 11.4 | precise+charge +23 (precise@2,charge@1, auto +18); precise+sequence +22 (precise@2,sequence@1, auto +18); precise+detonate +20 (precise@5,detonate@4, auto +18)
+sequencer        auto  +1.3 | best  +1.9 | place  +4.3 ( +0.6) | spread 11.5 | charge+cool +9 (charge@2,cool@4, auto +9); precise+charge +8 (precise@3,charge@2, auto +3); charge+push +7 (charge@2,push@4, auto +3)
+afterburner      auto  +1.0 | best  +1.8 | place  +4.4 ( +0.7) | spread 11.5 | charge+shatter +14 (charge@5,shatter@6, auto +0); charge+disrupt +14 (charge@5,disrupt@6, auto +0); charge+cool +14 (charge@5,cool@6, auto +0)
+triad            auto  +1.2 | best  +1.7 | place  +4.2 ( +0.5) | spread 11.5 | pierce+shatter +12 (pierce@2,shatter@4, auto +12); pierce+spread +9 (pierce@2,spread@5, auto +9); pierce+sequence +9 (pierce@5,sequence@3, auto +9)
+capacitor        auto  +1.5 | best  +1.7 | place  +3.9 ( +0.2) | spread 11.1 | arc+sequence +9 (arc@4,sequence@3, auto +6); arc+disrupt +9 (arc@2,disrupt@4, auto +9); precise+arc +6 (precise@1,arc@3, auto +6)
+igniter          auto  +1.5 | best  +1.4 | place  +3.6 ( -0.1) | spread 11.2 | precise+bore +12 (precise@5,bore@2, auto +8); pierce+bore +8 (pierce@5,bore@2, auto +6); bore+shatter +8 (bore@2,shatter@4, auto +10)
+resonator        auto  +1.3 | best  +1.4 | place  +3.8 ( +0.1) | spread 10.6 | precise+sequence +11 (precise@4,sequence@3, auto +9); precise+charge +11 (precise@2,charge@1, auto +9); precise+detonate +10 (precise@5,detonate@4, auto +9)
+rammer           auto  +0.7 | best  +0.8 | place  +3.9 ( +0.2) | spread 10.6 | precise+disrupt +10 (precise@5,disrupt@3, auto +6); push+disrupt +6 (push@2,disrupt@3, auto +4); pierce+disrupt +6 (pierce@6,disrupt@3, auto +4)
+chain_sink       auto  +0.0 | best  +0.2 | place  +3.9 ( +0.2) | spread 10.0 | bore+spread +4 (bore@5,spread@3, auto +0); bore+disrupt +4 (bore@5,disrupt@2, auto +0); bore+shatter +2 (bore@5,shatter@1, auto +0)
+tally            auto  +0.0 | best  +0.0 | place  +3.7 ( -0.0) | spread  9.8 | shatter+spread +0 (shatter@1,spread@4, auto +0); shatter+sequence +0 (shatter@4,sequence@3, auto +0); shatter+detonate +0 (shatter@1,detonate@4, auto +0)
+tag_low_mult     auto  +0.0 | best  +0.0 | place  +3.7 ( -0.0) | spread  9.8 | shatter+spread +0 (shatter@1,spread@4, auto +0); shatter+sequence +0 (shatter@4,sequence@3, auto +0); shatter+detonate +0 (shatter@1,detonate@4, auto +0)
+supply           auto  +0.0 | best  +0.0 | place  +3.7 ( -0.0) | spread  9.8 | shatter+spread +0 (shatter@1,spread@4, auto +0); shatter+sequence +0 (shatter@4,sequence@3, auto +0); shatter+detonate +0 (shatter@1,detonate@4, auto +0)
+momentum         auto  +0.0 | best  +0.0 | place  +3.7 ( -0.0) | spread  9.8 | shatter+spread +0 (shatter@1,spread@4, auto +0); shatter+sequence +0 (shatter@4,sequence@3, auto +0); shatter+detonate +0 (shatter@1,detonate@4, auto +0)
+executioner      auto  +0.0 | best  +0.0 | place  +3.7 ( -0.0) | spread  9.8 | shatter+spread +0 (shatter@1,spread@4, auto +0); shatter+sequence +0 (shatter@4,sequence@3, auto +0); shatter+detonate +0 (shatter@1,detonate@4, auto +0)
+breaker          auto  +0.0 | best  +0.0 | place  +3.7 ( -0.0) | spread  9.8 | shatter+spread +0 (shatter@1,spread@4, auto +0); shatter+sequence +0 (shatter@4,sequence@3, auto +0); shatter+detonate +0 (shatter@1,detonate@4, auto +0)
+overbore         auto  -3.3 | best  -3.5 | place  +3.5 ( -0.2) | spread  9.4 | shatter+spread -3 (shatter@1,spread@4, auto -3); shatter+sequence -3 (shatter@4,sequence@3, auto -3); shatter+detonate -3 (shatter@1,detonate@4, auto -3)
+
+card affinity: mean best gain of pairs containing the card, top 3 cards per part
+third_striker    precise +20.2, charge +14.8, sequence +12.4 | worst spread +9.6, bore +8.4
+inferno          detonate +26.9, bore +20.6, spread +17.5 | worst cool +4.2, charge +4.2
+support_link     precise +11.1, pierce +9.5, shatter +7.7 | worst spread +5.7, cool +5.7
+siege_drive      pierce +14.6, sequence +10.8, bypass +10.6 | worst precise +2.6, cool +1.8
+volley_drive     precise +8.6, sequence +6.8, push +6.8 | worst cool +5.8, charge +5.8
+compression_sink detonate +9.5, spread +8.4, precise +7.8 | worst bypass +4.2, pierce +4.0
+ordinary_chain   precise +9.5, shatter +6.3, sequence +6.3 | worst arc +4.8, bore +4.6
+opening          precise +7.4, push +6.1, chase +6.1 | worst sequence +4.5, bore +4.5
+lens             pierce +8.0, sequence +6.2, bypass +6.2 | worst cool +2.5, charge +2.5
+arc_splitter     arc +12.9, sequence +7.4, disrupt +7.4 | worst bypass +1.8, bore +1.8
+coil             bore +8.8, detonate +8.1, spread +7.5 | worst arc +1.6, sequence +1.5
+magazine_tail    precise +5.9, shatter +3.2, bypass +3.2 | worst detonate +2.2, bore +1.9
+duplex           precise +19.2, charge +1.8, sequence +1.7 | worst bore +1.4, arc +1.4
+sequencer        charge +5.8, cool +4.7, push +2.8 | worst bore +1.0, arc +1.0
+afterburner      charge +12.4, shatter +1.1, disrupt +1.1 | worst arc +0.9, precise +0.8
+triad            pierce +9.2, bore +2.1, arc +2.1 | worst charge +0.7, bypass +0.7
+capacitor        arc +6.5, sequence +3.7, disrupt +3.7 | worst bypass +0.9, bore +0.9
+igniter          bore +7.6, detonate +2.4, precise +1.1 | worst sequence +0.7, push +0.6
+resonator        precise +9.5, sequence +0.8, charge +0.8 | worst bore +0.7, arc +0.7
+rammer           disrupt +5.8, precise +0.8, shatter +0.5 | worst bypass +0.4, bore +0.3
+chain_sink       bore +1.2, spread +0.3, disrupt +0.3 | worst chase +0.0, bypass +0.0
+tally            spread +0.0, shatter +0.0, sequence +0.0 | worst bore +0.0, arc +0.0
+tag_low_mult     spread +0.0, shatter +0.0, sequence +0.0 | worst bore +0.0, arc +0.0
+supply           spread +0.0, shatter +0.0, sequence +0.0 | worst bore +0.0, arc +0.0
+momentum         spread +0.0, shatter +0.0, sequence +0.0 | worst bore +0.0, arc +0.0
+executioner      spread +0.0, shatter +0.0, sequence +0.0 | worst bore +0.0, arc +0.0
+breaker          spread +0.0, shatter +0.0, sequence +0.0 | worst bore +0.0, arc +0.0
+overbore         precise -3.0, shatter -3.2, chase -3.2 | worst spread -4.1, bore -5.2

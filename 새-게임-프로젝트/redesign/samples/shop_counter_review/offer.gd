@@ -17,13 +17,20 @@ func show_offer(offer: Dictionary, state: Dictionary, credits: int, chosen: bool
 	var ammo: bool = offer.type == "ammo"
 	var sold: bool = offer.sold
 	var title := item_name(id, state)
+	if offer.has("rounds"): title = str(offer.title)
+	elif offer.has("replace_basics"): title += " ×%d" % int(offer.replace_basics)
+	elif offer.get("upgrade", false): title = str(Data.PARTS[id].name) + " 개조"
 	var price := "%d Cr" % int(offer.price)
 	if sold:
 		price = "판매 완료"
 	elif offer.get("intro_discount", false):
 		price = "30 → %d Cr" % int(offer.price)
-	$Tag/Name.text = title
+	$Tag/Name.text = preload("res://redesign/ui_readability.gd").keep_words(title)
 	$Selection.visible = chosen
+	var grade_style=preload("res://redesign/ui/part_grade_style.gd")
+	var printed_part: bool=not ammo and Data.PARTS.has(id) and grade_style.printed_active()
+	if printed_part: $Selection.hide()
+	grade_style.attach(self,Data.part_grade(id,state) if printed_part else -1,sold)
 	$Tag/Name.add_theme_color_override("font_color", DIM if sold else LABEL)
 	$Tag/Price.text = price
 	var color := BRASS

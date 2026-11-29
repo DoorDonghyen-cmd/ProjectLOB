@@ -7,6 +7,56 @@ func fire_round(model) -> Dictionary:
 	var result: Dictionary = verify_fire(model).results[0]
 	return result
 
+func production_formation(seed: int, floor_number: int):
+	var campaign := TrialData.Campaign.new()
+	campaign.start("single", seed, 0, "balanced", 4, "carrier", true)
+	campaign.s.region = 1
+	campaign.advance_departure(true)
+	var rooms := campaign.current_nodes().filter(func(room): return room.kind == "combat" and int(room.floor) >= floor_number and not room.get("elite", false))
+	if rooms.is_empty(): return null
+	campaign.s.node = int(rooms[0].id)
+	campaign.s.floor = int(rooms[0].floor)
+	campaign._begin_combat(rooms[0])
+	return campaign
+
+func check_production_formation() -> void:
+	var mold_workers := 0
+	var armed_workers := 0
+	var seeded := false
+	var checked_health := false
+	for seed_value in range(1, 101):
+		var campaign = production_formation(seed_value, 4)
+		if campaign == null: continue
+		var model = campaign.model
+		if not checked_health:
+			var formation := TrialData.Data.encounter_pack(campaign.node(), seed_value, "single", 0, 0, int(campaign.s.roster_version), int(campaign.s.combat_revision))
+			var reference: Dictionary = model.s.duplicate(false)
+			reference.enemies = formation.active
+			reference.reinforcements = formation.reserve
+			Model.MagazineBuild.strengthen(reference, "normal")
+			var previous: Array = reference.enemies + reference.reinforcements
+			var live: Array = model.s.enemies + model.s.reinforcements
+			TrialData.Workers.tune_normal_health(campaign.node(), previous)
+			for i in live.size():
+				var expected := int(previous[i].max_hp)
+				check(int(live[i].max_hp) == expected and int(live[i].hp) == expected and live[i].def == previous[i].def,
+					"normal patrol health and armor are applied to deployed enemies and the reserve")
+			checked_health = true
+		for enemy in model.s.enemies + model.s.reinforcements:
+			if enemy.species == Model.Wreckage.SPECIES: mold_workers += 1
+			if enemy.get("wreckage", 0) != -1: continue
+			armed_workers += 1
+			if seeded or not model.s.reinforcements.has(enemy): continue
+			var repeated = production_formation(seed_value, 4)
+			check(repeated.model.s.reinforcements == model.s.reinforcements, "a real region-two reserve has the same drop on the same seed")
+			var saved: Dictionary = canonical(model.s)
+			check(Model.new().restore_state(saved), "armed undeployed mold workers survive saved combat")
+			saved.reinforcements[model.s.reinforcements.find(enemy)].wreckage = 2
+			check(not Model.new().restore_state(saved), "deployed wreck stacks cannot be stored in a live reserve")
+			seeded = true
+	print("PRODUCTION WRECKAGE ", armed_workers, "/", mold_workers)
+	check(seeded and armed_workers * 4 > mold_workers and armed_workers * 2 < mold_workers, "region-two encounters seed mold drops, with and without wrecks across 100 seeds")
+
 func run() -> void:
 	output = OS.get_environment("QA_OUTPUT_DIR")
 	if not output.replace("\\", "/").contains("/qa_runtime/wreckage_trial/"): quit(2); return
@@ -88,4 +138,5 @@ func run() -> void:
 	check(is_equal_approx(prediction.shots[0].wreckage_probability, 0.5), "scatter predicts 50% wreckage with one exposed and one covered target")
 	check(prediction.shots[0].targets.map(func(candidate): return int(candidate.target)).has(0), "scatter names the actual impact rather than the covered enemy")
 	check(fire_round(m).target in [0, 2], "actual scatter targets the wreckage or exposed enemy")
+	check_production_formation()
 	print("WRECKAGE RULES COMPLETE checks=%d failures=%d" % [checks, failures.size()]); quit(0 if failures.is_empty() else 1)

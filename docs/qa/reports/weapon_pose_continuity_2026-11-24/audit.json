@@ -1,0 +1,1159 @@
+{
+  "date": "2026-11-24",
+  "scope": "Held-weapon registration only, no new artwork or combat rules",
+  "pose_combinations": 294,
+  "corrected_combat_holds": 84,
+  "registration_checks": 2436,
+  "live_checks": {
+    "1920x1080": 711,
+    "1280x800": 703
+  },
+  "live_art_fixtures": 18,
+  "recoil_checks": 217,
+  "heat_checks": 136,
+  "native_unchanged_images": 60,
+  "native_changed_images": 24,
+  "art_source_files_unchanged_against_previous_skill_baseline": 2202,
+  "before_sha256": "9d7f9976026539293a0cf6bfe94be5e72ae20d008de3771569d420c4bfc1a250",
+  "after_sha256": "0c57e041c491640210f76dcd4d60ca4774117816e1bea4056dd7149411ccee9b",
+  "registration": [
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561527252197,
+      "gun": "single",
+      "outfit": "work"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21561574935913,
+      "gun": "single",
+      "outfit": "work"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.2155909538269,
+      "gun": "burst",
+      "outfit": "work"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.2155818939209,
+      "gun": "burst",
+      "outfit": "work"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561527252197,
+      "gun": "scatter",
+      "outfit": "work"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560907363892,
+      "gun": "scatter",
+      "outfit": "work"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560621261597,
+      "gun": "heavy",
+      "outfit": "work"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.2155818939209,
+      "gun": "heavy",
+      "outfit": "work"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561527252197,
+      "gun": "rewinder",
+      "outfit": "work"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.2155818939209,
+      "gun": "rewinder",
+      "outfit": "work"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21562480926514,
+      "gun": "deadbolt",
+      "outfit": "work"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.2155818939209,
+      "gun": "deadbolt",
+      "outfit": "work"
+    },
+    {
+      "action": "idle",
+      "after": 1.52587890625e-05,
+      "before": 7.21560907363892,
+      "gun": "single",
+      "outfit": "carrier"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560096740723,
+      "gun": "single",
+      "outfit": "carrier"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560907363892,
+      "gun": "burst",
+      "outfit": "carrier"
+    },
+    {
+      "action": "cooling",
+      "after": 3.0517578125e-05,
+      "before": 7.21560096740723,
+      "gun": "burst",
+      "outfit": "carrier"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560907363892,
+      "gun": "scatter",
+      "outfit": "carrier"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560096740723,
+      "gun": "scatter",
+      "outfit": "carrier"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560907363892,
+      "gun": "heavy",
+      "outfit": "carrier"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560096740723,
+      "gun": "heavy",
+      "outfit": "carrier"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560907363892,
+      "gun": "rewinder",
+      "outfit": "carrier"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560096740723,
+      "gun": "rewinder",
+      "outfit": "carrier"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560907363892,
+      "gun": "deadbolt",
+      "outfit": "carrier"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560096740723,
+      "gun": "deadbolt",
+      "outfit": "carrier"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21562671661377,
+      "gun": "single",
+      "outfit": "scout"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21563577651978,
+      "gun": "single",
+      "outfit": "scout"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21562671661377,
+      "gun": "burst",
+      "outfit": "scout"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21564245223999,
+      "gun": "burst",
+      "outfit": "scout"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21562671661377,
+      "gun": "scatter",
+      "outfit": "scout"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21563577651978,
+      "gun": "scatter",
+      "outfit": "scout"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21562671661377,
+      "gun": "heavy",
+      "outfit": "scout"
+    },
+    {
+      "action": "cooling",
+      "after": 1.52587890625e-05,
+      "before": 7.2156081199646,
+      "gun": "heavy",
+      "outfit": "scout"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21563482284546,
+      "gun": "rewinder",
+      "outfit": "scout"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.2156081199646,
+      "gun": "rewinder",
+      "outfit": "scout"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21562671661377,
+      "gun": "deadbolt",
+      "outfit": "scout"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.2156081199646,
+      "gun": "deadbolt",
+      "outfit": "scout"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561527252197,
+      "gun": "single",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21558475494385,
+      "gun": "single",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.2155909538269,
+      "gun": "burst",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21561193466187,
+      "gun": "burst",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561527252197,
+      "gun": "scatter",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21561908721924,
+      "gun": "scatter",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560621261597,
+      "gun": "heavy",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21561193466187,
+      "gun": "heavy",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561527252197,
+      "gun": "rewinder",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21562576293945,
+      "gun": "rewinder",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21562480926514,
+      "gun": "deadbolt",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21559190750122,
+      "gun": "deadbolt",
+      "outfit": "heatworker"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560859680176,
+      "gun": "single",
+      "outfit": "hoist"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21559810638428,
+      "gun": "single",
+      "outfit": "hoist"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21558427810669,
+      "gun": "burst",
+      "outfit": "hoist"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21559143066406,
+      "gun": "burst",
+      "outfit": "hoist"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560859680176,
+      "gun": "scatter",
+      "outfit": "hoist"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21559810638428,
+      "gun": "scatter",
+      "outfit": "hoist"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560859680176,
+      "gun": "heavy",
+      "outfit": "hoist"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21559810638428,
+      "gun": "heavy",
+      "outfit": "hoist"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560859680176,
+      "gun": "rewinder",
+      "outfit": "hoist"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21559143066406,
+      "gun": "rewinder",
+      "outfit": "hoist"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21558427810669,
+      "gun": "deadbolt",
+      "outfit": "hoist"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21559810638428,
+      "gun": "deadbolt",
+      "outfit": "hoist"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560287475586,
+      "gun": "single",
+      "outfit": "recovery"
+    },
+    {
+      "action": "cooling",
+      "after": 1.52587890625e-05,
+      "before": 7.2155933380127,
+      "gun": "single",
+      "outfit": "recovery"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560287475586,
+      "gun": "burst",
+      "outfit": "recovery"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.2155933380127,
+      "gun": "burst",
+      "outfit": "recovery"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561241149902,
+      "gun": "scatter",
+      "outfit": "recovery"
+    },
+    {
+      "action": "cooling",
+      "after": 1.52587890625e-05,
+      "before": 7.2155933380127,
+      "gun": "scatter",
+      "outfit": "recovery"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560287475586,
+      "gun": "heavy",
+      "outfit": "recovery"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560192108154,
+      "gun": "heavy",
+      "outfit": "recovery"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560287475586,
+      "gun": "rewinder",
+      "outfit": "recovery"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560192108154,
+      "gun": "rewinder",
+      "outfit": "recovery"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21560287475586,
+      "gun": "deadbolt",
+      "outfit": "recovery"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560192108154,
+      "gun": "deadbolt",
+      "outfit": "recovery"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561670303345,
+      "gun": "single",
+      "outfit": "expedition"
+    },
+    {
+      "action": "cooling",
+      "after": 1.52587890625e-05,
+      "before": 7.21560335159302,
+      "gun": "single",
+      "outfit": "expedition"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561670303345,
+      "gun": "burst",
+      "outfit": "expedition"
+    },
+    {
+      "action": "cooling",
+      "after": 1.52587890625e-05,
+      "before": 7.21560335159302,
+      "gun": "burst",
+      "outfit": "expedition"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561670303345,
+      "gun": "scatter",
+      "outfit": "expedition"
+    },
+    {
+      "action": "cooling",
+      "after": 1.52587890625e-05,
+      "before": 7.21558713912964,
+      "gun": "scatter",
+      "outfit": "expedition"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21562671661377,
+      "gun": "heavy",
+      "outfit": "expedition"
+    },
+    {
+      "action": "cooling",
+      "after": 1.52587890625e-05,
+      "before": 7.21561527252197,
+      "gun": "heavy",
+      "outfit": "expedition"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.2155933380127,
+      "gun": "rewinder",
+      "outfit": "expedition"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21560335159302,
+      "gun": "rewinder",
+      "outfit": "expedition"
+    },
+    {
+      "action": "idle",
+      "after": 0.0,
+      "before": 7.21561670303345,
+      "gun": "deadbolt",
+      "outfit": "expedition"
+    },
+    {
+      "action": "cooling",
+      "after": 0.0,
+      "before": 7.21559715270996,
+      "gun": "deadbolt",
+      "outfit": "expedition"
+    }
+  ],
+  "native_image_pairs": [
+    {
+      "file": "carrier_amplifier_aim.png",
+      "same": true,
+      "before": "386b920c6bc860f855c61cf7e0e25cad121ee37c60216e64f12e8fb161fcf30b",
+      "after": "386b920c6bc860f855c61cf7e0e25cad121ee37c60216e64f12e8fb161fcf30b"
+    },
+    {
+      "file": "carrier_amplifier_cooling.png",
+      "same": true,
+      "before": "3524c2182c69b48cdbab87276f952618ef7a99ae06669a660ac6dfcc93f8613a",
+      "after": "3524c2182c69b48cdbab87276f952618ef7a99ae06669a660ac6dfcc93f8613a"
+    },
+    {
+      "file": "carrier_amplifier_idle.png",
+      "same": true,
+      "before": "0cfce5559b421ad239839966aff1fa7b12eed93181dad0d80b07c15a34365adc",
+      "after": "0cfce5559b421ad239839966aff1fa7b12eed93181dad0d80b07c15a34365adc"
+    },
+    {
+      "file": "carrier_amplifier_recoil.png",
+      "same": true,
+      "before": "0188b651d6e6bfa81775521a7701ed997d3cec2a56bab7fe2c024525b4385fb2",
+      "after": "0188b651d6e6bfa81775521a7701ed997d3cec2a56bab7fe2c024525b4385fb2"
+    },
+    {
+      "file": "carrier_amplifier_reload_open.png",
+      "same": true,
+      "before": "eb6a352405941ee1f5450452db5658f68eaea192e7040a0db0a92874ded7484d",
+      "after": "eb6a352405941ee1f5450452db5658f68eaea192e7040a0db0a92874ded7484d"
+    },
+    {
+      "file": "carrier_amplifier_reload_seat.png",
+      "same": true,
+      "before": "dfb720cb8145a83abd8eb41ac5ef88dc391e17d1398c2b8d3d31e85b789e2f19",
+      "after": "dfb720cb8145a83abd8eb41ac5ef88dc391e17d1398c2b8d3d31e85b789e2f19"
+    },
+    {
+      "file": "carrier_burst_aim.png",
+      "same": true,
+      "before": "387c3a882571390216e73bc5f39f0f16e8d0a325b2b2f7671476bdaa6ca40d0a",
+      "after": "387c3a882571390216e73bc5f39f0f16e8d0a325b2b2f7671476bdaa6ca40d0a"
+    },
+    {
+      "file": "carrier_burst_cooling.png",
+      "same": false,
+      "before": "37846031a3fc765d98fdb51a7a02f760946b3601fba77a8824c1968168020d4f",
+      "after": "74eac6d26a8512c7bc4bce9b1c1fc06c41ac5dc9e6b8c86689397e082f26def2"
+    },
+    {
+      "file": "carrier_burst_idle.png",
+      "same": false,
+      "before": "ca05954c8ab8beacfeb5049a13d1bcecc04c0035bef0428cd36c93b3c73ac872",
+      "after": "333a839dba3d1c473b1915b8e2e0f139c78cb998c3808fbe610c7a51397013d8"
+    },
+    {
+      "file": "carrier_burst_recoil.png",
+      "same": true,
+      "before": "cf10e02b992d1cd1d6c1ee0d0a37f8fe0c2268ac8b42f874919d6e5b3f201a79",
+      "after": "cf10e02b992d1cd1d6c1ee0d0a37f8fe0c2268ac8b42f874919d6e5b3f201a79"
+    },
+    {
+      "file": "carrier_burst_reload_open.png",
+      "same": true,
+      "before": "37173fa9e706e4f8b3c4ff9d850bcff8df0cc71a17fbf1c0da094d42233ff802",
+      "after": "37173fa9e706e4f8b3c4ff9d850bcff8df0cc71a17fbf1c0da094d42233ff802"
+    },
+    {
+      "file": "carrier_burst_reload_seat.png",
+      "same": true,
+      "before": "71901799beac9fd09f350ac31df3fa8189f525e7f0b509491e7abfe111419f32",
+      "after": "71901799beac9fd09f350ac31df3fa8189f525e7f0b509491e7abfe111419f32"
+    },
+    {
+      "file": "carrier_deadbolt_aim.png",
+      "same": true,
+      "before": "0589ceee218f3ffabd2b6cee427fec7589b02ca10bfcbd8c6b0ccf9fd922eb69",
+      "after": "0589ceee218f3ffabd2b6cee427fec7589b02ca10bfcbd8c6b0ccf9fd922eb69"
+    },
+    {
+      "file": "carrier_deadbolt_cooling.png",
+      "same": false,
+      "before": "2bd667963be3fa74052c77fad38147a10187dbe4908be6e796f6098e1c0669e5",
+      "after": "171a0e6bba9c93eeedf53b879bc54742b3a99bacfd3fd3f21e4a4271448779d0"
+    },
+    {
+      "file": "carrier_deadbolt_idle.png",
+      "same": false,
+      "before": "f1b702054b0636dd0740ca6f5a2fd6da75773146dd74308f146cb650bcc166fd",
+      "after": "4c4cc87474f2aea7687cc82f76fb181203ec4c79dd28e92a32cc93a7b949d8be"
+    },
+    {
+      "file": "carrier_deadbolt_recoil.png",
+      "same": true,
+      "before": "33edb6b6760f531ad3643e4fa963e4730f32d3e05978573156ed6a19923fbbf6",
+      "after": "33edb6b6760f531ad3643e4fa963e4730f32d3e05978573156ed6a19923fbbf6"
+    },
+    {
+      "file": "carrier_deadbolt_reload_open.png",
+      "same": true,
+      "before": "e489eb80bba65fafa66cea63d8cf592066fac6fcbd68ab0357de7e580872dbfb",
+      "after": "e489eb80bba65fafa66cea63d8cf592066fac6fcbd68ab0357de7e580872dbfb"
+    },
+    {
+      "file": "carrier_deadbolt_reload_seat.png",
+      "same": true,
+      "before": "c4b245fcf3976da508eb0454d7fbded2eff25d26e4218ef849c094e5f687004a",
+      "after": "c4b245fcf3976da508eb0454d7fbded2eff25d26e4218ef849c094e5f687004a"
+    },
+    {
+      "file": "carrier_heavy_aim.png",
+      "same": true,
+      "before": "a9288b39eb9f9fbcaf67a2793439224fb066ae1e0bab1f5c2100679a9929be44",
+      "after": "a9288b39eb9f9fbcaf67a2793439224fb066ae1e0bab1f5c2100679a9929be44"
+    },
+    {
+      "file": "carrier_heavy_cooling.png",
+      "same": false,
+      "before": "a445265e3c576d022d914efa3e4ad6c137cc13cf9fe73e67859a89817007024b",
+      "after": "e1834678ea7a20705689fc11b99dc7f45cb457a0cb6b7fa1637c3886770928cd"
+    },
+    {
+      "file": "carrier_heavy_idle.png",
+      "same": false,
+      "before": "07c4a1e094aaa54e4945cecccaf27db9d3509e98015795c9cff07edf433b2095",
+      "after": "4780c9a15d822159c9cc172098c34498682b1c42a17a249973f56f4c20d4ad44"
+    },
+    {
+      "file": "carrier_heavy_recoil.png",
+      "same": true,
+      "before": "46cdfc18cd1be4bd7ad0d9be9eba2cb2f00f981e7534515332c261ac3384641a",
+      "after": "46cdfc18cd1be4bd7ad0d9be9eba2cb2f00f981e7534515332c261ac3384641a"
+    },
+    {
+      "file": "carrier_heavy_reload_open.png",
+      "same": true,
+      "before": "d55f2c6cf227da727f0284a48e37e449dd07e19c90842c1188851b4fbcf337c7",
+      "after": "d55f2c6cf227da727f0284a48e37e449dd07e19c90842c1188851b4fbcf337c7"
+    },
+    {
+      "file": "carrier_heavy_reload_seat.png",
+      "same": true,
+      "before": "ae1c4c4b783efba9320821807d4659037208df61a787c0fcc6e697158ec384f6",
+      "after": "ae1c4c4b783efba9320821807d4659037208df61a787c0fcc6e697158ec384f6"
+    },
+    {
+      "file": "carrier_rewinder_aim.png",
+      "same": true,
+      "before": "703696972b10b64dc43e04b71870c0e24d17760d6c59f9f5aa3f8b5205fcb4c7",
+      "after": "703696972b10b64dc43e04b71870c0e24d17760d6c59f9f5aa3f8b5205fcb4c7"
+    },
+    {
+      "file": "carrier_rewinder_cooling.png",
+      "same": false,
+      "before": "7a87f25bec410b4d6c26eeb3869db9f257aba6eae824d6cb5f1f89aee84abd30",
+      "after": "e7d427bf88f8cedafec50870b9800b2b56d4815a9cad88eafb141a3d0fcd4df6"
+    },
+    {
+      "file": "carrier_rewinder_idle.png",
+      "same": false,
+      "before": "c70ba538598961de9605b7b0d95a955c2c97c44a660c43cf27212968a35cb54a",
+      "after": "feba6b9fba0740bbf6e9e6839ee3ea663993097d526781aceaa84969f99cc665"
+    },
+    {
+      "file": "carrier_rewinder_recoil.png",
+      "same": true,
+      "before": "d2180ab96ea703d680ea4479a84bb083c07f806d45cc4dd38d30c9101a97f1b0",
+      "after": "d2180ab96ea703d680ea4479a84bb083c07f806d45cc4dd38d30c9101a97f1b0"
+    },
+    {
+      "file": "carrier_rewinder_reload_open.png",
+      "same": true,
+      "before": "f1a9fa752a68851d9ea23e0aac15582bc20d43ce33dfba03b8ec4614326e097f",
+      "after": "f1a9fa752a68851d9ea23e0aac15582bc20d43ce33dfba03b8ec4614326e097f"
+    },
+    {
+      "file": "carrier_rewinder_reload_seat.png",
+      "same": true,
+      "before": "814e15f01f04884634cd22a93159892ea1e67bce770b6db000e74982b0f78693",
+      "after": "814e15f01f04884634cd22a93159892ea1e67bce770b6db000e74982b0f78693"
+    },
+    {
+      "file": "carrier_scatter_aim.png",
+      "same": true,
+      "before": "8d3eb36be028090eddf7006d1279e5fab801419c0fc1be62ab739e828304cd76",
+      "after": "8d3eb36be028090eddf7006d1279e5fab801419c0fc1be62ab739e828304cd76"
+    },
+    {
+      "file": "carrier_scatter_cooling.png",
+      "same": false,
+      "before": "73291eae23415d03c990cccb1235d0653874f3752e8c1ba68c780eb58b3aedc1",
+      "after": "3d87f5c1e2f6becf332b2d35e37182560c951a4b4474253b8bbba94e8db2ddb5"
+    },
+    {
+      "file": "carrier_scatter_idle.png",
+      "same": false,
+      "before": "cb68e11239590aa02acf5da4a871b3a9d24aa0a4b817876473f379664b51c717",
+      "after": "39f464b1976d1eded1d6e2ba8ea469cf94184c95824420ea49d6accde9b6574d"
+    },
+    {
+      "file": "carrier_scatter_recoil.png",
+      "same": true,
+      "before": "7c66651276fb7e3e771f57165f34cc8a0672bcdedd4a335eeac81dd91886d7e3",
+      "after": "7c66651276fb7e3e771f57165f34cc8a0672bcdedd4a335eeac81dd91886d7e3"
+    },
+    {
+      "file": "carrier_scatter_reload_open.png",
+      "same": true,
+      "before": "48d518040a8840dcab24b8d4bb6e8d2454587ebafc827d3aa0b3c7b0a3561ea2",
+      "after": "48d518040a8840dcab24b8d4bb6e8d2454587ebafc827d3aa0b3c7b0a3561ea2"
+    },
+    {
+      "file": "carrier_scatter_reload_seat.png",
+      "same": true,
+      "before": "79c666c7ff12164c68e07b5987a0ef5f882d0949c99c8ef306cd8eec41e5a068",
+      "after": "79c666c7ff12164c68e07b5987a0ef5f882d0949c99c8ef306cd8eec41e5a068"
+    },
+    {
+      "file": "carrier_single_aim.png",
+      "same": true,
+      "before": "f8e1e46debf5b343ab4ebe56716ef9c213745074768cef7ad4b4722082089023",
+      "after": "f8e1e46debf5b343ab4ebe56716ef9c213745074768cef7ad4b4722082089023"
+    },
+    {
+      "file": "carrier_single_cooling.png",
+      "same": false,
+      "before": "bfd6dcafa8e60fb1e5cf23111d348b3838ff7e2d72f5f81fc8cbb44697f402c1",
+      "after": "c43a1b5b1182603e05d8b480d0c719fc2b9d81270566dfc4a7066d00f990addc"
+    },
+    {
+      "file": "carrier_single_idle.png",
+      "same": false,
+      "before": "36ecaec75d7df9933fcc08e7c9dd0cace6f790b39225ee43bb5f68f6124f1095",
+      "after": "dbea9b182858b8faa809fbb20b382082ba9b4824b7388eecb8adf555b80703df"
+    },
+    {
+      "file": "carrier_single_recoil.png",
+      "same": true,
+      "before": "ad699c41ca4b39ee33a17e84c887ec4dfce31d85e1452450b4aa9b208f5cc576",
+      "after": "ad699c41ca4b39ee33a17e84c887ec4dfce31d85e1452450b4aa9b208f5cc576"
+    },
+    {
+      "file": "carrier_single_reload_open.png",
+      "same": true,
+      "before": "9b7bcac12d4f6e50465a82149a104a6b2b513d50a284ad25eca2883fd1eec767",
+      "after": "9b7bcac12d4f6e50465a82149a104a6b2b513d50a284ad25eca2883fd1eec767"
+    },
+    {
+      "file": "carrier_single_reload_seat.png",
+      "same": true,
+      "before": "7bd0212d7ffa6ea87233a17e3bf9b9be852c942cf932d9c7f2cb14a96c0c501b",
+      "after": "7bd0212d7ffa6ea87233a17e3bf9b9be852c942cf932d9c7f2cb14a96c0c501b"
+    },
+    {
+      "file": "work_amplifier_aim.png",
+      "same": true,
+      "before": "79f19b84f80c399469b725f2b22c5a5d4e43786bfe63715d538a31c1baf95cf2",
+      "after": "79f19b84f80c399469b725f2b22c5a5d4e43786bfe63715d538a31c1baf95cf2"
+    },
+    {
+      "file": "work_amplifier_cooling.png",
+      "same": true,
+      "before": "cf01fe382fed36f68dc8ef82c26e1a2cc1b6673e7baca06b1384915b0742f81b",
+      "after": "cf01fe382fed36f68dc8ef82c26e1a2cc1b6673e7baca06b1384915b0742f81b"
+    },
+    {
+      "file": "work_amplifier_idle.png",
+      "same": true,
+      "before": "94f2396b872f1e5ae42445d1baeb6aa15124c4cd4d2c42a5d3662e7971b52b7c",
+      "after": "94f2396b872f1e5ae42445d1baeb6aa15124c4cd4d2c42a5d3662e7971b52b7c"
+    },
+    {
+      "file": "work_amplifier_recoil.png",
+      "same": true,
+      "before": "f8e029ce6a132aad51949295e26884faaea1c8598ebf3982938bcb9a19f9c2ab",
+      "after": "f8e029ce6a132aad51949295e26884faaea1c8598ebf3982938bcb9a19f9c2ab"
+    },
+    {
+      "file": "work_amplifier_reload_open.png",
+      "same": true,
+      "before": "daf23a56a765d5ce95c0a92a484b27f3317807b3343ae870ce94186d8735e79c",
+      "after": "daf23a56a765d5ce95c0a92a484b27f3317807b3343ae870ce94186d8735e79c"
+    },
+    {
+      "file": "work_amplifier_reload_seat.png",
+      "same": true,
+      "before": "4bb8a70dbed51dae6fac0600afdc801acbd7f9bb85b0789e119f308e82c44c4e",
+      "after": "4bb8a70dbed51dae6fac0600afdc801acbd7f9bb85b0789e119f308e82c44c4e"
+    },
+    {
+      "file": "work_burst_aim.png",
+      "same": true,
+      "before": "51f315bb061c47bdd204615a04adfd5c9d13e31d3023f439a9cdbf2656e60455",
+      "after": "51f315bb061c47bdd204615a04adfd5c9d13e31d3023f439a9cdbf2656e60455"
+    },
+    {
+      "file": "work_burst_cooling.png",
+      "same": false,
+      "before": "eb721cf532468f69ce8a78c0b4237846b12953aac9568602aad50ca6fc896209",
+      "after": "526f8c03406c0cdcebd8a1a4e77adca9230f6249d5872a8f686f841025ab2148"
+    },
+    {
+      "file": "work_burst_idle.png",
+      "same": false,
+      "before": "3c9583dfa9769368b2b1e133b6078a323e29b5e3c463bd3f0acd82bb44d549e5",
+      "after": "c3b6fbcb6d72db2384eb25cdf33a27583b24259d54d933a139c7a9bb3f909c96"
+    },
+    {
+      "file": "work_burst_recoil.png",
+      "same": true,
+      "before": "2c2a12ca63c74400a3e9245f41b3fedea3e6568245feb98c36298f3016344cd6",
+      "after": "2c2a12ca63c74400a3e9245f41b3fedea3e6568245feb98c36298f3016344cd6"
+    },
+    {
+      "file": "work_burst_reload_open.png",
+      "same": true,
+      "before": "0b475dd368b9552596a7d1f49957fafaf58263b5d8a682858ef216825d5e948e",
+      "after": "0b475dd368b9552596a7d1f49957fafaf58263b5d8a682858ef216825d5e948e"
+    },
+    {
+      "file": "work_burst_reload_seat.png",
+      "same": true,
+      "before": "e5b259061eec5d580ce0d9616a9441ff33cf0eadef99c83b8fde96b9de604ec0",
+      "after": "e5b259061eec5d580ce0d9616a9441ff33cf0eadef99c83b8fde96b9de604ec0"
+    },
+    {
+      "file": "work_deadbolt_aim.png",
+      "same": true,
+      "before": "c792dfd4c7f3dde2bd0c53c90d7c271751f75a6928d811048d539f890e3bc423",
+      "after": "c792dfd4c7f3dde2bd0c53c90d7c271751f75a6928d811048d539f890e3bc423"
+    },
+    {
+      "file": "work_deadbolt_cooling.png",
+      "same": false,
+      "before": "21be739897936d2efd1f886c8ef9461870a865767812bef4028a59da20d45586",
+      "after": "0726a900bedf48eb538514e77e1d69c7dd5d04631c2db95efa33efc81b0aa984"
+    },
+    {
+      "file": "work_deadbolt_idle.png",
+      "same": false,
+      "before": "6bf85d7a3e35e1c6f15c5f36b6cbc9e0eb9865a5e1f7adc80143beebcfcb7236",
+      "after": "d6e50cecbeb9d6e839429966b90c60cdc86cb400754547ca9332e61812a02623"
+    },
+    {
+      "file": "work_deadbolt_recoil.png",
+      "same": true,
+      "before": "2e05bdb480031b32e9aa5baf6fa18c55f1fc63c7e6856c8b186fa9406e34d66d",
+      "after": "2e05bdb480031b32e9aa5baf6fa18c55f1fc63c7e6856c8b186fa9406e34d66d"
+    },
+    {
+      "file": "work_deadbolt_reload_open.png",
+      "same": true,
+      "before": "d9a61c36ea67606f8017ead9732052e36f3ad906ae76cfdd835aa7b261ff1d9d",
+      "after": "d9a61c36ea67606f8017ead9732052e36f3ad906ae76cfdd835aa7b261ff1d9d"
+    },
+    {
+      "file": "work_deadbolt_reload_seat.png",
+      "same": true,
+      "before": "fd16dc70657988bd65e894a68e1a2d36991c1de33751f97a0102022ad97fde53",
+      "after": "fd16dc70657988bd65e894a68e1a2d36991c1de33751f97a0102022ad97fde53"
+    },
+    {
+      "file": "work_heavy_aim.png",
+      "same": true,
+      "before": "56f1c47199eb8c0863d1f0c1be1122df81605710cfb261c13abc35b796a722b0",
+      "after": "56f1c47199eb8c0863d1f0c1be1122df81605710cfb261c13abc35b796a722b0"
+    },
+    {
+      "file": "work_heavy_cooling.png",
+      "same": false,
+      "before": "d7cb2eae2e0988d657d510e1706dd73fefb2472dce7fe2b5d570731f11369a9c",
+      "after": "db9c2e6a16c1d17be7e22e6a11022cde318e3e91d0df01ad31602ed67056672f"
+    },
+    {
+      "file": "work_heavy_idle.png",
+      "same": false,
+      "before": "91a538aec8d72c6c2f04be5910854d2aa08051a93fc5b65c2668030c04644aa0",
+      "after": "d7610ff4b0924023027e994abf6b70482cd6d03f2d46cf53ce03f530c2f1ad23"
+    },
+    {
+      "file": "work_heavy_recoil.png",
+      "same": true,
+      "before": "fa5b8072b94034d1d6e0077c02e7d877c25ee8e9aa20ce0aec2a502a7bc29b3e",
+      "after": "fa5b8072b94034d1d6e0077c02e7d877c25ee8e9aa20ce0aec2a502a7bc29b3e"
+    },
+    {
+      "file": "work_heavy_reload_open.png",
+      "same": true,
+      "before": "f576228a42ae9a622c1219e08a24393a29a0a524a85aae45ad00f3bbbd64e081",
+      "after": "f576228a42ae9a622c1219e08a24393a29a0a524a85aae45ad00f3bbbd64e081"
+    },
+    {
+      "file": "work_heavy_reload_seat.png",
+      "same": true,
+      "before": "c55b565bb8bd48b97adb1d2b38d2ec69de733a0c8f82616c32ff819f1991277e",
+      "after": "c55b565bb8bd48b97adb1d2b38d2ec69de733a0c8f82616c32ff819f1991277e"
+    },
+    {
+      "file": "work_rewinder_aim.png",
+      "same": true,
+      "before": "260ab7604eeee2b7047a79c55dddd1cbbc13f66f43474eec10b6fa09791bf660",
+      "after": "260ab7604eeee2b7047a79c55dddd1cbbc13f66f43474eec10b6fa09791bf660"
+    },
+    {
+      "file": "work_rewinder_cooling.png",
+      "same": false,
+      "before": "ae26b68ef8fafe9c5a52d80704cb338d712bb2cbd1d09cdc28aa916594f8635b",
+      "after": "fccc3b3d9078e5836ab379073cba8864740093e253e7dee17e54ed533dfff2d8"
+    },
+    {
+      "file": "work_rewinder_idle.png",
+      "same": false,
+      "before": "3f6d7bfa19db198064649ab5e76408ad0ee426b50e7eb4b23457435e902001cb",
+      "after": "7f4167372509a67d310c6a5b103fb1428a56e4acd50479a3238f3a98b169c999"
+    },
+    {
+      "file": "work_rewinder_recoil.png",
+      "same": true,
+      "before": "5e0a928f10305f332e280694d1e891a25ae0be8485dfe14c7880cb246247de7c",
+      "after": "5e0a928f10305f332e280694d1e891a25ae0be8485dfe14c7880cb246247de7c"
+    },
+    {
+      "file": "work_rewinder_reload_open.png",
+      "same": true,
+      "before": "2fe0e788c81cc314e6121fd577a8c49960e7d195ec0d0cd7ae74f71228a21118",
+      "after": "2fe0e788c81cc314e6121fd577a8c49960e7d195ec0d0cd7ae74f71228a21118"
+    },
+    {
+      "file": "work_rewinder_reload_seat.png",
+      "same": true,
+      "before": "41b615ab2441808d1f33b20a0d9f0ec1ae527aa313de920b854be2b0f70d04d1",
+      "after": "41b615ab2441808d1f33b20a0d9f0ec1ae527aa313de920b854be2b0f70d04d1"
+    },
+    {
+      "file": "work_scatter_aim.png",
+      "same": true,
+      "before": "491e134b2d2ec8b625d4b39d28fb33168bc0bc81ec4f735e3366543d00328fa0",
+      "after": "491e134b2d2ec8b625d4b39d28fb33168bc0bc81ec4f735e3366543d00328fa0"
+    },
+    {
+      "file": "work_scatter_cooling.png",
+      "same": false,
+      "before": "fab62e19a389db0c0d09274a0cfd3971bbdffd768f571bf110902963c551c3f3",
+      "after": "8abe971aeb473d988f40f392885b23ab6b277df42526ea315df39fb4a760158f"
+    },
+    {
+      "file": "work_scatter_idle.png",
+      "same": false,
+      "before": "805582f274a9ff0100689e2f50026558f768496af9fb4edbd925f75991e82d49",
+      "after": "44490895c91640d7299e1fae7e5fe4858b6f346565685368d5d1668c12f0e845"
+    },
+    {
+      "file": "work_scatter_recoil.png",
+      "same": true,
+      "before": "2273b15cac57f65cf00ca96dee52a4fbc1bbb70367ab86c62e209ca56d458462",
+      "after": "2273b15cac57f65cf00ca96dee52a4fbc1bbb70367ab86c62e209ca56d458462"
+    },
+    {
+      "file": "work_scatter_reload_open.png",
+      "same": true,
+      "before": "4da4c91928df8b4a40ec303ecc4ae2fa7210edd823d42275a0e6bf313254f0f3",
+      "after": "4da4c91928df8b4a40ec303ecc4ae2fa7210edd823d42275a0e6bf313254f0f3"
+    },
+    {
+      "file": "work_scatter_reload_seat.png",
+      "same": true,
+      "before": "a70600fdd968714ad157da927866a04ca3343ea4c227139eec2af13ffafa52de",
+      "after": "a70600fdd968714ad157da927866a04ca3343ea4c227139eec2af13ffafa52de"
+    },
+    {
+      "file": "work_single_aim.png",
+      "same": true,
+      "before": "8aa8b3e3da82f46e7f879ac14d44d9cf561076e987b496a9cc9ffc92af48ffe2",
+      "after": "8aa8b3e3da82f46e7f879ac14d44d9cf561076e987b496a9cc9ffc92af48ffe2"
+    },
+    {
+      "file": "work_single_cooling.png",
+      "same": false,
+      "before": "30c7ddf88d0a82dfe56fa57c0479cae9eac8ca04adfeaf48dc2c75e59147dad2",
+      "after": "3c42a32102574baa6a9fe98e56f8c893283707806aa6b486acab7bc8586c0bf4"
+    },
+    {
+      "file": "work_single_idle.png",
+      "same": false,
+      "before": "87173bece42e0fc16283526405711ea2b0fa52d6cf2afb288fa4ba9eb8e4e00f",
+      "after": "c4ebefa78700126a974982de03ebe74bee423941e97e460ba11dc219915d05b6"
+    },
+    {
+      "file": "work_single_recoil.png",
+      "same": true,
+      "before": "4e05e001a1f85c88ff7eaa4f1dda7bb50c6381a4a239cb208bb7d61ff7818816",
+      "after": "4e05e001a1f85c88ff7eaa4f1dda7bb50c6381a4a239cb208bb7d61ff7818816"
+    },
+    {
+      "file": "work_single_reload_open.png",
+      "same": true,
+      "before": "1841513ed5a1d2adba285dcc81233acc8795c92514b1e99d74d7bb798a90ed7a",
+      "after": "1841513ed5a1d2adba285dcc81233acc8795c92514b1e99d74d7bb798a90ed7a"
+    },
+    {
+      "file": "work_single_reload_seat.png",
+      "same": true,
+      "before": "6285180afbaa9620084754107eee95a3e627ecb5fc465864681f38a394cd357c",
+      "after": "6285180afbaa9620084754107eee95a3e627ecb5fc465864681f38a394cd357c"
+    }
+  ],
+  "copies": [
+    {
+      "source": "after_comparison_1920x1080/comparison.png",
+      "file": "comparison.png",
+      "sha256": "0972c3cfd1a7115dc2d95968c5c1905a53f8fe93ebfc3071dedf7ac5a1a253a7"
+    },
+    {
+      "source": "after_poses_1920x1080/poses_carrier.png",
+      "file": "all_guns_carrier.png",
+      "sha256": "65f96ca83cf1a4fa4ac001c28c0e87b24f28306658fc49e86e2036e8205b09ee"
+    },
+    {
+      "source": "after_poses_1920x1080/poses_work.png",
+      "file": "all_guns_work.png",
+      "sha256": "eb902f64c6b7a91d28a922152460b9dba3e78116154e26d46717dd14c51b5379"
+    },
+    {
+      "source": "after_poses_1920x1080/poses_expedition.png",
+      "file": "all_guns_expedition.png",
+      "sha256": "61e2d09eecc77ec144f4bb00802e9c13e9ffc48b0cf6a1818e37d1fc92463d1a"
+    },
+    {
+      "source": "after_live_1920x1080_verified/deadbolt_carrier_reload_open_4_full.png",
+      "file": "deadbolt_reload_1920.png",
+      "sha256": "5d49c44fd2362baac8669e8fcaacae54fb9a6bf72f2487e7783020b72193665f"
+    },
+    {
+      "source": "after_live_1920x1080_verified/single_carrier_cooling_4_full.png",
+      "file": "rivet_cooling_1920.png",
+      "sha256": "bee6baf6fc475ebf9649eb7f80376b5d2a8e5236578660ef2037ca8628904eb3"
+    },
+    {
+      "source": "after_live_1280x800_verified/single_carrier_cooling_4.png",
+      "file": "rivet_cooling_1280_crop.png",
+      "sha256": "8f6b0d51b2f41bfbefc4bb25be67433de7085f17e3171249f5ccc2e537bba39f"
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "Art fixtures modify ammo and enemy HP/distance/speed; not earned builds or balance evidence",
+    "No new costume animation frames or texture regeneration",
+    "No human feel acceptance or Deck/mobile device measurement",
+    "Front support points are diagnostics; the hand can rest along an enlarged fore-end rather than one fixed source point"
+  ]
+}

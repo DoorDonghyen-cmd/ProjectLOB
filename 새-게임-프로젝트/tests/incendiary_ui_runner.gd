@@ -7,7 +7,7 @@ func on_impact(result: Dictionary) -> void:
 	applications += 1
 	check(screen.preview_label.text.contains("화상 2/턴"),"live impact announces successful burn")
 	var text: Dictionary=preload("res://redesign/damage_readout.gd").entry(result)
-	check(text.number=="화상" and text.label.contains("3턴"),"shielded impact popup describes application")
+	check(text.number=="화상" and text.label.contains("3행동"),"shielded impact popup describes application")
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(OS.get_environment("QA_OUTPUT_DIR").path_join("shielded_application.png"))==OK,"application capture")
 
@@ -28,7 +28,7 @@ func _run() -> void:
 		await settle()
 		cards_fit()
 		var card=screen.find_child("load_bore",true,false).get_node("CardInfo")
-		check(Ammo.primary_stat("bore",screen.model.s)=={"label":"화상 / 턴","value":"2"},"primary communicates tick damage")
+		check(Ammo.primary_stat("bore",screen.model.s)=={"label":"행동당 화상","value":"2"},"primary communicates tick damage")
 		check(card.footer_text()=="3턴 · 보호막 무시","full card explains duration and shield")
 		check(preload("res://redesign/ammo_hand_face.gd").secondary("bore",screen.model.s)=="3턴 지속","compact duration")
 		check(card.heat_text()=="+4","weapon heat distinct from burn")

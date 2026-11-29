@@ -2,18 +2,30 @@ extends "res://redesign/samples/ranged_battle_view.gd"
 const House = preload("res://redesign/noble_house.gd")
 const HouseArt = preload("res://redesign/noble_art.gd")
 const CUTOUT = preload("res://redesign/monster_alpha_cutout.gdshader")
+const CommandDevice=preload("res://redesign/enemy_command_device.gd")
 var house_sprites: Dictionary = {}
 var reserve_sprites: Dictionary = {}
 var rearming: Array = []
 var break_target := -1
 var break_flash := 0.0
+var device_receipts: Array=[]
+
+func surface_material(index: int) -> String:
+	if index>=0 and index<enemies.size() and House.active(enemies[index]):return "metal"
+	return super.surface_material(index)
 
 func sync(state: Dictionary, prediction: Dictionary = {}) -> void:
 	super.sync(state,prediction)
 	rearming.clear();break_target=-1;break_flash=0.0
+	device_receipts.clear()
+	for actor in house_sprites.values():
+		var device=actor.get_node_or_null("CommandDevice")
+		if device!=null:device.clear()
 
 func house_frame(index: int) -> int:
-	if rearming.has(index): return 2
+	if rearming.has(index):
+		var motion: Dictionary=pattern_motion.get(index,{})
+		return 1 if str(motion.get("stage",""))=="lock" and float(motion.get("progress",0.0))<0.4 else 2
 	return 1 if House.shielded(enemies[index]) and int(enemies[index].barrier)==0 else 0
 
 func live_pose(index: int) -> Dictionary:
@@ -58,13 +70,23 @@ func _draw_enemy_actor(index: int, _foot: Vector2, _lift: float, _stride: float)
 	var base:=concept_rect(index)
 	var rect:=actor_rect(index,base)
 	var points:=PackedVector2Array()
-	for point in pose.uv: points.append((point-pose.source.position)*pose.scale)
+	var motion: Dictionary=pattern_motion.get(index,{}) if House.leader(enemies[index]) and actor_motion_enabled() and not fast_forward else {}
+	var extent: Vector2=pose.source.size*pose.scale
+	for point in pose.uv: points.append(CommandDevice.plate_vertex((point-pose.source.position)*pose.scale,extent,motion))
 	actor.polygon=points;actor.uv=pose.uv;actor.texture=pose.texture
 	actor.position=(finish_camera()*rect.position).round()
 	actor.scale=finish_camera().get_scale()*rect.size/base.size
 	actor.z_index = actor_layer(index)
 	actor.modulate=actor_tint(index);actor.show()
 	ActorArtStyle.apply(actor.material,float(pose.scale),cohesive_actor_art)
+	var device=actor.get_node_or_null("CommandDevice")
+	if device==null:
+		device=CommandDevice.new();device.name="CommandDevice";actor.add_child(device)
+	var enemy: Dictionary=enemies[index]
+	var pending:=House.shielded(enemy) and int(enemy.barrier)==0 and int(enemy.exposure_left)==1 and int(enemy.get("jammed",0))==0
+	if pending and House.timed_marquis(enemy) and Ranged.marquis_pressure_due(enemies,projectiles):pending=false
+	device.configure(str(enemy.species),extent,1.0,motion,pending and int(enemy.hp)>0,"lock",house_frame(index))
+	if int(enemy.hp)<=0:device.clear()
 	if House.shielded(enemies[index]): _draw_shield(index,rect)
 
 func _draw_shield(index: int, rect: Rect2) -> void:
@@ -110,13 +132,14 @@ func _draw() -> void:
 		readout_layer=preload("res://redesign/combat_readout_layer.gd").new()
 		readout_layer.board=self;readout_layer.z_index=1;add_child(readout_layer)
 	readout_layer.queue_redraw()
+	var pressure_due := Ranged.marquis_pressure_due(enemies, projectiles)
 	for index in _alive_indices():
 		var enemy:Dictionary=enemies[index]
 		if House.leader(enemy) and not enemy.has("shield_trial"):
 			_draw_hud_text(Vector2(16,28),("관문 · " if enemy.rank=="boss" else "정예 · ")+str(enemy.name),HORIZONTAL_ALIGNMENT_LEFT,260,20,Color("cfb67e"))
 		if House.shielded(enemy) and (int(enemy.barrier)==0 or House.leader(enemy)):
 			var rect:=intent_rect(index)
-			var text:=House.intent(enemy, false)
+			var text:=House.intent(enemy, false, pressure_due)
 			if rearming.has(index): text="재차폐 · 전진"
 			_draw_hud_text(rect.position+Vector2(0,15),text,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,15,Color("dfc993") if int(enemy.barrier)==0 else Color("a6c3c2"))
 
@@ -136,14 +159,26 @@ func _before_enemy_movement(events: Array) -> void:
 		var index:=int(event.target)
 		if event.action=="rearm":
 			rearming.append(index)
+			device_receipts.append(event.duplicate(true))
+			pattern_motion[index]={"stage":"lock","progress":0.0}
 			caption="차폐 재가동 · %dm 전진"%int(event.step)
-			await _animate(0.26,func(_t:float):pass)
+			await _animate(0.26,func(t:float):pattern_motion[index].progress=t)
+			enemies[index].barrier=int(event.barrier)
+			enemies[index].exposure_left=int(event.exposure_left)
+			pattern_motion[index]={"stage":"lock_hold","progress":1.0}
 		else:
 			enemies[index].barrier=int(event.barrier)
 			enemies[index].exposure_left=int(event.exposure_left)
-			if event.action == "timed_open": caption = "차폐 개방 · 본체 노출"
+			if event.action == "timed_open":
+				caption = "차폐 개방 · 본체 노출"
+				pattern_motion[index]={"stage":"open","progress":0.0}
 		if event.has("shield_open_left"): enemies[index].shield_open_left = int(event.shield_open_left)
 		visual_events.append(event.duplicate(true))
+
+func _enemy_movement_frame(progress: float) -> void:
+	super._enemy_movement_frame(progress)
+	for index in pattern_motion:
+		if str(pattern_motion[index].stage)=="open":pattern_motion[index].progress=progress
 
 func _after_advance_tick(events: Array) -> void:
 	await super._after_advance_tick(events)
@@ -151,5 +186,10 @@ func _after_advance_tick(events: Array) -> void:
 		if str(event.kind)=="noble_state":
 			enemies[int(event.target)].barrier=int(event.barrier)
 			enemies[int(event.target)].exposure_left=int(event.exposure_left)
-	if not rearming.is_empty(): await _animate(0.18,func(_t:float):pass)
+	for index in rearming:pattern_motion[index]={"stage":"lock_settle","progress":0.0}
+	if not rearming.is_empty():
+		await _animate(0.18,func(t:float):
+			for index in rearming:pattern_motion[index].progress=t
+		)
+	pattern_motion.clear();device_receipts.clear()
 	rearming.clear()

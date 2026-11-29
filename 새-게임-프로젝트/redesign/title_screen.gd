@@ -39,7 +39,7 @@ func _fit_hero() -> void:
 
 func bind_screen(owner_screen: Control, saved_run, has_save: bool, training_saved: bool) -> void:
 	host = owner_screen
-	var can_resume: bool = has_save and (not saved_run.s.settled or saved_run.restoration_pending())
+	var can_resume: bool = has_save and saved_run.can_resume()
 	%resume.visible = can_resume
 	%SaveCaption.visible = can_resume
 	# Launch build (2026-11-12): the developer menu and the legacy hand-loading training are
@@ -55,7 +55,12 @@ func bind_screen(owner_screen: Control, saved_run, has_save: bool, training_save
 	%first_guide.visible = not can_resume and not training_saved and not bool(host.preferences.data.get("guide_seen", false))
 	%guide.visible = not %first_guide.visible
 	if can_resume:
-		%resume.text = "정상 제어실로  ›" if saved_run.restoration_pending() else "등반 계속  ›"
+		if saved_run.restoration_pending():
+			%resume.text = "정상 제어실로  ›"
+		elif saved_run.s.phase == "won":
+			%resume.text = "귀환 보기  ›"
+		else:
+			%resume.text = "원정 계속  ›"
 		%SaveCaption.text = _resume_caption(saved_run)
 		%resume.tooltip_text = "%s · %s" % [%SaveCaption.text, Content.GUNS[saved_run.s.gun].name]
 	var actions := {
@@ -73,9 +78,10 @@ func bind_screen(owner_screen: Control, saved_run, has_save: bool, training_save
 	for button: Button in [%resume, %new_run_setup, %settings]:
 		button.add_theme_color_override("font_focus_color", button.get_theme_color("font_color"))
 	var warnings: Array[String] = []
-	if FileAccess.file_exists(Campaign.SAVE) and not has_save:
-		warnings.append("등반 저장을 읽을 수 없습니다. 원본은 보존됩니다.")
-	if dev and FileAccess.file_exists(host.SAVE) and not training_saved:
+	var run_path: String = Campaign.SAVE if host.comparison_save_path.is_empty() else host.comparison_save_path
+	if FileAccess.file_exists(run_path) and not has_save:
+		warnings.append("원정 저장을 읽을 수 없습니다. 원본은 보존됩니다.")
+	if dev and host.comparison_save_path.is_empty() and FileAccess.file_exists(host.SAVE) and not training_saved:
 		warnings.append("훈련 저장을 읽을 수 없습니다. 원본은 보존됩니다.")
 	%SaveWarning.text = "\n".join(warnings)
 	%SaveWarning.visible = not warnings.is_empty()

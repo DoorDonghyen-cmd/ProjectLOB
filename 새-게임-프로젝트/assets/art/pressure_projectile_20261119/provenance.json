@@ -1,0 +1,49 @@
+{
+  "status": "integrated; functional and visual checks passed; user visual review pending",
+  "date": "2026-11-19",
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "transparent_background": true,
+    "generation_id": "exec-dbdb24a8-e992-41ee-856a-c0919b9fc0cf",
+    "prompt": "Create ONE production-ready game sprite for the enemy pressure projectile in ORVASK, a side-view industrial dark fantasy pixel-art game. The first reference is only for its chunky pixel clusters, aged iron/brass materials and muted palette; the second is only for palette/cohesion with the game world. Do not draw the reference character or scenery. Subject: a compact, stubby compressed-pressure slug flying LEFT, with a blunt ivory-hot pressure nose at the LEFT, a dark weathered steel body, one restrained old-brass compression band and a tiny burnt orange pressure seam. A readable irregular stepped silhouette, squat oval/blunt capsule rather than a pointed modern bullet or rocket. No fins, no gun, no cartridge casing, no illustration framing, no text, no UI, no pedestal, no separate extra objects. Make it feel manufactured by the reference pressure gunner. Very small in-game asset, designed as about 36 by 18 native pixels: broad 2-4 pixel material clusters, just 9-12 muted colors, crisp square pixel edges, soft dark material-colored outline instead of heavy black border, no anti-aliasing, no gradients, no smooth glow. One horizontal sprite, exact side view, no perspective tilt. Center this single sprite on a genuinely transparent canvas with generous empty transparent margins. The high resolution preview should look like nearest-neighbor enlargement of an actual tiny pixel sprite. Do not bake a trail, smoke or lighting halo into the image. Separate metal and warm pressure core clearly enough to read in a tiny game battle.",
+    "references": [
+      {
+        "path": "새-게임-프로젝트/assets/art/foundry_concepts_20261022/pressure_worker_v1.png",
+        "sha256": "eadfe5238f3b1a666155cc2c1e50f180add97c5a477e396e7a9d1f4e64e9b6dc",
+        "role": "material/pixel clusters"
+      },
+      {
+        "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+        "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b",
+        "role": "world palette"
+      }
+    ]
+  },
+  "source": {
+    "path": "docs/art/source-backups/pressure_projectile_20261119/source.png",
+    "sha256": "b89febae595a8a0c2ef5be8d06eb35023ab7a2c12a1fce5f07f5a7a31f7a0130"
+  },
+  "export": {
+    "file": "pressure_slug.png",
+    "sha256": "8123820faa53015f7ba84c8fb9bb6b0b72a176014c8bdd7fc6d8facfd5f13987",
+    "native_size": [
+      18,
+      10
+    ],
+    "display_size": [
+      36,
+      20
+    ],
+    "opaque_colors": 11,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "pipeline": "tools/export_pressure_projectile.gd: resolve alpha before tight trim, nearest resize, 13-color material palette; no semantic repaint"
+  },
+  "runtime": [
+    "redesign/pressure_projectile_art.gd",
+    "redesign/samples/ranged_battle_view.gd"
+  ],
+  "validation": "docs/qa/reports/pressure_art_2026-11-19/README.md"
+}

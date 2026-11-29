@@ -2,6 +2,7 @@ extends Control
 ## Production binding for the approved shop composition. All writes use the run host.
 const Data = preload("res://redesign/content.gd")
 const Readability = preload("res://redesign/readability.gd")
+const PartChoice = preload("res://redesign/part_choice.gd")
 const Lore = preload("res://redesign/city_story.gd")
 const Actors = preload("res://redesign/service_actor_catalog.gd")
 const Card = preload("res://redesign/ammo_card_view.gd")
@@ -35,7 +36,7 @@ func _ready() -> void:
 	for i in range(4): field("AmmoRow%d" % i).pressed.connect(select_bag_row.bind(i))
 	field("Menu").pressed.connect(host._to_menu)
 	field("Settings").pressed.connect(host._settings)
-	field("Manage").pressed.connect(host.city_ui.deck.bind("parts"))
+	field("Manage").pressed.connect(open_parts)
 	field("Reroll").pressed.connect(dispatch.bind("reroll", "", ""))
 	field("Buy").pressed.connect(purchase.bind(""))
 	field("Replace").pressed.connect(open_bag.bind(true))
@@ -112,6 +113,7 @@ func select_offer(index: int) -> void:
 	refresh()
 
 func refresh() -> void:
+	if not inspecting.is_empty() and not campaign.is_equipped(inspecting): inspecting = ""
 	var state: Dictionary = campaign.model.s
 	field("Location").text = campaign.region_info().name
 	field("Wallet").text = "%d Cr" % int(campaign.s.credits)
@@ -164,11 +166,13 @@ func refresh() -> void:
 		var spec: Dictionary = Data.AMMO[id] if ammo else Data.part_spec(id,campaign.model.s)
 		card.add_theme_stylebox_override("normal", load("res://assets/ui/line_theme_20261101/shop_preview_offer_%s.tres" % ("selected" if i == selected and inspecting.is_empty() else "normal")))
 		card.find_child("Kind").text = "탄환" if ammo else ("코어" if Data.is_core_part(id) else "파츠")
-		card.find_child("Grade").text = Data.grade_name(id) if ammo else Data.part_grade_name(id)
+		card.find_child("Grade").text = Data.grade_name(id) if ammo else Data.part_grade_name(id, campaign.model.s)
+		# 파츠 등급 v3: 희귀·에픽 cards carry their grade frame (ui/part_grade_style.gd).
+		preload("res://redesign/ui/part_grade_style.gd").attach(card, -1 if ammo or not Data.PartsV3.enabled(campaign.model.s) else Data.part_grade(id, campaign.model.s), bool(offer.sold))
 		card.find_child("Name").text = spec.name
 		card.find_child("Stat").text = ("%s %s" % [Data.primary_stat(id, state).label, Data.primary_stat(id, state).value]) if ammo else str(spec.value)
 		card.find_child("Description").text = ammo_note(id) if ammo else str(spec.effect)
-		card.find_child("Heat").text = "열 %s" % Data.heat_label(id, state) if ammo else ""
+		card.find_child("Heat").text = "열 %s" % Data.heat_label(id, state) if ammo and str(Data.AMMO[id].effect) != "cool" else ""
 		card.find_child("Owned").text = "보유 %d장" % state.deck.count(id) if ammo else ("보유 중" if campaign.s.parts.has(id) else "")
 		card.find_child("Price").text = "구매 완료" if offer.sold else "%d Cr" % offer.price
 		if offer.get("intro_discount",false) and not offer.sold:card.find_child("Price").text="첫 연결 30 → %d Cr"%offer.price
@@ -185,8 +189,8 @@ func refresh() -> void:
 	field("Feedback").text = host.save_error
 	if host.save_error.is_empty() and not campaign.s.log.is_empty():
 		var event: Dictionary = campaign.s.log.back()
-		if event.action in ["purchase", "purchase_compressor"]: field("Feedback").text = campaign.s.message
-		elif event.action == "reroll": field("Feedback").text = "새 물건이 도착했습니다."
+		if event.action in ["purchase", "purchase_compressor", "sell_part"]: field("Feedback").text = campaign.s.message
+		elif event.action == "reroll": field("Feedback").text = "진열 갱신"
 	field("RunNotice").visible = host.debug_session
 	show_details()
 	_queue_fit()
@@ -241,17 +245,21 @@ func show_details() -> void:
 	if offer.sold: field("Buy").text = "구매 완료"
 	elif duplicate: field("Buy").text = "이미 보유한 파츠"
 	elif not affordable: field("Buy").text = "%d Cr 부족" % (int(offer.price) - int(campaign.s.credits))
-	elif ammo and not campaign.can_acquire_ammo(id): field("Buy").text = "탄약 가득 참 · 교체 필요"
+	elif ammo and not campaign.can_acquire_ammo(id): field("Buy").text = ("특수탄 %d/%d 가득 · 1장과 교체" % [campaign.model.special_count(), campaign.special_capacity()] if campaign.has_method("special_pile_full") and campaign.special_pile_full(id) else "탄약 가득 참 · 교체 필요")
 	field("Buy").disabled = offer.sold or duplicate or not affordable or (ammo and not campaign.can_acquire_ammo(id))
 	field("Balance").text = "구매 완료" if offer.sold else "구매 후 %d Cr" % (int(campaign.s.credits) - int(offer.price)) if affordable else "보유 %d Cr" % int(campaign.s.credits)
 	if offer.get("intro_discount",false) and not offer.sold:field("Balance").text+=" · 첫 연결 할인 1회"
 	if offer.sold and not owned: field("Change").text = "보유 %d장" % state.deck.count(id) if ammo else ("장착 중" if campaign.is_equipped(id) else "보관 중 · 파츠 관리에서 교체")
 
 func inspect_slot(index: int) -> void:
-	if index >= campaign.equipped_parts().size(): host.city_ui.deck("parts"); return
+	if index >= campaign.equipped_parts().size(): open_parts(); return
 	inspecting = str(campaign.equipped_parts()[index])
 	refresh()
 	field("PartName").text = ("코어 · " if Data.is_core_part(inspecting) else "") + str(Data.PARTS[inspecting].name)
+
+func open_parts() -> void:
+	var workspace: Control = host.city_ui.deck("parts")
+	workspace.mount.parts_changed.connect(refresh)
 
 func dispatch(command: String, value: Variant = "", extra: String = "") -> void:
 	if pending: return
@@ -274,7 +282,12 @@ func open_rules() -> void:
 	var ammo: bool = offer.type == "ammo"
 	field("ModalTitle").text = Data.AMMO[id].name if ammo else Data.PARTS[id].name
 	field("ModalHint").text = "탄환 상세" if ammo else ("코어 상세" if Data.is_core_part(id) else "파츠 상세")
-	field("RulesText").text = Readability.description(id, campaign.model.s) if ammo else str(Data.part_spec(id,campaign.model.s).text)
+	var state: Dictionary = campaign.model.s
+	var lines := Readability.shop_ammo_lines(id, state) if ammo else PackedStringArray([PartChoice.effect(id, state)])
+	if not ammo:
+		var cost := str(Data.part_spec(id, state).get("downside", ""))
+		if not cost.is_empty(): lines.append(cost)
+	field("RulesText").text = "\n".join(lines)
 	field("RulesText").scroll_to_line(0)
 	field("RulesText").show()
 	for i in range(4): field("AmmoRow%d" % i).hide()
@@ -292,7 +305,7 @@ func open_bag(replacing: bool) -> void:
 	for id in campaign.replaceable_ammo() if replacing else campaign.model.s.deck:
 		if not bag_ids.has(id): bag_ids.append(id)
 	field("ModalTitle").text = "교체할 탄환 선택" if replacing else "보유 탄약"
-	field("ModalHint").text = "보유 탄 한 장과 교체 · 구매 %d Cr · 총 %d장 유지" % [current_item().price, campaign.model.s.deck.size()] if replacing else "등반 중 보유한 탄환과 수량"
+	field("ModalHint").text = "보유 탄 한 장과 교체 · 구매 %d Cr · 총 %d장 유지" % [current_item().price, campaign.model.s.deck.size()] if replacing else "원정 중 보유한 탄환과 수량"
 	return_button = "Replace" if replacing else "Bag"
 	refresh_bag()
 	field("ModalScroll").scroll_vertical = 0

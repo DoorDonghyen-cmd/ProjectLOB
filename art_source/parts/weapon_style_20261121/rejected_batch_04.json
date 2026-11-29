@@ -1,0 +1,12 @@
+{
+  "batch": 4,
+  "prompt": "Use case: precise-object-edit / pixel-art style-transfer for fictional industrial GAME inventory props.\nInput1 is the CURRENT REGISTERED WEAPON SPRITES and governs palette, edge value and pixel mass. Input2 is the new weapon-matched six-prop style seed. Input3 contains the exact existing props to restyle; KEEP their identities and atlas order.\nRedraw the props in input3 to look like parts taken from the flat side surfaces of the weapons in input1, using the quiet treatment of input2. Keep each key silhouette, negative space and major mechanical function, no added modules.\nUse flat side-elevation planes, much less exaggerated bevel depth and front-facing 3D roundness. Large coarse connected pixel clusters designed to survive about 30x18 logical pixels. Two broad midtone planes per material and sparse broken dull edge highlights. Selective dark local olive/charcoal boundaries rather than a thick continuous black sticker outline. Matte low-contrast grey steel, dull olive, faded reddish-brown, small tarnished tan/copper and dirty-beige patches matching the actual guns. Reduce bright gold and ivory, glossy specular reflection, tiny screws, grain and thin pinstripe detail. No new sparkles, magic, neon or bright rim. Do not make the props generic plain blobs: preserve what distinguishes each one.\nSame 1536x1024 landscape 3-column x 2-row arrangement, complete objects with clear margins; keep intentionally blank cells blank. Transparent alpha outside, opaque objects. NO text, labels, numbers, UI/cards, backdrops, painted clouds, glow or fog. Do NOT draw or alter the reference guns. These are imaginary decorative game props, not engineering drawings.\nRestyle existing batch 4 in its current reading order; keep every identity and item count.",
+  "tool": "built-in imagegen",
+  "source": "C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f\\exec-56768519-33c2-411f-93c0-1eed26721854.png",
+  "references": [
+    "current_weapons.png",
+    "batch_01.png",
+    "../redesign_20261120/batch_04.png"
+  ],
+  "status": "rejected: generated seed identities instead of target batch; never exported or integrated"
+}

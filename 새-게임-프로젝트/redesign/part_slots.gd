@@ -22,6 +22,7 @@ const SLOTS := {
 	"opening": "magazine", "afterburner": "magazine", "chain_sink": "magazine", "third_striker": "magazine", "tag_variety": "magazine",
 	"tag_fire_deck": "magazine",
 	"tag_copy": "circuit",
+	"support_link": "circuit", "reload_vent": "chamber", "magazine_tail": "magazine",
 }
 
 static func slot(id: String) -> String:

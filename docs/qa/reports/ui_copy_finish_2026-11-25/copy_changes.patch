@@ -1,0 +1,881 @@
+--- before/새-게임-프로젝트/redesign/ammo_revision.gd
++++ after/새-게임-프로젝트/redesign/ammo_revision.gd
+@@ -16,8 +16,8 @@
+ static func text(id: String, state: Dictionary) -> String:
+ 	if not enabled(state): return ""
+ 	var family := str(preload("res://redesign/content.gd").source_id(id))
+-	if family == "sequence": return "쏘면 교차 사격 단계가 %d 오릅니다(최대 +3). 뒤이어 다른 종류의 공격탄을 쏘면 타격당 피해가 그만큼 더 커집니다." % SEQUENCE_STEP
+-	if family == "prepare": return "바로 뒤의 탄 %d발을 빼 두었다가 다음 탄창 맨 앞에 넣습니다(최대 %d발 보관). 강한 탄을 아끼거나 과열 직전의 탄을 미룰 때 씁니다." % [maxi(1, preload("res://redesign/content.gd").effect_value(id, state)), HELD_LIMIT]
++	if family == "sequence": return "교차 사격 단계 +%d(최대 +3). 다음에 다른 탄종의 공격탄을 쏘면 타격당 해당 단계만큼 추가 피해." % SEQUENCE_STEP
++	if family == "prepare": return "뒤의 탄 %d발을 다음 탄창 맨 앞으로 예약. 최대 %d발 보관." % [maxi(1, preload("res://redesign/content.gd").effect_value(id, state)), HELD_LIMIT]
+ 	return ""
+ 
+ static func valid(state: Dictionary) -> bool:
+--- before/새-게임-프로젝트/redesign/ammo_upgrade.gd
++++ after/새-게임-프로젝트/redesign/ammo_upgrade.gd
+@@ -29,15 +29,15 @@
+ 	return owner.resolve("grow_ammo" if Ammo.Growth.enabled(owner.model.s) else "compress", source)
+ 
+ static func inspect(owner, source: String) -> Dictionary:
+-	var result := {"valid":false, "source":source, "target":"", "required":2, "reason":"탄환을 선택하세요."}
++	var result := {"valid":false, "source":source, "target":"", "required":2, "reason":"탄환 선택"}
+ 	result.growth = Ammo.Growth.enabled(owner.model.s)
+ 	result.price = owner.ammo_growth_price(source) if result.growth else owner.workshop_work_price()
+ 	if result.growth: result.required = 1
+ 	if not Ammo.AMMO.has(source) or not owner.model.s.deck.has(source): return result
+ 	if result.growth:
+ 		result.target = Ammo.Growth.next_id(source, Ammo.AMMO)
+-		result.reason = "최고 성장 단계입니다." if result.target.is_empty() else "현재 구성에서는 효과가 더 오르지 않습니다."
+-		if not owner.workshop_open(): result.reason = "이번 정비를 마쳤습니다."
++		result.reason = "최대 성장" if result.target.is_empty() else "강화 효과 없음"
++		if not owner.workshop_open(): result.reason = "작업 완료"
+ 		var grown = copy(owner)
+ 		grown.s.credits = maxi(int(grown.s.credits), int(result.price))
+ 		result.valid = execute(grown, source)
+@@ -46,11 +46,11 @@
+ 			result.reason = ""
+ 		return result
+ 	result.target = Ammo.compressed_id(source)
+-	if owner.s.resolved and not (owner.has_method("workshop_extra_open") and owner.workshop_extra_open()): result.reason = "이번 정비를 마쳤습니다."
+-	elif result.target.is_empty(): result.reason = "이미 강화했거나 강화할 수 없는 탄환입니다."
+-	elif owner.model.s.deck.count(source) < 2: result.reason = "같은 성능의 탄환 2발이 필요합니다."
+-	elif owner.model.s.deck.size() <= owner.minimum_deck(): result.reason = "최소 보유 %d발을 유지해야 합니다." % owner.minimum_deck()
+-	else: result.reason = "공방에서 강화할 수 있습니다."
++	if owner.s.resolved and not (owner.has_method("workshop_extra_open") and owner.workshop_extra_open()): result.reason = "작업 완료"
++	elif result.target.is_empty(): result.reason = "강화 불가"
++	elif owner.model.s.deck.count(source) < 2: result.reason = "같은 성능의 탄환 2발 필요"
++	elif owner.model.s.deck.size() <= owner.minimum_deck(): result.reason = "최소 %d발 보유 필요" % owner.minimum_deck()
++	else: result.reason = "강화 가능"
+ 	var sandbox = copy(owner)
+ 	# The work itself is judged; the 공방 screen reports a shortfall of credits apart.
+ 	if owner.has_method("workshop_work_price"): sandbox.s.credits = maxi(int(sandbox.s.credits), owner.workshop_work_price())
+--- before/새-게임-프로젝트/redesign/build_guide.gd
++++ after/새-게임-프로젝트/redesign/build_guide.gd
+@@ -4,29 +4,29 @@
+ const Ember = preload("res://redesign/conditional_parts.gd")
+ const Engines = preload("res://redesign/damage_engines.gd")
+ const FAMILIES := {
+-	"third_striker":"순서 보상",
++	"third_striker":"발사 순서",
+ 	"resonator":"연타 배율",
+ 	"tally":"원정 성장",
+ 	"volley_drive":"화력 성장", "thermal_drive":"화력 성장", "siege_drive":"화력 성장",
+-	"lens": "조합 보상",
+-	"coil": "조합 보상",
+-	"inferno": "조합 보상",
+-	"igniter": "조합 보상",
+-	"tag_burning_mult": "조합 보상",
+-	"tag_control_mult": "조합 보상",
++	"lens": "탄환 연계",
++	"coil": "탄환 연계",
++	"inferno": "탄환 연계",
++	"igniter": "탄환 연계",
++	"tag_burning_mult": "탄환 연계",
++	"tag_control_mult": "탄환 연계",
+ 	"tag_hot_mult": "열 관리",
+-	"capacitor": "조합 보상",
+-	"arc_splitter": "조합 보상",
+-	"rammer": "조합 보상",
+-	"momentum": "조합 보상",
+-	"sequencer": "조합 보상",
+-	"duplex": "조합 보상",
+-	"breaker": "조합 보상",
+-	"executioner": "조합 보상",
+-	"opening": "순서 보상",
+-	"afterburner": "순서 보상",
+-	"triad": "순서 보상",
+-	"ordinary_chain": "순서 보상",
++	"capacitor": "탄환 연계",
++	"arc_splitter": "탄환 연계",
++	"rammer": "탄환 연계",
++	"momentum": "탄환 연계",
++	"sequencer": "탄환 연계",
++	"duplex": "탄환 연계",
++	"breaker": "탄환 연계",
++	"executioner": "탄환 연계",
++	"opening": "발사 순서",
++	"afterburner": "발사 순서",
++	"triad": "발사 순서",
++	"ordinary_chain": "발사 순서",
+ 	"radiator": "열 관리",
+ 	"reclaimer": "열 관리",
+ 	"ember_core": "열 관리",
+@@ -53,12 +53,12 @@
+ 	return str(FAMILIES.get(id, "빌드"))
+ 
+ static func connection(id: String, state: Dictionary) -> String:
+-	if id == Ember.PART and Ember.enabled(state): return "소이탄으로 불을 붙인 적에게 첫 특수 공격탄 ×%d · 철갑탄·연타탄과 잘 맞습니다" % Ember.FACTOR
+-	if id == Ember.CONTROL and Ember.expanded(state): return "차단탄으로 멈춘 적에게 첫 적중 ×2 · 철갑탄·연타탄과 잘 맞습니다"
+-	if id == Ember.HEAT and Ember.expanded(state): return "열이 %d 이상일 때 효과 · 과열되지 않게 발수를 나눠 쏘세요" % Ammo.hot_threshold(state)
++	if id == Ember.PART and Ember.enabled(state): return "화상 적에게 첫 특수 공격탄 ×%d · 추천: 철갑탄·연타탄" % Ember.FACTOR
++	if id == Ember.CONTROL and Ember.expanded(state): return "차단탄에 멈춘 적에게 첫 적중 ×2 · 추천: 철갑탄·연타탄"
++	if id == Ember.HEAT and Ember.expanded(state): return "발사 직전 열 %d 이상 필요" % Ammo.hot_threshold(state)
+ 	if id == "tag_fire_add" and Ember.fire_combo_enabled(state): return preload("res://redesign/part_choice.gd").fit(id, state)
+-	if id == "resonator": return "연타탄이 많을수록 강합니다 · 복열 노리쇠로 타격 수를 늘리면 더 커집니다"
+-	if id == "tally": return "연타탄으로 적을 처치할수록 연타탄 피해가 오릅니다"
++	if id == "resonator": return "연타탄 강화 · 추천 파츠: 복열 노리쇠"
++	if id == "tally": return "연타탄 처치 시 연타 피해 성장"
+ 	if Ammo.Roles.builds(state):
+ 		match id:
+ 			"inferno":return "화상 피해 +%d · 불길 %d행동 · 냉각이나 교체 중에도 불길이 피해를 줍니다"%[Ammo.Roles.burn_growth(state,[id]),Ammo.Roles.fire_duration([id],state)]
+@@ -66,7 +66,7 @@
+ 			"rammer":return "차단탄으로 멈춘 적을 주력 탄으로 쏘면 타격마다 +2"
+ 			"capacitor":return "전격탄 전이 피해 +1 · 구동핵이 피해를 넘기는 적 +1기"
+ 			"arc_splitter":return "전격탄이 한 기 더 전이" if Ammo.PartsV3.relieved(state, id) else "전격탄이 한 기 더 전이 · 대신 모든 직접 피해 −1"
+-			"coil":return "소이탄 화상이 1행동 더 갑니다 · 기폭탄과 잘 맞습니다"
++			"coil":return "화상 지속 +1행동 · 추천: 기폭탄"
+ 	if id == "third_striker": return "지원탄도 한 발로 셉니다 · 주력 탄을 세 번째로 쏘면 " + preload("res://redesign/samples/opening_build/third_striker_trial.gd").multiplier_label(state)
+ 	if int(state.get("focus_build_version",0)) == 1:
+ 		if id == "opening": return "탄창 첫 발 ×2 · 앞의 지원탄을 빼내면 주력 탄이 먼저 나갑니다"
+@@ -91,21 +91,21 @@
+ 		return "강화탄 %d장 보유" % compressed
+ 	if id == "overbore":
+ 		var heavy: int = state.get("deck", []).filter(func(round_id): return Ammo.is_heavy_attack(str(round_id))).size()
+-		return "2칸 공격탄 %d장 보유" % heavy if heavy > 0 else "2칸을 차지하는 공격탄이 있어야 효과가 납니다"
++		return "2칸 공격탄 %d장 보유" % heavy if heavy > 0 else "2칸 공격탄 필요"
+ 	if id == "lens":
+ 		var piercing: int = state.get("deck", []).filter(func(round_id): return int(Ammo.AMMO[round_id].pen) > 0).size()
+-		return "관통이 있는 탄 %d장 보유" % piercing if piercing > 0 else "관통이 있는 탄(철갑탄·우회탄 등)이 있어야 효과가 납니다"
+-	if id == "cooling_breech": return "탄창이 1칸 줄지만 냉각한 다음 사격이 강해집니다"
++		return "관통이 있는 탄 %d장 보유" % piercing if piercing > 0 else "관통탄 필요 · 철갑탄·우회탄 등"
++	if id == "cooling_breech": return "탄창 −1칸 · 냉각 후 사격 강화"
+ 	if id == "chain_sink": return "탄창 %d칸 · 세 번째 발이 쏘이기 전에 열을 내려 줍니다" % Ammo.capacity(state)
+-	if id == "indexer": return "예약탄이 빼 두는 탄 +1발" if counts.has("prepare") else "예약탄이 있어야 효과가 납니다"
++	if id == "indexer": return "예약탄이 빼 두는 탄 +1발" if counts.has("prepare") else "예약탄 필요"
+ 	if id == "supply": return "탄창 +1칸 · 열 한계는 그대로입니다"
+-	if id == "radiator": return "과열이 늦어집니다 · 고열 효과가 시작되는 열도 함께 오릅니다" if uses_heat else "과열이 늦어져 열이 큰 탄을 더 쏠 수 있습니다"
++	if id == "radiator": return "열 한계 상승 · 고열 발동 기준도 상승" if uses_heat else "열 한계 상승"
+ 	if id == "reclaimer": return "적을 처치한 탄의 열 −2 · 탄 하나에 한 번"
+ 	if id == "ember_core":
+ 		var candidate := state.duplicate(false)
+ 		candidate.equipped_parts = Ammo.equipped_parts(state)
+ 		if not candidate.equipped_parts.has(id): candidate.equipped_parts.append(id)
+-		return "열이 %d 이상이면 타격당 피해가 오릅니다" % Ammo.hot_threshold(candidate)
++		return "발사 직전 열 %d 이상: 타격당 추가 피해" % Ammo.hot_threshold(candidate)
+ 	if id == "triad": return "보유 탄종 %d가지 · 한 탄창에 서로 다른 특수탄 4종을 담으면 효과" % counts.size()
+ 	if id == "field_press":
+ 		var pairs := 0
+@@ -136,7 +136,7 @@
+ 	var found: PackedStringArray = []
+ 	for source in LINKS[id]:
+ 		if int(counts.get(source, 0)) > 0: found.append("%s %d장" % [Ammo.AMMO[source].name, counts[source]])
+-	if not found.is_empty(): return "잘 맞는 탄 · " + " / ".join(found)
++	if not found.is_empty(): return "추천 탄 · " + " / ".join(found)
+ 	var names: PackedStringArray = []
+ 	for source in LINKS[id]: names.append(str(Ammo.AMMO[source].name))
+-	return "잘 맞는 탄 · " + "·".join(names)
++	return "추천 탄 · " + "·".join(names)
+--- before/새-게임-프로젝트/redesign/campaign_ui.gd
++++ after/새-게임-프로젝트/redesign/campaign_ui.gd
+@@ -351,7 +351,7 @@
+ 	if item.is_empty(): return
+ 	var panel = ui._workspace_card(str(item.name), "")
+ 	ui._label(panel, Data.hint(item), 22)
+-	if campaign.is_shortcut(id): ui._label(panel, "일반 전투 한 곳을 건너뜁니다. 그 전투의 보상과 구동 성장은 얻지 않습니다.", 18, ui.MUTED)
++	if campaign.is_shortcut(id): ui._label(panel, "일반전 1곳 건너뜀 · 보상·구동 성장 없음", 18, ui.MUTED)
+ 	elif not item.get("elite", false) and campaign.choices().any(func(room): return int(room.id) == id):
+ 		var part: String = campaign.opening_part_at(item)
+ 		if not part.is_empty(): ui._label(panel, "승리 보상 후보 · " + str(Ammo.PARTS[part].name), 19, ui.ACCENT)
+@@ -390,7 +390,7 @@
+ 	var package_choice: bool = focus and first_ammo
+ 	var boss_loot: bool = campaign.boss_loot()
+ 	var opening: bool = int(campaign.s.get("discovery_version",0)) >= 3 and campaign.engine_reward()
+-	_phase_intro("◆", "주력 탄 선택 · 2/2" if package_choice else "첫 특수탄 선택 · 2/2" if first_ammo else ("성장 코어 선택 · 1/2" if opening else str(campaign.node().name) + " 통과"), "키울 주력 탄과 함께 쓸 지원 탄을 고르세요." if package_choice else "원하는 한 장을 골라 일반탄과 교체하거나 추가하세요." if first_ammo else ("코어를 고른 다음 첫 특수탄을 선택합니다." if opening else ("이번 원정의 화력 성장 방식을 고르세요." if campaign.engine_reward() else "전투 결과를 하나의 다음 선택으로 바꾸세요.")), Color("f3cf73"))
++	_phase_intro("◆", "주력 탄 선택 · 2/2" if package_choice else "첫 특수탄 선택 · 2/2" if first_ammo else ("성장 코어 선택 · 1/2" if opening else str(campaign.node().name) + " 통과"), "키울 주력 탄과 함께 쓸 지원 탄을 고르세요." if package_choice else "원하는 한 장을 골라 일반탄과 교체하거나 추가하세요." if first_ammo else ("코어를 고른 다음 첫 특수탄을 선택합니다." if opening else ("구동핵 선택" if campaign.engine_reward() else "보상 선택")), Color("f3cf73"))
+ 	if package_choice:
+ 		ui._label(ui.body, "주력 2장 + 지원 1장 · 위력이 낮은 일반탄 3장과 교체 · 총 탄약 유지", 18, ui.ACCENT)
+ 	var reward_frame := VBoxContainer.new()
+@@ -1007,7 +1007,7 @@
+ 	ui._button(ui.body, "정비 없이 계속", "city_service_skip", action.bind("resolve", "skip"))
+ 
+ func workshop_choices(operation: String) -> void:
+-	var panel = ui._workspace("압축할 탄 선택" if operation == "compress" else "제거할 탄 선택", "선택하면 이번 정비를 사용합니다. 닫으면 아직 사용하지 않습니다.")
++	var panel = ui._workspace("압축할 탄 선택" if operation == "compress" else "제거할 탄 선택", "선택 시 작업 1회 사용 · 닫으면 취소")
+ 	panel = _collection_workspace(panel, 870)
+ 	if not campaign.modern_places():
+ 		_service_place(panel, "workshop", "탄환 압축" if operation == "compress" else "덱 정리", "결과를 보고 확정하세요.\n닫으면 정비가 남습니다.")
+@@ -1053,7 +1053,7 @@
+ 	if campaign.modern_gates():
+ 		preload("res://redesign/gate_reward_ui.gd").render(self)
+ 		return
+-	_phase_intro("▲", "구역 관문 통과", "다음 구역까지 유지할 성장 하나를 선택하세요.", Color("f3cf73"))
++	_phase_intro("▲", "구역 관문 통과", "관문 보상 1개 선택", Color("f3cf73"))
+ 	ui._label(ui.body, campaign.region_info(campaign.next_region_id()).name + " / " + campaign.region_info(campaign.next_region_id()).brief, 21, ui.MUTED)
+ 	var row := GridContainer.new()
+ 	row.name = "GateUpgradeGrid"
+@@ -1371,7 +1371,7 @@
+ 	view.configure(ui, self)
+ 
+ func workshop_refit() -> void:
+-	var panel = ui._workspace("탄종 교체", "후보를 고른 뒤 내보낼 탄 한 장을 선택합니다. 확정하면 이번 무료 정비를 사용합니다.")
++	var panel = ui._workspace("탄종 교체", "받을 탄 → 교체할 탄 선택. 확정 시 무료 작업 1회 사용.")
+ 	panel = _collection_workspace(panel, 870)
+ 	var grid := _service_ammo_grid(panel)
+ 	for id in campaign.workshop_ammo_options():
+@@ -1432,7 +1432,7 @@
+ 			hint.custom_minimum_size.y = ui._scaled(56)
+ 			var caption: String = option.label + (" · %dCr" % int(option.cost) if int(option.cost) > 0 else "")
+ 			_place_action(cell, caption, "city_encounter_" + str(option.id), action.bind("resolve", "encounter", str(option.id)), int(campaign.s.credits) < int(option.cost), 260)
+-		_footer_button(_place_footer(), "관여하지 않고 지나간다", "city_service_skip", action.bind("resolve", "skip"))
++		_footer_button(_place_footer(), "지나가기", "city_service_skip", action.bind("resolve", "skip"))
+ 
+ func _service_ammo_grid(parent: Node) -> GridContainer:
+ 	var grid := GridContainer.new()
+--- before/새-게임-프로젝트/redesign/content.gd
++++ after/새-게임-프로젝트/redesign/content.gd
+@@ -52,9 +52,9 @@
+ 
+ const BUILD_ROLE_PARTS:={
+ 	"inferno":{"effect":"지역 불길","value":"화상 +2 · 범위 +1m","role":"지역 소이","upside":"화상 +2 · 불길 4행동 / 앞뒤 3m","text":"화상과 지역 불길의 행동당 피해 +2. 소이탄 화상 기간 +2(최대 6), 불씨 이동 한도 +2. 착발 지점 앞뒤 3m의 불길이 4적 행동 지속됩니다. 화상/불길 중첩 합산 없음. 재장전 +1행동. 성장형 열압 코어와 동시 장착할 수 없습니다."},
+-	"momentum":{"effect":"접근 제어","value":"경직 +1 · 밀기 +2m","role":"제어 유지","upside":"차단탄 경직 +1행동 · 밀기/한도 +2m","text":"차단탄의 접근 감속 기간 +1적 행동(일반 3, 압축 4). 같은 적에게 경직은 여전히 전투당 1회이며 특수 행동 차단 기간은 늘리지 않습니다. 충격탄 밀치기와 탄창당 한도 +2m. 직접 피해 −1."},
+-	"rammer":{"effect":"경직 후속","value":"직접 피해 +2","role":"제어 후 화력","upside":"경직 중인 적 직접 피해 +2 · 밀기 +1m","text":"접근 감속이 남아 있는 적을 직접 타격할 때 타격당 피해 +2. 차단탄으로 먼저 경직시킨 뒤 주력 탄을 연결하세요. 화상/기폭/전격 전이에는 적용하지 않으며 연쇄 코어의 잔여 타격은 새 표적의 경직을 다시 확인합니다. 기존 밀치기와 탄창당 한도 +1m도 유지합니다."},
+-	"capacitor":{"effect":"전이 확장","value":"전이 +1 · 대상 +1","role":"전이 모듈","upside":"전격 전이 피해 +1 · 처치 전이 대상 +1","text":"전격탄 전이 피해 +1. 연쇄·돌파 코어의 처치 후 전이 대상도 추가 1기 늘립니다. 모듈이므로 해당 코어와 함께 장착할 수 있습니다. 처치 전이의 직접 피해 배율은 바꾸지 않습니다."},
++	"momentum":{"effect":"접근 제어","value":"경직 +1 · 밀기 +2m","role":"제어 유지","upside":"차단탄 경직 +1행동 · 밀기/한도 +2m","text":"차단탄 접근 감속 +1행동(일반 3, 압축 4).\n경직은 적마다 전투당 1회. 특수 행동 차단 기간은 유지.\n충격탄 밀치기·탄창당 한도 +2m. 직접 피해 −1."},
++	"rammer":{"effect":"경직 후속","value":"직접 피해 +2","role":"제어 후 화력","upside":"경직 중인 적 직접 피해 +2 · 밀기 +1m","text":"접근 감속 중인 적에게 타격당 직접 피해 +2.\n화상·기폭·전격 전이 제외. 연쇄 타격은 새 표적의 감속 상태를 판정.\n밀치기·탄창당 한도 +1m."},
++	"capacitor":{"effect":"전이 확장","value":"전이 +1 · 대상 +1","role":"전이 모듈","upside":"전격 전이 피해 +1 · 처치 전이 대상 +1","text":"전격탄 전이 피해 +1. 연쇄·돌파 구동핵의 처치 전달 대상 +1기.\n해당 구동핵과 동시 장착 가능. 처치 전달 배율은 유지."},
+ 	"arc_splitter":{"text":"전격탄 전이 피해 +2, 전격 전이 대상 +1. 모든 직접 피해 −1. 전격의 광역 전이를 위한 코어이며 연쇄·돌파 코어와 동시 장착할 수 없습니다.","upside":"전격 전이 피해 +2 · 대상 +1"}}
+ ## Part text after the 11-11 fixes (part_tuning.gd), runs with the overheat cost only.
+ ## 2026-11-12 launch pass: these entries were reworded (행동, 열 한계). The wording of the other
+@@ -91,13 +91,13 @@
+ 	"duplex": {"text": "연타탄의 타격 수 +2, 열 +1."},
+ 	"reserve": {"text": "탄창마다 빼낼 수 있는 탄이 2발에서 3발로 늘어납니다."},
+ 	"opening": {"text": "탄창에서 처음 쏜 탄의 직접 피해 ×2. 첫 탄이 지원탄이면 효과 없이 지나갑니다. 빼낸 탄은 세지 않습니다."},
+-	"third_striker": {"text": "탄창에서 세 번째로 쏜 탄의 직접 피해 ×3.\n세는 법: 지원탄도 한 발로 세고, 빼낸 탄은 세지 않습니다. 냉각해도 이어서 세고, 탄창을 교체하면 처음부터 셉니다."},
++	"third_striker": {"text": "탄창의 세 번째 탄 직접 피해 ×3.\n지원탄 포함 · 빼낸 탄 제외.\n냉각: 순서 유지.\n탄창 교체: 순서 초기화."},
+ 	"cooling_breech": {"upside": "냉각 직후 첫 공격탄 타격당 +3 · 교체 때 열 −4"},
+ 	"resonator": {"value": "연타 ×1~×3", "upside": "연타탄 1타 ×1, 2타 ×2, 3타 ×3"},
+ 	"overbore": {"text": "탄창 2칸을 차지하는 공격탄의 타격당 피해 +3, 관통 +2. 탄창 −1칸."},
+ 	"igniter": {"text": "화상 중인 적을 직접 맞히면 피해 +2."},
+ 	"inferno": {"downside": "탄창 교체 +1행동"},
+-	"breaker": {"text": "타격마다 배리어를 한 칸 더 걷어 냅니다. 연타탄과 잘 맞습니다."},
++	"breaker": {"text": "타격마다 배리어 1칸 추가 제거."},
+ }
+ 
+ static func part_spec(id: String, state: Dictionary) -> Dictionary:
+@@ -108,7 +108,7 @@
+ 		fire_spec.effect = "화염 연계"
+ 		fire_spec.value = tags.label(id, state)
+ 		fire_spec.upside = "다른 화염 공격탄 뒤 직접 피해 %s" % fire_spec.value
+-		fire_spec.text = "같은 탄창에서 직전에 쏜 화염 공격탄과 탄종이 다르면 직접 피해 %s. 소이탄과 기폭탄은 서로 이어집니다. 압축형은 같은 탄종이며, 화상·불길·기폭 피해에는 보너스가 붙지 않습니다." % fire_spec.value
++		fire_spec.text = "같은 탄창에서 다른 화염 탄종을 연속 발사하면 직접 피해 %s.\n대상: 소이탄·기폭탄. 압축형은 같은 탄종.\n화상·불길·기폭 피해 제외." % fire_spec.value
+ 		return fire_spec
+ 	if Ember.shared_ammo_enabled(state) and id == "tag_single_add":
+ 		var tags = load("res://redesign/tag_build.gd")
+@@ -162,7 +162,7 @@
+ 			var duration := Roles.fire_duration([id], state)
+ 			spec.value = "화상 피해 +%d · 범위 +1m" % burn
+ 			spec.upside = "화상 피해 +%d · 불길 %d행동 · 앞뒤 3m" % [burn, duration]
+-			spec.text = "화상과 불길의 행동당 피해 +%d · 탄창 교체 +1행동.\n세부: 소이탄 화상 기간 +2행동(최대 6행동), 불씨탄이 옮기는 한도 +2행동. 불길이 맞은 자리 앞뒤 3m에 %d행동 남습니다." % [burn, duration]
++			spec.text = "화상·불길의 행동당 피해 +%d · 탄창 교체 +1행동.\n소이탄 화상 +2행동(최대 6행동). 불씨탄 이동 한도 +2행동.\n착탄 지점 앞뒤 3m에 불길 %d행동." % [burn, duration]
+ 			if Roles.specialists(state): spec.text += ("\n연동: 열압 구동핵 ★마다 화상 피해 +1." if PartsV3.enabled(state) else "\n연동: 열압 구동핵이 %d번 자랄 때마다 화상 피해 +1." % Roles.burn_growth_step(state))
+ 		else:
+ 			var ground := Roles.coil_ground_bonus(state)
+@@ -193,7 +193,7 @@
+ 			"thermal_drive":
+ 				spec.value = str(engines.value(state, id))
+ 				spec.upside = "고열 직접 피해 ×1.5 · 열 한계에서 충격파"
+-				spec.text = "발사 직전 열이 한계의 절반 이상이면 직접 피해 ×1.5 · 열 한계 −2.\n세부: 그 공격으로 열 한계에 닿으면 나머지 적에게 절반 피해의 충격파." + growth
++				spec.text = "발사 직전 열이 한계의 절반 이상: 직접 피해 ×1.5 · 열 한계 −2.\n해당 공격으로 열 한계 도달 시 나머지 적에게 절반 피해의 충격파." + growth
+ 	# Apply the shop-adjusted values to the final version-specific wording.
+ 	if id != "third_striker" and Tuning.shop_upgraded(state, id):
+ 		spec = spec.duplicate()
+@@ -483,24 +483,24 @@
+ 	"cooling_breech": {"grade": 1, "name": "냉각 약실", "kind": "core", "effect": "재장전 냉각", "value": "+4", "capacity": -1, "reload_cooling": 4, "role": "짧은 탄창 순환", "upside": "재장전 냉각 +4", "downside": "탄창 −1칸", "text": "탄창 −1칸, 일반 재장전 냉각 +4. 무기의 재장전 턴은 그대로이며 짧은 사격을 자주 순환하는 구성입니다."},
+ 	"chain_sink": {"grade": 1, "name": "연쇄 방열기", "kind": "module", "effect": "세 번째 발 냉각", "value": "열 −3", "heat_limit": -1, "third_cooling": 3, "role": "긴 탄창의 연결점", "upside": "탄창 세 번째 탄 열 −3", "downside": "열 한계 −1", "text": "탄창의 세 번째 탄이 발사되면 과열 판정 전에 열 −3. 대신 열 한계 −1. 세 번째 발에 도달하지 못하면 냉각되지 않습니다."},
+ 	"indexer": {"grade": 1, "name": "예약 급탄기", "kind": "module", "effect": "예약탄", "value": "예약 +1장", "prepare_bonus": 1, "role": "다음 패 조합", "upside": "예약탄이 예약하는 탄 +1장", "downside": "", "text": "예약탄 뒤에서 다음 패로 예약할 전술탄 +1장. 예약탄 뒤에 실제로 장전한 탄만 대상으로 하며 총 예약은 최대 3장입니다."},
+-	"radiator": {"grade": 0, "name": "확장 방열판", "kind": "module", "effect": "열 한계", "value": "+3", "heat_limit": 3, "role": "안정적인 연쇄", "upside": "열 한계 +3", "downside": "", "text": "총기의 열 한계 +3. 더 많은 고발열탄을 한 번의 사격에 조합할 수 있습니다."},
++	"radiator": {"grade": 0, "name": "확장 방열판", "kind": "module", "effect": "열 한계", "value": "+3", "heat_limit": 3, "role": "안정적인 연쇄", "upside": "열 한계 +3", "downside": "", "text": "열 한계 +3."},
+ 	"reclaimer": {"grade": 1, "name": "회수 순환펌프", "kind": "module", "effect": "처치 냉각", "value": "열 −2", "cool_on_kill": 2, "role": "처치로 연쇄 유지", "upside": "처치한 탄 열 −2", "downside": "", "text": "탄환의 직접 타격·기폭·전이로 적을 처치하면 열 −2. 한 탄에 한 번, 과열 판정 전에 적용합니다. 요격과 턴 경과 화상은 제외합니다."},
+ 	"ember_core": {"grade": 2, "name": "잔열 노심", "kind": "core", "effect": "고열 화력", "value": "피해 +2", "heat_limit": -2, "hot_damage": 2, "role": "한계 직전의 화력", "upside": "절반 열 이상에서 피해 +2", "downside": "열 한계 −2", "text": "발사 직전 열이 최종 열 한계의 절반 이상이면 타격당 피해 +2. 대신 열 한계 −2. 자신의 발열로 조건을 채우지 못합니다."},
+ 	"none": {"grade": -1, "name": "빈 파츠 슬롯", "kind": "empty", "effect": "장착", "value": "0 / 5", "role": "전투 사이 무료 교체", "upside": "", "downside": "", "text": "파츠를 최대 5개 장착할 수 있습니다. 코어 파츠는 한 개만 장착합니다."},
+-	"lens": {"grade": 0, "name": "가속 총열", "kind": "module", "effect": "관통탄 강화", "value": "관통 +2", "role": "관통탄 특화", "upside": "원래 관통이 있는 탄 관통 +2", "downside": "", "text": "탄환 자체 관통이 1 이상인 탄의 관통 +2. 일반탄이나 관통 없는 탄에 새 관통을 부여하지 않습니다. 철갑·우회 등 관통탄을 강화합니다."},
++	"lens": {"grade": 0, "name": "가속 총열", "kind": "module", "effect": "관통탄 강화", "value": "관통 +2", "role": "관통탄 특화", "upside": "원래 관통이 있는 탄 관통 +2", "downside": "", "text": "기본 관통 1 이상인 탄의 관통 +2. 관통 없는 탄에는 효과 없음."},
+ 	"loader": {"grade": 1, "name": "회수 가속기", "kind": "module", "effect": "재장전", "value": "−1턴", "role": "빠른 순환", "upside": "재장전 −1턴", "downside": "", "text": "재장전 비용 −1턴 (최소 1턴)."},
+-	"supply": {"grade": 1, "name": "확장 탄창", "kind": "module", "effect": "탄창", "value": "+1칸", "role": "긴 연쇄", "upside": "탄창 +1칸", "downside": "", "text": "탄창 +1칸. 뽑은 탄환으로 더 긴 순서를 설계합니다. 가방 크기는 늘어나지 않습니다."},
++	"supply": {"grade": 1, "name": "확장 탄창", "kind": "module", "effect": "탄창", "value": "+1칸", "role": "긴 연쇄", "upside": "탄창 +1칸", "downside": "", "text": "탄창 +1칸. 탄약 보유 상한은 유지."},
+ 	"coil": {"grade": 0, "name": "열축전 코일", "kind": "module", "effect": "화상 기간", "value": "+1턴", "role": "지속 피해", "upside": "화상 기간 +1턴", "downside": "", "text": "소이탄의 화상 기간 +1턴(최대 6턴). 불씨탄으로 옮기는 기간 한도 +1턴."},
+-	"capacitor": {"grade": 0, "name": "전이 축전기", "kind": "module", "effect": "전이", "value": "+1 피해", "role": "다수전 전이", "upside": "전이 피해 +1", "downside": "", "text": "전격탄의 전이 피해 +1. 많은 적을 동시에 정리하는 빌드를 강화합니다."},
++	"capacitor": {"grade": 0, "name": "전이 축전기", "kind": "module", "effect": "전이", "value": "+1 피해", "role": "다수전 전이", "upside": "전이 피해 +1", "downside": "", "text": "전격탄 전이 피해 +1."},
+ 	"rammer": {"grade": 0, "name": "충격 가이드", "kind": "module", "effect": "밀치기", "value": "+1m", "role": "거리 제어", "upside": "밀치기·한도 +1m", "downside": "", "text": "충격탄 밀치기와 탄창당 밀치기 한도 +1m."},
+ 	"sequencer": {"grade": 1, "name": "증폭 시퀀서", "kind": "module", "effect": "증폭", "value": "증폭 +1", "role": "순서 증폭", "upside": "증폭 피해 +1", "downside": "", "text": "증폭탄의 타격당 추가 피해 +1. 적용 발수는 탄환을 따릅니다."},
+-	"duplex": {"grade": 1, "name": "복열 노리쇠", "kind": "module", "effect": "연타", "value": "+1 타격", "role": "배리어 · 집중", "upside": "연타 타격 +1", "downside": "", "text": "연타탄 타격 +1. 배리어와 래칫 집중을 빠르게 전개합니다."},
++	"duplex": {"grade": 1, "name": "복열 노리쇠", "kind": "module", "effect": "연타", "value": "+1 타격", "role": "배리어 · 집중", "upside": "연타 타격 +1", "downside": "", "text": "연타탄 타격 +1."},
+ 	"igniter": {"grade": 1, "name": "점화 약실", "kind": "module", "effect": "점화 추격", "value": "+2 피해", "role": "소이 후속", "upside": "화상 중인 적 피해 +2", "downside": "", "text": "화상 중인 적을 직접 타격할 때 피해 +2."},
+-	"breaker": {"grade": 0, "name": "배리어 파쇄기", "kind": "module", "effect": "배리어", "value": "+1 파쇄", "role": "다중 타격", "upside": "타격당 배리어 1칸 추가 제거", "downside": "", "text": "각 타격이 배리어를 한 칸 더 제거합니다. 연타탄과 결합하면 빠르게 보호막을 걷어 냅니다."},
++	"breaker": {"grade": 0, "name": "배리어 파쇄기", "kind": "module", "effect": "배리어", "value": "+1 파쇄", "role": "다중 타격", "upside": "타격당 배리어 1칸 추가 제거", "downside": "", "text": "타격마다 배리어 1칸 추가 제거."},
+ 	"executioner": {"grade": 0, "name": "처형 조준기", "kind": "module", "effect": "마무리", "value": "+2 피해", "role": "처치선 보정", "upside": "HP 5 이하 적 피해 +2", "downside": "", "text": "발사 직전 HP가 5 이하인 적에게 직접 피해 +2."},
+ 	"reserve": {"grade": 0, "name": "예비 급탄기", "kind": "module", "effect": "패 교환", "value": "+1회", "role": "조합 탐색", "upside": "패 교환 +1회", "downside": "", "text": "교전 시작과 재장전마다 복장의 패 교환 횟수 +1회. 운반용 외투도 1회 교환할 수 있습니다."},
+-	"opening": {"grade": 1, "name": "선두 격발기", "kind": "module", "effect": "첫 발", "value": "+2 피해", "role": "선두 설계", "upside": "탄창 첫 발 피해 +2", "downside": "", "text": "장전한 탄창의 첫 발 직접 피해 +2. 어떤 탄을 선두에 놓을지 결정합니다."},
+-	"third_striker": {"grade":1,"name":"제3 격발기","kind":"module","effect":"세 번째 발","value":"3번째 ×3","role":"주력 탄 타이밍","upside":"탄창의 세 번째 탄 직접 피해 ×3","downside":"","text":"같은 탄창에서 실제로 발사한 세 번째 탄의 직접 피해 ×3. 지원탄도 한 발로 세고 연타는 타격 수와 무관하게 한 발입니다. 빼내기는 세지 않으며 냉각은 순서를 유지하고 탄창 교체 시 초기화합니다. 화상·기폭·전이에는 적용하지 않습니다."},
++	"opening": {"grade": 1, "name": "선두 격발기", "kind": "module", "effect": "첫 발", "value": "+2 피해", "role": "선두 설계", "upside": "탄창 첫 발 피해 +2", "downside": "", "text": "탄창 첫 발 직접 피해 +2."},
++	"third_striker": {"grade":1,"name":"제3 격발기","kind":"module","effect":"세 번째 발","value":"3번째 ×3","role":"주력 탄 타이밍","upside":"탄창의 세 번째 탄 직접 피해 ×3","downside":"","text":"탄창의 세 번째 탄 직접 피해 ×3.\n지원탄 포함 · 연타탄은 1발 · 빼낸 탄 제외.\n냉각: 순서 유지.\n탄창 교체: 순서 초기화.\n화상·기폭·전이 피해 제외."},
+ 	# Tag parts (2026-11-10, tag_build.gd): offered only in tag-build runs (원정 설정).
+ 	"tag_fire_add": {"grade": 0, "name": "화염 점화기", "kind": "module", "effect": "화염 태그", "value": "+2", "role": "화염 가산", "upside": "화염 탄 타격당 +2", "downside": "", "text": "화염 태그가 붙은 공격탄(소이·기폭)의 타격당 피해 +2."},
+ 	"tag_shock_add": {"grade": 0, "name": "전기 증폭 코일", "kind": "module", "effect": "전기 태그", "value": "+2", "role": "전기 가산", "upside": "전기 탄 타격당 +2", "downside": "", "text": "전기 태그가 붙은 공격탄(전격)의 타격당 피해 +2."},
+--- before/새-게임-프로젝트/redesign/part_choice.gd
++++ after/새-게임-프로젝트/redesign/part_choice.gd
+@@ -30,9 +30,9 @@
+     return "적용 탄환 %d장"%count
+   "inferno":
+    var count:=family_count(state,"bore")
+-   return "소이탄 %d장 · 기폭탄 %d장"%[count,family_count(state,"detonate")] if count>0 else "현재 소이탄 없음 · 소이탄을 확보해야 불길을 남깁니다."
++   return "소이탄 %d장 · 기폭탄 %d장"%[count,family_count(state,"detonate")] if count>0 else "불길 생성에 소이탄 필요"
+   "momentum":return "차단탄 %d장 · 충격탄 %d장"%[family_count(state,"disrupt"),family_count(state,"push")]
+-  "arc_splitter":return "전격탄 %d장 · 전격의 전이만 강화합니다."%family_count(state,"arc")
++  "arc_splitter":return "전격탄 %d장 · 전격 전이만 강화"%family_count(state,"arc")
+  return ""
+ static func deltas(before: Dictionary,after: Dictionary)->PackedStringArray:
+  var lines: PackedStringArray=[]
+--- before/새-게임-프로젝트/redesign/readability.gd
++++ after/새-게임-프로젝트/redesign/readability.gd
+@@ -7,7 +7,7 @@
+ const AmmoRevision = preload("res://redesign/ammo_revision.gd")
+ 
+ static func cycle_text(state: Dictionary) -> String:
+-	return "사용한 탄은 이번 전투에 돌아오지 않으며, 다음 전투에서 보유 탄약이 복구됩니다." if Reserve.enabled(state) else "사용 후 버린 더미로 이동하며 덱이 비면 다시 섞습니다."
++	return "사용탄은 다음 전투에서 복구." if Reserve.enabled(state) else "사용탄은 덱이 비면 다시 섞습니다."
+ 
+ ## What one round is and does (launch pass 2026-11-12). One line of grade and power, then the
+ ## round's own effect. Heat and slots are on the card and in each screen's own number row, and
+@@ -34,59 +34,56 @@
+ 	var spec: Dictionary = Content.AMMO[id]
+ 	if spec.effect=="arc" and Content.Growth.level(id,Content.AMMO)>0:
+ 		var rear := "모든 적" if Content.is_compressed(id) else "가장 가까운 적"
+-		return "표적 뒤의 %s에게 전이 %d피해(장갑 무시). 귀족·친위대 차폐를 기본 3회분 걷어 냅니다." % [rear,Content.effect_value(id,state)]
++		return "뒤쪽 %s에게 전이 피해 %d · 장갑 무시.\n귀족·친위대 차폐 3칸 제거." % [rear,Content.effect_value(id,state)]
+ 	# 2026-11-12 round rework (ammo_revision.gd): 연계탄 and 예약탄 in new runs.
+ 	var revised := preload("res://redesign/ammo_revision.gd").text(id, state)
+ 	if not revised.is_empty(): return revised
+-	if Content.Roles.enabled(state) and spec.effect=="disrupt":return "특수 행동 %d행동 차단 · 접근 %d행동 동안 감속. 적마다 한 번만 걸립니다."%[Content.effect_value(id,state),Content.slow_duration(id,state,Content.equipped_parts(state))]
+-	if Content.Roles.enabled(state) and spec.effect=="burn":return "표적에 화상 %d행동, 맞은 자리 앞뒤 %dm에 불길 %d행동.\n적 행동마다 화상 %d · 불길 %d피해, 장갑 무시. 겹치면 큰 쪽만 적용됩니다."%[Content.burn_amount(id,state),Content.Roles.fire_radius(state,Content.equipped_parts(state)),Content.Roles.fire_duration(Content.equipped_parts(state),state),Content.burn_damage(state),Content.burn_damage(state)+(Content.Roles.coil_ground_bonus(state) if Content.has_part(state,"coil") else 0)]
++	if Content.Roles.enabled(state) and spec.effect=="disrupt":return "특수 행동 %d행동 차단 · 접근 %d행동 감속.\n적마다 1회."%[Content.effect_value(id,state),Content.slow_duration(id,state,Content.equipped_parts(state))]
++	if Content.Roles.enabled(state) and spec.effect=="burn":return "화상 %d행동 · 앞뒤 %dm에 불길 %d행동.\n적 행동당 화상 %d · 불길 %d피해. 장갑 무시. 겹치면 높은 피해만 적용."%[Content.burn_amount(id,state),Content.Roles.fire_radius(state,Content.equipped_parts(state)),Content.Roles.fire_duration(Content.equipped_parts(state),state),Content.burn_damage(state),Content.burn_damage(state)+(Content.Roles.coil_ground_bonus(state) if Content.has_part(state,"coil") else 0)]
+ 	if spec.effect == "burn":
+ 		return "직접 피해 %d · 보호막에 막혀도 화상 %d턴 부여.\n매 적 행동 직전 HP에 %d피해 · 보호막·장갑 무시.\n재장전 중에도 진행. 추가 적중은 기간을 더하며 최대 6턴, 턴당 피해는 중첩되지 않습니다.\n%s" % [Content.damage(id, state), Content.burn_amount(id, state), Content.burn_damage(state), Content.compression_cost_text(id, state)]
+ 	if spec.get("profile",false):
+-		var rule := "특수 효과가 없는 탄입니다. 위력이 오를수록 피해와 열이 함께 커집니다."
+-		if Content.source_id(id) == "pierce": rule = "관통 %d만큼 장갑을 무시합니다." % Content.penetration(id,state)
+-		if Content.source_id(id) == "precise": rule = "같은 적을 %d회 타격합니다. 증폭·파츠 피해도 타격마다 적용됩니다." % Content.hit_count(id,state)
++		var rule := "특수 효과 없음. 강화 시 피해·열 증가."
++		if Content.source_id(id) == "pierce": rule = "장갑 %d 무시." % Content.penetration(id,state)
++		if Content.source_id(id) == "precise": rule = "같은 적 %d회 타격. 증폭·파츠 피해는 타격마다 적용." % Content.hit_count(id,state)
+ 		if Content.is_compressed(id): rule += "\n" + Content.compression_cost_text(id,state)
+ 		return rule
+ 	if spec.effect == "boost":
+-		var rule := "피해 없음 · 다음 공격탄 %d발 %s." % [Content.boost_rounds(id), Content.boost_label(id, state)]
++		var rule := "직접 피해 없음 · 다음 공격탄 %d발 %s." % [Content.boost_rounds(id), Content.boost_label(id, state)]
+ 		if bool(spec.get("boost_hot",false)):
+-			rule += " 공격 직전 열이 %d 이상일 때만 강화합니다.
+-세부: 열이 낮으면 효과 없이 사라집니다. " % Content.hot_threshold(state)
++			rule += "\n발사 직전 열 %d 이상 필요. 미달 시 효과 없이 소모. " % Content.hot_threshold(state)
+ 		elif int(spec.get("boost_heat",0)) > 0:
+-			rule += " 강화받은 공격의 열 +%d.
+-세부: " % int(spec.boost_heat)
++			rule += "\n강화 공격 발열 +%d. " % int(spec.boost_heat)
+ 		else:
+-			rule += "
+-세부: "
+-		rule += "배율탄끼리는 나중 것만 남고 증폭탄과는 겹칩니다. " if Content.boost_factor(id, state) > 1 else "증폭탄끼리는 나중 것만 남고 배율탄과는 겹칩니다. "
+-		rule += "탄창을 한 번 교체해도 이어집니다." if Content.is_compressed(id) else "탄창을 교체하면 사라집니다."
++			rule += "\n"
++		rule += "같은 배율은 나중 것만 적용. 증폭탄과 중첩. " if Content.boost_factor(id, state) > 1 else "같은 증폭은 나중 것만 적용. 배율탄과 중첩. "
++		rule += "탄창 1회 교체 후에도 유지." if Content.is_compressed(id) else "탄창 교체 시 소멸."
+ 		return rule + ("\n" + Content.compression_cost_text(id, state) if Content.is_compressed(id) else "")
+ 	if spec.effect == "shatter":
+-		return "피해 없이 장갑 −%d. 증폭 효과는 쓰지 않고 다음 공격탄에 남습니다." % Content.effect_value(id, state) + ("\n" + Content.compression_cost_text(id, state) if Content.is_compressed(id) else "")
++		return "직접 피해 없음 · 장갑 −%d. 증폭 효과 유지." % Content.effect_value(id, state) + ("\n" + Content.compression_cost_text(id, state) if Content.is_compressed(id) else "")
+ 
+ 	# Magazine game wording (launch pass 2026-11-12): what the round does, without the loading
+ 	# order notes and edge cases written for the hand-loading training mode below.
+ 	if preload("res://redesign/magazine_trial.gd").enabled(state):
+ 		var amount := Content.effect_value(id, state)
+ 		match str(spec.effect):
+-			"spread": return "표적의 화상을 최대 %d행동만큼 뒤의 가장 가까운 적에게 옮깁니다. 소이탄 다음에 쏘세요." % amount
++			"spread": return "표적의 화상을 최대 %d행동까지 가장 가까운 뒤쪽 적에게 이동." % amount
+ 			"vent": return "쌓인 열을 최대 %d까지 써서 열 1당 피해 +%d." % [int(spec.heat_spend), amount] + (" 과열 직후 강행으로도 쏠 수 있습니다." if Content.reactor_enabled(state) else "")
+ 			"detonate": return ("남은 화상 피해의 %d배를" % int(spec.get("detonate_scale", 1)) if int(spec.get("detonate_scale", 1)) > 1 else "남은 화상 피해를") + " 한 번에 터뜨리고 화상을 없앱니다. 장갑·배리어 무시. 소이탄 다음에 쏘세요."
+ 			"chase": return "바로 앞 탄이 적을 처치했다면 피해 +%d." % amount
+-			"bypass": return "맨 앞 적을 건너뛰고 두 번째 적을 공격합니다. 적이 하나뿐이면 그 적을 공격합니다."
++			"bypass": return "두 번째 적 공격. 적이 1기면 해당 적 공격."
+ 			"cool": return "열을 %d 낮춥니다." % amount + (" 강행 탄으로 써서 한계 아래로 내리면 강제 냉각 없이 끝납니다." if Content.reactor_enabled(state) else "")
+ 		# Starter and growth copies (arc_starter_c, basic_g1) read their family's line.
+ 		var family := id.replace("_starter", "")
+ 		if family.length() > 3 and family.substr(family.length() - 3, 2) == "_g": family = family.substr(0, family.length() - 3)
+ 		match family:
+-			"pierce_c": return "관통 %d만큼 장갑을 무시합니다." % Content.penetration(id, state) + (" 탄창 %d칸을 차지합니다." % Content.slot_cost(id) if Content.slot_cost(id) > 1 else "")
+-			"push_c": return "적을 최대 %dm 밀칩니다. 탄창당 총 %dm까지 적용됩니다." % [amount, Content.push_budget(state) + int(spec.get("push_budget_bonus", 0)) * Content.multiplier(state)]
+-			"precise_c": return "같은 적을 %d회 타격합니다. 증폭 피해도 타격마다 적용됩니다." % Content.hit_count(id, state)
++			"pierce_c": return "장갑 %d 무시." % Content.penetration(id, state) + (" 탄창 %d칸을 차지합니다." % Content.slot_cost(id) if Content.slot_cost(id) > 1 else "")
++			"push_c": return "최대 %dm 밀침 · 탄창당 합계 %dm 한도." % [amount, Content.push_budget(state) + int(spec.get("push_budget_bonus", 0)) * Content.multiplier(state)]
++			"precise_c": return "같은 적 %d회 타격. 증폭 피해는 타격마다 적용." % Content.hit_count(id, state)
+ 			"arc_c": return "표적 뒤의 모든 적에게 전이 %d피해(장갑 무시)." % amount
+-			"basic": return "특수 효과가 없는 탄입니다."
++			"basic": return "특수 효과 없음."
+ 			"arc": return "표적 뒤의 가장 가까운 적에게 전이 %d피해(장갑 무시). 맞힌 적의 차폐를 두 칸 걷어 냅니다." % amount
+-			"pierce": return "관통 %d만큼 장갑을 무시합니다." % Content.penetration(id, state)
++			"pierce": return "장갑 %d 무시." % Content.penetration(id, state)
+ 	if Content.is_compressed(id) and Content.source_id(id) in ["prepare", "disrupt", "spread", "sequence", "vent", "thermal", "shatter", "detonate", "chase", "bypass", "cool"]:
+ 		var value := Content.effect_value(id, state)
+ 		var rule := ""
+@@ -114,9 +111,9 @@
+ 	if id == "basic": return "발열 1의 물리 탄환. " + cycle_text(state) if Content.uses_ammo_cards(state) else "재장전마다 별도로 보급되는 일반탄입니다."
+ 	if state.get("course", false) and int(state.floor) == 0:
+ 		if id == "basic": return "발열 1의 물리 탄환. 한 장당 한 발이며 사용 후 버린 더미로 이동합니다." if Content.uses_ammo_cards(state) else "재장전할 때 다시 채워지는 물리 일반탄입니다."
+-	if id == "push": return "적을 %dm 밀칩니다. 탄창당 총 %dm까지 적용됩니다." % [Content.effect_value(id, state), Content.push_budget(state)]
+-	if id == "precise": return "같은 적을 %d회 타격합니다. 증폭 피해도 타격마다 적용됩니다." % Content.hit_count(id, state)
+-	if id == "shatter": return "맞힌 뒤 장갑 −%d. 배리어에 막혀도 적용됩니다." % Content.effect_value(id, state)
++	if id == "push": return "%dm 밀침 · 탄창당 합계 %dm 한도." % [Content.effect_value(id, state), Content.push_budget(state)]
++	if id == "precise": return "같은 적 %d회 타격. 증폭 피해는 타격마다 적용." % Content.hit_count(id, state)
++	if id == "shatter": return "적중 후 장갑 −%d. 배리어에도 적용." % Content.effect_value(id, state)
+ 	if id == "chase": return "바로 앞 탄이 적을 처치했다면 피해 +%d." % Content.effect_value(id, state)
+ 	if id == "vent" and Content.reactor_enabled(state): return "쌓인 열을 최대 %d까지 써서 열 1당 피해 +%d. 과열 직후 강행으로도 쏠 수 있습니다." % [int(spec.heat_spend),Content.effect_value(id, state)]
+ 	if id == "vent": return "쌓인 열을 최대 %d까지 써서 열 1당 피해 +%d." % [int(spec.heat_spend), Content.effect_value(id, state)]
+@@ -124,9 +121,9 @@
+ 	if id == "cool": return "열을 %d 낮춥니다." % Content.effect_value(id, state)
+ 	if id == "prepare": return "뒤의 전술탄 %d발을 다음 재장전 패로 예약합니다. 현장 압축탄 제외, 전체 예약 최대 3장. 먼저 발사되도록 마지막에 장전하세요. 탄환은 복제하지 않습니다." % Content.effect_value(id, state)
+ 	if id == "disrupt": return "표적의 발사 준비·충전을 %d턴 멈춥니다. 적마다 한 번만 걸립니다." % Content.effect_value(id, state)
+-	if id == "spread": return "표적의 화상을 최대 %d행동만큼 뒤의 가장 가까운 적에게 옮깁니다. 소이탄 다음에 쏘세요." % Content.effect_value(id, state)
+-	if id == "sequence": return "이번 탄창에서 앞서 발사한 다른 탄종마다 피해 +%d, 최대 3종. 같은 탄과 압축형은 한 종류이며 연계탄 자신은 제외합니다. 긴 탄창과 다양한 저발열탄에 연결됩니다." % Content.effect_value(id, state)
+-	if id == "arc": return "표적 뒤의 가장 가까운 적에게 전이 %d피해(장갑 무시). 주 타격은 차폐를 2회분 걷어 냅니다." % Content.effect_value(id, state)
++	if id == "spread": return "표적의 화상을 최대 %d행동까지 가장 가까운 뒤쪽 적에게 이동." % Content.effect_value(id, state)
++	if id == "sequence": return "같은 탄창에서 앞서 쏜 다른 탄종마다 피해 +%d(최대 3종). 압축형은 원본과 같은 탄종. 연계탄 자신은 제외." % Content.effect_value(id, state)
++	if id == "arc": return "가장 가까운 뒤쪽 적에게 전이 피해 %d · 장갑 무시.\n주 타격은 차폐 2칸 제거." % Content.effect_value(id, state)
+ 	return Content.AMMO[id].text
+ 
+ static func stats(id: String, state: Dictionary, full: bool = false) -> String:
+@@ -209,7 +206,7 @@
+ 	return text
+ 
+ static func _explain(shot: Dictionary, enemies: Array = []) -> String:
+-	if shot.is_empty(): return "탄환을 넣으면 실제 피해와 계산 근거를 보여 줍니다."
++	if shot.is_empty(): return "탄환 장전 후 피해 예측 표시."
+ 	if shot.get("random", false):
+ 		var targets: PackedStringArray = []
+ 		for candidate in shot.targets:
+--- before/새-게임-프로젝트/redesign/screen.gd
++++ after/새-게임-프로젝트/redesign/screen.gd
+@@ -1057,7 +1057,7 @@
+ 	details_button.custom_minimum_size=Vector2(96,36)
+ 	details_button.autowrap_mode=TextServer.AUTOWRAP_OFF
+ 	details_button.add_theme_font_size_override("font_size",_font_scaled(18))
+-	details_button.tooltip_text="카드를 길게 눌러도 상세를 확인할 수 있습니다. 확인은 턴을 소모하지 않습니다."
++	details_button.tooltip_text="길게 눌러 상세 보기 · 적 행동 없음"
+ 
+ 	ammo_inspector = layout.get_node("%AmmoInspector") as Label
+ 	ammo_inspector.add_theme_font_size_override("font_size", _font_scaled(17))
+@@ -1460,12 +1460,12 @@
+ 	_heat_report(body, model.s)
+ 	if not won:
+ 		var advice := _panel(body)
+-		_label(advice, "다음 설계", 20, ACCENT)
++		_label(advice, "재도전 팁", 20, ACCENT)
+ 		_label(advice, RunInsight.loss_advice(model.s), 18)
+ 	var final_deck := _label(body, "최종 덱: " + RunInsight.deck_summary(model.s.deck), 20)
+ 	final_deck.name = "FinalDeckSummary"
+ 	var row := _row(body)
+-	_button(row, "같은 시드로 다시 설계", "retry", _start.bind(str(model.s.gun), true))
++	_button(row, "같은 전투 재시작", "retry", _start.bind(str(model.s.gun), true))
+ 	_button(row, "총기 / 새 시드 선택", "new_run", _to_menu)
+ 
+ func _ammo_names(ids: Array) -> String:
+@@ -2253,7 +2253,7 @@
+ 	magazine_view.queue_redraw()
+ 	_update_slot_actions()
+ 	if forecast_pending:
+-		calculation_label.text = "예측 계산 중입니다. 완료되면 이 탄의 피해와 열 변화를 확인할 수 있습니다."
++		calculation_label.text = "피해·발열 계산 중…"
+ 	elif full_forecast.shots.is_empty():
+ 		calculation_label.text = Readability.explain({}) if model.s.phase == "plan" else "다음 탄창을 장전하세요."
+ 	elif index >= full_forecast.shots.size() or float(full_forecast.shots[index].get("used_probability", 1.0)) == 0.0:
+--- before/새-게임-프로젝트/redesign/shop_terminal_live.gd
++++ after/새-게임-프로젝트/redesign/shop_terminal_live.gd
+@@ -50,7 +50,7 @@
+ 	var product: Control = %ItemName.get_parent().get_parent()
+ 	product.mouse_filter = Control.MOUSE_FILTER_STOP
+ 	product.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+-	product.tooltip_text = "눌러서 자세히"
++	product.tooltip_text = "상세 보기"
+ 	product.gui_input.connect(_product_input)
+ 	get_viewport().gui_focus_changed.connect(guard_replacement_focus)
+ 	fit()
+@@ -295,9 +295,9 @@
+ 	if offer.has("intel"): host._label(column, str(offer.intel), 18)
+ 	if offer.has("replace_basics") and not offer.sold:
+ 		var outgoing: Array = run.shop_bundle_sources(offer)
+-		host._label(column, "빠지는 탄  " + _round_names(outgoing) if not outgoing.is_empty() else "일반탄 %d발 필요" % int(offer.replace_basics), 18)
++		host._label(column, "교체할 탄  " + _round_names(outgoing) if not outgoing.is_empty() else "일반탄 %d발 필요" % int(offer.replace_basics), 18)
+ 	if offer.has("rounds"):
+-		host._label(column, "들어오는 탄", 18)
++		host._label(column, "받을 탄", 18)
+ 		for round_id in offer.rounds:
+ 			var lines := ShopAmmoReadout.shop_ammo_lines(str(round_id), run.model.s)
+ 			lines[0] = "%s · %s" % [Data.AMMO[round_id].name, lines[0]]
+@@ -341,7 +341,7 @@
+ 	if shelf.is_empty(): return
+ 	var id := str(shelf.id)
+ 	var held: Array = run.s.get("tools", []).map(func(tool): return FieldTools.name_of(str(tool)))
+-	var column: VBoxContainer = host._workspace_card("정비 도구", "전투에서 적 행동 없이 쓰는 1회용 · 도구 %d / %d칸" % [held.size(), FieldTools.SLOTS])
++	var column: VBoxContainer = host._workspace_card("정비 도구", "적 행동 없이 사용 · 1회용 · 보유 %d / %d칸" % [held.size(), FieldTools.SLOTS])
+ 	column.name = "ToolShelf"
+ 	host._label(column, "%s · %d Cr" % [FieldTools.name_of(id), int(shelf.price)], 24)
+ 	host._label(column, FieldTools.text_of(id), 18)
+@@ -360,11 +360,11 @@
+ 	var reserved: String = run.boss_supply_reserved()
+ 	var options: Array = run.boss_supply_options()
+ 	if options.is_empty(): return
+-	var removed: Label = host._label(column, "빠지는 탄  " + _round_names(options.front().removed), 18)
++	var removed: Label = host._label(column, "교체할 탄  " + _round_names(options.front().removed), 18)
+ 	removed.name = "BossSupplyOutgoing"
+ 	for option in options:
+ 		if not reserved.is_empty() and option.name != reserved: continue
+-		var rounds: Label = host._label(column, "들어오는 탄  " + _round_names(option.rounds), 18)
++		var rounds: Label = host._label(column, "받을 탄  " + _round_names(option.rounds), 18)
+ 		rounds.name = "BossSupplyIncoming_" + option.id
+ 		if not reserved.is_empty(): host._label(column, "%s 보급 예약 완료" % reserved, 18)
+ 		else:
+@@ -391,7 +391,7 @@
+ 		changed[changed.find(outgoing)] = id
+ 		if Data.valid_part_set(str(run.s.gun), changed, run.model.s): candidates.append(outgoing)
+ 	if candidates.is_empty():
+-		host._label(column, "교체 가능한 장착 슬롯이 없습니다.", 18)
++		host._label(column, "교체할 슬롯 없음", 18)
+ 		return
+ 	var selector := OptionButton.new()
+ 	selector.name = "PreviewPartSlot"
+--- before/새-게임-프로젝트/redesign/shop_workbench.tscn
++++ after/새-게임-프로젝트/redesign/shop_workbench.tscn
+@@ -149,7 +149,7 @@
+ layout_mode = 2
+ theme_override_colors/font_color = Color(0.82, 0.84, 0.85, 1)
+ theme_override_font_sizes/font_size = 17
+-text = "카드를 누르면 현재 구성과 구매 후 변화를 이곳에서 확인할 수 있습니다."
++text = "물품 선택 후 효과·가격 확인"
+ autowrap_mode = 2
+ 
+ [node name="OfferCompareCost" type="Label" parent="OfferWorkspace/OfferComparePanel/OfferCompareColumn"]
+--- before/새-게임-프로젝트/redesign/title_screen.tscn
++++ after/새-게임-프로젝트/redesign/title_screen.tscn
+@@ -135,7 +135,7 @@
+ visible = true
+ custom_minimum_size = Vector2(0, 40)
+ layout_mode = 2
+-text = "처음이라면 · 조작 안내"
++text = "조작 안내"
+ theme_override_font_sizes/font_size = 16
+ [node name="SaveWarning" type="Label" parent="TitleHero"]
+ unique_name_in_owner = true
+--- before/새-게임-프로젝트/redesign/build/part_mount.tscn
++++ after/새-게임-프로젝트/redesign/build/part_mount.tscn
+@@ -354,7 +354,7 @@
+ autowrap_mode = 3
+ visible = false
+ theme_override_colors/font_color = Color(0.71, 0.67, 0.57, 1)
+-text = "교체할 장착 슬롯을 고르세요."
++text = "교체할 슬롯 선택"
+ 
+ [node name="Gain" type="Label" parent="Inspector/Preview/PreviewBody/DetailsScroll/Details"]
+ layout_mode = 2
+--- before/새-게임-프로젝트/redesign/campaign_hud/combat.gd
++++ after/새-게임-프로젝트/redesign/campaign_hud/combat.gd
+@@ -183,7 +183,7 @@
+  if id=="emergency_magazine":
+   open_emergency_picker(slot)
+   return
+- host._confirmation(FieldTools.name_of(id),FieldTools.text_of(id)+("\n한 번 쓰면 사라집니다." if FieldTools.text_of(id).contains("적 행동") else "\n적 행동 없음 · 한 번 쓰면 사라집니다."),"ToolConfirm","사용","취소",func():use_tool(slot,[]))
++ host._confirmation(FieldTools.name_of(id),FieldTools.text_of(id)+("\n1회용" if FieldTools.text_of(id).contains("적 행동") else "\n적 행동 없음 · 1회용"),"ToolConfirm","사용","취소",func():use_tool(slot,[]))
+ 
+ func tool_blocked_reason(id: String)->String:
+  match id:
+@@ -328,10 +328,10 @@
+  var heat: Dictionary=last_prediction.get("heat",{})
+  if float(heat.get("forced_probability",0))>0:
+   var safe: int=-1 if last_prediction.get("random",false) else hud.safe_rounds(last_prediction.get("shots",[]),Content.heat_limit(model.s))
+-  if safe>0 and safe<last_prediction.get("shots",[]).size():return "이대로 쏘면 과열 · %d발로 줄이면 과열 없이 쏩니다"%safe
++  if safe>0 and safe<last_prediction.get("shots",[]).size():return "과열 예상 · 안전 발수 %d발"%safe
+   if safe==0:return "이대로 쏘면 과열 · 먼저 냉각하세요(적 1행동)"
+   return "이대로 쏘면 과열 · 발수를 줄이거나 먼저 냉각하세요"
+- if int(model.s.heat)*2>=Content.heat_limit(model.s):return "열이 절반을 넘었습니다 · 냉각은 적 1행동"
++ if int(model.s.heat)*2>=Content.heat_limit(model.s):return "고열 · 냉각 적 1행동"
+  if Trial.range_enabled(model.s):return ""
+  return "사격을 누르면 탄창 앞쪽 탄부터 나갑니다"
+ 
+@@ -390,7 +390,7 @@
+  show_detail("전투 도움말","\n".join(lines))
+ 
+ func show_route()->void:
+- show_detail("원정 현황",("%s\n" % Ascension.title(int(host.campaign.s.difficulty)) if Ascension.enabled(host.campaign.s) and int(host.campaign.s.difficulty) > 0 else "")+"%s · %d / %d층\n현재 · %s\n승리 %d회 · %d Cr\n\n전투가 끝나면 보상을 고르고 지도에서 다음 목적지를 선택합니다. 관문에서는 개조와 재정비를 마친 뒤 다음 구역으로 출발합니다."%[host.campaign.region_info().name,host.campaign.s.floor,host.campaign.region_info().floors,host.campaign.node().name,host.campaign.s.clears,host.campaign.s.credits])
++ show_detail("원정 현황",("%s\n" % Ascension.title(int(host.campaign.s.difficulty)) if Ascension.enabled(host.campaign.s) and int(host.campaign.s.difficulty) > 0 else "")+"%s · %d / %d층\n현재 · %s\n승리 %d회 · %d Cr\n\n전투 후 정산 → 지도. 관문에서 개조·재정비 후 다음 구역으로 이동."%[host.campaign.region_info().name,host.campaign.s.floor,host.campaign.region_info().floors,host.campaign.node().name,host.campaign.s.clears,host.campaign.s.credits])
+ 
+ func show_deck()->void:
+  var counts: Dictionary={}
+@@ -478,7 +478,7 @@
+    var spec: Dictionary=Model.TagBuild.PARTS[id]
+    lines.append("기록 %d처치 · %s 탄 +%d"%[Model.TagBuild.growth(model.s,id),spec.tag,mini(int(spec.limit),Model.TagBuild.growth(model.s,id)/int(spec.step))])
+   lines.append(Content.part_spec(id,model.s).text)
+- if Content.equipped_parts(model.s).is_empty():lines.append("장착 파츠 없음 · 보상과 상점에서 파츠를 얻습니다." if Model.GrowthV2.enabled(model.s) else "첫 승리 뒤 성장 코어를 선택합니다.")
++ if Content.equipped_parts(model.s).is_empty():lines.append("장착 파츠 없음 · 정예·보스 보상/상점에서 획득" if Model.GrowthV2.enabled(model.s) else "첫 승리 뒤 성장 코어를 선택합니다.")
+  show_detail("총기와 빌드","\n".join(lines))
+ 
+ func inspect_enemy(index: int)->void:
+@@ -505,4 +505,4 @@
+  if busy or overlay_open:return
+  var p: Dictionary=model.target_entity(index)
+  if p.is_empty():return
+- show_detail("발사체","도달 %d행동 · HP %d\n가장 가까운 표적이면 다음 공격탄으로 요격합니다.\n발사자를 처치해도 남으며, 플레이어에게 도달하면 패배합니다.\n재장전·냉각 중에도 이동합니다."%[preload("res://redesign/ranged.gd").arrival(p),p.hp])
++ show_detail("발사체","도달까지 %d행동 · HP %d\n가장 가까우면 공격탄으로 요격.\n발사자 처치 후에도 유지. 냉각·교체 중에도 이동.\n도달 시 패배."%[preload("res://redesign/ranged.gd").arrival(p),p.hp])
+--- before/새-게임-프로젝트/redesign/campaign_hud/first_steps.gd
++++ after/새-게임-프로젝트/redesign/campaign_hud/first_steps.gd
+@@ -40,13 +40,13 @@
+ func _ready() -> void:
+ 	var keys := not DisplayServer.is_touchscreen_available()
+ 	steps = [
+-		{"target": "MagazineHousing", "title": "탄창", "text": "가진 탄이 섞여 탄창에 들어옵니다. 왼쪽 탄부터 나갑니다.\n카드의 큰 숫자는 피해, 아래 숫자는 쏠 때 오르는 열입니다."},
++		{"target": "MagazineHousing", "title": "탄창", "text": "보유 탄을 섞어 장전합니다. 왼쪽부터 발사합니다.\n큰 숫자: 피해 · 아래 숫자: 발열."},
+ 	]
+ 	if Trial.range_enabled(hud.model.s):
+-		steps.append({"target": "MagazineHousing", "title": "발수 고르기", "text": "첫 탄을 오른쪽으로 끌어 이번에 쏠 발수를 고릅니다." + ("\n게임패드는 LB/RB." if pad_connected() else "\n키보드는 1~9, Q/E." if keys else "")})
+-	steps.append({"target": "Fire", "title": "사격", "text": "고른 발수만큼 앞에서부터 쏩니다. 쏠 때마다 적이 1행동 다가옵니다.\n지금 한 번 쏴 보세요." + ("  (X)" if pad_connected() else "  (Space)" if keys else ""), "advance": "fire"})
+-	steps.append({"target": "HeatGroup", "title": "열", "text": "쏠수록 열이 오릅니다. 한계에 닿으면 과열되어 적이 여러 번 움직입니다.\n옆 숫자는 과열까지 남은 열입니다."})
+-	steps.append({"target": "SupportActions", "title": "냉각 · 탄창 교체", "text": "냉각: 적 1행동, 열이 0이 되고 남은 탄은 그대로.\n탄창 교체: 남은 탄을 뒤로 보내고 새 탄창 (적 2행동)."})
++		steps.append({"target": "MagazineHousing", "title": "발수 고르기", "text": "첫 탄을 오른쪽으로 드래그해 발수를 고릅니다." + ("\n게임패드는 LB/RB." if pad_connected() else "\n키보드는 1~9, Q/E." if keys else "")})
++	steps.append({"target": "Fire", "title": "사격", "text": "선택한 발수만큼 발사. 사격 1회당 적 1행동.\n사격 버튼을 누르세요." + ("  (X)" if pad_connected() else "  (Space)" if keys else ""), "advance": "fire"})
++	steps.append({"target": "HeatGroup", "title": "열", "text": "발사 시 열 상승. 한계 도달 시 과열.\n옆 숫자: 과열까지 남은 열."})
++	steps.append({"target": "SupportActions", "title": "냉각 · 탄창 교체", "text": "냉각: 적 1행동 · 열 0 · 남은 탄 유지.\n탄창 교체: 새 탄창 장전 · 적 %d행동 · 열 유지." % hud.model.reload_cost()})
+ 	build_panel()
+ 	show_step(0)
+ 
+--- before/새-게임-프로젝트/redesign/common/windows.gd
++++ after/새-게임-프로젝트/redesign/common/windows.gd
+@@ -52,21 +52,21 @@
+ # ---------------------------------------------------------------- 설정
+ 
+ static func settings(host: Control) -> VBoxContainer:
+-	var column := open(host, "설정", "연출 · 소리 · 도움말 · 화면", Vector2(820, 640))
++	var column := open(host, "설정", "", Vector2(820, 640))
+ 	column.name = "SettingsDialog"
+ 	var label_width := 210.0 if wide(host) else 150.0
+-	choice(column, "MotionSetting", "전투 연출", "사격·적 행동 속도", label_width, [["기본", "normal"], ["빠르게", "fast"], ["즉시", "instant"]])
++	choice(column, "MotionSetting", "전투 연출", "재생 속도", label_width, [["기본", "normal"], ["빠르게", "fast"], ["즉시", "instant"]])
+ 	choice(column, "EffectsVolumeSetting", "효과음", "버튼·사격 소리", label_width, [["끄기", 0.0], ["25%", 0.25], ["50%", 0.5], ["75%", 0.75], ["100%", 1.0]])
+ 	# 음악 (2026-11-24): shown once a track exists (presentation_feedback.gd has_music).
+ 	if preload("res://redesign/presentation_feedback.gd").has_music():
+ 		choice(column, "MusicVolumeSetting", "음악", "배경 음악", label_width, [["끄기", 0.0], ["25%", 0.25], ["50%", 0.5], ["75%", 0.75], ["100%", 1.0]])
+-	choice(column, "ContextHintsSetting", "상황 도움말", "첫 전투들의 한 줄 안내", label_width, [["켜기", true], ["끄기", false]])
++	choice(column, "ContextHintsSetting", "상황 도움말", "첫 전투 안내", label_width, [["켜기", true], ["끄기", false]])
+ 	# 화면 (2026-11-24, Steam first): PC only (display_settings.gd supported).
+ 	if preload("res://redesign/display_settings.gd").supported():
+-		choice(column, "WindowModeSetting", "화면", "F11 · Alt+Enter로도 전환", label_width, [["창", "windowed"], ["전체 화면", "fullscreen"]])
++		choice(column, "WindowModeSetting", "화면", "F11 / Alt+Enter", label_width, [["창", "windowed"], ["전체 화면", "fullscreen"]])
+ 		choice(column, "WindowSizeSetting", "창 크기", "창 모드일 때", label_width, [["1280×720", "1280x720"], ["1600×900", "1600x900"], ["1920×1080", "1920x1080"], ["2560×1440", "2560x1440"]])
+ 		choice(column, "VsyncSetting", "수직 동기", "화면 찢김 방지", label_width, [["켜기", true], ["끄기", false]])
+-	text(column, "피해 예측과 과열 경고는 도움말을 꺼도 그대로 보입니다.", &"Caption")
++	text(column, "피해 예측·과열 경고는 항상 표시됩니다.", &"Caption")
+ 	var reset := Button.new()
+ 	reset.name = "settings_reset"
+ 	reset.text = "기본 설정으로 복원"
+@@ -170,7 +170,7 @@
+ # ---------------------------------------------------------------- 조작 안내
+ 
+ static func guide(host: Control, magazine: bool) -> VBoxContainer:
+-	var column := open(host, "조작 안내", "처음 원정 · 세 번의 판단", Vector2(1080, 620))
++	var column := open(host, "조작 안내", "전투 기본 조작", Vector2(1080, 620))
+ 	column.name = "FirstGuide"
+ 	var steps := [
+ 		["1", "탄환을 고른다", "아이콘의 큰 수치는 피해, 방패 수치는 관통입니다. 같은 탄환 두 장은 빛나는 결합 표시가 있을 때 서로 끌어 압축할 수 있습니다."],
+@@ -180,9 +180,9 @@
+ 	if magazine:
+ 		# Launch pass (2026-11-12): the three decisions of one turn, in the words of the HUD.
+ 		steps = [
+-			["1", "탄창을 읽는다", "가진 탄이 섞여 탄창에 들어옵니다. 왼쪽 탄부터 나갑니다. 카드의 큰 숫자는 피해, 아래 숫자는 오르는 열입니다."],
+-			["2", "몇 발 쏠지 정한다", "첫 탄에서 오른쪽으로 끌어 발수를 고르고 사격을 누릅니다. 사격할 때마다 적이 한 번 움직입니다. 필요 없는 탄은 눌러서 빼낼 수 있습니다." + (" 게임패드는 LB/RB로 발수, X로 사격합니다." if not Input.get_connected_joypads().is_empty() else "")],
+-			["3", "열을 넘기지 않는다", "열이 한계에 닿으면 과열되어 적이 여러 번 움직입니다. 그 전에 냉각하면 적 1행동으로 열이 0이 됩니다. 적이 닿으면 패배합니다."],
++		["1", "탄창을 읽는다", "보유 탄을 섞어 장전합니다. 왼쪽부터 발사합니다. 큰 숫자: 피해 · 아래 숫자: 발열."],
++			["2", "몇 발 쏠지 정한다", "첫 탄을 오른쪽으로 드래그해 발수를 고릅니다. 사격 1회마다 적이 1행동합니다. 탄 선택 후 빼내기도 가능합니다." + (" 게임패드는 LB/RB로 발수, X로 사격합니다." if not Input.get_connected_joypads().is_empty() else "")],
++			["3", "열을 넘기지 않는다", "냉각: 적 1행동 · 열 0. 과열 시 적이 여러 번 행동합니다. 적 도달 시 패배."],
+ 		]
+ 	var grid := GridContainer.new()
+ 	grid.name = "GuideSteps"
+@@ -224,12 +224,12 @@
+ 	column.add_child(flow)
+ 	var flow_body := VBoxContainer.new()
+ 	flow.add_child(flow_body)
+-	text(flow_body, "원정 흐름", &"", GOLD)
++	text(flow_body, "진행 순서", &"", GOLD)
+ 	var chain := HFlowContainer.new()
+ 	chain.add_theme_constant_override("h_separation", 8)
+ 	chain.add_theme_constant_override("v_separation", 6)
+ 	flow_body.add_child(chain)
+-	var stops := ["지도에서 길 선택", "전투 · 탄약고 · 조우 · 공방 · 상점", "구역 관문", "다섯 구역 끝의 정상"]
++	var stops := ["지도에서 길 선택", "전투 · 탄약고 · 조우 · 공방 · 상점", "구역 관문", "탑 정상"]
+ 	for i in range(stops.size()):
+ 		var stop := Label.new()
+ 		stop.text = stops[i]
+@@ -248,19 +248,21 @@
+ static func rules(host: Control, magazine: bool, pressure: bool) -> VBoxContainer:
+ 	if magazine:
+ 		# Launch pass (2026-11-12): the current rules of a new run, one decision per row.
+-		var column := open(host, "게임 규칙", "적이 닿기 전에 모두 쓰러뜨립니다", Vector2(1040, 660))
++		var column := open(host, "게임 규칙", "적 도달 시 패배", Vector2(1040, 660))
+ 		column.name = "RulesDialog"
+ 		var heading_width := 150.0 if wide(host) else 110.0
+-		var recycle: bool = preload("res://redesign/ammo_reserve.gd").recycling(host.model.s)
++		# With no active run, the title explains the current default. Historical runs keep their rules.
++		var recycle: bool = (host.campaign == null and host.page != "run") or preload("res://redesign/ammo_reserve.gd").recycling(host.model.s)
++		var reload_note := "탄창 교체: 새 탄창 장전 · 열 유지." if host.campaign == null else "탄창 교체: 적 %d행동 · 열 유지." % host.model.reload_cost()
+ 		for entry in [
+-			["사격", "첫 탄부터 고른 발수만큼 쏩니다. 사격 한 번에 적이 1행동하고, 남은 탄은 탄창에 남습니다."],
+-			["열", "탄마다 열이 오르고 공격탄을 이어 쏠수록 더 오릅니다. 한계에 닿으면 과열되어 강제 냉각 동안 적이 여러 번 행동합니다."],
+-			["냉각 · 교체", "냉각은 적 1행동으로 열을 0으로 만들고 남은 탄을 지킵니다. 탄창 교체는 적 2행동 이상이며 열은 그대로입니다."],
++			["사격", "왼쪽부터 선택한 발수만큼 발사. 사격 1회당 적 1행동. 남은 탄은 유지."],
++			["열", "탄 발사 시 열 상승. 연속 공격 시 추가 발열. 한계 도달 시 과열·강제 냉각."],
++			["냉각 · 교체", "냉각: 적 1행동 · 열 0 · 남은 탄 유지. " + reload_note],
+ 			["빼내기", "탄을 눌러 고른 뒤 빼냅니다. 리벳은 탄창 뒤로 옮기고, 다른 총기는 사용함으로 보냅니다. 사용함의 탄은 다음 섞기에 포함됩니다." if recycle else "탄을 눌러 고른 뒤 빼냅니다. 탄창당 2발, 적은 움직이지 않습니다. 빼낸 탄은 이번 전투에서 쓰지 못합니다."],
+-			["교차 사격", "한 탄창에서 직전 공격탄과 다른 종류를 쏘면 타격당 피해 +1, 계속 바꾸면 최대 +3입니다."],
+-			["탄약", "공격탄을 다 쓰면 사용탄을 다시 섞어 재장전합니다. 비용은 일반 탄창 교체와 같고 열은 유지됩니다." if recycle else "쓴 탄은 다음 전투에 모두 돌아옵니다. 전투 중 공격탄이 떨어지면 비상 보급을 받지만 적이 더 움직입니다."],
+-			["성장", "전투 보상으로 탄을 더하거나 덜어 냅니다. 마지막에 쓰러뜨린 적은 자기 약점 탄을 남깁니다. 정예와 보스는 파츠를 주고, 공방에서는 크레딧으로 탄과 파츠를 강화하며, 관문에서는 총기를 개조합니다."],
+-			["저장", "전투와 선택마다 자동 저장됩니다."],
++			["교차 사격", "같은 탄창에서 직전 공격탄과 탄종이 다르면 타격당 피해 +1. 연속 교차 시 최대 +3."],
++			["탄약", "공격탄 소진 시 사용탄을 다시 섞어 재장전. 탄창 교체와 같은 행동 비용 · 열 유지." if recycle else "쓴 탄은 다음 전투에 모두 돌아옵니다. 전투 중 공격탄이 떨어지면 비상 보급을 받지만 적이 더 움직입니다."],
++			["성장", "일반전: 크레딧·마지막 적의 약점 탄. 정예·보스: 파츠. 상점: 구매. 공방: 탄·파츠 강화. 관문: 총기 개조."],
++			["저장", "행동·선택 후 자동 저장."],
+ 		]:
+ 			# Steam quality (2026-11-25): a small picture of each rule beside its name.
+ 			var art_kind: String = {"사격": "volley", "열": "heat", "냉각 · 교체": "cool", "빼내기": "eject", "교차 사격": "mix", "탄약": "ammo", "성장": "growth", "저장": "save"}.get(str(entry[0]), "")
+--- before/새-게임-프로젝트/redesign/workbench/forge.gd
++++ after/새-게임-프로젝트/redesign/workbench/forge.gd
+@@ -414,7 +414,7 @@
+ 	var id := selected()
+ 	var result := {"valid": false, "reason": "", "price": 0, "rows": [], "detail": "", "target": ""}
+ 	if id.is_empty():
+-		result.reason = "개조할 파츠가 없습니다." if tab == "parts" else "강화할 탄환을 고르세요."
++		result.reason = "개조할 파츠 없음" if tab == "parts" else "강화할 탄환 선택"
+ 		return result
+ 	if tab == "ammo":
+ 		var inspected: Dictionary = Upgrade.inspect(campaign, id)
+@@ -428,7 +428,7 @@
+ 			result.detail = Readability.description(result.target, campaign.model.s, false)
+ 		else:
+ 			var stat: Dictionary = Ammo.growth_stat(id, campaign.model.s)
+-			result.rows = [[stat.label, str(stat.value), ""], ["성장 단계", "%d/%d" % [Ammo.Growth.level(id, Ammo.AMMO), Ammo.Growth.limit(id, Ammo.AMMO)], ""]]
++			result.rows = [[stat.label, str(stat.value), ""], ["성장", "%d/%d" % [Ammo.Growth.level(id, Ammo.AMMO), Ammo.Growth.limit(id, Ammo.AMMO)], ""]]
+ 			result.detail = Readability.description(id, campaign.model.s, false)
+ 	else:
+ 		result.price = campaign.workshop_part_price(id)
+@@ -439,11 +439,11 @@
+ 		result.rows = [["등급", Ammo.part_grade_name(id, campaign.model.s), ""], ["★", "%d/%d" % [stars, limit], "%d/%d" % [stars + 1, limit] if stars < limit else ""]]
+ 		if not line.is_empty(): result.rows.append(["개조", line.get_slice(" · ", 1).get_slice(" → ", 0), line.get_slice(" → ", 1)])
+ 		result.detail = str(Ammo.part_spec(id, campaign.model.s).get("text", ""))
+-		if stars >= limit: result.reason = "★가 가득 찼습니다."
+-		elif campaign.workshop_part_used(): result.reason = "파츠 개조는 공방마다 한 번입니다. 남은 작업은 탄환 강화에 쓸 수 있습니다."
+-		elif not result.valid: result.reason = "지금은 개조할 수 없습니다."
+-	if done(): result.reason = "이번 정비를 마쳤습니다."
+-	if result.valid and int(campaign.s.credits) < int(result.price): result.reason = "크레딧이 부족합니다 · %d Cr 필요" % int(result.price)
++		if stars >= limit: result.reason = "최대 개조"
++		elif campaign.workshop_part_used(): result.reason = "파츠 개조 1회 완료 · 탄환 강화 가능"
++		elif not result.valid: result.reason = "개조 불가"
++	if done(): result.reason = "작업 완료"
++	if result.valid and int(campaign.s.credits) < int(result.price): result.reason = "크레딧 부족 · %d Cr 필요" % int(result.price)
+ 	return result
+ 
+ func refresh() -> void:
+@@ -454,7 +454,7 @@
+ 	presenter.workbench_memory = memory
+ 	var finished := done()
+ 	credits_label.text = "보유 %d Cr" % int(campaign.s.credits)
+-	exit_button.text = "나가기" if campaign.s.resolved else "작업 없이 나가기"
++	exit_button.text = "나가기" if campaign.s.resolved else "나가기"
+ 	tab_ammo.disabled = finished
+ 	tab_parts.disabled = finished
+ 	for card in grid.get_children():
+@@ -475,7 +475,7 @@
+ 	# Plain text: the screen font check counts word joiners (keep_words) as missing glyphs.
+ 	detail.text = str(plan.detail)
+ 	var message := str(campaign.s.message)
+-	result_line.text = ("방금 · " + message) if campaign.s.resolved and not message.is_empty() else ""
++	result_line.text = ("완료 · " + message) if campaign.s.resolved and not message.is_empty() else ""
+ 	result_line.visible = not result_line.text.is_empty()
+ 	reason.text = str(plan.reason)
+ 	if not host.save_error.is_empty(): reason.text = host.save_error
+--- before/새-게임-프로젝트/redesign/samples/event_review/preview.gd
++++ after/새-게임-프로젝트/redesign/samples/event_review/preview.gd
+@@ -225,7 +225,7 @@
+ 	header.add_child(credits_label)
+ 	pass_button = Button.new()
+ 	pass_button.name = "Pass"
+-	pass_button.text = "관여하지 않고 지나간다"
++	pass_button.text = "지나가기"
+ 	pass_button.custom_minimum_size = Vector2(0, 44)
+ 	pass_button.pressed.connect(pass_by)
+ 	header.add_child(pass_button)
+@@ -368,7 +368,7 @@
+ 	credits_label.text = "보유 %d Cr" % int(run.s.credits)
+ 	title_label.text = str(scene.title)
+ 	pass_button.visible = current.is_empty() or (current == "loot" and not swapping)
+-	pass_button.text = "탄환을 남기고 계속" if current == "loot" else "관여하지 않고 지나간다"
++	pass_button.text = "탄환을 남기고 계속" if current == "loot" else "지나가기"
+ 	for child in choices_box.get_children():
+ 		choices_box.remove_child(child)
+ 		child.queue_free()
+@@ -409,7 +409,7 @@
+ 					primary.text = "교체 확정"
+ 					primary.disabled = outgoing.is_empty()
+ 				else:
+-					shelf_heading.text = "발견한 탄환 · 1장 선택"
++					shelf_heading.text = "발견한 탄 · 1발 선택"
+ 					var full: bool = not picked.is_empty() and not run.can_acquire_ammo(picked, "")
+ 					secondary.text = "교체해서 확보"
+ 					secondary.disabled = picked.is_empty()
+@@ -532,10 +532,10 @@
+ 	var count: int = run.model.s.deck.size()
+ 	var limit: int = run.model.deck_limit()
+ 	if swapping:
+-		if outgoing.is_empty(): return "아래에서 내보낼 탄을 고르세요. 휴대 %d / %d발 유지" % [count, limit]
++		if outgoing.is_empty(): return "교체할 탄 선택 · 보유 %d / %d발" % [count, limit]
+ 		return "%s %d → %d장 · %s 받음 · 휴대 %d / %d발 유지" % [Ammo.AMMO[outgoing].name, run.model.s.deck.count(outgoing), run.model.s.deck.count(outgoing) - 1, Ammo.AMMO[picked].name, count, limit]
+-	if picked.is_empty(): return "아래에서 가져갈 탄을 고르세요. 휴대 %d / %d발" % [count, limit]
+-	if not run.can_acquire_ammo(picked, ""): return "가방이 가득 찼습니다. 휴대 %d / %d발" % [count, limit]
++	if picked.is_empty(): return "받을 탄 선택 · 보유 %d / %d발" % [count, limit]
++	if not run.can_acquire_ammo(picked, ""): return "탄약 가방 가득 참 · %d / %d발" % [count, limit]
+ 	return "%s %s · 휴대 %d → %d / %d발" % [Ammo.AMMO[picked].name, Comparison.power(picked, run.model.s), count, count + 1, limit]
+ 
+ func choose(id: String) -> void:
+--- before/새-게임-프로젝트/redesign/samples/gate_review/preview.gd
++++ after/새-게임-프로젝트/redesign/samples/gate_review/preview.gd
+@@ -266,7 +266,7 @@
+ 	%DepartStep.modulate = ACTIVE if traveling or mode == Mode.DEPARTED else MUTED
+ 	%Gate.release_ready = ready or traveling
+ 	%Gate.queue_redraw()
+-	%GateState.text = "차단문 개방 중" if traveling else "통과 완료" if mode == Mode.DEPARTED else "다음 구역 · 출발 대기" if ready else "다음 구역 · 차단문 잠김"
++	%GateState.text = "차단문 개방 중" if traveling else "통과 완료" if mode == Mode.DEPARTED else "출발 가능" if ready else "차단문 잠김"
+ 	if shelf_layout:
+ 		%GateState.text = %GateState.text.get_slice(" · ", 1) if %GateState.text.contains(" · ") else %GateState.text
+ 		%SelectionTitle.text = inspector_title()
+@@ -339,7 +339,7 @@
+ 				%Secondary.text = "출발"
+ 				%Apply.text = "정비 없음"
+ 				%Apply.disabled = true
+-				var note := "관문에서는 성장 방향만 고릅니다 · 탄은 상점과 탄약고에서" if Ammo.PartsV3.enabled(run.model.s) else "이 원정에는 관문 유료 정비가 없습니다. 표찰에서 출발하세요."
++				var note := "관문 보상: 총기 개조 · 탄환 구매: 상점" if Ammo.PartsV3.enabled(run.model.s) else "추가 정비 없음 · 출발 가능"
+ 				show_values(%Region.text, %Destination.text, note)
+ 				return
+ 			%Condition.text = "유료 정비 %s   ·   보유 %d Cr" % ["완료" if service_used() else "1회", credits]
+--- before/새-게임-프로젝트/redesign/samples/shop_terminal_review/part_mount.gd
++++ after/새-게임-프로젝트/redesign/samples/shop_terminal_review/part_mount.gd
+@@ -135,7 +135,7 @@
+ 		stored_buttons[id].set_pressed_no_signal(id == selected_id)
+ 
+ 	%SelectedGlyph.visible = not selected_id.is_empty()
+-	%PartName.text = "선택한 파츠 없음" if selected_id.is_empty() else part_name(selected_id)
++	%PartName.text = "파츠 선택" if selected_id.is_empty() else part_name(selected_id)
+ 	%PartStatus.text = "" if selected_id.is_empty() else ("장착 중" if active else "보관 중") + (" · 코어" if Data.is_core_part(selected_id, campaign.model.s) else "")
+ 	%Instruction.text = ""
+ 	%Gain.text = ""
+@@ -168,7 +168,7 @@
+ 		removed = outgoing
+ 		%Instruction.text = "교체 대상 · " + part_name(outgoing)
+ 	else:
+-		%Instruction.text = "교체할 장착 슬롯을 고르세요." if not valid.is_empty() else "이 구성에는 장착할 수 없습니다."
++		%Instruction.text = "교체할 슬롯 선택" if not valid.is_empty() else "장착 불가"
+ 		%Gain.text = PartChoice.effect(selected_id, before)
+ 		return
+ 	after.equipped_parts = proposed

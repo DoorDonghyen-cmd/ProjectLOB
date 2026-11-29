@@ -10,11 +10,13 @@ LoB 작업은 [.agents/CURRENT_PROJECT.md](.agents/CURRENT_PROJECT.md)에서 활
 - APK 생성은 요청받았을 때 수행한다. 커밋·푸시·외부 게시도 세션의 실제 요청 범위를 따른다. 브랜치를 `main`으로 고정하지 않는다.
 - 사용자의 APK 요청에는 검증된 APK를 ZIP으로 묶어 연결된 Google Drive 전용 폴더에 업로드하고 다운로드 링크를 전달하는 작업까지 포함한다. [모바일 전달 절차](docs/mobile-delivery.md)와 `tools/mobile_delivery.json`을 따른다. 공개 공유는 켜지 않는다.
 - 작업 기록은 `docs/history/`에, 현재 결정은 `docs/direction/`에 둔다. 역할 스킬에 날짜별 기록·수치표·세계관 전체를 복제하지 않는다.
+- 사용자가 여러 세션의 검토를 요청하면 [공유 문서 교차 검토](docs/direction/development-workflow.md#공유-문서-교차-검토) 절차를 따른다.
 - 특정 에셋 제작 도구, 픽셀 해상도, 탄환 각도, 전투 패널 위치를 영구 규칙으로 만들지 않는다. 현재 아트 기준과 실제 판독성으로 결정한다.
 
 ## 외부 제작 스킬 적용
 
 - 외부 스킬은 구현·검수 절차를 보완한다. 게임의 결정 원본은 `docs/direction/`이며, PRODUCT.md·DESIGN.md를 별도의 기획 원본으로 만들지 않는다.
-- 현행 도트풍·Godot·모바일 지시가 웹 디자인 기본값보다 우선한다. Impeccable의 문서 검토 절차를 활용하되 브라우저·DOM 검사를 Godot 검증으로 대체하지 않는다.
+- 현행 도트풍·Godot·출시 플랫폼 지시가 웹 디자인 기본값보다 우선한다. Impeccable의 문서 검토 절차를 활용하되 브라우저·DOM 검사를 Godot 검증으로 대체하지 않는다.
+- 아트·UI·FX·새 제작 도구 작업은 `docs/direction/skill-integration.md`에서 사용할 스킬과 실행 상태를 고른다. 실제 품질과 대상 화면은 `docs/direction/steam-art-quality.md`, 플랫폼/데모 범위는 현행 출시 로드맵을 따른다.
 - 이미 위임된 디자인 선택은 통합 화면과 판단 근거를 남기며 진행한다. 외부 스킬의 일반적인 승인·MCP 선행 문구만으로 기존 실행·캡처 경로를 막지 않는다.
 - 로컬 제작 도구와 검증 명령은 `tools/art_tooling.lock.json`을 확인한다. PixelLab은 계정 연결 전까지 비활성이다.

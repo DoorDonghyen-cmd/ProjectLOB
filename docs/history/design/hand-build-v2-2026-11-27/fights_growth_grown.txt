@@ -1,0 +1,48 @@
+== by rule case (v1r0 = 손패 1단계, v2r0/r1/r3 = v2 at region index 0/1/3)
+v1r0                         n= 96 win  99% turns   8.1 margin  15.5 density 3.32
+v2r0                         n= 96 win  97% turns   6.7 margin  16.6 density 4.19
+v2r2                         n= 96 win  98% turns   6.2 margin  17.0 density 5.54
+== by case x bag
+v1r0 later                   n= 48 win  98% turns   8.5 margin  14.7 density 2.95
+v1r0 start                   n= 48 win 100% turns   7.7 margin  16.3 density 3.69
+v2r0 later                   n= 48 win  94% turns   7.1 margin  15.3 density 3.88
+v2r0 start                   n= 48 win 100% turns   6.4 margin  17.8 density 4.50
+v2r2 later                   n= 48 win  96% turns   6.7 margin  15.8 density 5.08
+v2r2 start                   n= 48 win 100% turns   5.6 margin  18.2 density 6.00
+== by case x part set
+v1r0 link                    n= 24 win 100% turns   9.1 margin  14.7 density 3.47
+v1r0 none                    n= 24 win 100% turns   8.9 margin  14.4 density 3.28
+v1r0 position                n= 24 win 100% turns   7.2 margin  17.0 density 3.21
+v1r0 stack                   n= 24 win  96% turns   7.3 margin  15.9 density 3.33
+v2r0 link                    n= 24 win 100% turns   6.0 margin  16.5 density 3.75
+v2r0 none                    n= 24 win  96% turns   7.8 margin  15.2 density 3.75
+v2r0 position                n= 24 win  96% turns   7.2 margin  16.8 density 3.75
+v2r0 stack                   n= 24 win  96% turns   5.9 margin  17.8 density 5.50
+v2r2 link                    n= 24 win 100% turns   5.2 margin  18.1 density 5.50
+v2r2 none                    n= 24 win  96% turns   6.9 margin  15.2 density 5.52
+v2r2 position                n= 24 win 100% turns   6.5 margin  17.5 density 5.48
+v2r2 stack                   n= 24 win  96% turns   6.0 margin  17.2 density 5.67
+== by case x gun
+v1r0 amplifier               n= 32 win 100% turns   6.3 margin  18.2 density 3.38
+v1r0 burst                   n= 32 win 100% turns   9.4 margin  14.0 density 3.25
+v1r0 single                  n= 32 win  97% turns   8.7 margin  14.2 density 3.34
+v2r0 amplifier               n= 32 win 100% turns   5.8 margin  18.3 density 4.19
+v2r0 burst                   n= 32 win 100% turns   7.7 margin  15.8 density 4.19
+v2r0 single                  n= 32 win  91% turns   6.7 margin  15.5 density 4.19
+v2r2 amplifier               n= 32 win 100% turns   5.3 margin  18.9 density 5.41
+v2r2 burst                   n= 32 win 100% turns   7.3 margin  15.6 density 5.59
+v2r2 single                  n= 32 win  94% turns   5.9 margin  16.5 density 5.62
+== by case x fight (r0 only)
+v1r0 elite                   n= 24 win 100% turns  11.8 margin  13.7 density 3.58
+v1r0 교대 방패 진지                n= 24 win  96% turns   6.9 margin  10.1 density 3.31
+v1r0 사수 매복                   n= 24 win 100% turns   6.6 margin  20.0 density 3.10
+v1r0 순찰 구역                   n= 24 win 100% turns   7.2 margin  18.2 density 3.29
+v2r0 elite                   n= 24 win 100% turns  10.8 margin  14.9 density 3.88
+v2r0 교대 방패 진지                n= 24 win  88% turns   6.0 margin  11.7 density 3.88
+v2r0 사수 매복                   n= 24 win 100% turns   4.7 margin  20.0 density 4.50
+v2r0 순찰 구역                   n= 24 win 100% turns   5.5 margin  19.7 density 4.50
+== v2r0 minus v1r0, same gun/fight/bag/part set (turns: lower = faster win; margin: higher = safer)
+link       turns -3.08 margin +1.75 wins +0 (n=24)
+none       turns -1.08 margin +0.75 wins -1 (n=24)
+position   turns +0.00 margin -0.17 wins -1 (n=24)
+stack      turns -1.42 margin +1.88 wins +0 (n=24)

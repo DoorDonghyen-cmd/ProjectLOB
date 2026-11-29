@@ -15,7 +15,7 @@ func run() -> void:
 	var bg:=ColorRect.new();bg.color=Color("172329");bg.size=root.size;canvas.add_child(bg)
 	label(canvas,"날아가는 탄두 · 실제 전투 캡처 3배 확대",Vector2(18,8),Color("e6e8d4"))
 	var cases:=[
-		["single_basic_p2_1280x800","기본탄 · 구리 탄두"],
+		["single_basic_p2_1280x800","일반탄 · 구리 탄두"],
 		["single_pierce_p2_1280x800","관통탄 · 긴 강철 탄두"],
 		["single_precise_p2_1280x800","연타탄 · 띠가 있는 탄두"],
 		["single_push_1280x800","충격탄 · 둔한 탄두"],

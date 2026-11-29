@@ -3,8 +3,11 @@ const AttackBoosts = preload("res://redesign/attack_boosts.gd")
 ## One serializable state; commands validate before mutation. Preview executes the
 ## same shot resolver on a copy and never changes live state or RNG.
 const Content = preload("res://redesign/content.gd")
+## 특수탄 손패 장전 (2026-11-27): only runs with special_hand_version; hooks below call it.
+const SpecialHand = preload("res://redesign/special_hand.gd")
 const Ranged = preload("res://redesign/ranged.gd")
 const Wreckage = preload("res://redesign/wreckage.gd")
+const Factions = preload("res://redesign/faction_combat.gd")
 const Noble = preload("res://redesign/noble_house.gd")
 const Central = preload("res://redesign/central_guard.gd")
 const Patterns = preload("res://redesign/leader_patterns.gd")
@@ -29,6 +32,9 @@ const Salvage = preload("res://redesign/salvage.gd")
 const PartTuning = preload("res://redesign/part_tuning.gd")
 const AmmoRevision = preload("res://redesign/ammo_revision.gd")
 const LaunchBalance = preload("res://redesign/launch_balance.gd")
+const Ascension = preload("res://redesign/ascension.gd")
+const FieldTools = preload("res://redesign/field_tools.gd")
+const ConditionalParts = preload("res://redesign/conditional_parts.gd")
 const Roles = preload("res://redesign/combat_roles.gd")
 const Balance = preload("res://redesign/run_balance.gd")
 const VERSION := 15
@@ -54,11 +60,14 @@ func start(gun_id: String, run_seed: int, course: bool = false, outfit: String =
 		WeaponRoles.activate(s,gun_id)
 	begin_encounter()
 
-func begin_encounter(field_charges: int = 1) -> void:
+func begin_encounter(field_charges: int = 1, draw_seed: String = "") -> void:
 	WeaponRoles.clear(s)
 	if Roles.enabled(s):s.fire_zones=[]
 	if FireHeatTrial.enabled(s):s.fire_heat_trial.rounds=0
 	if Reserve.emergency_enabled(s): s.emergency_uses = 0
+	if Reserve.recycling(s):
+		s.recycles = 0
+		s.spent_rounds = 0
 	Engines.begin(s)
 	Gates.begin(s)
 	s.phase = "plan"
@@ -91,12 +100,12 @@ func begin_encounter(field_charges: int = 1) -> void:
 	s.field_compression = {}
 	s.supply = supply_capacity()
 	var rng := RandomNumberGenerator.new()
-	rng.seed = int(s.seed) + int(s.floor) * 104729
+	rng.seed = int(draw_seed) if not draw_seed.is_empty() else int(s.seed) + int(s.floor) * 104729
 	s.rng_state = str(rng.state)
 	s.target_rng_state = _target_state(s)
 	_shuffle(s.draw)
-	if GrowthV2.enabled(s): GrowthV2.order_draw(s)
-	Reserve.prepare_opening(s, Content.source_id)
+	if GrowthV2.prefers_special_draw(s): GrowthV2.order_draw(s)
+	if not Reserve.shuffles_all(s): Reserve.prepare_opening(s, Content.source_id)
 	_refill()
 	if s.get("course", false):
 		# Each newly taught round is in the first hand. Keep ownership and RNG intact.
@@ -111,14 +120,18 @@ func begin_encounter(field_charges: int = 1) -> void:
 				s.draw.append(outgoing)
 				s.hand.push_front(id)
 	s.message = "마지막에 넣은 탄부터 발사 · 발사 순서는 왼쪽부터 · 확정 전 자유롭게 설계"
-	_record("encounter", {"index": s.floor})
+	var entry := {"index": s.floor}
+	if not draw_seed.is_empty(): entry.draw_seed = draw_seed
+	if int(s.get("draw_shuffle_version", 0)) > 0: entry.draw_shuffle_version = int(s.draw_shuffle_version)
+	if Reserve.recycling(s): entry.recycle_version = Reserve.RECYCLE_VERSION
+	_record("encounter", entry)
 
 func capacity() -> int:
 	return Content.capacity(s)
 
 func reload_cost() -> int:
 	if MagazineTrial.weapons_enabled(s):
-		var inferno_cost:=1 if Roles.builds(s) and Content.equipped_parts(s).has("inferno") else 0
+		var inferno_cost:=1 if Roles.builds(s) and Content.equipped_parts(s).has("inferno") and not (Content.PartsV3.epic_relief and Content.PartsV3.enabled(s)) else 0
 		return maxi(2, base_reload_cost()-inferno_cost)+inferno_cost
 	if MagazineTrial.enabled(s): return base_reload_cost() + 1
 	return base_reload_cost() + (1 if int(s.get("heat", 0)) >= Content.heat_limit(s) else 0) + int(s.get("legacy_reload_penalty", 0))
@@ -162,7 +175,7 @@ func load_round(id: String) -> bool:
 	var index := Content.insertion_index(s.plan, id)
 	s.plan.insert(index, id)
 	s.plan_load_order.append(id)
-	s.message = "%s를 맨 앞에 장전 · 마지막에 넣은 탄부터 발사합니다." % Content.AMMO[id].name
+	s.message = "%s 맨 앞에 장전 · 마지막에 넣은 탄부터 발사합니다." % Content.josa(str(Content.AMMO[id].name), "를", "을")
 	return true
 
 func undo() -> bool:
@@ -193,6 +206,7 @@ func confirm() -> bool:
 func fire() -> bool:
 	if s.phase != "ready" or s.magazine.is_empty():
 		return false
+	var hand_reloads := int(s.get("reloads", 0))
 	var results: Array = []
 	var peak_heat := int(s.get("heat", 0))
 	var overdrive_pending := false
@@ -208,23 +222,52 @@ func fire() -> bool:
 	var recent_rounds: Array = _recent_part_rounds()
 	var previous_round: String = str(recent_rounds.back()) if not recent_rounds.is_empty() else ""
 	var recent_sources: Array = _recent_part_sources()
+	var vent_primed := first_attack_after_swap()
 	var fired_in_action := 0
 	while fired_in_action < count or (MagazineTrial.weapons_enabled(s) and overdrive_pending):
 		if target_index() < 0 or s.magazine.is_empty():
 			break
 		fired_in_action += 1
 		var weapon_factor := WeaponRoles.consume_front(s)
+		# 탄환 v3: the slot a grown 탄두 extended into keeps the basic round's heat.
+		var v3_extension: bool = SpecialHand.v3(s) and bool(SpecialHand.changed_flags(s)[0])
 		var id: String = s.magazine.pop_front()
 		if rewind and Content.is_attack(id):
 			weapon_factor = LaunchBalance.REWIND_FACTOR
 			rewind = false
 		var source: String = Content.source_id(id)
+		# 탄환 v3 장약: 연타·감속·차단 (조준 in the comparison) ride on the next attack round(s).
+		var v3_target := -1
+		var carried := {"twin": 0, "slow": 0, "jam": 0, "twin_bonus": 0, "echo": 0, "mark": 0}
+		if SpecialHand.v3(s):
+			carried = _v3_carry(id)
+			v3_target = int(carried.target)
 		var triad_ready: bool = recent_sources.size() >= 2 and recent_sources[-1] != recent_sources[-2] and source != recent_sources[-1] and source != recent_sources[-2]
-		var result := _shot(id, -1, {"weapon_factor":weapon_factor,"overdrive":overdrive_pending,"first": recent_sources.is_empty(), "last": s.magazine.is_empty(), "last_attack": not s.magazine.any(func(round_id): return Content.is_attack(str(round_id))), "triad": triad_ready, "previous_round": previous_round, "fired_count": recent_sources.size(), "sequence_count": Content.prior_kind_count(recent_sources, id), "recent_sources": recent_sources.duplicate(), "breech": breech and Content.is_attack(id)})
+		var shot_context := {"v3_twin": int(carried.twin), "v3_twin_bonus": int(carried.twin_bonus), "v3_slow": int(carried.slow), "v3_jam": int(carried.jam), "v3_mark": int(carried.get("mark", 0)), "v3_extension": v3_extension, "weapon_factor":weapon_factor,"overdrive":overdrive_pending,"first": recent_sources.is_empty(), "last": s.magazine.is_empty(), "last_attack": not s.magazine.any(func(round_id): return Content.is_attack(str(round_id))), "triad": triad_ready, "previous_round": previous_round, "fired_count": recent_sources.size(), "sequence_count": Content.prior_kind_count(recent_sources, id), "recent_sources": recent_sources.duplicate(), "breech": breech and Content.is_attack(id), "after_swap": vent_primed}
+		var result := _shot(id, v3_target, shot_context)
+		if Content.is_attack(id): vent_primed = false
 		if breech and Content.is_attack(id): breech = false
 		result.overdrive = overdrive_pending
 		results.append(result)
 		peak_heat = maxi(peak_heat, int(s.get("heat", 0)))
+		# 탄환 v3 연발 장약 (희귀): the same attack round fires once more per 연발 carried, at the front
+		# enemy (the next one after a kill), with the same carried 장약 and its own heat.
+		for repeat in range(int(carried.get("echo", 0))):
+			if result.is_empty() or target_index() < 0 or int(s.get("heat", 0)) >= Content.heat_limit(s): break
+			var again_context := shot_context.duplicate()
+			again_context.v3_mark = 0
+			again_context.v3_extension = false
+			again_context.first = false
+			again_context.previous_round = id
+			var again := _shot(id, -1, again_context)
+			if again.is_empty(): break
+			again.echo = true
+			again.text = "연발 · " + str(again.get("text", ""))
+			again.overdrive = false
+			results.append(again)
+			s.shots += 1
+			peak_heat = maxi(peak_heat, int(s.get("heat", 0)))
+			result = again
 		previous_round = id
 		recent_sources.append(source)
 		s.shots += 1
@@ -252,6 +295,7 @@ func fire() -> bool:
 	s.message = "\n".join(lines)
 	if s.get("loss_reason","") == "ammo": s.message += "\n탄약 소진 · 이번 전투에 쓸 탄이 없습니다."
 	_record("fire", detail)
+	SpecialHand.settle(s, false, hand_reloads)
 	return true
 
 # Shared by actual fire and exact scatter branches. Resolves the ONE firing turn,
@@ -296,7 +340,7 @@ func finish_fire(overdrive_cost: int = 0) -> Dictionary:
 	if MagazineTrial.enabled(s): detail.forced_cooling = cooling
 	return detail
 
-func trial_load_magazine() -> bool:
+func trial_load_magazine(after_swap: bool = false) -> bool:
 	if not MagazineTrial.enabled(s) or s.phase != "plan" or not s.plan.is_empty() or not s.magazine.is_empty(): return false
 	# 예약탄 (ammo_revision.gd): held rounds go in first.
 	var held: Array = s.get("held_front", []) if AmmoRevision.enabled(s) else []
@@ -312,7 +356,9 @@ func trial_load_magazine() -> bool:
 	s.previous_kill = false
 	s.phase = "ready"
 	WeaponRoles.on_load(s, Content.is_attack)
-	_record("load", {"load_order": s.magazine.duplicate(), "hand_left": [], "whole_magazine": true})
+	var detail := {"load_order": s.magazine.duplicate(), "hand_left": [], "whole_magazine": true}
+	if after_swap and Content.collectible_drives(s): detail.after_swap = true
+	_record("load", detail)
 	s.message = "탄창 %d발 · 다음 두 발부터 사격" % s.magazine.size()
 	return true
 
@@ -336,6 +382,12 @@ func eject_magazine_rounds(indices: Array) -> bool:
 	if GrowthV2.enabled(s) and str(s.gun) == "single":
 		for i in range(positions.size()-1,-1,-1): s.magazine.remove_at(positions[i])
 		s.magazine.append_array(removed)
+		# 2026-11-15: anchored rounds keep their place (첫 발 고정 first, 마지막 발 고정 last). Before,
+		# a pulled round could land behind a 마지막 발 고정 round and the save check rejected the state.
+		var firsts: Array = s.magazine.filter(func(id): return Content.anchor(str(id)) == "first")
+		var lasts: Array = s.magazine.filter(func(id): return Content.anchor(str(id)) == "last")
+		var middle: Array = s.magazine.filter(func(id): return Content.anchor(str(id)) not in ["first", "last"])
+		s.magazine = firsts + middle + lasts
 		s.magazine_ejected = int(s.get("magazine_ejected",0)) + removed.size()
 		s.message = "%d발 탄창 뒤로 · 남은 빼내기 %d" % [removed.size(), ejection_remaining()]
 		_record("eject", {"positions":positions,"rounds":removed,"retained":s.magazine.duplicate(),"cost":0,"elapsed":0,"ejected":int(s.magazine_ejected),"remaining":ejection_remaining(),"moved":true})
@@ -349,13 +401,29 @@ func eject_magazine_rounds(indices: Array) -> bool:
 	# the existing cleanup, emergency-resupply and burning-enemy rules.
 	_settle_ammo_exhaustion()
 	s.message = "%d발 빼내기 · 이번 전투 소모 · 남은 탄 %d발" % [removed.size(),s.magazine.size()]
+	if Reserve.recycling(s): s.message = "%d발 사용함으로 · 남은 탄 %d발" % [removed.size(),s.magazine.size()]
 	if s.phase == "lost": s.message += " · 탄약 소진"
 	_record("eject", {"positions":positions,"rounds":removed,"retained":s.magazine.duplicate(),"cost":0,"elapsed":0,"ejected":int(s.magazine_ejected),"remaining":ejection_remaining(),"phase":s.phase})
+	SpecialHand.settle(s)
+	return true
+
+## 정비 도구: uses the tool in `slot` (picks = bag positions for the 비상 탄창). No enemy action,
+## no heat or RNG beyond the tool's own effect. Recorded as "tool" for replay.
+func use_tool(slot: int, picks: Array = []) -> bool:
+	if not MagazineTrial.enabled(s): return false
+	var detail := FieldTools.apply(s, slot, picks, Content, WeaponRoles)
+	if detail.is_empty(): return false
+	match str(detail.tool):
+		"emergency_magazine": s.message = "비상 탄창 · 특수탄 %d발을 탄창 맨 앞에" % detail.fetched.size()
+		"cooling_spray": s.message = "냉각 분사기 · 열 %d→0 · 적 행동 없음" % int(detail.heat_before)
+		"brake_anchor": s.message = "제동 앵커 · 적과 발사체 %dm 후퇴" % FieldTools.ANCHOR_PUSH
+	_record("tool", detail)
 	return true
 
 func cool_magazine() -> bool:
 	if not MagazineTrial.enabled(s) or s.phase != "ready" or int(s.get("heat", 0)) <= 0: return false
 	_trial_cool(false)
+	SpecialHand.settle(s)
 	return true
 
 ## Enemy actions of a forced cooling (before 강행). With the overheat cost (part_tuning.gd) the
@@ -395,6 +463,15 @@ func _trial_cool(forced: bool, overdrive_cost: int = 0) -> Dictionary:
 func _recent_part_sources() -> Array:
 	return _recent_part_rounds().map(func(id): return Content.source_id(str(id)))
 
+func first_attack_after_swap() -> bool:
+	if not Content.collectible_drives(s) or not Content.has_part(s, "reload_vent"): return false
+	for i in range(s.history.size() - 1, -1, -1):
+		var event: Dictionary = s.history[i]
+		if event.action == "load": return bool(event.detail.get("after_swap", false))
+		if event.action == "encounter": return false
+		if event.action == "fire" and event.detail.get("results", []).any(func(shot): return Content.is_attack(str(shot.id))): return false
+	return false
+
 func _recent_part_rounds() -> Array:
 	var result: Array = []
 	for history_index in range(s.history.size() - 1, -1, -1):
@@ -409,20 +486,36 @@ func _recent_part_rounds() -> Array:
 func can_emergency_resupply() -> bool:
 	return Reserve.emergency_available(s, Content.is_attack) and has_remaining_enemies()
 
+func can_recycle() -> bool:
+	return Reserve.recycle_available(s, Content.is_attack) and has_remaining_enemies()
+
 func emergency_cost() -> int:
-	return reload_cost() + 1 + int(s.get("emergency_uses", 0))
+	return reload_cost() + 1 + int(s.get("emergency_uses", 0)) + Ascension.emergency_extra(Ascension.level_of(s))
 
 func emergency_resupply() -> bool:
 	if not can_emergency_resupply(): return false
-	return _reload_magazine(0, true)
+	return _hand_reload(0, true)
 
 func reload_magazine(overdrive_cost: int = 0) -> bool:
-	return _reload_magazine(overdrive_cost, false)
+	return _hand_reload(overdrive_cost, false)
+
+## 특수탄 손패: specials still in the magazine go back to the special pile before a swap, and the
+## new magazine holds basic rounds only until its loading. Other runs: the swap as before.
+func _hand_reload(overdrive_cost: int, emergency: bool) -> bool:
+	if not SpecialHand.enabled(s): return _reload_magazine(overdrive_cost, emergency)
+	var before := int(s.get("reloads", 0))
+	SpecialHand.settle(s, true)
+	var done := _reload_magazine(overdrive_cost, emergency)
+	SpecialHand.settle(s, false, before)
+	return done
 
 func _reload_magazine(overdrive_cost: int, emergency: bool) -> bool:
 	if WeaponRoles.locked(s): return false
 	if s.phase != "ready" and not (s.phase == "plan" and Content.uses_ammo_cards(s)):
 		return false
+	var recycle := can_recycle()
+	var recycled := 0
+	var recycle_rng := ""
 	if s.phase == "plan":
 		# A full reload is the only way to abandon inserted finite-reserve rounds.
 		if Reserve.enabled(s):
@@ -434,7 +527,7 @@ func _reload_magazine(overdrive_cost: int, emergency: bool) -> bool:
 		s.plan.clear()
 		s.plan_load_order.clear()
 	for id in s.magazine.duplicate():
-		if MagazineTrial.enabled(s) and GrowthV2.enabled(s) and not GrowthV2.is_basic(str(id)): s.draw.insert(GrowthV2.return_index(s), id)
+		if MagazineTrial.enabled(s) and GrowthV2.prefers_special_draw(s) and not GrowthV2.is_basic(str(id)): s.draw.insert(GrowthV2.return_index(s), id)
 		elif MagazineTrial.enabled(s): s.draw.append(id)
 		else: _discard_fired_round(str(id))
 	s.magazine.clear()
@@ -445,7 +538,7 @@ func _reload_magazine(overdrive_cost: int, emergency: bool) -> bool:
 	if not FireHeatTrial.separate_reload(s): Content.Sustained.reset(s)
 	var cost := reload_cost() + (clampi(overdrive_cost, 0, 1) if Content.reactor_enabled(s) and int(s.get("heat", 0)) >= Content.heat_limit(s) else 0)
 	var heat_paid := 0 if MagazineTrial.enabled(s) else cost - base_reload_cost()
-	var emergency_paid := 1 + int(s.get("emergency_uses", 0)) if emergency else 0
+	var emergency_paid := 1 + int(s.get("emergency_uses", 0)) + Ascension.emergency_extra(Ascension.level_of(s)) if emergency else 0
 	cost += emergency_paid
 	var granted := 0
 	var heat_before := int(s.get("heat", 0))
@@ -479,12 +572,24 @@ func _reload_magazine(overdrive_cost: int, emergency: bool) -> bool:
 			granted = Reserve.EMERGENCY_COUNT
 			s.prepared = []
 			_refill()
+		elif recycle:
+			recycled = s.discard.size()
+			s.recycles = int(s.get("recycles", 0)) + 1
+			s.draw.append_array(s.hand)
+			s.hand.clear()
+			s.draw.append_array(s.discard)
+			s.discard.clear()
+			recycle_rng = str(s.rng_state)
+			_shuffle(s.draw)
+			s.prepared = []
+			_refill()
 		elif not forecast_only:
 			_draw_prepared()
 			_refill()
 		else: s.prepared = []
 		s.message = "재장전 · %d턴 · 열 %d→%d · 손패 %d장" % [cost, heat_before, s.heat, s.hand.size()]
-		if emergency: s.message = "비상 보급 %d회 · 기본탄 %d발 · 적 %d턴 · 다음 보급 추가 %d턴" % [s.emergency_uses, granted, cost, 1 + s.emergency_uses]
+		if emergency: s.message = "비상 보급 %d회 · 일반탄 %d발 · 적 %d턴 · 다음 보급 추가 %d턴" % [s.emergency_uses, granted, cost, 1 + s.emergency_uses]
+		elif recycled > 0: s.message = "사용탄 %d발 다시 섞기 · 적 %d행동 · 열 %d" % [recycled, cost, s.heat]
 	else:
 		s.message = "재장전 도중 적이 0m에 도달했습니다."
 	if s.phase in ["reward", "won", "lost"]:
@@ -494,14 +599,18 @@ func _reload_magazine(overdrive_cost: int, emergency: bool) -> bool:
 	Engines.settle(s, Content.active_parts(s))
 	last_reload_detail = {"cost": cost, "heat_paid": heat_paid, "heat_before": heat_before, "heat_after": int(s.heat), "advance_events": advance_events, "deployments": deployments, "phase": s.phase}
 	if emergency: last_reload_detail.merge({"emergency":true,"emergency_paid":emergency_paid,"granted":granted,"emergency_uses":int(s.get("emergency_uses",0))})
+	if recycle:
+		last_reload_detail.merge({"recycle":true,"recycled":recycled,"cycle":int(s.get("recycles",0)),"rng_before":recycle_rng})
 	if not forecast_only: _record("reload", last_reload_detail)
 	if MagazineTrial.enabled(s) and s.phase == "plan":
-		trial_load_magazine()
+		trial_load_magazine(true)
 		last_reload_detail.phase = s.phase
 	return true
 
 func _settle_ammo_exhaustion() -> void:
 	if not Reserve.exhausted(s): return
+	# 특수탄 손패: cards waiting in the special pile are still ammunition for the next magazine.
+	if SpecialHand.enabled(s) and SpecialHand.has_cards(s): return
 	WeaponRoles.clear(s)
 	s.phase = "lost"
 	s.loss_reason = "ammo"
@@ -528,6 +637,7 @@ func _advance(turn_count: int, count_turns: bool = false) -> Array:
 				var hp_before:=int(e.hp)
 				e.hp=maxi(0,hp_before-maxi(Content.burn_damage(s) if burning else 0,ground_damage))
 				e.burn=maxi(0,int(e.get("burn",0))-1)
+				ConditionalParts.clear_if_cold(e)
 				if not forecast_only:
 					events.append({"turn":i,"target":enemy_index,"kind":"burn","damage":hp_before-int(e.hp),"hp":e.hp,"burn":e.burn})
 					if Roles.enabled(s):events[-1].ground=ground_damage>0
@@ -545,6 +655,8 @@ func _advance(turn_count: int, count_turns: bool = false) -> Array:
 			continue
 		# Charging units publish their clock. On completion they pull every other
 		# survivor before ordinary movement, so the full distance cost is knowable.
+		events.append_array(Factions.advance(s,i,not forecast_only))
+		if s.phase=="lost": break
 		events.append_array(BossSkills.advance(s,i,not forecast_only))
 		events.append_array(Central.advance(s,i,not forecast_only))
 		if s.phase=="lost": break
@@ -572,12 +684,21 @@ func _advance(turn_count: int, count_turns: bool = false) -> Array:
 			if int(e.hp) <= 0: continue
 			var distance_before := int(e.distance)
 			var step := int(e.speed)
+			if preload("res://redesign/slum_chieftain.gd").active(e):
+				step = preload("res://redesign/slum_chieftain.gd").movement(e)
 			if preload("res://redesign/foundry_workers.gd").winding(e):
 				var motion := preload("res://redesign/foundry_workers.gd").movement(e)
 				step = int(motion.step)
 				if not forecast_only:
 					var event := motion.duplicate(true)
 					event.merge({"turn":i,"target":enemy_index,"kind":"foundry_state"})
+					events.append(event)
+			elif preload("res://redesign/garden_hunters.gd").pursuer(e):
+				var motion := preload("res://redesign/garden_hunters.gd").pursuit_movement(e)
+				step = int(motion.step)
+				if not forecast_only:
+					var event := motion.duplicate(true)
+					event.merge({"turn":i,"target":enemy_index,"kind":"garden_pursuit"})
 					events.append(event)
 			elif preload("res://redesign/garden_hunters.gd").active(e):
 				var motion := preload("res://redesign/garden_hunters.gd").movement(e)
@@ -587,17 +708,21 @@ func _advance(turn_count: int, count_turns: bool = false) -> Array:
 					event.merge({"turn":i,"target":enemy_index,"kind":"garden_state"})
 					events.append(event)
 			elif Noble.shielded(e):
-				var motion := Noble.movement(e)
+				var pressure_due := Noble.timed_marquis(e) and Ranged.marquis_pressure_due(s.enemies, s.get("projectiles", []))
+				var motion := Noble.movement(e, pressure_due)
 				step = int(motion.step)
 				if not forecast_only:
 					var event := motion.duplicate(true)
 					event.merge({"turn":i,"target":enemy_index,"kind":"noble_state"})
 					events.append(event)
+			var command_bonus := Central.march_bonus(s.enemies,enemy_index,true)
+			step += command_bonus
 			if Roles.enabled(s):step=Roles.movement(e,step)
 			e.distance = maxi(0, distance_before - step)
 			if not forecast_only:
 				events.append({"turn": i, "target": enemy_index, "kind": "move", "from": distance_before, "to": e.distance})
 				if Roles.enabled(s):events[-1].slow_left=int(e.get("slow_left",0))
+				if command_bonus>0:events[-1].command_bonus=command_bonus
 			if int(e.distance) == 0:
 				s.phase = "lost"
 		# Stance changes after movement and is therefore the public defense for the
@@ -743,11 +868,15 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	var minimal := bool(part_context.get("forecast_minimal", false))
 	var profile: Dictionary = part_context.get("profile", {})
 	if profile.is_empty(): profile = shot_profile(id, s)
+	# 탄환 v3 연타 장약: one more hit per 장약 carried.
+	if int(part_context.get("v3_twin", 0)) > 0 and Content.is_attack(id):
+		profile = profile.duplicate()
+		profile.hits = int(profile.hits) * (1 + int(part_context.v3_twin))
 	var active_parts: Array = profile.parts
 	var previous_round := str(part_context.get("previous_round", ""))
 	var relay_ready := MagazineBuild.compression_ready(s, id) if MagazineBuild.enabled(s) else Content.compression_link(previous_round, id)
-	var relay_saved := mini(MagazineBuild.COMPRESSION_SAVE, Content.heat_cost(id)) if active_parts.has("compression_sink") and relay_ready else 0
-	var heat_added := maxi(0, Roles.base_heat(s,Content.heat_cost(id)) - relay_saved)
+	var relay_saved := mini(MagazineBuild.COMPRESSION_SAVE + PartTuning.star(s, "compression_sink"), Content.heat_cost(id)) if active_parts.has("compression_sink") and relay_ready else 0
+	var heat_added := maxi(0, Roles.base_heat(s,Content.round_heat(id, s, bool(part_context.get("v3_extension", false)))) - relay_saved)
 	var heat_before := int(s.get("heat", 0))
 	var attack := Content.is_attack(id)
 	var applied := AttackBoosts.resolve(s.buff, heat_before, int(profile.hot_threshold)) if attack else {"dmg":0,"factor":1,"heat":0,"hot_failed":false}
@@ -756,6 +885,8 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	var sustained_before := Content.Sustained.count(s)
 	var sustained_heat := Content.Sustained.fire(s, attack, str(spec.effect) in ["cool", "vent"])
 	heat_added += sustained_heat
+	var vent_saved := mini(1 + PartTuning.star(s, "reload_vent"), heat_added) if attack and part_context.get("after_swap", false) and active_parts.has("reload_vent") else 0
+	heat_added -= vent_saved
 	var cooled := mini(heat_before, int(profile.effect)) if spec.effect == "cool" else 0
 	var vented := mini(heat_before, int(spec.get("heat_spend", 0))) if spec.effect == "vent" else 0
 	var thermal_bonus := 0 # Historical result field; the retired heat-threshold round is now incendiary.
@@ -773,13 +904,22 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 			"vented": vented, "sustained_active": Content.Sustained.enabled(s), "sustained_heat": sustained_heat,
 			"sustained_before": sustained_before, "sustained_after": Content.Sustained.count(s),
 			"text": "잔해 −%d칸" % int(receipt.wreckage_hit)})
+		if vent_saved > 0:
+			receipt.reload_vent = vent_saved
+			receipt.part_effects = [{"id": "reload_vent", "label": "첫 공격 열 −%d" % vent_saved}]
 		return receipt
 	var chase_bonus := int(profile.effect) if spec.effect == "chase" and bool(s.get("previous_kill", false)) else 0
 	# 연계탄 (ammo_revision.gd) raises the 교차 step instead of its own +2 per kind.
 	var sequence_bonus := int(profile.effect) * int(part_context.get("sequence_count", 0)) if spec.effect == "sequence" and not AmmoRevision.enabled(s) else 0
 	var prepared_rounds: Array = []
 	var held_round := false
-	if spec.effect == "prepare" and AmmoRevision.enabled(s) and MagazineTrial.enabled(s):
+	var hand_bonus_added := 0
+	if spec.effect == "prepare" and SpecialHand.v2(s):
+		# 손패 빌드 v2 (hand_build.gd): 예약탄 adds cards to the next loading hand instead of holding rounds.
+		var before := int(s.get("hand_bonus", 0))
+		s.hand_bonus = mini(SpecialHand.MAX_HAND_BONUS, before + maxi(1, int(profile.effect)))
+		hand_bonus_added = int(s.hand_bonus) - before
+	elif spec.effect == "prepare" and AmmoRevision.enabled(s) and MagazineTrial.enabled(s):
 		# 예약탄 (ammo_revision.gd): the round behind it waits for the front of the next magazine.
 		# 2026-11-12 launch pass: 예약탄+ holds as many rounds as its card says (2), so the
 		# strengthened round is no longer the same as the plain one.
@@ -813,9 +953,10 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	var weakness_bonus := Content.weakness_bonus(id, e)
 	var part_bonus := 0
 	var part_factor: Variant = 1
+	var ordinal_factor: Variant = 1
 	var part_combo: PackedStringArray = []
 	var part_effects: Array = []
-	var ordinary_bonus := 2 * int(part_context.get("sequence_count",0)) if active_parts.has("ordinary_chain") and bool(part_context.get("last_attack",false)) and Content.is_attack(id) else 0
+	var ordinary_bonus := (2 + PartTuning.star(s, "ordinary_chain")) * int(part_context.get("sequence_count",0)) if active_parts.has("ordinary_chain") and bool(part_context.get("last_attack",false)) and Content.is_attack(id) else 0
 	if ordinary_bonus > 0:
 		part_bonus += ordinary_bonus
 		if not minimal: part_combo.append("다종 급탄 +%d" % ordinary_bonus)
@@ -831,9 +972,10 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		if not minimal: part_combo.append("잔열 +%d" % bonus)
 		if not minimal: part_effects.append({"id": "ember_core", "label": "고열 피해 +%d" % bonus})
 	if active_parts.has("igniter") and int(e.get("burn", 0)) > 0:
-		part_bonus += 2
-		if not minimal: part_combo.append("점화 +2")
-		if not minimal: part_effects.append({"id": "igniter", "label": "피해 +2"})
+		var ignite := PartTuning.igniter_bonus(s)
+		part_bonus += ignite
+		if not minimal: part_combo.append("점화 +%d" % ignite)
+		if not minimal: part_effects.append({"id": "igniter", "label": "피해 +%d" % ignite})
 	if active_parts.has("executioner") and PartTuning.executes(s, int(e.hp), int(e.get("max_hp", e.hp))):
 		var execute := PartTuning.execute_bonus(s)
 		part_bonus += execute
@@ -843,20 +985,25 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	if attack and not minimal and active_parts.has("lens") and PartTuning.lens_damage(s) > 0 and int(Content.AMMO[id].pen) > 0:
 		part_effects.append({"id": "lens", "label": "관통탄 +%d" % PartTuning.lens_damage(s)})
 	if active_parts.has("opening") and bool(part_context.get("first", false)):
-		if FocusBuild.enabled(s): part_factor *= 2
-		else: part_bonus += 2
-		var label := "첫 발 ×2" if FocusBuild.enabled(s) else "선두 +2"
+		var opening_factor: Variant = PartTuning.opening_factor(s)
+		if FocusBuild.enabled(s):
+			part_factor *= opening_factor
+			ordinal_factor *= opening_factor
+		else: part_bonus += 2 + PartTuning.star(s, "opening")
+		var label := ("첫 발 ×%s" % str(opening_factor)) if FocusBuild.enabled(s) else "선두 +%d" % (2 + PartTuning.star(s, "opening"))
 		if not minimal: part_combo.append(label)
 		if not minimal: part_effects.append({"id": "opening", "label": label})
 	if FocusBuild.enabled(s) and active_parts.has("third_striker") and int(part_context.get("fired_count", -1)) == 2:
 		const StrikerTrial = preload("res://redesign/samples/opening_build/third_striker_trial.gd")
-		part_factor *= StrikerTrial.multiplier(s)
+		var striker_factor: Variant = StrikerTrial.multiplier(s)
+		part_factor *= striker_factor
+		ordinal_factor *= striker_factor
 		if not minimal:
 			var label := "3번째 " + StrikerTrial.multiplier_label(s)
 			part_combo.append(label)
 			part_effects.append({"id":"third_striker", "label":label})
 	if Content.revised_combat(s) and active_parts.has("afterburner") and attack and int(profile.hits) == 1 and bool(part_context.get("last_attack",false)) and (dmg_buff > 0 or factor > 1 or (not FocusBuild.enabled(s) and MagazineBuild.enabled(s) and MagazineBuild.afterburner_ready(s))):
-		var ending_factor := 3 if FocusBuild.enabled(s) else 2
+		var ending_factor := (3 if FocusBuild.enabled(s) else 2) + PartTuning.star(s, "afterburner")
 		part_factor *= ending_factor
 		if not minimal: part_combo.append("후미 결산 ×%d" % ending_factor)
 		if not minimal: part_effects.append({"id":"afterburner","label":"강화 단타 ×%d" % ending_factor})
@@ -865,20 +1012,22 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		if not minimal: part_combo.append("후미 +3")
 		if not minimal: part_effects.append({"id": "afterburner", "label": "피해 +3"})
 	var tally_bonus := BuildEngine.tally_bonus(s) if BuildEngine.enabled(s) and active_parts.has("tally") and BuildEngine.is_volley_round(id) else 0
+	if tally_bonus > 0: tally_bonus += PartTuning.star(s, "tally")
 	if tally_bonus > 0:
 		part_bonus += tally_bonus
 		if not minimal: part_combo.append("기록 +%d" % tally_bonus)
 		if not minimal: part_effects.append({"id": "tally", "label": "기록 +%d" % tally_bonus})
 	var resonant := attack and BuildEngine.resonance(s, id, active_parts)
 	# Tag parts (tag_build.gd): + per hit now, × after the drive line below.
-	var tag_effect: Dictionary = TagBuild.shot(s, id, active_parts, e, heat_before, int(profile.hot_threshold)) if attack else {"add": 0, "percent": 100, "labels": []}
+	var tag_effect: Dictionary = TagBuild.shot(s, id, active_parts, e, heat_before, int(profile.hot_threshold), part_context.get("recent_sources", [])) if attack else {"add": 0, "percent": 100, "labels": []}
 	part_bonus += int(tag_effect.add)
 	if not minimal:
 		for item in tag_effect.labels:
 			part_combo.append(str(Content.PARTS[item.id].name) + " " + str(item.label))
-			part_effects.append({"id": item.id, "label": str(item.label), "source": str(item.get("source", item.id))})
+			part_effects.append(item.duplicate())
 	if MagazineBuild.enabled(s):
 		var triad_bonus := MagazineBuild.triad_bonus(s, id) if active_parts.has("triad") else 0
+		if triad_bonus > 0: triad_bonus += PartTuning.star(s, "triad")
 		if triad_bonus > 0:
 			part_bonus += triad_bonus
 			if not minimal: part_combo.append("삼중 +%d" % triad_bonus)
@@ -889,41 +1038,87 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		if not minimal: part_effects.append({"id": "triad", "label": "피해 +5"})
 	if not attack:
 		part_factor = 1
+		ordinal_factor = 1
 		weakness_bonus = 0
 		part_bonus = 0
 		ordinary_bonus = 0
 		part_combo.clear()
 		part_effects.clear()
 	var engine_flat := Engines.flat(s,active_parts) if attack else 0
-	var engine_percent := Engines.percent(s,active_parts,int(profile.hits),heat_before>=int(profile.hot_threshold)) if attack else 100
+	var engine_percent := Engines.percent(s,Content.hand_build().engine_parts(s,id,active_parts) if SpecialHand.v2(s) else active_parts,int(profile.hits),heat_before>=int(profile.hot_threshold)) if attack else 100
 	part_bonus += engine_flat
 	var engine_id := "volley_drive" if engine_flat>0 else ("thermal_drive" if active_parts.has("thermal_drive") and engine_percent>100 else ("siege_drive" if engine_percent>100 else ""))
 	if not engine_id.is_empty() and not minimal: part_effects.append({"id":engine_id,"label":Engines.value(s,engine_id)})
 	# The drive alone (11-11): hot checks and drive labels must not see the tag multiplier.
 	var drive_percent := engine_percent
 	if int(tag_effect.percent) != 100: engine_percent = engine_percent * int(tag_effect.percent) / 100
+	var conditional := {}
+	if attack and Content.source_id(id) != "basic" and not Ranged.is_projectile(index):
+		conditional = ConditionalParts.matched(s, active_parts, e, heat_before, int(profile.hot_threshold), int(profile.heat_limit))
+	var conditional_factor := ConditionalParts.multiplier(conditional)
 	var mastery_bonus := GrowthV2.mastery_bonus(s, id) if attack else 0
 	if mastery_bonus > 0 and not minimal: part_combo.append("숙련 +%d" % mastery_bonus)
 	# 교차 사격 (mix_combo.gd): a different attack family than the previous attack round.
 	var cross_bonus := MixCombo.bonus(s, id, part_context.get("recent_sources", [])) if attack else 0
-	var breech_bonus := PartTuning.BREECH_BONUS if attack and part_context.get("breech", false) else 0
+	var breech_bonus := PartTuning.BREECH_BONUS + PartTuning.star(s, "cooling_breech") if attack and part_context.get("breech", false) else 0
 	if breech_bonus > 0 and not minimal:
 		part_combo.append("냉각 직후 +%d" % breech_bonus)
 		part_effects.append({"id": "cooling_breech", "label": "냉각 직후 +%d" % breech_bonus})
 	if cross_bonus > 0 and not minimal: part_combo.append("교차 +%d" % cross_bonus)
-	var subtotal := int(profile.damage) + dmg_buff + weakness_bonus + part_bonus + chase_bonus + thermal_bonus + vent_bonus + sequence_bonus + mastery_bonus + cross_bonus + breech_bonus
+	var support_bonus := PartTuning.support_link_damage(s) if attack and active_parts.has("support_link") and not previous_round.is_empty() and not Content.is_attack(previous_round) else 0
+	var tail_bonus := PartTuning.tail_damage(s) if attack and active_parts.has("magazine_tail") and part_context.get("last_attack", false) else 0
+	# 손패 빌드 v2 (hand_build.gd): the redesigned parts' per-hit bonus.
+	var hand_effect: Dictionary = Content.hand_build().shot(s, id, part_context, previous_round) if attack and SpecialHand.v2(s) else {}
+	var hand_add := int(hand_effect.get("add", 0))
+	if hand_add > 0 and not minimal:
+		for item in hand_effect.effects:
+			part_combo.append(str(item.label))
+			part_effects.append(item)
+	var subtotal := int(profile.damage) + dmg_buff + weakness_bonus + part_bonus + chase_bonus + thermal_bonus + vent_bonus + sequence_bonus + mastery_bonus + cross_bonus + breech_bonus + support_bonus + hand_add
+	# 탄환 v3 연타 정련: the carried attack +1 per hit.
+	var twin_refined := int(part_context.get("v3_twin_bonus", 0)) if attack else 0
+	if twin_refined > 0:
+		subtotal += twin_refined
+		if not minimal: part_combo.append("연타 정련 +%d" % twin_refined)
+	# 탄환 v3 표식 장약 (희귀): the enemy the carrying attack hits is marked for this magazine; every
+	# hit on a marked enemy deals MARK_BONUS more (the marking attack included).
+	if attack and Content.AmmoV3.enabled(s):
+		if int(part_context.get("v3_mark", 0)) > 0 and not Ranged.is_projectile(index): e.v3_mark_for = int(s.get("reloads", 0))
+		if int(e.get("v3_mark_for", -1)) == int(s.get("reloads", 0)) and e.has("v3_mark_for"):
+			subtotal += Content.AmmoV3.MARK_BONUS
+			if not minimal: part_combo.append("표식 +%d" % Content.AmmoV3.MARK_BONUS)
+	# 탄환 v3 계열 숙련 (관문): 관통 파괴 vs armor, 차단 약점 vs a blocked enemy, 증폭 집중 ×.
+	if attack and Content.AmmoV3.enabled(s):
+		var wreck_level := Content.AmmoV3.mastery_level(s, "pierce", "b")
+		if wreck_level > 0 and Content.AmmoV3.family(id, Content.AMMO) == "pierce" and Factions.armor(s, index) > 0:
+			subtotal += wreck_level + 1
+			if not minimal: part_combo.append("파괴 +%d" % (wreck_level + 1))
+		var weak_level := Content.AmmoV3.mastery_level(s, "jam", "b")
+		if weak_level > 0 and int(e.get("jammed", 0)) > 0:
+			subtotal += weak_level + 1
+			if not minimal: part_combo.append("약점 +%d" % (weak_level + 1))
+		var focus_level := Content.AmmoV3.mastery_level(s, "charge", "b")
+		if focus_level > 0 and (dmg_buff > 0 or factor > 1):
+			part_factor = part_factor * (1.0 + 0.25 * focus_level)
+			if not minimal: part_combo.append("집중 ×%s" % str(1.0 + 0.25 * focus_level))
+	# 탄환 v3 약점 (2026-11-28): 관통 hits a target with no armor for 1 less, never below 1.
+	var bare_penalty := Content.AmmoV3.bare_penalty(id, Content.AMMO, Factions.armor(s, index)) if attack and Content.AmmoV3.traded(s) else 0
+	if bare_penalty > 0:
+		subtotal = maxi(mini(subtotal, 1), subtotal - bare_penalty)
+		if not minimal: part_combo.append("장갑 없음 −%d" % bare_penalty)
 	var gate_percent := Gates.chain_percent(s) if attack else 100
 	var gate_charge := int(s.get("gate_charge",0)) if attack else 0
 	if attack and s.has("gate_charge"): s.gate_charge = 0
 	var overdrive_percent := Content.overdrive_percent(s) if attack and bool(part_context.get("overdrive",false)) else 100
 	var weapon_factor := int(part_context.get("weapon_factor",1)) if WeaponRoles.enabled(s) and attack else 1
-	var raw := int(subtotal * factor * part_factor * weapon_factor * engine_percent * gate_percent * overdrive_percent / 1000000.0) if attack else 0
 	var heat_percent:=FireHeatTrial.damage_percent(s,heat_before,int(profile.heat_limit))
-	var first_raw:=raw+gate_charge
-	if heat_percent<100:
-		raw=FireHeatTrial.scaled_damage(raw,heat_percent)
-		first_raw=FireHeatTrial.scaled_damage(first_raw,heat_percent)
-	var armor := maxi(0, int(e.def) - pen)
+	var scaled: float = subtotal * factor * part_factor * weapon_factor * engine_percent * gate_percent * overdrive_percent / 1000000.0 if attack else 0.0
+	var faction_percent := Factions.direct_percent(e) if attack else 100
+	var direct_raw := int(scaled * conditional_factor)
+	var raw := FireHeatTrial.scaled_damage(int(direct_raw*faction_percent/100.0), heat_percent)
+	var first_raw := FireHeatTrial.scaled_damage(int((direct_raw + gate_charge + tail_bonus)*faction_percent/100.0), heat_percent)
+	var defense_before := Factions.armor(s,index)
+	var armor := maxi(0, defense_before - pen)
 	var per_hit := Content.armored_damage(raw,armor,s)
 	# One-hit charge is added after multipliers, before armor; never once per hit.
 	var first_hit := Content.armored_damage(first_raw,armor,s)
@@ -936,6 +1131,12 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	var barrier_before := int(e.get("barrier", 0))
 	var blocked_hits := 0
 	var barrier_removed := 0
+	var chain_strip := Content.collectible_drives(s) and active_parts.has("chain_sink") and int(part_context.get("fired_count", -1)) in [1, 2]
+	var chain_stripped := false
+	var first_hit_unblocked := false
+	# Presentation (2026-11-16): the hits that landed, after armor and before the HP cap, so a
+	# finishing blow shows what it hit for and the calculation line ends on the same number.
+	var delivered := 0
 	var combo: Array = []
 	if not minimal and (dmg_buff > 0): combo.append("증폭 +%d" % dmg_buff)
 	if not minimal and factor > 1: combo.append("배율 ×%d" % factor)
@@ -950,13 +1151,22 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		hits += 1
 		var blocked := false
 		if int(e.get("barrier", 0)) > 0:
-			var strip_count := (2 if active_parts.has("breaker") else 1) + (1 if (Noble.shielded(e) or Central.active(e)) and str(spec.attribute)=="electric" else 0)
-			var removed := Noble.strip(e, strip_count, Content.source_id(id))
+			var strip_count := (2 + PartTuning.star(s, "breaker") if active_parts.has("breaker") else 1) + (1 if (Noble.shielded(e) or Central.active(e)) and str(spec.attribute)=="electric" else 0)
+			# Developed electric rounds answer the reinforced late-game layers,
+			# without increasing direct damage or bypassing pierce-only shields.
+			if (Noble.shielded(e) or Central.active(e)) and spec.effect=="arc" and Content.Growth.level(id,Content.AMMO)>0: strip_count += 1
+			# 탄환 v3 연타 숙련 파쇄: the attack a 연타 rides on strips 1~3 more per hit.
+			if int(part_context.get("v3_twin", 0)) > 0: strip_count += Content.AmmoV3.mastery_level(s, "twin", "b")
+			var extra := chain_strip and hit_index == 0 and Noble.shield_rule(e).is_empty()
+			var removed := Noble.strip(e, strip_count + int(extra), Content.source_id(id))
+			if extra and removed > strip_count: chain_stripped = true
 			barrier_removed += removed
 			blocked_hits += 1
 			blocked = true
 		else:
+			if hit_index == 0: first_hit_unblocked = true
 			var hit_damage := first_hit if hit_index==0 else (Content.armored_damage(raw * (hit_index + 1), armor, s) if resonant else per_hit)
+			delivered += hit_damage
 			e.hp = maxi(0, int(e.hp) - hit_damage)
 		if s.gun == "burst" and not WeaponRoles.enabled(s):
 			e.focus_hits = int(e.get("focus_hits", 0)) + 1
@@ -966,6 +1176,14 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 				var extra := 0 if blocked else mini(4, int(e.hp))
 				e.hp -= extra
 				focus_damage += extra
+	if int(e.hp) >= hp_before: conditional.clear()
+	if not conditional.is_empty():
+		if conditional.has(ConditionalParts.PART): e.ember_pursuit_used = true
+		if conditional.has(ConditionalParts.CONTROL): e.control_pursuit_used = true
+		if not minimal:
+			combo.append(ConditionalParts.description(conditional))
+			for part in conditional:
+				part_effects.append({"id": part, "label": ConditionalParts.label(s, part)})
 	var primary_direct_kill := attack and hp_before>0 and int(e.hp)==0 and not Ranged.is_projectile(index)
 	if primary_direct_kill: BuildEngine.record_kill(s, id, active_parts)
 	if primary_direct_kill: TagBuild.record_kill(s, id, active_parts)
@@ -977,6 +1195,7 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		detonation = mini(int(e.hp), burn_before * int(profile.burn_tick) * int(spec.get("detonate_scale", 1)))
 		e.hp -= detonation
 		e.burn = 0
+		ConditionalParts.clear_if_cold(e)
 		if not minimal and (detonation > 0): combo.append("화상 기폭 %d" % detonation)
 	var armor_removed := 0
 	var armor_before := int(e.def)
@@ -999,7 +1218,7 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	var damage := hp_before - int(e.hp)
 	var shield_rule := Noble.shield_rule(e)
 	if not minimal and (blocked_hits > 0):
-		combo.append("철갑탄 전용" if barrier_removed == 0 and shield_rule == Noble.PIERCE_ONLY else "배리어 −%d" % barrier_removed)
+		combo.append("관통 전용" if barrier_removed == 0 and shield_rule == Noble.PIERCE_ONLY else "배리어 −%d" % barrier_removed)
 	if not minimal and (focus_triggers > 0): combo.append("집중 추가 피해 %d" % focus_damage)
 	if not minimal and (heat_added > 0): combo.append("열 +%d" % heat_added)
 	if not minimal and (cooled > 0): combo.append("냉각 −%d" % cooled)
@@ -1008,11 +1227,12 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	if spec.effect == "boost":
 		var boost_channel := "carry" if Content.is_compressed(id) else ("factor" if Content.boost_factor(id,s) > 1 else "flat")
 		boost_replaced = AttackBoosts.layers(s.buff).any(func(v): return AttackBoosts.channel(v) == boost_channel)
-		s.buff = AttackBoosts.prepare(s.buff, int(profile.effect), Content.boost_factor(id, s), Content.boost_rounds(id), Content.is_compressed(id), bool(spec.get("boost_hot",false)), int(spec.get("boost_heat",0)))
+		# 탄환 v3: a grown 증폭 carries over two attacks.
+		s.buff = AttackBoosts.prepare(s.buff, int(profile.effect), Content.boost_factor(id, s), Content.boost_rounds(id) + (1 if SpecialHand.v3(s) and Content.Growth.level(id, Content.AMMO) > 0 else 0), Content.is_compressed(id), bool(spec.get("boost_hot",false)), int(spec.get("boost_heat",0)))
 		if not minimal: combo.append("다음 공격 %d발 %s" % [Content.boost_rounds(id), Content.boost_label(id, s)])
 	if Roles.enabled(s) and spec.effect=="burn" and not Ranged.is_projectile(index):Roles.ignite(s,int(e.distance),int(profile.burn_tick),active_parts)
 	var burn_added := 0
-	if spec.effect == "burn" and int(e.hp) > 0:
+	if spec.effect == "burn" and int(e.hp) > 0 and not Ranged.is_projectile(index):
 		burn_added = int(profile.burn)
 		e.burn = mini(6, int(e.get("burn", 0)) + burn_added)
 		if not minimal: combo.append("화상 %d · 턴당 %d" % [e.burn, int(profile.burn_tick)])
@@ -1022,15 +1242,19 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		pushed = mini(int(profile.effect), local_budget)
 		e.distance += pushed
 		s.push_left = maxi(0, int(s.push_left) - pushed)
+	# 탄환 v3 충격 숙련 경직: a pushed enemy is slowed 2~4 actions (once per enemy, like 감속).
+	var stagger := Content.AmmoV3.mastery_level(s, "push", "b") if pushed > 0 and Roles.enabled(s) else 0
+	if stagger > 0 and Roles.slow(e, stagger + 1) > 0 and not minimal: combo.append("경직 %d행동" % (stagger + 1))
 	var secondary: Array = []
 	var relay_hits := 0
 	var relay_damage := 0
 	if attack and int(e.hp)<=0:
-		var remainder := maxi(0,first_hit-hp_before) if requested_hits==1 and blocked_hits==0 and active_parts.has("siege_drive") else 0
+		var carry_ready := Engines.permits_overflow(s,dmg_buff>0 or factor>1,Ranged.is_projectile(index))
+		var remainder := Engines.siege_overflow(s, maxi(0, first_hit - hp_before)) if requested_hits == 1 and blocked_hits == 0 and active_parts.has("siege_drive") and carry_ready else 0
 		var remaining_hits := requested_hits-hits if active_parts.has("volley_drive") else 0
 		# Target-dependent bonuses are recomputed; the prepared buff is paid only once.
-		var base_subtotal := subtotal-weakness_bonus-control_bonus-(2 if active_parts.has("igniter") and burn_before>0 else 0)-(PartTuning.execute_bonus(s) if active_parts.has("executioner") and PartTuning.executes(s, hp_before, int(e.get("max_hp", hp_before))) else 0)
-		var relay := _engine_relay(id,remaining_hits,remainder,base_subtotal,factor * weapon_factor * (part_factor if FocusBuild.enabled(s) else 1),engine_percent,pen,active_parts,gate_percent,overdrive_percent)
+		var base_subtotal := subtotal-weakness_bonus-control_bonus-(PartTuning.igniter_bonus(s) if active_parts.has("igniter") and burn_before>0 else 0)-(PartTuning.execute_bonus(s) if active_parts.has("executioner") and PartTuning.executes(s, hp_before, int(e.get("max_hp", hp_before))) else 0)
+		var relay := _engine_relay(id,remaining_hits,remainder,base_subtotal,factor * weapon_factor * (part_factor if FocusBuild.enabled(s) else 1),engine_percent,pen,active_parts,gate_percent,overdrive_percent,int(e.distance))
 		secondary = relay.events
 		relay_hits = int(relay.hits)
 		relay_damage = int(relay.damage)
@@ -1041,22 +1265,22 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	# Resolve before kill-cooling: a kill-cooling build may earn its way out of reload.
 	var shock_damage := 0
 	if active_parts.has("thermal_drive") and drive_percent>100 and damage-detonation>0 and int(s.heat)>=int(profile.heat_limit):
-		var shock_raw := int(raw/2)
-		# The seal boosts this cartridge's direct impacts, not an extra wave proc.
-		if weapon_factor>1:
-			var unsealed_raw := int(subtotal * factor * part_factor * engine_percent * gate_percent * overdrive_percent / 1000000.0)
-			if heat_percent<100: unsealed_raw=FireHeatTrial.scaled_damage(unsealed_raw,heat_percent)
-			shock_raw=int(unsealed_raw/2)
+		# The seal and the burning target's bonus apply to the direct hit only.
+		var shock_raw := int(raw / 2)
+		if weapon_factor > 1 or conditional_factor > 1:
+			var wave_raw := int(subtotal * factor * part_factor * engine_percent * gate_percent * overdrive_percent / 1000000.0)
+			shock_raw = FireHeatTrial.scaled_damage(wave_raw, heat_percent) / 2
 		for other_index in active_targets():
 			if int(other_index)==index: continue
 			var other := target_entity(int(other_index))
 			var blocked := int(other.get("barrier",0))>0
-			var dealt := 0 if blocked else mini(int(other.hp),Content.armored_damage(shock_raw,int(other.def),s,0))
+			var wave_armor := Factions.armor(s,other_index)
+			var dealt := 0 if blocked else mini(int(other.hp),Content.armored_damage(shock_raw,wave_armor,s,0))
 			var removed := Noble.strip(other, 1) if blocked else 0
 			other.hp -= dealt
 			shock_damage += dealt
-			secondary.append({"kind":"heat_wave","target":other_index,"damage":dealt,"hp":other.hp,"raw":shock_raw,"armor":other.def,"barrier":int(other.get("barrier",0)),"blocked_hits":1 if blocked else 0,"intercept":Ranged.is_projectile(int(other_index)) and int(other.hp)<=0})
-			if Content.pressure_combat(s): secondary[-1].armor_percent = Content.armor_percent(int(other.def))
+			secondary.append({"kind":"heat_wave","target":other_index,"damage":dealt,"hp":other.hp,"raw":shock_raw,"armor":wave_armor,"barrier":int(other.get("barrier",0)),"blocked_hits":1 if blocked else 0,"intercept":Ranged.is_projectile(int(other_index)) and int(other.hp)<=0})
+			if Content.pressure_combat(s): secondary[-1].armor_percent = Content.armor_percent(wave_armor)
 			if Noble.shielded(other):
 				secondary[-1].exposure_left=int(other.exposure_left)
 				secondary[-1].barrier_removed=removed
@@ -1064,12 +1288,24 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 				secondary[-1].exposure_left=1 if int(other.barrier)==0 else 0
 				secondary[-1].barrier_removed=1 if blocked else 0
 	var interrupted := 0
-	if spec.effect == "disrupt" and int(e.hp) > 0 and not Ranged.is_projectile(index) and not bool(e.get("disrupted", false)):
-		if int(e.get("charge_max", 0)) > 0 or Central.leader(e) or preload("res://redesign/foundry_workers.gd").winding(e) or preload("res://redesign/garden_hunters.gd").active(e) or (Noble.shielded(e) and int(e.barrier)==0) or (str(e.get("kind", "")) == "spitter" and (str(e.get("ranged_phase", "")) == "prepare" or (BossSkills.salvo(e) and str(e.get("ranged_phase", "")) == "burst"))):
-			interrupted = int(profile.effect)
+	# 탄환 v3 차단·감속 장약: the attack they ride on interrupts / slows like a 차단탄.
+	var v3_jam := attack and int(part_context.get("v3_jam", 0)) > 0
+	var v3_slow := attack and int(part_context.get("v3_slow", 0)) > 0
+	if (spec.effect == "disrupt" or v3_jam) and int(e.hp) > 0 and not Ranged.is_projectile(index) and not bool(e.get("disrupted", false)):
+		var linked := Factions.supporter(e) or Factions.support_source(s.enemies,index)>=0
+		if linked or int(e.get("charge_max", 0)) > 0 or Central.leader(e) or preload("res://redesign/foundry_workers.gd").winding(e) or preload("res://redesign/garden_hunters.gd").active(e) or preload("res://redesign/garden_hunters.gd").pursuer(e) or (Noble.shielded(e) and int(e.barrier)==0) or (str(e.get("kind", "")) == "spitter" and (str(e.get("ranged_phase", "")) == "prepare" or (BossSkills.salvo(e) and str(e.get("ranged_phase", "")) == "burst"))):
+			interrupted = maxi(2 if linked else 0,int(part_context.v3_jam) if v3_jam else int(profile.effect))
 			e.jammed = interrupted
 			e.disrupted = true
-	var slowed := Roles.slow(e,Roles.slow_duration(s,Content.is_compressed(id),active_parts)) if Roles.enabled(s) and spec.effect=="disrupt" and not Ranged.is_projectile(index) else 0
+	var slowed := Roles.slow(e,mini(6, int(part_context.v3_slow) + Roles.slow_duration(s,false,active_parts) - 2) if v3_slow else Content.slow_duration(id,s,active_parts)) if Roles.enabled(s) and (spec.effect=="disrupt" or v3_slow) and not Ranged.is_projectile(index) else 0
+	# 탄환 v3 감속 숙련 넓게: the 1~3 enemies behind are slowed as long too.
+	var wide_slowed := 0
+	var wide_level := Content.AmmoV3.mastery_level(s, "brake", "b") if v3_slow and slowed > 0 else 0
+	if wide_level > 0:
+		var rear_slow := _rear_transfer_targets(int(e.distance))
+		for k in range(mini(wide_level, rear_slow.size())):
+			if Roles.slow(s.enemies[int(rear_slow[k])], slowed) > 0: wide_slowed += 1
+		if not minimal and wide_slowed > 0: combo.append("뒤 %d명 감속" % wide_slowed)
 	var transferred := 0
 	if spec.effect == "spread" and not Ranged.is_projectile(index) and burn_before > 0:
 		var others := _rear_transfer_targets(int(e.distance))
@@ -1077,6 +1313,7 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 			var other: Dictionary = s.enemies[others[0]]
 			transferred = mini(mini(burn_before, int(profile.effect)), 6 - int(other.get("burn", 0)))
 			e.burn = int(e.burn) - transferred
+			ConditionalParts.clear_if_cold(e)
 			other.burn = int(other.get("burn", 0)) + transferred
 			if transferred > 0: secondary.append({"kind": "burn_transfer", "target": others[0], "damage": 0, "hp": other.hp, "burn": other.burn, "transferred": transferred})
 	if spec.effect == "arc":
@@ -1085,16 +1322,40 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		for other_index in range(target_count):
 			var other: int = int(others[other_index])
 			var other_entity: Dictionary = s.enemies[other]
-			var amount := mini(int(other_entity.hp), int(profile.effect))
+			var shield_before := int(other_entity.get("barrier",0))
+			var blocked := int(other_entity.get("arc_shield_version",0))==1 and shield_before>0
+			var removed := Noble.strip(other_entity,1,Content.source_id(id)) if blocked else 0
+			var amount := 0 if blocked else mini(int(other_entity.hp), int(profile.effect))
 			other_entity.hp -= amount
 			secondary.append({"kind": "arc", "target": other, "damage": amount, "hp": other_entity.hp})
+			if blocked:
+				secondary[-1].merge({"barrier_before":shield_before,"barrier":other_entity.barrier,"barrier_removed":removed,"blocked_hits":1,"exposure_left":int(other_entity.get("exposure_left",1 if int(other_entity.barrier)==0 else 0))})
+				if other_entity.has("shield_open_left"): secondary[-1].shield_open_left=int(other_entity.shield_open_left)
 		if not minimal and (not secondary.is_empty()): combo.append("전이 %d명" % secondary.size())
-	s.previous_kill = alive_count() < alive_before
-	var kill_cooled := mini(int(s.heat), int(Content.PARTS.reclaimer.cool_on_kill)) if active_parts.has("reclaimer") and s.previous_kill else 0
+	# 탄환 v3 관통 숙련 꿰뚫기: the enemy behind takes the hit once too (−2 / −1 / full), after its armor.
+	var through := Content.AmmoV3.mastery_level(s, "pierce", "a") if attack and Content.AmmoV3.family(id, Content.AMMO) == "pierce" and hits > blocked_hits else 0
+	if through > 0:
+		var rear := _rear_transfer_targets(int(e.distance))
+		if not rear.is_empty():
+			var other_index := int(rear[0])
+			var other: Dictionary = s.enemies[other_index]
+			var dealt := 0 if int(other.get("barrier", 0)) > 0 else mini(int(other.hp), Content.armored_damage(maxi(0, raw - (3 - through)), maxi(0, Factions.armor(s, other_index) - pen), s, 0))
+			other.hp -= dealt
+			secondary.append({"kind": "pierce_through", "target": other_index, "damage": dealt, "hp": other.hp})
+			if not minimal: combo.append("꿰뚫기 %d" % dealt)
+	# 탄환 v3: a 장약 between two attacks does not fire, so 추격 looks past it to the last attack.
+	if attack or not SpecialHand.v3(s): s.previous_kill = alive_count() < alive_before
+	var kill_cooled := mini(int(s.heat), int(Content.PARTS.reclaimer.cool_on_kill) + PartTuning.star(s, "reclaimer")) if active_parts.has("reclaimer") and s.previous_kill else 0
 	s.heat -= kill_cooled
 	var chain_cooled := _cool_third_round(active_parts, part_context)
 	var wrecks := Wreckage.spawn(s.enemies)
-	if minimal: return {"sustained_heat":sustained_heat,"sustained_before":sustained_before,"sustained_after":Content.Sustained.count(s),"engine_id":engine_id,"relay_damage":relay_damage,"ordinary_bonus": ordinary_bonus if hits > blocked_hits else 0, "relay_saved": relay_saved, "damage": damage, "heat_after": int(s.heat), "heat_before": heat_before, "overheated": int(s.heat) >= int(profile.heat_limit), "kill_cooled": kill_cooled, "chain_cooled": chain_cooled, "prepared_rounds": prepared_rounds, "interrupted": interrupted, "transferred": transferred, "sequence_bonus": sequence_bonus, "vented": vented, "thermal_bonus": thermal_bonus, "part_hot": active_parts.has("ember_core") and heat_before >= int(profile.hot_threshold) and hits > blocked_hits}
+	var fire_combo := int(tag_effect.get("fire_combo", 0)) if hits > blocked_hits else 0
+	var starter_effects := {}
+	if hits > blocked_hits:
+		if support_bonus > 0: starter_effects.support_link = "지원 연계 +%d" % support_bonus
+	if first_hit_unblocked and tail_bonus > 0: starter_effects.magazine_tail = "마지막 공격 +%d" % tail_bonus
+	if vent_saved > 0: starter_effects.reload_vent = "첫 공격 열 −1"
+	if minimal: return {"sustained_heat":sustained_heat,"sustained_before":sustained_before,"sustained_after":Content.Sustained.count(s),"engine_id":engine_id,"relay_damage":relay_damage,"ordinary_bonus": ordinary_bonus if hits > blocked_hits else 0, "relay_saved": relay_saved, "damage": damage, "heat_after": int(s.heat), "heat_before": heat_before, "overheated": int(s.heat) >= int(profile.heat_limit), "kill_cooled": kill_cooled, "chain_cooled": chain_cooled, "prepared_rounds": prepared_rounds, "held": held_round, "starter_effects": starter_effects, "interrupted": interrupted, "transferred": transferred, "sequence_bonus": sequence_bonus, "vented": vented, "thermal_bonus": thermal_bonus, "conditional_parts": conditional, "fire_combo": fire_combo, "part_hot": active_parts.has("ember_core") and heat_before >= int(profile.hot_threshold) and hits > blocked_hits}
 	if relay_saved > 0: combo.append("압축 발열 −%d" % relay_saved)
 	if chain_cooled > 0: combo.append("세 번째 발 냉각 −%d" % chain_cooled)
 	if interrupted > 0: combo.append("특수 행동 %d턴 차단" % interrupted)
@@ -1104,14 +1365,18 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		var labels: PackedStringArray = []
 		for next_id in prepared_rounds: labels.append(Content.AMMO[next_id].name)
 		combo.append("다음 패 예약 · " + "/".join(labels))
+	if hand_bonus_added > 0: combo.append("다음 장전 손패 +%d" % hand_bonus_added)
 	if not minimal and (kill_cooled > 0): combo.append("처치 냉각 −%d" % kill_cooled)
 	if not minimal and (vented > 0): combo.append("열 %d 소모 · 피해 +%d" % [vented, vent_bonus])
 	if not minimal and (thermal_bonus > 0): combo.append("고열 피해 +%d" % thermal_bonus)
 	if gate_charge>0: combo.append("축열 첫 타격 +%d" % gate_charge)
-	if gate_percent>100: combo.append("처치 연쇄 ×%.2f" % (gate_percent/100.0))
+	if gate_percent>100: combo.append("처치 배율 ×%.2f" % (gate_percent/100.0))
 	if chain_earned: combo.append("다음 공격 ×%.2f" % (Gates.chain_percent(s)/100.0))
 	if heat_percent<100 and attack:combo.append("고열 위력 %d%%"%heat_percent)
-	var math := {"base": int(profile.damage), "boost": dmg_buff, "weakness": weakness_bonus, "part_bonus": part_bonus, "thermal": thermal_bonus, "vent": vent_bonus, "subtotal": subtotal, "factor": factor, "raw": raw, "armor": armor, "per_hit": per_hit, "hits": hits, "hp_before": hp_before, "armor_before": int(e.def), "focus": focus_damage, "barrier_before": barrier_before, "blocked_hits": blocked_hits, "barrier_removed": barrier_removed}
+	var math := {"base": int(profile.damage), "boost": dmg_buff, "weakness": weakness_bonus, "part_bonus": part_bonus, "thermal": thermal_bonus, "vent": vent_bonus, "subtotal": subtotal, "factor": factor, "raw": raw, "armor": armor, "per_hit": per_hit, "hits": hits, "hp_before": hp_before, "armor_before": int(e.def), "focus": focus_damage, "barrier_before": barrier_before, "blocked_hits": blocked_hits, "barrier_removed": barrier_removed, "delivered": delivered}
+	if GrowthV2.enabled(s):
+		math.mastery = mastery_bonus
+		if FocusBuild.enabled(s): math.ordinal_factor = ordinal_factor
 	var description := "%s → %s: %d피해" % [spec.name, e.name, damage]
 	if not combo.is_empty(): description += " · " + " / ".join(combo)
 	if e.hp == 0: description += " · 요격" if Ranged.is_projectile(index) else " · 처치"
@@ -1143,6 +1408,8 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	# so other runs keep their exact records.
 	if int(tag_effect.percent) != 100: result.math.tag_percent = int(tag_effect.percent)
 	if int(tag_effect.add) != 0: result.math.tag_add = int(tag_effect.add)
+	if fire_combo > 0: result.math.fire_combo = fire_combo
+	if not conditional.is_empty(): result.math.conditional_parts = conditional
 	if cross_bonus > 0: result.math.cross = cross_bonus
 	if breech_bonus > 0: result.math.breech = breech_bonus
 	if Content.revised_combat(s):
@@ -1163,7 +1430,12 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	if Roles.builds(s):result.slowed=slowed;result.fire_zones=s.fire_zones.duplicate(true)
 	if not shield_rule.is_empty(): result.shield_rule = shield_rule
 	result.part_effects = preload("res://redesign/part_feedback.gd").shot_effects(s, result, part_effects, burn_before)
-	if chain_cooled > 0: result.part_effects.append({"id": "chain_sink", "label": "세 번째 발 냉각 −%d" % chain_cooled})
+	for part in starter_effects:
+		result.part_effects.append({"id": part, "label": starter_effects[part]})
+	if chain_cooled > 0 or chain_stripped:
+		var label := "세 번째 발 냉각 −%d" % chain_cooled if chain_cooled > 0 else ""
+		if chain_stripped: label += (" · " if not label.is_empty() else "") + "차폐 −1 추가"
+		result.part_effects.append({"id": "chain_sink", "label":label})
 	if active_parts.has("indexer") and prepared_rounds.size() > Content.multiplier(s): result.part_effects.append({"id": "indexer", "label": "예약 +1장"})
 	if transferred > int(spec.value) * Content.multiplier(s):
 		if active_parts.has("coil"): result.part_effects.append({"id": "coil", "label": "화상 이동 강화"})
@@ -1204,27 +1476,91 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	if e.has("shield_open_left"): result.shield_open_left = int(e.shield_open_left)
 	if Ranged.is_gatekeeper(e): result.guard_armor = int(e.guard_armor)
 	if int(e.get("foundry_version", 0)) == 3: result.shell_armor = int(e.shell_armor)
-	result.math.armor_before = armor_before
+	if delivered > 0 and armor_before == 0 and int(e.get("foundry_version", 0)) == 3 and e.get("species", "") == "foundry_overseer" and bool(e.get("recovering", false)):
+		result.overseer_open_hit = true
+	result.math.armor_before = defense_before
+	result.math.faction_percent = faction_percent
+	result.math.penetrated = mini(defense_before, pen)
 	result.math.chase = chase_bonus
 	if Ranged.is_projectile(index) and int(e.hp) == 0: result.intercept = true
 	if not wrecks.is_empty(): result.wreckage_spawn = wrecks
 	return result
 
+## 탄환 v3 장약 (docs/direction/ammo-v3-design.md): a 연타/감속/차단 (조준) 장약 joins the carry of
+## this magazine (grown: it lasts two attacks); an attack round takes every carried 장약 at once
+## (연타 = +1 hit each, 감속 = slow, 차단 = interrupt, 조준 = the second enemy). Reset on a new magazine.
+func _v3_carry(id: String) -> Dictionary:
+	if int(s.get("v3_carry_for", -1)) != int(s.get("reloads", 0)):
+		s.v3_carry = []
+		s.v3_carry_for = int(s.get("reloads", 0))
+	var effect := str(Content.AMMO[id].get("effect", ""))
+	var none := {"target": -1, "twin": 0, "slow": 0, "jam": 0, "twin_bonus": 0, "echo": 0, "mark": 0}
+	if effect in ["twin", "aim", "brake", "jam", "echo", "mark"]:
+		# Stage 2 (정련): 감속·차단 last longer, 연타 adds per-hit damage (ammo_v3.gd).
+		# 계열 숙련: 감속 깊게 / 차단 길게 +1행동 per level; 연타 연사 +1 hit, then +1 per hit per level.
+		var actions := Content.AmmoV3.carry_actions(id, Content.AMMO) + (Content.AmmoV3.mastery_level(s, "brake", "a") if effect == "brake" else Content.AmmoV3.mastery_level(s, "jam", "a") if effect == "jam" else 0)
+		var rapid := Content.AmmoV3.mastery_level(s, "twin", "a") if effect == "twin" else 0
+		s.v3_carry.append({"kind": effect, "left": 2 if Content.Growth.level(id, Content.AMMO) > 0 else 1,
+			"actions": actions, "bonus": Content.AmmoV3.twin_bonus(id, Content.AMMO) + maxi(0, rapid - 1), "extra_hits": 1 if rapid > 0 else 0})
+		return none
+	if not Content.is_attack(id) or s.v3_carry.is_empty(): return none
+	var twin := 0
+	var twin_bonus := 0
+	var slow := 0
+	var jam := 0
+	var echo := 0
+	var mark := 0
+	var aim := false
+	var keep: Array = []
+	for entry in s.v3_carry:
+		match str(entry.kind):
+			# 희귀 장약: 연발 = the attack fires once more, 표식 = the enemy it hits is marked.
+			"echo": echo += 1
+			"mark": mark += 1
+			"twin":
+				twin += 1 + int(entry.get("extra_hits", 0))
+				twin_bonus += int(entry.get("bonus", 0))
+			# 감속·차단 carry their duration in actions; the longest one applies.
+			"brake": slow = maxi(slow, int(entry.get("actions", Content.AmmoV3.SLOW_ACTIONS)))
+			"jam": jam = maxi(jam, int(entry.get("actions", Content.AmmoV3.JAM_ACTIONS)))
+			_: aim = true
+		entry.left = int(entry.left) - 1
+		if int(entry.left) > 0: keep.append(entry)
+	s.v3_carry = keep
+	var target := -1
+	if aim:
+		# The second enemy in line — the same pick a 우회탄 makes.
+		var second := shot_targets("bypass")
+		if not second.is_empty() and int(second[0]) != target_index(): target = int(second[0])
+	return {"target": target, "twin": twin, "slow": slow, "jam": jam, "twin_bonus": twin_bonus, "echo": echo, "mark": mark}
+
 func _cool_third_round(parts: Array, context: Dictionary) -> int:
-	var cooled := mini(int(s.heat), int(Content.PARTS.chain_sink.third_cooling)) if parts.has("chain_sink") and int(context.get("fired_count", -1)) == 2 else 0
+	var cooled := mini(int(s.heat), int(Content.PARTS.chain_sink.third_cooling) + PartTuning.star(s, "chain_sink")) if parts.has("chain_sink") and int(context.get("fired_count", -1)) == 2 else 0
 	s.heat -= cooled
 	return cooled
 
 # Follow-up direct impacts are bounded by remaining hits/targets. No recursive
 # status, boost, heat or proc reactivation. Scatter's initial target stays random;
 # continuation always uses the public nearest-target rule.
-func _engine_relay(id: String, remaining: int, overflow: int, base: int, factor: float, percent: int, pen: int, parts: Array, gate_percent: int = 100, overdrive_percent: int = 100) -> Dictionary:
+func _overflow_target(impact_distance: int) -> int:
+	var selected := -1
+	var distance := 2147483647
+	for candidate in active_targets():
+		if Engines.transfer_variant_for_qa & 1 and Ranged.is_projectile(candidate):continue
+		var value := int(target_entity(candidate).distance)
+		# Same-depth formations remain hittable; never bounce toward the player.
+		if Engines.transfer_variant_for_qa & 4 and value<impact_distance:continue
+		if value<distance or (value==distance and Ranged.is_projectile(candidate)):
+			selected=candidate;distance=value
+	return selected
+
+func _engine_relay(id: String, remaining: int, overflow: int, base: int, factor: float, percent: int, pen: int, parts: Array, gate_percent: int = 100, overdrive_percent: int = 100, impact_distance: int = -1) -> Dictionary:
 	var events: Array = []
 	var total := 0
 	var connected := 0
 	var reached: Array=[]
 	while remaining>0 or overflow>0:
-		var next := target_index()
+		var next := _overflow_target(impact_distance) if overflow>0 and Engines.transfer_enabled(s) else target_index()
 		if next<0: break
 		var wreck := Wreckage.blocker(s.enemies, next)
 		if wreck >= 0:
@@ -1239,13 +1575,14 @@ func _engine_relay(id: String, remaining: int, overflow: int, base: int, factor:
 		var blocked := int(other.get("barrier",0))>0
 		var amount := overflow
 		if not is_overflow:
-			var added := Content.weakness_bonus(id,other)+Roles.control_bonus(s,parts,other)+(2 if parts.has("igniter") and int(other.get("burn",0))>0 else 0)+(PartTuning.execute_bonus(s) if parts.has("executioner") and PartTuning.executes(s, hp, int(other.get("max_hp", hp))) else 0)
+			var added := Content.weakness_bonus(id,other)+Roles.control_bonus(s,parts,other)+(PartTuning.igniter_bonus(s) if parts.has("igniter") and int(other.get("burn",0))>0 else 0)+(PartTuning.execute_bonus(s) if parts.has("executioner") and PartTuning.executes(s, hp, int(other.get("max_hp", hp))) else 0)
 			amount = int((base+added)*factor*percent*gate_percent*overdrive_percent/1000000.0)
-		amount = Content.armored_damage(amount,maxi(0,int(other.def)-pen),s,0 if is_overflow else 1)
+			amount = int(amount*Factions.direct_percent(other)/100.0)
+		amount = Content.armored_damage(amount,maxi(0,Factions.armor(s,next)-pen),s,0 if is_overflow else 1)
 		var dealt := 0
 		var removed := 0
 		if blocked:
-			removed=Noble.strip(other,(2 if parts.has("breaker") else 1)+(1 if (Noble.shielded(other) or Central.active(other)) and str(Content.AMMO[id].attribute)=="electric" and not is_overflow else 0), "" if is_overflow else Content.source_id(id))
+			removed=Noble.strip(other,(2 + PartTuning.star(s, "breaker") if parts.has("breaker") else 1)+(1 if (Noble.shielded(other) or Central.active(other)) and str(Content.AMMO[id].attribute)=="electric" and not is_overflow else 0), "" if is_overflow else Content.source_id(id))
 		else:
 			dealt = mini(hp,amount)
 			other.hp -= dealt
@@ -1258,7 +1595,7 @@ func _engine_relay(id: String, remaining: int, overflow: int, base: int, factor:
 				other.hp -= extra
 				dealt += extra
 		total += dealt
-		events.append({"kind":"overflow" if is_overflow else "relay","target":next,"damage":dealt,"hp":int(other.hp),"barrier":int(other.get("barrier",0)),"focus_hits":int(other.get("focus_hits",0)),"blocked_hits":1 if blocked else 0,"intercept":Ranged.is_projectile(next) and int(other.hp)<=0})
+		events.append({"kind":"overflow" if is_overflow else "relay","target":next,"impact_distance":impact_distance,"target_distance":int(other.distance),"damage":dealt,"hp":int(other.hp),"barrier":int(other.get("barrier",0)),"focus_hits":int(other.get("focus_hits",0)),"blocked_hits":1 if blocked else 0,"intercept":Ranged.is_projectile(next) and int(other.hp)<=0})
 		if Roles.builds(s) and not is_overflow and not blocked and Roles.control_bonus(s,parts,other)>0:events[-1].control_bonus=2
 		if Noble.shielded(other):
 			events[-1].exposure_left=int(other.exposure_left)
@@ -1294,7 +1631,7 @@ func preview() -> Dictionary:
 	var source: String = Content.source_id(str(stack.front()))
 	var triad_ready: bool = recent.size() >= 2 and recent[-1] != recent[-2] and source != recent[-1] and source != recent[-2]
 	var rounds := _recent_part_rounds() if s.phase == "ready" else []
-	return copy._shot(str(stack.front()), -1, {"weapon_factor":3 if WeaponRoles.mark(s)==0 else (LaunchBalance.REWIND_FACTOR if WeaponRoles.kind(s)=="rewinder" and LaunchBalance.rewind_ready(s) and Content.is_attack(str(stack.front())) else 1),"previous_round": str(rounds.back()) if not rounds.is_empty() else "", "first": recent.is_empty(), "last": stack.size() == 1, "last_attack": not stack.slice(1).any(func(round_id): return Content.is_attack(str(round_id))), "triad": triad_ready, "fired_count": recent.size(), "sequence_count": Content.prior_kind_count(recent, str(stack.front())), "recent_sources": recent.duplicate(), "breech": PartTuning.breech_ready(s, Content.active_parts(s)) and Content.is_attack(str(stack.front()))})
+	return copy._shot(str(stack.front()), -1, {"weapon_factor":3 if WeaponRoles.mark(s)==0 else (LaunchBalance.REWIND_FACTOR if WeaponRoles.kind(s)=="rewinder" and LaunchBalance.rewind_ready(s) and Content.is_attack(str(stack.front())) else 1),"previous_round": str(rounds.back()) if not rounds.is_empty() else "", "first": recent.is_empty(), "last": stack.size() == 1, "last_attack": not stack.slice(1).any(func(round_id): return Content.is_attack(str(round_id))), "triad": triad_ready, "fired_count": recent.size(), "sequence_count": Content.prior_kind_count(recent, str(stack.front())), "recent_sources": recent.duplicate(), "after_swap": first_attack_after_swap(), "breech": PartTuning.breech_ready(s, Content.active_parts(s)) and Content.is_attack(str(stack.front()))})
 
 func movement_preview(turn_count: int) -> Array:
 	var copy = get_script().new()
@@ -1342,6 +1679,15 @@ func deck_limit() -> int:
 	if s.get("course", false):
 		for stage in range(int(s.floor) + 1, 7): reserved += Content.COURSE_GRANTS[stage].size()
 	return Reserve.limit(s) - reserved
+
+## Rounds that count against the carry limit. 특수탄 손패 장전: only the basic rounds; the special
+## pile rides on top (docs/direction/special-hand-loading.md). Other runs: the whole bag.
+func carried() -> int:
+	if not SpecialHand.enabled(s): return s.deck.size()
+	return s.deck.filter(func(id): return SpecialHand.is_basic(str(id))).size()
+
+func special_count() -> int:
+	return s.deck.size() - carried()
 
 func reward_options() -> Array:
 	var options := Content.rewards_for(int(s.floor), int(s.seed), str(s.gun), s.get("course", false))
@@ -1427,6 +1773,7 @@ func _cancel_field_compression() -> bool:
 	return true
 
 func _discard_fired_round(id: String) -> void:
+	var before: int = s.discard.size()
 	if Content.is_temporary(id) and not s.get("field_compression", {}).is_empty() and str(s.field_compression.get("id", "")) == id:
 		var source := str(s.field_compression.source)
 		s.discard.append(source)
@@ -1434,6 +1781,7 @@ func _discard_fired_round(id: String) -> void:
 		s.field_compression = {}
 	elif id != "basic" or Content.uses_ammo_cards(s):
 		s.discard.append(id)
+	if Reserve.recycling(s): s.spent_rounds = int(s.get("spent_rounds", 0)) + s.discard.size() - before
 
 func _release_unfired_field_round() -> void:
 	if s.get("field_compression", {}).is_empty() or str(s.field_compression.get("zone", "")) != "magazine": return
@@ -1448,7 +1796,7 @@ func exchange(id: String) -> bool:
 	if s.draw.is_empty() and (Reserve.enabled(s) or s.discard.is_empty()): return false
 	s.hand.erase(id)
 	_refill(s.hand.size() + 1)
-	s.discard.append(id)
+	_discard_fired_round(id)
 	s.exchange_left -= 1
 	s.message = "%s 교환 · 이번 전투 사용함으로 이동" % Content.AMMO[id].name if Reserve.enabled(s) else "%s 교환 · 다음 재장전 때 교환 %d회 복구" % [Content.AMMO[id].name, Content.exchange_capacity(s)]
 	_record("exchange", {"id": id})
@@ -1514,10 +1862,25 @@ func restore_run(path: String) -> bool:
 	return restore_state(parsed)
 
 func restore_state(source: Dictionary) -> bool:
+	if not Content.Growth.valid(source, Content.AMMO): return false
+	if not Content.Supply.valid(source): return false
+	if not Engines.transfer_valid(source): return false
 	var parsed: Dictionary = source.duplicate(true)
+	Ranged.normalize_legacy_burn(parsed)
 	if not FireHeatTrial.valid(parsed):return false
 	if not preload("res://redesign/combat_approach_trial.gd").valid(parsed): return false
 	if not _whole(parsed.get("magazine_trial_version", 0), 0, MagazineTrial.VERSION): return false
+	if not _whole(parsed.get("draw_shuffle_version", 0), 0, Reserve.SHUFFLE_VERSION): return false
+	if int(parsed.get("draw_shuffle_version", 0)) > 0 and not MagazineTrial.enabled(parsed): return false
+	if not _whole(parsed.get("mixed_start_version", 0), 0, MagazineBuild.MIXED_START_VERSION): return false
+	if int(parsed.get("mixed_start_version", 0)) > 0 and not MagazineTrial.weapons_enabled(parsed): return false
+	if not _whole(parsed.get("recycle_version", 0), 0, Reserve.RECYCLE_VERSION): return false
+	if not _whole(parsed.get("recycles", 0), 0, 1000000) or not _whole(parsed.get("spent_rounds", 0), 0, 1000000): return false
+	if Reserve.recycling(parsed):
+		if not MagazineTrial.weapons_enabled(parsed) or int(parsed.get("emergency_uses", 0)) != 0: return false
+		var cycles := int(parsed.get("recycles", 0))
+		if int(parsed.get("spent_rounds", 0)) < cycles: return false
+	elif int(parsed.get("recycles", 0)) != 0 or int(parsed.get("spent_rounds", 0)) != 0: return false
 	if not _whole(parsed.get("weapon_magazine_version", 0), 0, MagazineTrial.WEAPON_VERSION): return false
 	if int(parsed.get("weapon_magazine_version", 0)) > 0 and (not MagazineTrial.enabled(parsed) or int(parsed.get("weapon_version", 0)) != 1): return false
 	if parsed.has("magazine_ejected") and (not MagazineTrial.weapons_enabled(parsed) or not _whole(parsed.magazine_ejected,0,Content.eject_limit(parsed))): return false
@@ -1534,7 +1897,14 @@ func restore_state(source: Dictionary) -> bool:
 	if not Salvage.valid(parsed): return false
 	if not AmmoRevision.valid(parsed): return false
 	if not LaunchBalance.valid(parsed): return false
+	if not Ascension.valid(parsed): return false
+	# 정비 도구 (field_tools.gd): a combat carries the run's tools from the version on.
+	if FieldTools.enabled(parsed):
+		if int(parsed.tools_version) != FieldTools.VERSION or not FieldTools.valid_list(parsed.get("tools")): return false
+	elif parsed.has("tools") and not (parsed.tools is Array and parsed.tools.is_empty()): return false
+	if not _whole(parsed.get("ember_pursuit_version", 0), 0, ConditionalParts.VERSION): return false
 	if not Balance.valid(parsed): return false
+	if not Content.PartsV3.valid(parsed): return false
 	if not Patterns.valid(parsed): return false
 	if FocusBuild.enabled(parsed) and int(parsed.get("fire_control_version",0)) != FireHeatTrial.CAMPAIGN_VERSION: return false
 	if MagazineBuild.enabled(parsed) and not MagazineTrial.weapons_enabled(parsed): return false
@@ -1569,7 +1939,8 @@ func restore_state(source: Dictionary) -> bool:
 		return false
 	if int(parsed.version)<15: parsed.engine = Engines.fresh()
 	if not Gates.valid(parsed): return false
-	if not Engines.valid(parsed.get("engine"),Engines.Growth.limit(parsed)): return false
+	var gain_limit := Engines.IDS.size() if Content.collectible_drives(parsed) else 1
+	if not Engines.valid(parsed.get("engine"), Engines.Growth.limit(parsed), gain_limit): return false
 	if not parsed.has("course"): parsed.course = false
 	if not parsed.course is bool: return false
 	# Old heat meant extra reload turns, never temperature. Preserve that debt
@@ -1687,6 +2058,14 @@ func restore_state(source: Dictionary) -> bool:
 		else: return false
 	if parsed.course and (int(parsed.field_compression_left) != 0 or not parsed.field_compression.is_empty()): return false
 	var owned: Array = parsed.hand + parsed.draw + parsed.discard
+	owned.append_array(parsed.get("held_front", []))
+	# 특수탄 손패 장전: the special pile, the hand and the planned slots hold the rest of the bag.
+	if SpecialHand.enabled(parsed):
+		for zone in ["special_draw", "special_discard", "special_hand", "load_slots"]:
+			var cards = parsed.get(zone, [])
+			if not cards is Array: return false
+			for id in cards:
+				if not str(id).is_empty() and str(id) != SpecialHand.SPAN: owned.append(id)
 	for id in parsed.magazine:
 		if Content.is_temporary(str(id)):
 			owned.append(Content.compression_source(str(id)))
@@ -1696,6 +2075,15 @@ func restore_state(source: Dictionary) -> bool:
 		if Content.is_temporary(str(id)):
 			owned.append(Content.compression_source(str(id)))
 			owned.append(Content.compression_source(str(id)))
+	# 특수탄 손패 장전: a neighbour-changed round is still its basic round in the bag.
+	if SpecialHand.enabled(parsed):
+		var changed = parsed.get("hand_changed", [])
+		if not changed is Array: return false
+		for entry in changed:
+			if not entry is Dictionary or not Content.AMMO.has(str(entry.get("id", ""))) or not SpecialHand.is_basic(str(entry.get("original", ""))): return false
+			var at := owned.find(str(entry.id))
+			if at < 0: return false
+			owned[at] = str(entry.original)
 	owned.sort()
 	if owned.size() != parsed.deck.size() + Reserve.generated_count(parsed): return false
 	var expected: Array = parsed.deck.duplicate()
@@ -1705,8 +2093,9 @@ func restore_state(source: Dictionary) -> bool:
 	if not parsed.enemies is Array or parsed.enemies.is_empty() or parsed.enemies.size() > 8: return false
 	if not parsed.reinforcements is Array or parsed.reinforcements.size() > 8 or parsed.enemies.size() + parsed.reinforcements.size() > 8: return false
 	if not _whole(parsed.encounter_total, 1, 8) or not _whole(parsed.deployed, 1, 8) or not _whole(parsed.wave, 1, 8): return false
+	var interrupt_limit := _maximum_interrupt(parsed)
 	for enemy in parsed.enemies + parsed.reinforcements:
-		if not _valid_enemy(enemy): return false
+		if not _valid_enemy(enemy, interrupt_limit): return false
 		if int(enemy.get("foundry_version", 0)) == 3 and not Patterns.enabled(parsed): return false
 		if not Content.pressure_combat(parsed) and (int(enemy.get("foundry_version",0))>=2 or int(enemy.get("central_version",0))>=2): return false
 	if not Ranged.valid_state(parsed): return false
@@ -1787,13 +2176,25 @@ func _whole(value: Variant, minimum: int, maximum: int) -> bool:
 	if not (value is int or value is float): return false
 	return is_finite(float(value)) and float(value) == floorf(float(value)) and value >= minimum and value <= maximum
 
-func _valid_enemy(enemy: Variant) -> bool:
+func _maximum_interrupt(state: Dictionary) -> int:
+	var maximum := 2 # The patrol link can grant a two-action interruption.
+	# 탄환 v3 차단 장약: refined (3 actions) + 계열 숙련 길게 (+1~3).
+	if Content.AmmoV3.enabled(state): maximum = Content.AmmoV3.REFINED_ACTIONS + Content.AmmoV3.MASTERY_LIMIT
+	for id in Content.AMMO:
+		var spec: Dictionary = Content.AMMO[id]
+		if spec.effect != "disrupt" or (Content.Growth.level(id,Content.AMMO)>0 and not Content.Growth.enabled(state)): continue
+		maximum = maxi(maximum,Content.effect_value(id,state))
+	return maximum
+
+func _valid_enemy(enemy: Variant, interrupt_limit: int = 2) -> bool:
 	if not enemy is Dictionary: return false
+	if not Factions.valid(enemy): return false
+	if preload("res://redesign/slum_chieftain.gd").active(enemy) and not _whole(enemy.get("rush_phase",-1),0,3): return false
 	if not preload("res://redesign/foundry_workers.gd").valid(enemy): return false
 	if not preload("res://redesign/garden_hunters.gd").valid(enemy): return false
 	if not Noble.valid(enemy): return false
 	if not Central.valid(enemy): return false
-	if not _whole(enemy.get("jammed", 0), 0, 2) or not enemy.get("disrupted", false) is bool: return false
+	if not _whole(enemy.get("jammed", 0), 0, interrupt_limit) or not enemy.get("disrupted", false) is bool: return false
 	if int(enemy.get("jammed", 0)) > 0 and not bool(enemy.get("disrupted", false)): return false
 	for key in ["kind", "name", "hp", "max_hp", "def", "speed", "distance", "burn"]:
 		if not enemy.has(key): return false
@@ -1801,6 +2202,8 @@ func _valid_enemy(enemy: Variant) -> bool:
 	for key in ["hp", "max_hp", "def", "speed", "distance", "burn"]:
 		if not _whole(enemy[key], 0, 1000000): return false
 	if enemy.hp > enemy.max_hp or not _whole(enemy.burn, 0, 6) or not _whole(enemy.get("focus_hits", 0), 0, 2): return false
+	if enemy.has("ember_pursuit_used") and (not enemy.ember_pursuit_used is bool or not enemy.ember_pursuit_used or int(enemy.burn) == 0): return false
+	if enemy.has("control_pursuit_used") and (not enemy.control_pursuit_used is bool or not enemy.control_pursuit_used): return false
 	if not _whole(enemy.get("barrier", 0), 0, 9) or not _whole(enemy.get("barrier_max", 0), 0, 9) or int(enemy.get("barrier", 0)) > int(enemy.get("barrier_max", 0)): return false
 	if not _whole(enemy.get("charge", 0), 0, 9) or not _whole(enemy.get("charge_max", 0), 0, 9) or not _whole(enemy.get("charge_pull", 0), 0, 9): return false
 	if int(enemy.get("charge_max", 0)) > 0 and int(enemy.get("charge", 0)) >= int(enemy.get("charge_max", 0)): return false

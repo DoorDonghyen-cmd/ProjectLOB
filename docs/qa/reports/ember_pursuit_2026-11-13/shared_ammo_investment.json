@@ -1,0 +1,1871 @@
+{
+  "comparisons": [
+    {
+      "arrival": 46,
+      "case": "single_17_n10502",
+      "node": 10502.0,
+      "offers": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "rammer",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_single_add",
+      "rerolls": 2,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 38,
+          "credit_after_route": 54,
+          "equipped": [
+            "coil"
+          ],
+          "paid": 8,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 4,
+              "nearest": 30,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 10,
+              "turns": 12
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 28,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 15,
+              "turns": 16
+            }
+          ]
+        },
+        {
+          "acquired": "bore_c",
+          "choice": "ammo",
+          "credit_after": 14,
+          "credit_after_route": 30,
+          "equipped": [
+            "coil"
+          ],
+          "paid": 32,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 28,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 9,
+              "turns": 10
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 28,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 14,
+              "turns": 14
+            }
+          ]
+        },
+        {
+          "acquired": "tag_single_add",
+          "choice": "part",
+          "credit_after": 8,
+          "credit_after_route": 24,
+          "equipped": [
+            "coil",
+            "tag_single_add"
+          ],
+          "paid": 38,
+          "removed": "",
+          "route": [
+            {
+              "activations": 9,
+              "families": {
+                "arc": 2,
+                "bore": 4,
+                "detonate": 2,
+                "pierce": 1
+              },
+              "forced": 0,
+              "nearest": 34,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 10,
+              "turns": 8
+            },
+            {
+              "activations": 10,
+              "families": {
+                "arc": 2,
+                "bore": 4,
+                "detonate": 2,
+                "pierce": 2
+              },
+              "forced": 0,
+              "nearest": 30,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 11,
+              "turns": 10
+            }
+          ]
+        }
+      ],
+      "route": [
+        10603,
+        10703
+      ],
+      "shop_file": "single_17_n10502_tag_single_add"
+    },
+    {
+      "arrival": 57,
+      "case": "single_17_n20402",
+      "node": 20402.0,
+      "offers": [
+        {
+          "id": "spread",
+          "price": 12,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "sequencer",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_single_add",
+      "rerolls": 0,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 57,
+          "credit_after_route": 74,
+          "equipped": [
+            "coil",
+            "igniter"
+          ],
+          "paid": 0,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 28,
+              "node": 20502,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 9,
+              "turns": 8
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 28,
+              "node": 20602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 10,
+              "turns": 8
+            }
+          ]
+        },
+        {
+          "acquired": "spread",
+          "choice": "ammo",
+          "credit_after": 45,
+          "credit_after_route": 62,
+          "equipped": [
+            "coil",
+            "igniter"
+          ],
+          "paid": 12,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 24,
+              "node": 20502,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 9,
+              "turns": 8
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 29,
+              "node": 20602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 10,
+              "turns": 8
+            }
+          ]
+        },
+        {
+          "acquired": "tag_single_add",
+          "choice": "part",
+          "credit_after": 27,
+          "credit_after_route": 47,
+          "equipped": [
+            "coil",
+            "igniter",
+            "tag_single_add"
+          ],
+          "paid": 30,
+          "removed": "",
+          "route": [
+            {
+              "activations": 7,
+              "families": {
+                "arc": 1,
+                "bore": 3,
+                "detonate": 1,
+                "pierce": 2
+              },
+              "forced": 0,
+              "nearest": 28,
+              "node": 20502,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 8,
+              "turns": 7
+            },
+            {
+              "activations": 7,
+              "families": {
+                "arc": 3,
+                "bore": 2,
+                "pierce": 2
+              },
+              "forced": 0,
+              "nearest": 29,
+              "node": 20602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 8,
+              "turns": 8
+            }
+          ]
+        }
+      ],
+      "route": [
+        20502,
+        20602
+      ],
+      "shop_file": "single_17_n20402_tag_single_add"
+    },
+    {
+      "arrival": 31,
+      "case": "single_17_n30401",
+      "node": 30401.0,
+      "offers": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "opening",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_single_add",
+      "rerolls": 0,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 31,
+          "credit_after_route": 65,
+          "equipped": [
+            "tag_control_mult",
+            "coil",
+            "igniter",
+            "tag_hot_mult"
+          ],
+          "paid": 0,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 27,
+              "node": 30501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 9,
+              "turns": 9
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 28,
+              "node": 30601,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 10,
+              "turns": 8
+            }
+          ]
+        },
+        {
+          "acquired": "bore_c",
+          "choice": "ammo",
+          "credit_after": 7,
+          "credit_after_route": 40,
+          "equipped": [
+            "tag_control_mult",
+            "coil",
+            "igniter",
+            "tag_hot_mult"
+          ],
+          "paid": 24,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 28,
+              "node": 30501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 9,
+              "turns": 8
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 26,
+              "node": 30601,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 11,
+              "turns": 10
+            }
+          ]
+        },
+        {
+          "acquired": "tag_single_add",
+          "choice": "part",
+          "credit_after": 1,
+          "credit_after_route": 35,
+          "equipped": [
+            "tag_control_mult",
+            "coil",
+            "igniter",
+            "tag_hot_mult",
+            "tag_single_add"
+          ],
+          "paid": 30,
+          "removed": "",
+          "route": [
+            {
+              "activations": 6,
+              "families": {
+                "arc": 1,
+                "bore": 3,
+                "detonate": 1,
+                "pierce": 1
+              },
+              "forced": 0,
+              "nearest": 27,
+              "node": 30501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 9,
+              "turns": 9
+            },
+            {
+              "activations": 6,
+              "families": {
+                "arc": 1,
+                "bore": 3,
+                "detonate": 2
+              },
+              "forced": 0,
+              "nearest": 28,
+              "node": 30601,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 10,
+              "turns": 8
+            }
+          ]
+        }
+      ],
+      "route": [
+        30501,
+        30601
+      ],
+      "shop_file": "single_17_n30401_tag_single_add"
+    },
+    {
+      "arrival": 44,
+      "case": "single_17_n40401",
+      "node": 40401.0,
+      "offers": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_fire_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "third_striker",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_fire_add",
+      "rerolls": 0,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 44,
+          "credit_after_route": 79,
+          "equipped": [
+            "tag_control_mult",
+            "tag_hot_mult",
+            "coil",
+            "igniter",
+            "tally"
+          ],
+          "paid": 0,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 35,
+              "node": 40501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 11,
+              "turns": 9
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 23,
+              "node": 40602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 16,
+              "turns": 16
+            }
+          ]
+        },
+        {
+          "acquired": "bore_c",
+          "choice": "ammo",
+          "credit_after": 20,
+          "credit_after_route": 57,
+          "equipped": [
+            "tag_control_mult",
+            "tag_hot_mult",
+            "coil",
+            "igniter",
+            "tally"
+          ],
+          "paid": 24,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 35,
+              "node": 40501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 9,
+              "turns": 8
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 22,
+              "node": 40602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 16,
+              "turns": 17
+            }
+          ]
+        },
+        {
+          "acquired": "tag_fire_add",
+          "choice": "part",
+          "credit_after": 14,
+          "credit_after_route": 49,
+          "equipped": [
+            "tag_control_mult",
+            "tag_hot_mult",
+            "coil",
+            "igniter",
+            "tally"
+          ],
+          "paid": 30,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 35,
+              "node": 40501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 11,
+              "turns": 9
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 23,
+              "node": 40602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 16,
+              "turns": 16
+            }
+          ]
+        },
+        {
+          "acquired": "tag_fire_add",
+          "choice": "part",
+          "credit_after": 14,
+          "credit_after_route": 49,
+          "equipped": [
+            "tag_fire_add",
+            "tag_hot_mult",
+            "coil",
+            "igniter",
+            "tally"
+          ],
+          "paid": 30,
+          "removed": "tag_control_mult",
+          "route": [
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 35,
+              "node": 40501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 11,
+              "turns": 9
+            },
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 25,
+              "node": 40602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 15,
+              "turns": 15
+            }
+          ]
+        },
+        {
+          "acquired": "tag_fire_add",
+          "choice": "part",
+          "credit_after": 14,
+          "credit_after_route": 48,
+          "equipped": [
+            "tag_control_mult",
+            "tag_fire_add",
+            "coil",
+            "igniter",
+            "tally"
+          ],
+          "paid": 30,
+          "removed": "tag_hot_mult",
+          "route": [
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 35,
+              "node": 40501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 12,
+              "turns": 9
+            },
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 25,
+              "node": 40602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 15,
+              "turns": 15
+            }
+          ]
+        },
+        {
+          "acquired": "tag_fire_add",
+          "choice": "part",
+          "credit_after": 14,
+          "credit_after_route": 49,
+          "equipped": [
+            "tag_control_mult",
+            "tag_hot_mult",
+            "tag_fire_add",
+            "igniter",
+            "tally"
+          ],
+          "paid": 30,
+          "removed": "coil",
+          "route": [
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 35,
+              "node": 40501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 11,
+              "turns": 9
+            },
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 23,
+              "node": 40602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 16,
+              "turns": 16
+            }
+          ]
+        },
+        {
+          "acquired": "tag_fire_add",
+          "choice": "part",
+          "credit_after": 14,
+          "credit_after_route": 48,
+          "equipped": [
+            "tag_control_mult",
+            "tag_hot_mult",
+            "coil",
+            "tag_fire_add",
+            "tally"
+          ],
+          "paid": 30,
+          "removed": "igniter",
+          "route": [
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 35,
+              "node": 40501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 12,
+              "turns": 9
+            },
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 23,
+              "node": 40602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 17,
+              "turns": 16
+            }
+          ]
+        },
+        {
+          "acquired": "tag_fire_add",
+          "choice": "part",
+          "credit_after": 14,
+          "credit_after_route": 49,
+          "equipped": [
+            "tag_control_mult",
+            "tag_hot_mult",
+            "coil",
+            "igniter",
+            "tag_fire_add"
+          ],
+          "paid": 30,
+          "removed": "tally",
+          "route": [
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 35,
+              "node": 40501,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 11,
+              "turns": 9
+            },
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 19,
+              "node": 40602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 18,
+              "turns": 17
+            }
+          ]
+        }
+      ],
+      "route": [
+        40501,
+        40602
+      ],
+      "shop_file": "single_17_n40401_tag_fire_add"
+    },
+    {
+      "arrival": 30,
+      "case": "single_23_n502",
+      "node": 502.0,
+      "offers": [
+        {
+          "id": "spread",
+          "price": 12,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "intro_discount": true,
+          "new": true,
+          "price": 18,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "capacitor",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_single_add",
+      "rerolls": 1,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 27,
+          "credit_after_route": 37,
+          "equipped": [],
+          "paid": 3,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 24,
+              "node": 601,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 5,
+              "turns": 4
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 14,
+              "node": 802,
+              "phase": "reward",
+              "shots": 9,
+              "turns": 10
+            }
+          ]
+        },
+        {
+          "acquired": "spread",
+          "choice": "ammo",
+          "credit_after": 15,
+          "credit_after_route": 25,
+          "equipped": [],
+          "paid": 15,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 24,
+              "node": 601,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 5,
+              "turns": 4
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 4,
+              "nearest": 0,
+              "node": 802,
+              "phase": "lost",
+              "shots": 8,
+              "turns": 11
+            }
+          ]
+        },
+        {
+          "acquired": "tag_single_add",
+          "choice": "part",
+          "credit_after": 9,
+          "credit_after_route": 19,
+          "equipped": [
+            "tag_single_add"
+          ],
+          "paid": 21,
+          "removed": "",
+          "route": [
+            {
+              "activations": 4,
+              "families": {
+                "arc": 1,
+                "bore": 2,
+                "bypass": 1
+              },
+              "forced": 0,
+              "nearest": 26,
+              "node": 601,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 5,
+              "turns": 4
+            },
+            {
+              "activations": 4,
+              "families": {
+                "arc": 1,
+                "bore": 2,
+                "bypass": 1
+              },
+              "forced": 0,
+              "nearest": 14,
+              "node": 802,
+              "phase": "reward",
+              "shots": 7,
+              "turns": 5
+            }
+          ]
+        }
+      ],
+      "route": [
+        601,
+        702,
+        802
+      ],
+      "shop_file": "single_23_n502_tag_single_add"
+    },
+    {
+      "arrival": 46,
+      "case": "heavy_17_n10502",
+      "node": 10502.0,
+      "offers": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_fire_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "opening",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_fire_add",
+      "rerolls": 2,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 38,
+          "credit_after_route": 54,
+          "equipped": [
+            "coil"
+          ],
+          "paid": 8,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 26,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 20,
+              "turns": 17
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 21,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 35,
+              "turns": 33
+            }
+          ]
+        },
+        {
+          "acquired": "bore_c",
+          "choice": "ammo",
+          "credit_after": 14,
+          "credit_after_route": 30,
+          "equipped": [
+            "coil"
+          ],
+          "paid": 32,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 20,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 25,
+              "turns": 22
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 24,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 31,
+              "turns": 29
+            }
+          ]
+        },
+        {
+          "acquired": "tag_fire_add",
+          "choice": "part",
+          "credit_after": 8,
+          "credit_after_route": 24,
+          "equipped": [
+            "coil",
+            "tag_fire_add"
+          ],
+          "paid": 38,
+          "removed": "",
+          "route": [
+            {
+              "activations": 3,
+              "families": {
+                "bore": 1,
+                "detonate": 2
+              },
+              "forced": 0,
+              "nearest": 26,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 20,
+              "turns": 17
+            },
+            {
+              "activations": 1,
+              "families": {
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 21,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 35,
+              "turns": 33
+            }
+          ]
+        }
+      ],
+      "route": [
+        10603,
+        10703
+      ],
+      "shop_file": "heavy_17_n10502_tag_fire_add"
+    },
+    {
+      "arrival": 39,
+      "case": "heavy_17_n20402",
+      "node": 20402.0,
+      "offers": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "capacitor",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_single_add",
+      "rerolls": 1,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 36,
+          "credit_after_route": 52,
+          "equipped": [
+            "coil",
+            "compression_sink"
+          ],
+          "paid": 3,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 16,
+              "node": 20502,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 31,
+              "turns": 23
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 12,
+              "node": 20602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 26,
+              "turns": 19
+            }
+          ]
+        },
+        {
+          "acquired": "bore_c",
+          "choice": "ammo",
+          "credit_after": 12,
+          "credit_after_route": 28,
+          "equipped": [
+            "coil",
+            "compression_sink"
+          ],
+          "paid": 27,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 12,
+              "node": 20502,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 25,
+              "turns": 17
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 18,
+              "node": 20602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 23,
+              "turns": 17
+            }
+          ]
+        },
+        {
+          "acquired": "tag_single_add",
+          "choice": "part",
+          "credit_after": 6,
+          "credit_after_route": 22,
+          "equipped": [
+            "coil",
+            "compression_sink",
+            "tag_single_add"
+          ],
+          "paid": 33,
+          "removed": "",
+          "route": [
+            {
+              "activations": 14,
+              "families": {
+                "arc": 3,
+                "bore": 7,
+                "detonate": 2,
+                "pierce": 2
+              },
+              "forced": 0,
+              "nearest": 18,
+              "node": 20502,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 31,
+              "turns": 23
+            },
+            {
+              "activations": 14,
+              "families": {
+                "arc": 3,
+                "bore": 7,
+                "detonate": 2,
+                "pierce": 2
+              },
+              "forced": 0,
+              "nearest": 12,
+              "node": 20602,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 26,
+              "turns": 19
+            }
+          ]
+        }
+      ],
+      "route": [
+        20502,
+        20602
+      ],
+      "shop_file": "heavy_17_n20402_tag_single_add"
+    },
+    {
+      "arrival": 33,
+      "case": "heavy_17_n30401",
+      "node": 30401.0,
+      "offers": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "capacitor",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_single_add",
+      "rerolls": 0,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 33,
+          "credit_after_route": 33,
+          "equipped": [
+            "coil",
+            "rammer",
+            "compression_sink",
+            "tag_hot_mult"
+          ],
+          "paid": 0,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 0,
+              "node": 30501,
+              "phase": "lost",
+              "shots": 40,
+              "turns": 40
+            }
+          ]
+        },
+        {
+          "acquired": "bore_c",
+          "choice": "ammo",
+          "credit_after": 9,
+          "credit_after_route": 9,
+          "equipped": [
+            "coil",
+            "rammer",
+            "compression_sink",
+            "tag_hot_mult"
+          ],
+          "paid": 24,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 0,
+              "node": 30501,
+              "phase": "lost",
+              "shots": 33,
+              "turns": 30
+            }
+          ]
+        },
+        {
+          "acquired": "tag_single_add",
+          "choice": "part",
+          "credit_after": 3,
+          "credit_after_route": 3,
+          "equipped": [
+            "coil",
+            "rammer",
+            "compression_sink",
+            "tag_hot_mult",
+            "tag_single_add"
+          ],
+          "paid": 30,
+          "removed": "",
+          "route": [
+            {
+              "activations": 9,
+              "families": {
+                "arc": 2,
+                "bore": 3,
+                "detonate": 1,
+                "pierce": 2,
+                "push": 1
+              },
+              "forced": 0,
+              "nearest": 0,
+              "node": 30501,
+              "phase": "lost",
+              "shots": 40,
+              "turns": 38
+            }
+          ]
+        }
+      ],
+      "route": [
+        30501,
+        30601
+      ],
+      "shop_file": "heavy_17_n30401_tag_single_add"
+    },
+    {
+      "arrival": 46,
+      "case": "burst_17_n10502",
+      "node": 10502.0,
+      "offers": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_fire_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "opening",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "part": "tag_fire_add",
+      "rerolls": 2,
+      "results": [
+        {
+          "acquired": "",
+          "choice": "hold",
+          "credit_after": 38,
+          "credit_after_route": 54,
+          "equipped": [
+            "coil"
+          ],
+          "paid": 8,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 18,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 16,
+              "turns": 14
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 26,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 19,
+              "turns": 17
+            }
+          ]
+        },
+        {
+          "acquired": "bore_c",
+          "choice": "ammo",
+          "credit_after": 14,
+          "credit_after_route": 30,
+          "equipped": [
+            "coil"
+          ],
+          "paid": 32,
+          "removed": "",
+          "route": [
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 28,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 12,
+              "turns": 11
+            },
+            {
+              "activations": 0,
+              "families": {},
+              "forced": 0,
+              "nearest": 26,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 20,
+              "turns": 18
+            }
+          ]
+        },
+        {
+          "acquired": "tag_fire_add",
+          "choice": "part",
+          "credit_after": 8,
+          "credit_after_route": 24,
+          "equipped": [
+            "coil",
+            "tag_fire_add"
+          ],
+          "paid": 38,
+          "removed": "",
+          "route": [
+            {
+              "activations": 2,
+              "families": {
+                "bore": 1,
+                "detonate": 1
+              },
+              "forced": 0,
+              "nearest": 18,
+              "node": 10603,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 16,
+              "turns": 14
+            },
+            {
+              "activations": 2,
+              "families": {
+                "detonate": 2
+              },
+              "forced": 0,
+              "nearest": 26,
+              "node": 10703,
+              "phase": "reward",
+              "reward": "credits",
+              "shots": 19,
+              "turns": 17
+            }
+          ]
+        }
+      ],
+      "route": [
+        10603,
+        10703
+      ],
+      "shop_file": "burst_17_n10502_tag_fire_add"
+    }
+  ],
+  "shops": [
+    {
+      "arrival": 46,
+      "available": [
+        "tag_single_add"
+      ],
+      "credits": 38,
+      "equipped": [
+        "coil"
+      ],
+      "name": "single_17_n10502",
+      "offer": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "rammer",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 2
+    },
+    {
+      "arrival": 57,
+      "available": [
+        "tag_single_add"
+      ],
+      "credits": 57,
+      "equipped": [
+        "coil",
+        "igniter"
+      ],
+      "name": "single_17_n20402",
+      "offer": [
+        {
+          "id": "spread",
+          "price": 12,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "sequencer",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 0
+    },
+    {
+      "arrival": 31,
+      "available": [
+        "tag_single_add"
+      ],
+      "credits": 31,
+      "equipped": [
+        "tag_control_mult",
+        "coil",
+        "igniter",
+        "tag_hot_mult"
+      ],
+      "name": "single_17_n30401",
+      "offer": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "opening",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 0
+    },
+    {
+      "arrival": 44,
+      "available": [
+        "tag_fire_add"
+      ],
+      "credits": 44,
+      "equipped": [
+        "tag_control_mult",
+        "tag_hot_mult",
+        "coil",
+        "igniter",
+        "tally"
+      ],
+      "name": "single_17_n40401",
+      "offer": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_fire_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "third_striker",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 0
+    },
+    {
+      "arrival": 30,
+      "available": [
+        "tag_single_add"
+      ],
+      "credits": 27,
+      "equipped": [],
+      "name": "single_23_n502",
+      "offer": [
+        {
+          "id": "spread",
+          "price": 12,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "intro_discount": true,
+          "new": true,
+          "price": 18,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "capacitor",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 1
+    },
+    {
+      "arrival": 46,
+      "available": [
+        "tag_fire_add"
+      ],
+      "credits": 38,
+      "equipped": [
+        "coil"
+      ],
+      "name": "heavy_17_n10502",
+      "offer": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_fire_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "opening",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 2
+    },
+    {
+      "arrival": 39,
+      "available": [
+        "tag_single_add"
+      ],
+      "credits": 36,
+      "equipped": [
+        "coil",
+        "compression_sink"
+      ],
+      "name": "heavy_17_n20402",
+      "offer": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "capacitor",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 1
+    },
+    {
+      "arrival": 33,
+      "available": [
+        "tag_single_add"
+      ],
+      "credits": 33,
+      "equipped": [
+        "coil",
+        "rammer",
+        "compression_sink",
+        "tag_hot_mult"
+      ],
+      "name": "heavy_17_n30401",
+      "offer": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_single_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "capacitor",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 0
+    },
+    {
+      "arrival": 46,
+      "available": [
+        "tag_fire_add"
+      ],
+      "credits": 38,
+      "equipped": [
+        "coil"
+      ],
+      "name": "burst_17_n10502",
+      "offer": [
+        {
+          "id": "bore_c",
+          "price": 24,
+          "sold": false,
+          "type": "ammo"
+        },
+        {
+          "id": "tag_fire_add",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        },
+        {
+          "id": "opening",
+          "new": true,
+          "price": 30,
+          "sold": false,
+          "type": "part"
+        }
+      ],
+      "rerolls": 2
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "runtime_count": 463,
+  "changed": [
+    {
+      "file": "redesign/ammo_supply.gd",
+      "before": null,
+      "after": "b2da08243976d38774cce3e7accbd0d1a60e5155b4f6659209802df4d0ae8362"
+    },
+    {
+      "file": "redesign/build_choices.gd",
+      "before": "076d28c98e2331ef428e987c3add59752826137f4a25aee322197c422c8220dd",
+      "after": "7b205aee699a8d1ecfbe0d053bb0ed2e5c78fb5480754a1ea29035e23d2e629f"
+    },
+    {
+      "file": "redesign/campaign.gd",
+      "before": "e2cf5c4f04892895a726dcd20a786d6e124d0039171aeeca4559a5be09750864",
+      "after": "c98bcb08a4033fbd5978d999e636d9786443697bcb6c50d4b46bcc1c0a7a1eb8"
+    },
+    {
+      "file": "redesign/combat_log.gd",
+      "before": "bb8274369894197a2be65e7bd5eac30f28b9600ec94a1ebb663511b4288d1ba4",
+      "after": "e9afc0c9f1de2a63b12e3aadb0496eb040c2b345174ae388883b878eee942408"
+    },
+    {
+      "file": "redesign/content.gd",
+      "before": "8af9001119ba7e1455ba00ac02e8752c71599c725c80c767807975a98c4ad43d",
+      "after": "3a4fd9504da0f9ef2df92e7010f2f7b31459bc8d06591925902761c8e39da785"
+    },
+    {
+      "file": "redesign/focus_build.gd",
+      "before": "f3eb2105092ee48b3974264e9b7ebf8d082c10b249df0d072c60d00bb31ce3e5",
+      "after": "1cd98f77d119da5cab55bc5f6c621d1b8f233f913afcb853435be31885363e60"
+    },
+    {
+      "file": "redesign/live_campaign.gd",
+      "before": "bade6abd928c31d9b1762002faa23b77b951dbd6cc16b1bccdb0ba8ecd2c5355",
+      "after": "7692ea4fd421c6108246cf3ba197ed5ef157f8f9fcb2c00d68fc430792293840"
+    },
+    {
+      "file": "redesign/model.gd",
+      "before": "285e72a055d6fd4d6d33fb14852eb5a9a06fe28892a52f029d488084cd309907",
+      "after": "5e22be8078b062dcd5271bd2f549f78b4687746f801738d42ebb8ffbc478c69f"
+    }
+  ],
+  "overlay_reverses_exactly": true,
+  "other_runtime_matches_frozen": true,
+  "post_main_runs": "Only combat-log supply metadata added after acquisition/ablation. No legal damage, stock rule, input, price, timing or supply behavior changed. Final915 rule tests cover metadata, save/restore and profile logic; final104 actual UI tests include public default launch/resume."
+}

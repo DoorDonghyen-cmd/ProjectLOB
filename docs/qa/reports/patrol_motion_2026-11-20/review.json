@@ -1,0 +1,92 @@
+{
+  "actors": [
+    {
+      "distinct_sizes": 6,
+      "distinct_sources": 1,
+      "distinct_x": 76,
+      "kind": "wall",
+      "moving_frames": 214,
+      "name": "차단 경비기",
+      "sources": [
+        "res://assets/art/actor_cohesion_20261005/actors.tres::Atlas_wall[P: (172.0, 139.0), S: (921.0, 1038.0)]"
+      ],
+      "species": "patrol_guard"
+    },
+    {
+      "distinct_sizes": 12,
+      "distinct_sources": 1,
+      "distinct_x": 137,
+      "kind": "runner",
+      "moving_frames": 214,
+      "name": "순찰견",
+      "sources": [
+        "res://assets/art/actor_cohesion_20261005/actors.tres::Atlas_runner[P: (61.0, 243.0), S: (1152.0, 875.0)]"
+      ],
+      "species": "patrol_hound"
+    },
+    {
+      "distinct_sizes": 12,
+      "distinct_sources": 1,
+      "distinct_x": 51,
+      "kind": "evader",
+      "moving_frames": 108,
+      "name": "장각 순찰기",
+      "sources": [
+        "res://assets/art/actor_cohesion_20261005/actors.tres::Atlas_evader[P: (237.0, 105.0), S: (756.0, 1076.0)]"
+      ],
+      "species": "patrol_strider"
+    },
+    {
+      "distinct_sizes": 8,
+      "distinct_sources": 1,
+      "distinct_x": 13,
+      "kind": "caster",
+      "moving_frames": 169,
+      "name": "부유 감시기",
+      "sources": [
+        "res://assets/art/actor_cohesion_20261005/actors.tres::Atlas_caster[P: (272.0, 255.0), S: (723.0, 735.0)]"
+      ],
+      "species": "patrol_watcher"
+    },
+    {
+      "distinct_sizes": 8,
+      "distinct_sources": 1,
+      "distinct_x": 30,
+      "kind": "absorber",
+      "moving_frames": 56,
+      "name": "흡수 경비기",
+      "sources": [
+        "res://assets/art/actor_cohesion_20261005/actors.tres::Atlas_absorber[P: (181.0, 231.0), S: (888.0, 848.0)]"
+      ],
+      "species": "patrol_absorber"
+    },
+    {
+      "distinct_sizes": 8,
+      "distinct_sources": 1,
+      "distinct_x": 33,
+      "kind": "stance",
+      "moving_frames": 50,
+      "name": "전개 포대",
+      "sources": [
+        "res://assets/art/actor_cohesion_20261005/actors.tres::Atlas_stance[P: (62.0, 330.0), S: (1155.0, 712.0)]"
+      ],
+      "species": "patrol_artillery"
+    },
+    {
+      "distinct_sizes": 3,
+      "distinct_sources": 2,
+      "distinct_x": 2,
+      "kind": "spitter",
+      "moving_frames": 0,
+      "name": "폐쇄 당직",
+      "sources": [
+        "[P: (142.0, 80.0), S: (586.0, 858.0)]",
+        "[P: (736.0, 80.0), S: (784.0, 858.0)]"
+      ],
+      "species": "closure_watch"
+    }
+  ],
+  "checks": 16,
+  "failures": [],
+  "scope": "review only; authored formations with controlled direct entry, actual advance replay; no balance evidence"
+}

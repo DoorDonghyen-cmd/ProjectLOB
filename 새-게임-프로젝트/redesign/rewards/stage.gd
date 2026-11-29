@@ -4,18 +4,19 @@ extends TextureRect
 const Ascent = preload("res://redesign/ascent_background.gd")
 const Actor = preload("res://redesign/weapon_actor.gd")
 
+@export var show_actor := true
 var floor_y := 728.0
 var actor: Texture2D
 
 func _ready() -> void:
-	actor = Actor.portrait("carrier")
+	if show_actor: actor = Actor.portrait("carrier")
 	resized.connect(queue_redraw)
 
 func present(campaign) -> void:
-	var profile := Ascent.profile(int(campaign.s.region), int(campaign.s.floor), int(campaign.region_info().floors))
+	var profile := Ascent.profile(int(campaign.s.region), int(campaign.s.floor), int(campaign.region_info().floors),int(campaign.s.get("map_version",1)))
 	texture = Ascent.texture(profile)
 	floor_y = float(profile.floor_y)
-	actor = Actor.portrait(str(campaign.s.outfit))
+	actor = Actor.portrait(str(campaign.s.outfit)) if show_actor else null
 	queue_redraw()
 
 func _draw() -> void:

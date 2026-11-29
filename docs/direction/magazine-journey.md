@@ -34,7 +34,7 @@
 
 ## 조작과 저장
 
-- `OPEN_COMBAT_UI_STUDY.cmd`: 새 연속 여정. 기존 독립 비교는 `OPEN_MAGAZINE_COMPARISON.cmd`로 보존한다.
+- `tools/launchers/previews/OPEN_COMBAT_UI_STUDY.cmd`: 새 연속 여정. 기존 독립 비교는 `tools/launchers/previews/OPEN_MAGAZINE_COMPARISON.cmd`로 보존한다.
 - `덱`: 현재 보유 탄과 남은 탄을 확인. `파츠`: 실제 코어 배율·성장 조건 확인. 승리 후 성장한 값의 전후 차이를 표시한다.
 - `재도전`: 확인 후 현재 전투에 들어왔을 때의 덱·장비·성장·탄 순서·난수·빼내기 한도를 복원한다. 이전 전투의 보상은 보존한다. 승리 보상을 다시 받을 목적으로 이미 끝난 전투로 돌아갈 수 없다.
 - `새 출발`: 총기를 선택하고 명시적으로 출발해야 현재 여정을 새로 시작한다. 취소하면 그대로 유지한다.

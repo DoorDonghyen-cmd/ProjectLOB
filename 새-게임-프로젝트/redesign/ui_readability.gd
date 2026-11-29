@@ -4,8 +4,11 @@ const FONT = preload("res://redesign/combat_pixel_font.tres")
 var host: Control
 var queued := false
 
+## Steam first (2026-11-24): 1008×454 left a 1920×1080 monitor at ×1, with the shop floating small in
+## black. 900×480 gives ×2 at 1080p even windowed (1920×1009), ×4 at 4K, and keeps the phones as before
+## (2340×1080 ×2, 3088×1440 ×3, 1170×540 ×1). Every enlarged screen stays at least 900×480 logical.
 static func scale_for(extent: Vector2i) -> float:
-	return maxf(1.0, floorf(minf(extent.x / 1008.0, extent.y / 454.0)))
+	return maxf(1.0, floorf(minf(extent.x / 900.0, extent.y / 480.0)))
 
 static func font_size(requested: int) -> int:
 	return maxi(16, int(floorf((requested + 4.0) / 16.0)) * 16)
@@ -14,6 +17,19 @@ static func safe_rect(extent: Vector2i, device_safe: Rect2i, factor: float) -> R
 	var full := Rect2i(Vector2i.ZERO, extent)
 	var safe := full.intersection(device_safe) if device_safe.has_area() else full
 	return Rect2(Vector2(safe.position) / factor, Vector2(safe.size) / factor)
+
+## Godot wraps Hangul between any two syllables ("타격" / "당"). A word joiner (U+2060, not
+## drawn) between the syllables of one word lets a wrapping label break only at spaces
+## (text review 2026-11-15). Use on display text only; keep the plain string for logic.
+static func keep_words(text: String) -> String:
+	var out := ""
+	for i in text.length():
+		out += text[i]
+		if i + 1 < text.length() and _hangul(text.unicode_at(i)) and _hangul(text.unicode_at(i + 1)): out += char(0x2060)
+	return out
+
+static func _hangul(code: int) -> bool:
+	return code >= 0xAC00 and code <= 0xD7A3
 
 static func available(control: Control) -> Rect2:
 	var window := control.get_window()

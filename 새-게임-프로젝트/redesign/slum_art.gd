@@ -22,6 +22,10 @@ const REGISTRATION := {
 }
 
 static func pose(species: String, frame: int = 0) -> Dictionary:
+	if species == "slum_chieftain":
+		var art: Texture2D = load("res://assets/art/six_regions_20261119/slum_boss_%s.png" % ("prepare" if frame > 0 else "idle"))
+		var extent := art.get_size()
+		return {"texture":art,"uv":PackedVector2Array([Vector2.ZERO,Vector2(extent.x,0),extent,Vector2(0,extent.y)]),"anchor":Vector2(extent.x*0.5,extent.y),"scale":2.0,"height":extent.y*2.0}
 	var spec: Dictionary = REGISTRATION[species]
 	frame = clampi(frame,0,2)
 	var values: Array = spec.polygons[frame]

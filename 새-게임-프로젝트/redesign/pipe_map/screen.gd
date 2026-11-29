@@ -1,8 +1,11 @@
-@tool
+﻿@tool
 extends VBoxContainer
+const SpecialBelt = preload("res://redesign/ui/special_belt_view.gd")
 const Data = preload("res://redesign/campaign_content.gd")
 const Place = preload("res://redesign/pipe_map/place.gd")
 const MapMaterial = preload("res://redesign/pipe_map/material.gd")
+const Story = preload("res://redesign/city_story.gd")
+const Ascension = preload("res://redesign/ascension.gd")
 var host
 var director
 var campaign
@@ -30,17 +33,49 @@ func bind(screen, presenter) -> void:
 	memory_key = "%d:%d:%d" % [campaign.get_instance_id(),campaign.s.region,campaign.s.node]
 	node("RunLocation").text = str(campaign.region_info().name)
 	node("RunCredits").text = "%d Cr" % int(campaign.s.credits)
-	node("RunStatusBar").text = "탄약 %d/%d · 난도 %d" % [host.model.s.deck.size(),host.model.deck_limit(),campaign.s.difficulty]
-	for entry in [["city_deck",director.deck],["city_archive",director.archive],["settings",host._settings],["menu",host._to_menu]]:
-		node(entry[0]).pressed.connect(entry[1])
+	var ladder: bool = Ascension.enabled(campaign.s)
+	var belt_cap: int = campaign.special_capacity() if campaign.has_method("special_capacity") else 0
+	var level := (Ascension.label(int(campaign.s.difficulty)) + " ›") if ladder else "난도 %d" % int(campaign.s.difficulty)
+	if belt_cap > 0: node("RunStatusBar").text = "일반탄 %d/%d · %s" % [host.model.carried(), host.model.deck_limit(), level]
+	else: node("RunStatusBar").text = "탄약 %d/%d%s · %s" % [host.model.carried(), host.model.deck_limit(), (" · 특수탄 %d" % host.model.special_count()) if host.model.special_count() > 0 and host.model.carried() != host.model.s.deck.size() else "", level]
+	# 탄띠 (ui/special_belt_view.gd): the special pile's loops, right of the place and status.
+	var header: Node = node("RunLocation").get_parent().get_parent() if node("RunLocation").get_parent().name == "Location" else node("RunLocation").get_parent()
+	var belt: Node = header.get_node_or_null("SpecialBelt")
+	if belt_cap > 0:
+		if belt == null:
+			belt = SpecialBelt.new()
+			header.add_child(belt)
+			header.move_child(belt, header.get_node("Location").get_index() + 1 if header.has_node("Location") else 1)
+		belt.setup(host.model.s.deck, belt_cap)
+		belt.reveal_growth.call_deferred()
+	elif belt != null: belt.queue_free()
+	# 승천: pressing the level opens the read-only rule window (docs/direction/ascension-endgame.md).
+	if ladder:
+		node("RunStatusBar").mouse_filter = Control.MOUSE_FILTER_STOP
+		node("RunStatusBar").gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT: host._ascension_rules())
+	var terminal: Button = node("FieldShop")
+	terminal.visible = campaign.field_shop_ready() and not campaign.opening_supply_ready()
+	terminal.pressed.connect(director.action.bind("field_shop"))
+	# 2026-11-14: the header keeps 빌드 and 메뉴; 기록실·설정·타이틀로 나가기 live in 메뉴.
+	node("city_deck").pressed.connect(director.deck)
+	node("city_archive").pressed.connect(director.archive)
+	node("settings").pressed.connect(host._settings)
+	node("city_archive").hide()
+	node("settings").hide()
+	node("menu").pressed.connect(_open_menu)
 	node("Notice").text = host.save_error if not host.save_error.is_empty() else "개발자 연습 · 실제 진행 저장 보존" if host.debug_session else ""
 	node("Notice").visible = not node("Notice").text.is_empty()
+	# 승천 (ascension.gd): the resident's own district; base runs keep the story objective.
+	var ladder_level: int = int(campaign.s.difficulty) if Ascension.enabled(campaign.s) else 0
+	node("StoryObjective").text = Ascension.objective(ladder_level, int(campaign.s.seed)) if ladder_level > 0 else Story.OBJECTIVE
+	node("StoryObjective").visible = int(campaign.s.region) == 0 and int(campaign.s.floor) == 0
 	var graph = node("CityMap")
 	graph.feedback_scale = 0.0 if str(host.preferences.data.motion)=="instant" else host.preferences.motion_scale()
 	graph.setup(campaign)
 	gate_id=graph.gate_id
 	node("Gate").name="map_node_"+str(gate_id)
-	node("GateTitle").text="구역 관문" if int(campaign.s.region)<4 else "최종 관문"
+	node("GateTitle").text="구역 관문" if int(campaign.s.region)!=4 else "최종 관문"
 	node("map_node_"+str(gate_id)).pressed.connect(_select.bind(gate_id))
 	graph.selected.connect(_select)
 	graph.inspected.connect(_select)
@@ -50,25 +85,142 @@ func bind(screen, presenter) -> void:
 	node("MapKey").pressed.connect(_open_key)
 	enter_button=node("Enter")
 	enter_button.pressed.connect(func():
+		if campaign.opening_supply_ready():
+			director.action("field_shop")
+			return
 		if campaign.choices().any(func(n):return int(n.id)==selected_id): director.action("enter",selected_id))
 	var depth := 0.0
 	for item in graph.nodes:
 		if int(item.id)==int(campaign.s.node): depth=float(item.floor)/graph.floors
-	node("RegionRail").configure(int(campaign.s.region),depth)
+	node("RegionRail").configure(int(campaign.s.region),depth,int(campaign.s.get("map_version",1)))
 	node("MapScroll").get_v_scroll_bar().value_changed.connect(func(_value): _remember())
 	var initial: int = int(campaign.choices()[0].id) if not campaign.choices().is_empty() else gate_id
 	if director.map_memory.get("key","")==memory_key: initial=int(director.map_memory.get("selected",initial))
 	_select(initial,false)
 	_restore_view.call_deferred()
+	_region_banner.call_deferred()
+	_trail_arrival.call_deferred()
+
+## 지나온 길 (2026-11-26): the first look at the map after a place lights the edge just travelled
+## (graph.gd play_arrival), once per run and place; 즉시 skips it. Nothing waits on it.
+func _trail_arrival() -> void:
+	if not is_inside_tree(): return
+	var key := "%d:%d:%d:%d" % [int(campaign.s.seed), int(campaign.s.difficulty), int(campaign.s.region), int(campaign.s.node)]
+	if str(host.get_meta("map_arrival", "")) == key: return
+	host.set_meta("map_arrival", key)
+	node("CityMap").play_arrival()
+
+## 구역 전환 (2026-11-25, Steam quality): the first look at a new region's map, after its gate, shows
+## the region's number, name and one line for about two seconds. Input passes through; once per run
+## and region; skipped under 즉시.
+func _region_banner() -> void:
+	if not is_inside_tree() or int(campaign.s.region) == 0 or int(campaign.s.floor) != 0: return
+	# The run object is rebuilt on every mount; seed, ladder level and region name the moment.
+	var key := "%d:%d:%d" % [int(campaign.s.seed), int(campaign.s.difficulty), int(campaign.s.region)]
+	if str(host.get_meta("region_banner", "")) == key: return
+	host.set_meta("region_banner", key)
+	if str(host.preferences.data.motion) == "instant": return
+	var info: Dictionary = campaign.region_info()
+	var banner := PanelContainer.new()
+	banner.name = "RegionBanner"
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.045, 0.035, 0.92)
+	style.border_color = Color("e9c27f")
+	style.border_width_top = 2
+	style.border_width_bottom = 2
+	style.set_content_margin_all(18)
+	style.anti_aliasing = false
+	banner.add_theme_stylebox_override("panel", style)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	banner.add_child(column)
+	for entry in [["%d구역" % campaign.region_number(), 16, Color("e9c27f")], [str(info.get("name", "")), 48, Color("ebe2d1")], [str(info.get("brief", "")), 16, Color("a59c8b")]]:
+		var label := Label.new()
+		label.text = str(entry[0])
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override("font_size", int(entry[1]))
+		label.add_theme_color_override("font_color", entry[2])
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(label)
+	# Its own layer: the map scrolls inside the page, the banner sits on the screen's middle.
+	var layer := CanvasLayer.new()
+	layer.name = "RegionBannerLayer"
+	layer.layer = 30
+	add_child(layer)
+	layer.add_child(banner)
+	banner.anchor_left = 0.0; banner.anchor_right = 1.0
+	banner.anchor_top = 0.5; banner.anchor_bottom = 0.5
+	banner.offset_left = 0.0; banner.offset_right = 0.0
+	banner.offset_top = -64.0; banner.offset_bottom = 64.0
+	banner.modulate.a = 0.0
+	var speed: float = maxf(0.3, float(host.preferences.motion_scale()))
+	var tween := banner.create_tween()
+	tween.tween_property(banner, "modulate:a", 1.0, 0.25 * speed)
+	tween.tween_interval(1.6 * speed)
+	tween.tween_property(banner, "modulate:a", 0.0, 0.4 * speed)
+	tween.tween_callback(layer.queue_free)
+
+## The banner never sits over what the player opens next: any press clears it (the press itself
+## still goes through to the map).
+func _input(event: InputEvent) -> void:
+	var pressed := (event is InputEventMouseButton or event is InputEventKey or event is InputEventScreenTouch or event is InputEventJoypadButton) and event.is_pressed()
+	if not pressed: return
+	var layer := get_node_or_null("RegionBannerLayer")
+	if layer != null and not layer.is_queued_for_deletion(): layer.queue_free()
 
 func _responsive() -> void:
 	var compact := size.x<=900
 	node("RegionRail").custom_minimum_size.x=104 if compact else 128
 	node("SideColumn").custom_minimum_size.x=176 if compact else 216
+	_place_legend(compact)
 	node("CityMap").viewport_height=node("MapScroll").size.y
 	node("CityMap")._layout()
 	_fit_state_key()
 	queue_redraw()
+
+## 지도 공간 (2026-11-26, art finish review §3): the place-kind legend row above the map takes
+## height from the routes. Where the side column has room under the state key, the legend moves
+## there in two columns and the map grows; otherwise (phones, short windows) it stays on top.
+## Kept whole either way, and the 범례 window still explains everything.
+const LEGEND_TOP := 110.0
+const LEGEND_SIDE_ICON := 24.0
+var legend_index := -1
+
+func legend_in_side() -> bool:
+	return node("MapLegend") != null and node("MapLegend").get_parent() == node("Spacer")
+
+func _legend_side_height() -> float:
+	var rows := ceili(node("MapLegend").get_child_count() / 2.0)
+	return rows * LEGEND_SIDE_ICON + (rows - 1) * 4.0
+
+func _place_legend(compact: bool) -> void:
+	var legend: HFlowContainer = node("MapLegend")
+	var spacer: Control = node("Spacer")
+	# A @tool script: never move nodes inside the scene editor (it would save them moved).
+	if legend == null or spacer == null or Engine.is_editor_hint(): return
+	if legend_index < 0 and legend.get_parent() == self: legend_index = legend.get_index()
+	var room := spacer.size.y + (0.0 if legend_in_side() else legend.size.y + float(get_theme_constant("separation")))
+	var side := not compact and room >= LEGEND_TOP + _legend_side_height() + 4.0
+	if side == legend_in_side(): return
+	legend.get_parent().remove_child(legend)
+	if side:
+		spacer.add_child(legend)
+		legend.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		legend.offset_left = 0.0; legend.offset_right = 0.0
+		legend.offset_top = LEGEND_TOP; legend.offset_bottom = LEGEND_TOP + _legend_side_height()
+		legend.add_theme_constant_override("v_separation", 4)
+	else:
+		add_child(legend)
+		move_child(legend, legend_index)
+		legend.add_theme_constant_override("v_separation", 0)
+	for item in legend.get_children():
+		var icon := item.get_node_or_null("Icon") as Control
+		if icon != null: icon.custom_minimum_size = Vector2.ONE * (LEGEND_SIDE_ICON if side else 36.0)
+		# Two per row in the side column: each entry takes half its width.
+		item.custom_minimum_size.x = (spacer.size.x - 12.0) / 2.0 if side else 0.0
+	_responsive.call_deferred()
 
 func _fit_state_key() -> void:
 	# Decorative children do not set this spacer's minimum size. A long selection
@@ -106,20 +258,34 @@ func _select(id: int, reveal: bool=true) -> void:
 	node("SelectionKind").text=Data.kind_name(role)
 	var brief: PackedStringArray=[]
 	if not can_enter: brief.append("연결된 길로만 갈 수 있음")
-	elif shortcut: brief.append("전투 1곳 생략 · 그 보상과 코어 성장 없음")
+	elif shortcut:
+		var shortcut_hint := "전투 1곳 생략\n전투 보상 없음"
+		if not campaign.has_lore(campaign.shortcut_record_id()):
+			shortcut_hint += "\n도시 기록 1편"
+		brief.append(shortcut_hint)
 	elif item.get("elite",false): brief.append("강한 적 · 파츠 보상")
+	elif not campaign.opening_part_at(item).is_empty(): brief.append("일반 파츠 보상")
 	elif item.get("workshop",false): brief.append("무료 정비 1회")
 	elif item.kind=="event": brief.append("결과는 고른 뒤 공개")
-	elif item.kind=="boss": brief.append("이기면 다음 구역" if int(campaign.s.region)<4 else "중앙 제어실로")
+	elif item.kind=="boss": brief.append("이기면 다음 구역" if int(campaign.s.region)!=4 else "중앙 제어실로")
 	if can_enter and item.route=="duct": brief.append("시작 거리 −2m · 추가 보상")
 	elif can_enter and item.kind in ["combat","boss"] and int(campaign.s.pressure)>0: brief.append("이전 선택으로 시작 거리 −2m")
-	node("MapRouteDetail").text=" · ".join(brief)
-	node("MapRouteDetail").visible=not brief.is_empty()
+	var route_detail := " · ".join(brief)
+	if item.kind == "boss" and int(campaign.s.region) == 4:
+		var final_level: int = int(campaign.s.difficulty) if Ascension.enabled(campaign.s) else 0
+		route_detail += "\n" + (Ascension.final_order(final_level) if final_level > 0 else Story.FINAL_GATE_ORDER)
+	node("MapRouteDetail").text=route_detail
+	node("MapRouteDetail").visible=not route_detail.is_empty()
 	var enter: Button=enter_button
 	# A stable owner path supports the legacy public command name without duplicate buttons.
 	if can_enter: enter.name="city_enter_"+str(id)
 	enter.visible=can_enter; enter.disabled=not can_enter or host.busy
 	enter.text="전투 건너뛰기" if shortcut else "이동"
+	if campaign.opening_supply_ready():
+		enter.name = "OpeningSupply"
+		enter.show()
+		enter.disabled = host.busy
+		enter.text = "첫 탄 보급  ›"
 	var gate: Button=node("map_node_"+str(gate_id))
 	gate.set_available(node("CityMap").available.has(gate_id))
 	gate.add_theme_stylebox_override("normal",MapMaterial.SELECTION if id==gate_id else MapMaterial.GATE)
@@ -151,8 +317,15 @@ func _remember() -> void:
 	if restoring or director==null: return
 	director.map_memory={"key":memory_key,"selected":selected_id,"scroll":node("MapScroll").scroll_vertical}
 
+func _open_menu() -> void:
+	var body: VBoxContainer=host._workspace_card("메뉴","")
+	host._button(body,"기록실","map_menu_archive",func(): host._close_workspace(); director.archive.call_deferred())
+	host._button(body,"설정","map_menu_settings",func(): host._close_workspace(); host._settings.call_deferred())
+	host._button(body,"타이틀로 나가기","map_menu_title",func(): host._close_workspace(); host._to_menu())
+	MapMaterial.style_workspace(host.workspace_overlay)
+
 func _open_key() -> void:
-	var body: VBoxContainer=host._workspace("지도 범례","")
+	var body: VBoxContainer=host._workspace_card("지도 범례","")
 	body.add_child(preload("res://redesign/pipe_map/key.tscn").instantiate())
 	MapMaterial.style_workspace(host.workspace_overlay)
 

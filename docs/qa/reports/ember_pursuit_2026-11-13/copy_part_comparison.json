@@ -1,0 +1,617 @@
+[
+  {
+    "gun": "single",
+    "node": 10101,
+    "replacement": "opening",
+    "variants": {
+      "copy_fire": {
+        "activations": 1,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_hot_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "detonate": 1
+        },
+        "forced": 0,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 8,
+        "turns": 8
+      },
+      "copy_single": {
+        "activations": 6,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_hot_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "arc": 2,
+          "bore": 2,
+          "detonate": 2
+        },
+        "forced": 0,
+        "nearest": 32,
+        "phase": "reward",
+        "shots": 7,
+        "turns": 5
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_hot_mult",
+          "opening"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 8,
+        "turns": 8
+      }
+    }
+  },
+  {
+    "gun": "single",
+    "node": 10902,
+    "replacement": "opening",
+    "variants": {
+      "copy_fire": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_hot_mult",
+          "tag_copy"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 18,
+        "phase": "reward",
+        "shots": 9,
+        "turns": 9
+      },
+      "copy_single": {
+        "activations": 7,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_hot_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "bore": 4,
+          "pierce": 3
+        },
+        "forced": 0,
+        "nearest": 18,
+        "phase": "reward",
+        "shots": 8,
+        "turns": 8
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_hot_mult",
+          "opening"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 18,
+        "phase": "reward",
+        "shots": 8,
+        "turns": 8
+      }
+    }
+  },
+  {
+    "gun": "single",
+    "node": 20101,
+    "replacement": "opening",
+    "variants": {
+      "copy_fire": {
+        "activations": 1,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_hot_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "detonate": 1
+        },
+        "forced": 0,
+        "nearest": 28,
+        "phase": "reward",
+        "shots": 7,
+        "turns": 4
+      },
+      "copy_single": {
+        "activations": 6,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_hot_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "arc": 1,
+          "bore": 1,
+          "detonate": 1,
+          "pierce": 3
+        },
+        "forced": 0,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 7,
+        "turns": 4
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_hot_mult",
+          "opening"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 7,
+        "turns": 4
+      }
+    }
+  },
+  {
+    "gun": "single",
+    "node": 20902,
+    "replacement": "opening",
+    "variants": {
+      "copy_fire": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_hot_mult",
+          "tag_copy"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 23,
+        "phase": "reward",
+        "shots": 6,
+        "turns": 4
+      },
+      "copy_single": {
+        "activations": 5,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_hot_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "arc": 2,
+          "bore": 2,
+          "pierce": 1
+        },
+        "forced": 0,
+        "nearest": 26,
+        "phase": "reward",
+        "shots": 5,
+        "turns": 2
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_hot_mult",
+          "opening"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 23,
+        "phase": "reward",
+        "shots": 6,
+        "turns": 4
+      }
+    }
+  },
+  {
+    "gun": "heavy",
+    "node": 10101,
+    "replacement": "compression_sink",
+    "variants": {
+      "copy_fire": {
+        "activations": 3,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_burning_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "bore": 1,
+          "detonate": 2
+        },
+        "forced": 0,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 13,
+        "turns": 10
+      },
+      "copy_single": {
+        "activations": 7,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_burning_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "arc": 2,
+          "bore": 4,
+          "detonate": 1
+        },
+        "forced": 5,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 8,
+        "turns": 5
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_burning_mult",
+          "compression_sink"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 15,
+        "turns": 10
+      }
+    }
+  },
+  {
+    "gun": "heavy",
+    "node": 10902,
+    "replacement": "compression_sink",
+    "variants": {
+      "copy_fire": {
+        "activations": 2,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_burning_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "bore": 1,
+          "detonate": 1
+        },
+        "forced": 0,
+        "nearest": 6,
+        "phase": "reward",
+        "shots": 14,
+        "turns": 12
+      },
+      "copy_single": {
+        "activations": 11,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_burning_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "arc": 2,
+          "bore": 6,
+          "detonate": 1,
+          "pierce": 2
+        },
+        "forced": 0,
+        "nearest": 6,
+        "phase": "reward",
+        "shots": 14,
+        "turns": 12
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_burning_mult",
+          "compression_sink"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 18,
+        "phase": "reward",
+        "shots": 13,
+        "turns": 10
+      }
+    }
+  },
+  {
+    "gun": "heavy",
+    "node": 20101,
+    "replacement": "compression_sink",
+    "variants": {
+      "copy_fire": {
+        "activations": 2,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_burning_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "bore": 1,
+          "detonate": 1
+        },
+        "forced": 5,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 5,
+        "turns": 3
+      },
+      "copy_single": {
+        "activations": 5,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_burning_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "bore": 3,
+          "detonate": 1,
+          "pierce": 1
+        },
+        "forced": 0,
+        "nearest": 30,
+        "phase": "reward",
+        "shots": 5,
+        "turns": 2
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_burning_mult",
+          "compression_sink"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 18,
+        "phase": "reward",
+        "shots": 16,
+        "turns": 11
+      }
+    }
+  },
+  {
+    "gun": "heavy",
+    "node": 20902,
+    "replacement": "compression_sink",
+    "variants": {
+      "copy_fire": {
+        "activations": 2,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_burning_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "bore": 1,
+          "detonate": 1
+        },
+        "forced": 0,
+        "nearest": 22,
+        "phase": "reward",
+        "shots": 9,
+        "turns": 4
+      },
+      "copy_single": {
+        "activations": 8,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_burning_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "arc": 1,
+          "bore": 4,
+          "detonate": 2,
+          "pierce": 1
+        },
+        "forced": 0,
+        "nearest": 22,
+        "phase": "reward",
+        "shots": 9,
+        "turns": 4
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_burning_mult",
+          "compression_sink"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 22,
+        "phase": "reward",
+        "shots": 9,
+        "turns": 4
+      }
+    }
+  },
+  {
+    "gun": "burst",
+    "node": 10101,
+    "replacement": "third_striker",
+    "variants": {
+      "copy_fire": {
+        "activations": 3,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_control_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "bore": 1,
+          "detonate": 2
+        },
+        "forced": 5,
+        "nearest": 27,
+        "phase": "reward",
+        "shots": 12,
+        "turns": 11
+      },
+      "copy_single": {
+        "activations": 8,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_control_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "arc": 2,
+          "bore": 4,
+          "detonate": 2
+        },
+        "forced": 5,
+        "nearest": 27,
+        "phase": "reward",
+        "shots": 12,
+        "turns": 11
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_control_mult",
+          "third_striker"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 27,
+        "phase": "reward",
+        "shots": 12,
+        "turns": 10
+      }
+    }
+  },
+  {
+    "gun": "burst",
+    "node": 10902,
+    "replacement": "third_striker",
+    "variants": {
+      "copy_fire": {
+        "activations": 2,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_control_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "bore": 1,
+          "detonate": 1
+        },
+        "forced": 0,
+        "nearest": 14,
+        "phase": "reward",
+        "shots": 13,
+        "turns": 12
+      },
+      "copy_single": {
+        "activations": 11,
+        "equipped": [
+          "tag_fire_add",
+          "tag_single_add",
+          "coil",
+          "tag_control_mult",
+          "tag_copy"
+        ],
+        "families": {
+          "arc": 2,
+          "bore": 5,
+          "detonate": 1,
+          "pierce": 3
+        },
+        "forced": 0,
+        "nearest": 14,
+        "phase": "reward",
+        "shots": 13,
+        "turns": 12
+      },
+      "regular": {
+        "activations": 0,
+        "equipped": [
+          "tag_single_add",
+          "tag_fire_add",
+          "coil",
+          "tag_control_mult",
+          "third_striker"
+        ],
+        "families": {},
+        "forced": 0,
+        "nearest": 14,
+        "phase": "reward",
+        "shots": 13,
+        "turns": 12
+      }
+    }
+  }
+]

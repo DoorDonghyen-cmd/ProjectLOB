@@ -22,6 +22,9 @@ class Glyph extends Control:
 		var p := size*0.5
 		if kind=="production":
 			for i in range(3): preload("res://redesign/ammo_visual.gd").round_icon(self,p+Vector2((i-1)*32,0),"pierce",0.38)
+		elif kind.begins_with("v3m_"):
+			# 탄환 v3 계열 숙련: the family's round.
+			preload("res://redesign/ammo_visual.gd").round_icon(self,p,kind.trim_prefix("v3m_").get_slice("_",0),0.5)
 		else:
 			preload("res://redesign/part_icon_art.gd").draw(self,"siege_drive" if kind=="growth" else "cooling_breech" if kind in ["thermal","efficiency"] else "supply" if kind=="cadence" else "arc_splitter" if kind=="conduction" else "ordinary_chain",p,Color("c9b47a"),1.25)
 
@@ -31,7 +34,7 @@ static func render(host) -> void:
 	if campaign.gate_ready():
 		reorganization(host)
 		return
-	host._phase_intro("▲","관문 개조","1 개조 선택 → 2 재정비 → 3 출발 · 이번 등반에 유지",Color("d6b676"))
+	host._phase_intro("▲","관문 개조","1 개조 선택 → 2 재정비 → 3 출발 · 이번 원정에 유지",Color("d6b676"))
 	var workspace: VBoxContainer = host._collection_workspace(ui.body,minf(930,ui.get_viewport_rect().size.x-64))
 	workspace.name = "GateUpgradeWorkspace"
 	workspace.add_theme_constant_override("separation",14)
@@ -77,7 +80,7 @@ static func render(host) -> void:
 		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		button.add_theme_stylebox_override("normal",ui._console_style("panel"))
 		button.add_theme_stylebox_override("pressed",ui._console_style("panel","selected"))
-		button.tooltip_text = Gates.description(id)+"\n"+Gates.caution(id)
+		button.tooltip_text = Gates.description(id,ui.model.s)+"\n"+Gates.caution(id,ui.model.s)
 		var margin := MarginContainer.new()
 		margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -88,14 +91,14 @@ static func render(host) -> void:
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_theme_constant_override("separation",6 if offers.size()>3 else 10)
 		margin.add_child(box)
-		ui._label(box,"신규 개조" if Gates.level(ui.model.s,id)==0 else "개조 강화 · "+["I","II","III"][mini(2,Gates.level(ui.model.s,id))],15,ui.MUTED)
+		ui._label(box,("새 갈래 · 계열 숙련" if Gates.level(ui.model.s,id)==0 else "숙련 강화 · Lv%d" % Gates.level(ui.model.s,id)) if Gates.Ammo.AmmoV3.is_mastery_option(id) else "신규 개조" if Gates.level(ui.model.s,id)==0 else "개조 강화 · "+["I","II","III"][mini(2,Gates.level(ui.model.s,id))],15,ui.MUTED)
 		var glyph := Glyph.new()
 		glyph.kind = id
 		glyph.custom_minimum_size = Vector2(0,32 if offers.size()>3 else 60)
 		box.add_child(glyph)
-		ui._label(box,Gates.NAMES[id],24,ui.INK)
+		ui._label(box,Gates.name_of(id,ui.model.s),24,ui.INK)
 		ui._label(box,Gates.summary(id,ui.model.s,true),22,Color("d6b676"))
-		ui._label(box,growth_projection(ui.model.s) if id=="growth" else {"thermal":"냉각한 열을 첫 발의 피해로", "chain":"처치할수록 남은 탄이 강하게", "production":"선택한 특수탄을 덱의 주력으로", "cadence":"한 번에 더 많은 탄을 선택", "efficiency":"같은 열로 더 오래 사격", "conduction":"처치 전이의 대상 수를 확장"}[id],18,ui.INK)
+		ui._label(box,growth_projection(ui.model.s) if id=="growth" else Gates.tagline(id,ui.model.s),18,ui.INK)
 		var spacer := Control.new()
 		spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -105,16 +108,16 @@ static func render(host) -> void:
 		button.pressed.connect(func():
 			selection.id = id
 			for other in buttons: other.set_pressed_no_signal(other==button)
-			detail.text = Gates.description(id)+"\n"+Gates.caution(id)
+			detail.text = Gates.description(id,ui.model.s)+"\n"+Gates.caution(id,ui.model.s)
 			if id=="growth": detail.text += "\n"+growth_projection(ui.model.s)
-			apply.text = "견본과 교체할 탄 선택" if id=="production" else Gates.NAMES[id]+" 적용"
+			apply.text = "견본과 교체할 탄 선택" if id=="production" else Gates.name_of(id,ui.model.s)+" 적용"
 			apply.disabled = false
 		)
 	if offers.is_empty(): detail.text = "적용 가능한 개조가 없습니다. 건너뛰기를 눌러 재정비로 이동하세요."
 	elif offers.size()<3:
 		ui._label(workspace,"최대 강화 또는 생산 재료가 없는 개조는 제외됩니다.",16,ui.MUTED)
 	if offers.size()>3: _focus_depart.call_deferred(buttons[0])
-	ui._label(workspace,"다음 목적지 · "+str(campaign.region_info(int(campaign.s.region)+1).name),18,ui.MUTED)
+	ui._label(workspace,"다음 목적지 · "+str(campaign.region_info(campaign.next_region_id()).name),18,ui.MUTED)
 
 static func reorganization(host) -> void:
 	var ui = host.ui
@@ -123,7 +126,7 @@ static func reorganization(host) -> void:
 	var workspace: VBoxContainer = host._collection_workspace(ui.body,minf(930,ui.get_viewport_rect().size.x-64))
 	workspace.name = "GateReorganizationWorkspace"
 	workspace.add_theme_constant_override("separation",12)
-	var destination: Dictionary = campaign.region_info(int(campaign.s.region)+1)
+	var destination: Dictionary = campaign.region_info(campaign.next_region_id())
 	ui._label(workspace,"다음 구역 · "+str(destination.name),26,ui.INK)
 	ui._label(workspace,str(destination.brief),18,ui.MUTED)
 	var receipt: Label = ui._label(workspace,str(campaign.s.message),19,ui.ACCENT)
@@ -141,19 +144,21 @@ static func reorganization(host) -> void:
 	depart.custom_minimum_size = Vector2(0,56)
 	depart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui._primary_button(depart)
-	ui._label(workspace,"%s · %s · 탄창 %d칸 · 재장전 %d턴" % [Ammo.GUNS[campaign.s.gun].name,Ammo.outfit_name(ui.model.s),ui.model.capacity(),ui.model.reload_cost()],19,ui.INK)
+	ui._label(workspace,"%s · %s · 탄창 %d칸 · 탄창 교체 적 %d행동" % [Ammo.GUNS[campaign.s.gun].name,Ammo.outfit_name(ui.model.s),ui.model.capacity(),ui.model.reload_cost()],19,ui.INK)
 	if campaign.magazine_enabled(): ui._label(workspace,"보유 탄약 %d/%d발" % [ui.model.s.deck.size(),ui.model.deck_limit()],19,ui.INK)
 	else: ui._label(workspace,"휴대 탄약 %d/%d장 · 손패 %d장 · 교환 %d회" % [ui.model.s.deck.size(),ui.model.deck_limit(),Ammo.hand_capacity(ui.model.s),Ammo.exchange_capacity(ui.model.s)],19,ui.INK)
-	if campaign.Economy.enabled(campaign.s):
+	if campaign.Economy.enabled(campaign.s) and Ammo.PartsV3.enabled(ui.model.s):
+		ui._label(workspace,"관문에서는 성장 방향만 고릅니다 · 탄은 전투·조우·상점에서" if Ammo.AmmoV3.no_depot(ui.model.s) else "관문에서는 성장 방향만 고릅니다 · 탄은 상점과 탄약고에서",17,ui.MUTED)
+	elif campaign.Economy.enabled(campaign.s):
 		var service:=VBoxContainer.new()
 		service.name="GateBagService"
 		service.add_theme_constant_override("separation",8)
 		workspace.add_child(service)
 		var hint: String="관문당 유료 정비 1회 · 가방 확장 또는 보유 탄 복제"
-		var title: String="탄약 상한 %d → %d발 · %dCr"%[ui.model.deck_limit(),ui.model.deck_limit()+2,campaign.Economy.BAG_PRICE]
+		var title: String="탄약 상한 %d → %d발 · %dCr"%[ui.model.deck_limit(),ui.model.deck_limit()+2,campaign.gate_charge(campaign.Economy.BAG_PRICE)]
 		if campaign.s.gate_bag_used or campaign.s.get("gate_ammo_used",false):title="이번 관문 유료 정비 완료"
 		elif not campaign.can_grow_bag():title="가방 확장 한도 도달"
-		elif int(campaign.s.credits)<campaign.Economy.BAG_PRICE:title+=" · %dCr 부족"%(campaign.Economy.BAG_PRICE-int(campaign.s.credits))
+		elif int(campaign.s.credits)<campaign.gate_charge(campaign.Economy.BAG_PRICE):title+=" · %dCr 부족"%(campaign.gate_charge(campaign.Economy.BAG_PRICE)-int(campaign.s.credits))
 		ui._label(service,"유료 정비 · 보유 %dCr"%campaign.s.credits,19,ui.INK)
 		ui._label(service,hint,17,ui.MUTED)
 		var expand: Button=ui._button(service,title,"city_gate_bag_service",host.action.bind("gate_bag"),not campaign.can_buy_gate_bag())
@@ -186,7 +191,7 @@ static func specimens(host) -> void:
 	dialog.set_meta("preferred_size",Vector2(850,560))
 	dialog._fit()
 	ui._label(column,"1 / 2 · 보유한 일반 특수탄을 견본으로 선택",21,ui.INK)
-	ui._label(column,"위력·개조를 그대로 복제합니다. 다음 단계에서 기본탄 3장을 고릅니다.",17,ui.MUTED)
+	ui._label(column,"위력·개조를 그대로 복제합니다. 다음 단계에서 일반탄 3장을 고릅니다.",17,ui.MUTED)
 	var grid := GridContainer.new()
 	grid.columns = 3 if ui.get_viewport_rect().size.x>=1000 else 2 if ui.get_viewport_rect().size.x>=640 else 1
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -206,13 +211,13 @@ static func specimens(host) -> void:
 
 static func sources(host, specimen: String) -> void:
 	var ui = host.ui
-	var column: VBoxContainer = ui._dialog("교체할 기본탄 3장 선택",false)
+	var column: VBoxContainer = ui._dialog("교체할 일반탄 3장 선택",false)
 	column.name = "GateProductionSources"
 	var dialog = column.get_meta("dialog")
 	dialog.set_meta("preferred_size",Vector2(800,620))
 	dialog._fit()
 	ui._label(column,"2 / 2 · "+str(Ammo.AMMO[specimen].name)+" 3장 생산",23,ui.INK)
-	ui._label(column,"선택한 기본탄을 교체 · 총 %d장 유지 · 확정 전에는 변경되지 않습니다." % ui.model.s.deck.size(),17,ui.MUTED)
+	ui._label(column,"선택한 일반탄을 교체 · 총 %d장 유지 · 확정 전에는 변경되지 않습니다." % ui.model.s.deck.size(),17,ui.MUTED)
 	var selected: Array = []
 	var basics := Gates.basics(ui.model.s.deck)
 	var unique: Array = []
@@ -220,7 +225,7 @@ static func sources(host, specimen: String) -> void:
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override("separation",8)
 	column.add_child(rows)
-	var receipt: Label = ui._label(column,"기본탄 0 / 3장 선택",20,ui.ACCENT)
+	var receipt: Label = ui._label(column,"일반탄 0 / 3장 선택",20,ui.ACCENT)
 	receipt.name = "GateProductionReceipt"
 	var apply: Button = ui._button(column,"3장을 선택하세요","gate_production_apply",func():
 		if not Gates.can_produce(ui.model.s,specimen,selected): return
@@ -229,9 +234,9 @@ static func sources(host, specimen: String) -> void:
 	,true)
 	ui._primary_button(apply)
 	var refresh := func():
-		receipt.text = "기본탄 %d / 3장 · %s %d → %d장" % [selected.size(),Ammo.AMMO[specimen].name,ui.model.s.deck.count(specimen),ui.model.s.deck.count(specimen)+3]
+		receipt.text = "일반탄 %d / 3장 · %s %d → %d장" % [selected.size(),Ammo.AMMO[specimen].name,ui.model.s.deck.count(specimen),ui.model.s.deck.count(specimen)+3]
 		apply.disabled = selected.size()!=3
-		apply.text = "기본탄 3장 교체 · 생산 확정" if selected.size()==3 else "3장을 선택하세요"
+		apply.text = "일반탄 3장 교체 · 생산 확정" if selected.size()==3 else "3장을 선택하세요"
 		for item in controls:
 			item.count.text = "%d / %d장" % [selected.count(item.id),basics.count(item.id)]
 			item.minus.disabled = selected.count(item.id)==0
@@ -242,7 +247,7 @@ static func sources(host, specimen: String) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation",10)
 		rows.add_child(row)
-		ui._label(row,"기본탄 · 피해 %d · 열 %s" % [Ammo.damage(id,ui.model.s),Ammo.heat_label(id,ui.model.s)],20,ui.INK)
+		ui._label(row,"일반탄 · 피해 %d · 열 %s" % [Ammo.damage(id,ui.model.s),Ammo.heat_label(id,ui.model.s)],20,ui.INK)
 		var minus: Button = ui._button(row,"−","gate_source_minus_"+id,func():
 			selected.erase(id)
 			refresh.call()

@@ -236,7 +236,7 @@ func _run() -> void:
 	check(RunInsight.reward_impact("pierce", insight_fixture.s, threats).contains("장갑 최대 3"), "piercing reward names next armor")
 	check(RunInsight.reward_impact("precise", insight_fixture.s, threats).contains("추가 피해 +4"), "double-hit reward names boost synergy")
 	check(RunInsight.reward_impact("supply", insight_fixture.s, threats).contains("4→5칸"), "supply reward names capacity change")
-	check(RunInsight.deck_summary(["bore", "bore", "arc"]) == "소이탄 ×2 · 전격탄 ×1", "deck summary collapses duplicates")
+	check(RunInsight.deck_summary(["bore", "bore", "arc"]) == "소이 ×2 · 전격 ×1", "deck summary collapses duplicates")
 	check(norm(insight_fixture.s) == insight_before, "insight helpers never mutate run state")
 
 	# Version 2 saves migrate without losing ownership; removed rounds map to new roles.

@@ -80,6 +80,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.77, 0.67, 0.53, 1)
 text = "차단문 잠김"
 
+[node name="GateStoryClue" type="Label" parent="Gate/DoorPlaque/PlateRow/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.84, 0.70, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "상층 냉각관 출고 승인\n주거 난방 코일 반출 반려"
+
 [node name="AlarmRight" type="ColorRect" parent="Gate/DoorPlaque/PlateRow"]
 unique_name_in_owner = true
 visible = false

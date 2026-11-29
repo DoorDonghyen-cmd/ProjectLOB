@@ -1,0 +1,246 @@
+{
+  "date": "2026-11-19",
+  "status": "Implemented revision after visual audit and user request including region 1. User visual approval pending; see validation.",
+  "generator": "Built-in image_gen, one new transparent image per family with shooter, world and industrial-slug material references.",
+  "exporter": "tools/export_enemy_projectiles_v2.gd",
+  "export": "Alpha threshold before trim; aspect-preserving fit with transparent padding; independent nearest PC/compact exports; material palette; binary alpha.",
+  "assets": {
+    "slum": {
+      "source": "docs/art/source-backups/enemy_projectiles_20261119_v2/slum.png",
+      "source_sha256": "5bde026132a68079f2b3df6bb57ba03f3944caf20ef4cf90fa22c1459f89b612",
+      "source_occupied": [
+        1241,
+        455
+      ],
+      "prompt": "Create ONE isolated, horizontally LEFT-moving projectile production sprite for this existing dystopian side-view pixel-art game. Transparent background. LEFT nose and RIGHT rear, no rotation, no perspective. Reference 1 is its shooter: inherit material palette and chunky stepped edge treatment, never draw the character or gun. Reference 2 is the world: muted material colors, big coherent pixel masses. Reference 3 is a finished projectile of this game's OTHER industrial family: match its material-colored edges and intentional clustered pixel craftsmanship, but preserve the requested different silhouette/material. One projectile only, no trails, smoke, motion lines, ground, UI, labels, outlines in pure black, glow or neon. Crisp square pixel clusters with controlled local contrast, no smooth gradient, no fine noisy texture. Design as readable production pixel art with distinct material planes, not a flat monochrome icon. Fill the middle of the transparent canvas with a large sprite retaining the requested aspect ratio; transparent margin around all sides. A fired LEAD BULLET, not a cartridge. Compact bullet, exact silhouette aspect ratio about 2.7:1. Left third is a clearly protruding rounded conical nose, RIGHT two thirds a straight cylindrical shank with flat rear. Dark steel/lead underside, slate middle plane, short broken warm silver highlight along upper plane and tip. Small copper/brass scuff at right base only. Tiny service-worn metal, only a few deliberate irregular pixel clusters, not shiny polished chrome. The top must NOT be a single flat roof making a UFO. No flanges, rims, cartridge casing, shell canister, or neon. Must remain recognizable as an actual bullet when displayed at 20 by 8 pixels.",
+      "references": [
+        {
+          "path": "새-게임-프로젝트/assets/art/slum_20261021/gunner_states.png",
+          "sha256": "8fd3cd8765e08bc01d27c60c78bc899df5fb9fa32cc35a6bc3ede9c59ea3c547"
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b"
+        },
+        {
+          "path": "docs/art/source-backups/pressure_projectile_20261119/source.png",
+          "sha256": "b89febae595a8a0c2ef5be8d06eb35023ab7a2c12a1fce5f07f5a7a31f7a0130"
+        }
+      ],
+      "exports": {
+        "desktop": {
+          "file": "slum_desktop.png",
+          "sha256": "11a150f7fc8a4609f259a2d07391750f9ae14dc93f72f0e48f62fe77b5df8410",
+          "canvas": [
+            20,
+            8
+          ],
+          "occupied": [
+            0,
+            0,
+            20,
+            7
+          ],
+          "opaque_colors": 7,
+          "display_scale": 1
+        },
+        "compact": {
+          "file": "slum_compact.png",
+          "sha256": "a2e18f7d879990ae2f984bb2128f0dd2c588bd97bf7b7642978ce8f8b2a82bba",
+          "canvas": [
+            14,
+            6
+          ],
+          "occupied": [
+            0,
+            0,
+            14,
+            5
+          ],
+          "opaque_colors": 8,
+          "display_scale": 1
+        }
+      }
+    },
+    "garden": {
+      "source": "docs/art/source-backups/enemy_projectiles_20261119_v2/garden.png",
+      "source_sha256": "f803c7c6fe5176a2bdbe22db1554c74de77cd9b9fb48d5dd7e2b9c348f702964",
+      "source_occupied": [
+        1283,
+        696
+      ],
+      "prompt": "Create ONE isolated, horizontally LEFT-moving projectile production sprite for this existing dystopian side-view pixel-art game. Transparent background. LEFT nose and RIGHT rear, no rotation, no perspective. Reference 1 is its shooter: inherit material palette and chunky stepped edge treatment, never draw the character or gun. Reference 2 is the world: muted material colors, big coherent pixel masses. Reference 3 is a finished projectile of this game's OTHER industrial family: match its material-colored edges and intentional clustered pixel craftsmanship, but preserve the requested different silhouette/material. One projectile only, no trails, smoke, motion lines, ground, UI, labels, outlines in pure black, glow or neon. Crisp square pixel clusters with controlled local contrast, no smooth gradient, no fine noisy texture. Design as readable production pixel art with distinct material planes, not a flat monochrome icon. Fill the middle of the transparent canvas with a large sprite retaining the requested aspect ratio; transparent margin around all sides. A left-moving organic compressed WATER GLOB spat by the toad. Exact overall silhouette about 1.8:1. A rounded blunt, nearly circular left front, heavy rounded bottom lobe, tapering stretchy curved tail at RIGHT. One crescent-shaped pale watery reflection near the curved LEFT front, dark blue-gray translucent-looking lower plane, a small inner light pocket that gives liquid volume. Muted slate blue-gray palette; liquid material conveyed by broad curved stepped clusters. Smooth round liquid contour, NOT triangular mountain/rock/cloud, NOT diamond, NOT metal. No flat triangular roof or point at left, no poison/slime green, no glow. Final display about 28 by 18 pixels. Do NOT reproduce brass bands or fire of reference 3; only its pixel craftsmanship.",
+      "references": [
+        {
+          "path": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/pressure_toad_atlas_v2.png",
+          "sha256": "9ee4552ce01e7a4d43e2c8c1af930d98d4cf6f1840215eddde812fd7962f2c51"
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b"
+        },
+        {
+          "path": "docs/art/source-backups/pressure_projectile_20261119/source.png",
+          "sha256": "b89febae595a8a0c2ef5be8d06eb35023ab7a2c12a1fce5f07f5a7a31f7a0130"
+        }
+      ],
+      "exports": {
+        "desktop": {
+          "file": "garden_desktop.png",
+          "sha256": "cea6d0f79881e3e096df7dcbcfdc9d478e38b82889489d177da897face8f1dfc",
+          "canvas": [
+            28,
+            18
+          ],
+          "occupied": [
+            0,
+            1,
+            28,
+            16
+          ],
+          "opaque_colors": 6,
+          "display_scale": 1
+        },
+        "compact": {
+          "file": "garden_compact.png",
+          "sha256": "064fbf5092603158717daecb810ef2ae18257c46a99b755730a047856d830a44",
+          "canvas": [
+            20,
+            12
+          ],
+          "occupied": [
+            0,
+            0,
+            20,
+            11
+          ],
+          "opaque_colors": 6,
+          "display_scale": 1
+        }
+      }
+    },
+    "noble": {
+      "source": "docs/art/source-backups/enemy_projectiles_20261119_v2/noble.png",
+      "source_sha256": "ecf99abc800b89145b543ecabb66be088976db9720a5ca44722d60ec21cbe9d1",
+      "source_occupied": [
+        1330,
+        326
+      ],
+      "prompt": "Create ONE isolated, horizontally LEFT-moving projectile production sprite for this existing dystopian side-view pixel-art game. Transparent background. LEFT nose and RIGHT rear, no rotation, no perspective. Reference 1 is its shooter: inherit material palette and chunky stepped edge treatment, never draw the character or gun. Reference 2 is the world: muted material colors, big coherent pixel masses. Reference 3 is a finished projectile of this game's OTHER industrial family: match its material-colored edges and intentional clustered pixel craftsmanship, but preserve the requested different silhouette/material. One projectile only, no trails, smoke, motion lines, ground, UI, labels, outlines in pure black, glow or neon. Crisp square pixel clusters with controlled local contrast, no smooth gradient, no fine noisy texture. Design as readable production pixel art with distinct material planes, not a flat monochrome icon. Fill the middle of the transparent canvas with a large sprite retaining the requested aspect ratio; transparent margin around all sides. A slender precise clockwork guard STEEL DART. Exact silhouette aspect ratio 3:1, not longer. LEFT has a bright steel tapered conical nose that occupies one third of its length. Middle two thirds is dark blue-gray cylindrical steel with a modest stepped upper reflection and lower shadow. A single narrow muted brass collar near the flat RIGHT rear; collar spans the body's height and must survive at final 24 by 12 display. Elegant machined construction, three clear forms nose/body/collar. No fins, grenade, box, enormous collar or flaring base. Deliberate broad pixel planes and a few stepped joints. No long thin rail shape. Keep whole design strictly in 3:1 proportion.",
+      "references": [
+        {
+          "path": "새-게임-프로젝트/assets/art/noble_enemies_20261025/house_workers_v1.png",
+          "sha256": "44ddaa3566606e7e6cc58f7dbf899b43fdfc0eee91f88560e1d714ef56cbc554"
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b"
+        },
+        {
+          "path": "docs/art/source-backups/pressure_projectile_20261119/source.png",
+          "sha256": "b89febae595a8a0c2ef5be8d06eb35023ab7a2c12a1fce5f07f5a7a31f7a0130"
+        }
+      ],
+      "exports": {
+        "desktop": {
+          "file": "noble_desktop.png",
+          "sha256": "a748bc8db0c16bdd0697452638cd4159313b43417f84f95188040e0ea0ca24fc",
+          "canvas": [
+            24,
+            12
+          ],
+          "occupied": [
+            0,
+            3,
+            24,
+            9
+          ],
+          "opaque_colors": 8,
+          "display_scale": 1
+        },
+        "compact": {
+          "file": "noble_compact.png",
+          "sha256": "404b70304f50036501db89acd079f8eca880f23d093b494045fc08cdb4f40c73",
+          "canvas": [
+            16,
+            8
+          ],
+          "occupied": [
+            0,
+            2,
+            16,
+            6
+          ],
+          "opaque_colors": 8,
+          "display_scale": 1
+        }
+      }
+    },
+    "central": {
+      "source": "docs/art/source-backups/enemy_projectiles_20261119_v2/central.png",
+      "source_sha256": "2d3021e05fb7cd2bf40d5b212bcb28ab9df97aeb80f5755b2a33e2bd65e52c22",
+      "source_occupied": [
+        1286,
+        451
+      ],
+      "prompt": "Create ONE isolated, horizontally LEFT-moving projectile production sprite for this existing dystopian side-view pixel-art game. Transparent background. LEFT nose and RIGHT rear, no rotation, no perspective. Reference 1 is its shooter: inherit material palette and chunky stepped edge treatment, never draw the character or gun. Reference 2 is the world: muted material colors, big coherent pixel masses. Reference 3 is a finished projectile of this game's OTHER industrial family: match its material-colored edges and intentional clustered pixel craftsmanship, but preserve the requested different silhouette/material. One projectile only, no trails, smoke, motion lines, ground, UI, labels, outlines in pure black, glow or neon. Crisp square pixel clusters with controlled local contrast, no smooth gradient, no fine noisy texture. Design as readable production pixel art with distinct material planes, not a flat monochrome icon. Fill the middle of the transparent canvas with a large sprite retaining the requested aspect ratio; transparent margin around all sides. A heavy military SHELL. Exact silhouette aspect ratio 2.4:1. LEFT third is a projecting tapered ivory-gray armored nose, with angular stepped shoulders joining a slightly wider dark steel cylindrical body. An unmistakable thin muted brick-red identification BAND near middle, two to three broad pixels worth, spanning the body's top and bottom. RIGHT rear is a flat dark recessed base, slightly narrower. Three clear forms: pale protruding pointed nose, broad steel body with red stripe, dark flat rear. Must NOT be a round pebble or capsule with same shape front and rear. Match shooter ivory armor, dark steel and narrow muted red stripe. No flames, fins, full cartridge casing, glass lens or neon. Final display 32 by 16 pixels.",
+      "references": [
+        {
+          "path": "새-게임-프로젝트/assets/art/central_guard_alt_20261025/guard_artillery_b.png",
+          "sha256": "23a37e780dc32777fac9351b55139882bb4467e3095127c7c6ea5a0a0cad9dcf"
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b"
+        },
+        {
+          "path": "docs/art/source-backups/pressure_projectile_20261119/source.png",
+          "sha256": "b89febae595a8a0c2ef5be8d06eb35023ab7a2c12a1fce5f07f5a7a31f7a0130"
+        }
+      ],
+      "exports": {
+        "desktop": {
+          "file": "central_desktop.png",
+          "sha256": "e927f7963d08a9a3f526bd0d8dc27b8d921f630464f4d4af75c4cee60085f76e",
+          "canvas": [
+            32,
+            16
+          ],
+          "occupied": [
+            0,
+            2,
+            32,
+            13
+          ],
+          "opaque_colors": 8,
+          "display_scale": 1
+        },
+        "compact": {
+          "file": "central_compact.png",
+          "sha256": "0523f666bf7d5dd762acc3834d5b02630da09c337d0818b4bd3860adc8da154c",
+          "canvas": [
+            22,
+            12
+          ],
+          "occupied": [
+            0,
+            2,
+            22,
+            10
+          ],
+          "opaque_colors": 8,
+          "display_scale": 1
+        }
+      }
+    }
+  },
+  "retained_foundry": {
+    "path": "새-게임-프로젝트/assets/art/pressure_projectile_20261119/pressure_slug.png",
+    "sha256": "8123820faa53015f7ba84c8fb9bb6b0b72a176014c8bdd7fc6d8facfd5f13987",
+    "desktop_scale": 2,
+    "compact_scale": 1
+  },
+  "runtime": "redesign/pressure_projectile_art.gd; species mapping retained; integer texture scales; independent touch bounds.",
+  "direction": "docs/direction/enemy-projectile-art.md",
+  "validation": "docs/qa/reports/enemy_projectiles_v2_2026-11-19/README.md"
+}

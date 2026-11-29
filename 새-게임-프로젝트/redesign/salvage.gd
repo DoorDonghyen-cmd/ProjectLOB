@@ -1,7 +1,7 @@
 extends RefCounted
 ## Salvaged rounds (2026-11-11, user: "탄환을 적과의 전투에서 파밍하는 방식은 어떤것 같아",
 ## "설계문서 및 시험판 진행해 줘"). Design: docs/direction/salvage.md.
-## Each enemy kind drops the round that answers it (장갑벽 → 철갑탄 …). The enemy killed LAST
+## Each enemy kind drops the round that answers it (장갑벽 → 관통 …). The enemy killed LAST
 ## in a fight decides the salvage card: it replaces one reward card, marked 회수, and the
 ## player still chooses. Elites drop the upgraded round as an extra card next to their parts.
 ## Bosses do not drop. New runs only (model.s.salvage_version).

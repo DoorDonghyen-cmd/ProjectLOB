@@ -1,0 +1,334 @@
+{
+  "normalized_math": {
+    "before_armor": 20,
+    "armor": 5,
+    "ordinary": 10,
+    "penetration5": 20
+  },
+  "native_ui": {
+    "ordinary_raw": 6,
+    "ordinary_landed": 3,
+    "iron_raw": 6,
+    "iron_landed": 6
+  },
+  "rules_checks": 215,
+  "ui_checks": 76,
+  "comparison_checks": 5254,
+  "paired_battles": 432,
+  "current_wins": 216,
+  "current_battles": 216,
+  "no_iron_wins": 36,
+  "no_iron_battles": 36,
+  "late_paired_battles": 108,
+  "late_current_wins": 54,
+  "late_current_battles": 54,
+  "current_recycles": 0,
+  "current_emergency": 0,
+  "prefixes": [
+    {
+      "gun": "single",
+      "baseline": true,
+      "end": {
+        "credits": 90,
+        "deck": [
+          "bypass",
+          "vent",
+          "basic_p2",
+          "basic_p2",
+          "basic_p3",
+          "basic_p3",
+          "pierce_p1",
+          "pierce_p1",
+          "precise_p1",
+          "precise_p1",
+          "bore_starter",
+          "bore_starter",
+          "arc_starter",
+          "arc_starter",
+          "pierce_c"
+        ],
+        "floor": 0,
+        "mastery": {
+          "basic": 1.0,
+          "pierce": 1.0
+        },
+        "node": 0,
+        "owned": [
+          "lens",
+          "siege_drive",
+          "opening"
+        ],
+        "parts": [
+          "lens",
+          "siege_drive",
+          "opening"
+        ],
+        "phase": "map",
+        "region": 6,
+        "striker": false,
+        "upgrades": [
+          "lens"
+        ]
+      },
+      "battles": 10,
+      "assisted": false
+    },
+    {
+      "gun": "single",
+      "baseline": false,
+      "end": {
+        "credits": 90,
+        "deck": [
+          "bypass",
+          "vent",
+          "basic_p2",
+          "basic_p2",
+          "basic_p3",
+          "basic_p3",
+          "pierce_p1",
+          "pierce_p1",
+          "precise_p1",
+          "precise_p1",
+          "bore_starter",
+          "bore_starter",
+          "arc_starter",
+          "arc_starter",
+          "pierce_c"
+        ],
+        "floor": 0,
+        "mastery": {
+          "basic": 1.0,
+          "pierce": 1.0
+        },
+        "node": 0,
+        "owned": [
+          "lens",
+          "siege_drive",
+          "opening"
+        ],
+        "parts": [
+          "lens",
+          "siege_drive",
+          "opening"
+        ],
+        "phase": "map",
+        "region": 6,
+        "striker": false,
+        "upgrades": [
+          "lens"
+        ]
+      },
+      "battles": 10,
+      "assisted": false
+    },
+    {
+      "gun": "amplifier",
+      "baseline": true,
+      "end": {
+        "credits": 91,
+        "deck": [
+          "bypass",
+          "vent",
+          "basic_p2",
+          "basic_p2",
+          "basic_p3",
+          "basic_p3",
+          "pierce_p1",
+          "pierce_p1",
+          "precise_p1",
+          "precise_p1",
+          "bore_starter",
+          "bore_starter",
+          "arc_starter",
+          "arc_starter",
+          "pierce_c"
+        ],
+        "floor": 0,
+        "mastery": {
+          "basic": 1.0,
+          "pierce": 1.0
+        },
+        "node": 0,
+        "owned": [
+          "lens",
+          "siege_drive",
+          "opening"
+        ],
+        "parts": [
+          "lens",
+          "siege_drive",
+          "opening"
+        ],
+        "phase": "map",
+        "region": 6,
+        "striker": false,
+        "upgrades": [
+          "lens"
+        ]
+      },
+      "battles": 10,
+      "assisted": false
+    },
+    {
+      "gun": "amplifier",
+      "baseline": false,
+      "end": {
+        "credits": 91,
+        "deck": [
+          "bypass",
+          "vent",
+          "basic_p2",
+          "basic_p2",
+          "basic_p3",
+          "basic_p3",
+          "pierce_p1",
+          "pierce_p1",
+          "precise_p1",
+          "precise_p1",
+          "bore_starter",
+          "bore_starter",
+          "arc_starter",
+          "arc_starter",
+          "pierce_c"
+        ],
+        "floor": 0,
+        "mastery": {
+          "basic": 1.0,
+          "pierce": 1.0
+        },
+        "node": 0,
+        "owned": [
+          "lens",
+          "siege_drive",
+          "opening"
+        ],
+        "parts": [
+          "lens",
+          "siege_drive",
+          "opening"
+        ],
+        "phase": "map",
+        "region": 6,
+        "striker": false,
+        "upgrades": [
+          "lens"
+        ]
+      },
+      "battles": 10,
+      "assisted": false
+    },
+    {
+      "gun": "deadbolt",
+      "baseline": true,
+      "end": {
+        "credits": 86,
+        "deck": [
+          "basic_p2",
+          "basic_p2",
+          "basic_p2",
+          "basic_p2",
+          "basic_p3",
+          "basic_p3",
+          "pierce_p1",
+          "pierce_p1",
+          "precise_p1",
+          "precise_p1",
+          "bore_starter",
+          "bore_starter",
+          "arc_starter",
+          "arc_starter",
+          "basic_p2",
+          "basic_p2",
+          "basic_p2",
+          "basic_p2",
+          "basic_p3",
+          "basic_p3",
+          "vent_c"
+        ],
+        "floor": 0,
+        "mastery": {
+          "basic": 1.0,
+          "pierce": 1.0
+        },
+        "node": 0,
+        "owned": [
+          "lens",
+          "siege_drive",
+          "opening",
+          "third_striker"
+        ],
+        "parts": [
+          "lens",
+          "siege_drive",
+          "opening",
+          "third_striker"
+        ],
+        "phase": "map",
+        "region": 6,
+        "striker": true,
+        "upgrades": [
+          "lens"
+        ]
+      },
+      "battles": 10,
+      "assisted": false
+    },
+    {
+      "gun": "deadbolt",
+      "baseline": false,
+      "end": {
+        "credits": 82,
+        "deck": [
+          "basic_p2",
+          "basic_p2",
+          "basic_p2",
+          "basic_p2",
+          "basic_p3",
+          "basic_p3",
+          "pierce_p1",
+          "pierce_p1",
+          "precise_p1",
+          "precise_p1",
+          "bore_starter",
+          "bore_starter",
+          "arc_starter",
+          "arc_starter",
+          "basic_p2",
+          "basic_p2",
+          "basic_p2",
+          "basic_p2",
+          "basic_p3",
+          "basic_p3",
+          "vent_c"
+        ],
+        "floor": 0,
+        "mastery": {
+          "basic": 1.0,
+          "pierce": 1.0
+        },
+        "node": 0,
+        "owned": [
+          "lens",
+          "siege_drive",
+          "opening",
+          "third_striker"
+        ],
+        "parts": [
+          "lens",
+          "siege_drive",
+          "opening",
+          "third_striker"
+        ],
+        "phase": "map",
+        "region": 6,
+        "striker": true,
+        "upgrades": [
+          "lens"
+        ]
+      },
+      "battles": 10,
+      "assisted": false
+    }
+  ],
+  "limits": "Three guns; one natural campaign seed17 through region2, earned region3 entry. Paired authored encounters use three draw seeds17/43/60 and controlled unpaid deck substitutions. No six-region full-climb, physical Galaxy or human-fun claim."
+}

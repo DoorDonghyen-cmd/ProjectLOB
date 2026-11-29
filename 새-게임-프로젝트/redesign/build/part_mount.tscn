@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" path="res://redesign/equipment_weapon.tscn" id="weapon"]
 [ext_resource type="PackedScene" path="res://redesign/build/part_slot.tscn" id="slot"]
 [ext_resource type="Script" path="res://redesign/samples/shop_terminal_review/item_glyph.gd" id="glyph"]
-[ext_resource type="Theme" path="res://redesign/ui/dark_primary.tres" id="primary"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 content_margin_left = 12.0
@@ -165,6 +164,9 @@ tooltip_text = "전이 축전기"
 sample_part = "capacitor"
 sample_caption = "전이 축전기"
 
+[node name="GradeFrame" parent="Bench/Rack/RackBody/Slots/Slot2" index="0"]
+grade = 0
+
 [node name="Slot3" instance=ExtResource("slot") parent="Bench/Rack/RackBody/Slots"]
 layout_mode = 2
 tooltip_text = "확장 방열판"
@@ -172,17 +174,26 @@ sample_part = "radiator"
 sample_caption = "확장 방열판"
 button_pressed = true
 
+[node name="GradeFrame" parent="Bench/Rack/RackBody/Slots/Slot3" index="0"]
+grade = 0
+
 [node name="Slot4" instance=ExtResource("slot") parent="Bench/Rack/RackBody/Slots"]
 layout_mode = 2
 tooltip_text = "충격 가이드"
 sample_part = "rammer"
 sample_caption = "충격 가이드"
 
+[node name="GradeFrame" parent="Bench/Rack/RackBody/Slots/Slot4" index="0"]
+grade = 0
+
 [node name="Slot5" instance=ExtResource("slot") parent="Bench/Rack/RackBody/Slots"]
 layout_mode = 2
 tooltip_text = "가속 총열"
 sample_part = "lens"
 sample_caption = "가속 총열"
+
+[node name="GradeFrame" parent="Bench/Rack/RackBody/Slots/Slot5" index="0"]
+grade = 0
 
 [node name="Inspector" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -343,7 +354,7 @@ unique_name_in_owner = true
 autowrap_mode = 3
 visible = false
 theme_override_colors/font_color = Color(0.71, 0.67, 0.57, 1)
-text = "교체할 장착 슬롯을 고르세요."
+text = "교체할 슬롯 선택"
 
 [node name="Gain" type="Label" parent="Inspector/Preview/PreviewBody/DetailsScroll/Details"]
 layout_mode = 2
@@ -381,7 +392,7 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(98, 44)
 visible = false
-text = "분해 · +10Cr"
+text = "판매 +10 Cr"
 
 [node name="ActionSpace" type="Control" parent="Inspector/Preview/PreviewBody/Actions"]
 layout_mode = 2
@@ -392,5 +403,5 @@ size_flags_horizontal = 3
 layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 44)
-theme = ExtResource("primary")
+theme_type_variation = &"PrimaryButton"
 text = "교체 장착"

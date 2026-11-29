@@ -27,11 +27,15 @@ func present(campaign, won: bool, motion: float) -> void:
 	if won:
 		backdrop = HOME
 		floor_y = 720.0
+		if int(campaign.s.get("map_version",1))>=6:
+			var home := Ascent.profile(0,1,7,6)
+			backdrop = Ascent.texture(home)
+			floor_y = float(home.floor_y)
 		tint = Color("ffdbc0")
 		focus_x = 0.13
 		actor = Actor.portrait(str(campaign.s.outfit))
 	else:
-		var profile := Ascent.profile(int(campaign.s.region), int(campaign.s.floor), int(campaign.region_info().floors))
+		var profile := Ascent.profile(int(campaign.s.region), int(campaign.s.floor), int(campaign.region_info().floors),int(campaign.s.get("map_version",1)))
 		backdrop = Ascent.texture(profile)
 		floor_y = float(profile.floor_y)
 		tint = LOSS_LIGHT if motion > 0.0 else LOSS_DUSK

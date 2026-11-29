@@ -14,10 +14,14 @@ static func activate_campaign(state: Dictionary)->void:
 
 static func config(state: Dictionary)->Dictionary:return state.get(KEY,{})
 static func enabled(state: Dictionary)->bool:return int(config(state).get("version",0))==VERSION
-static func range_enabled(state: Dictionary)->bool:return enabled(state) and config(state).get("input","")=="range"
+static func spike_single_shot(state: Dictionary)->bool:
+	return state.get("gun","")=="amplifier" and int(state.get("fire_control_version",0))==CAMPAIGN_VERSION
+static func range_enabled(state: Dictionary)->bool:
+	return enabled(state) and config(state).get("input","")=="range" and not spike_single_shot(state)
 static func separate_reload(state: Dictionary)->bool:return enabled(state) and config(state).get("reload","")!="legacy"
 static func budget(state: Dictionary)->int:return int(config(state).get("rounds",0)) if range_enabled(state) else 0
 static func cap(state: Dictionary,normal: int)->int:
+	if spike_single_shot(state):return 1
 	var requested:=budget(state)
 	return mini(normal,requested) if requested>0 else normal
 static func may_overdrive(state: Dictionary,fired: int)->bool:return budget(state)==0 or fired<budget(state)

@@ -1,0 +1,99 @@
+{
+  "status": "original-grade-hue background proposal; production not integrated",
+  "basis": "Original ui/part_grade_style.gd.COLORS: gray/blue/violet. Current enabled material override is gray/copper/ivory; that code is unchanged.",
+  "text_reference_hex": [
+    "a3aea8",
+    "62b9ef",
+    "bf93f4"
+  ],
+  "principle": "same hue family for grade text, edge and darker background; warm-neutral item name/effect for contrast",
+  "source": "built-in imagegen edit of A print plates; prompt/result copied here",
+  "exports": [
+    {
+      "family": "C",
+      "grade": 0,
+      "source": "art_source\\ui\\part_cards_grade_color_20261121\\C_source.png",
+      "source_sha256": "fa42bcb3316aaaab913486bcb45517c8e7191b7b84ee25eb358366cba0f32e7d",
+      "bounds": [
+        114,
+        43,
+        561,
+        690
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 18,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\C_0.png",
+      "sha256": "bc5ed0cbb9aa645dce80196d9d4213acc53a4f633c74c0f6c0947e1dad931a65",
+      "alpha": "0/255; largest atlas body only"
+    },
+    {
+      "family": "C",
+      "grade": 1,
+      "source": "art_source\\ui\\part_cards_grade_color_20261121\\C_source.png",
+      "source_sha256": "fa42bcb3316aaaab913486bcb45517c8e7191b7b84ee25eb358366cba0f32e7d",
+      "bounds": [
+        730,
+        42,
+        565,
+        691
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 18,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\C_1.png",
+      "sha256": "b9589ce275da4824b82e27d0d04f6884e68c7c7c2626612939ffd5d517b5b333",
+      "alpha": "0/255; largest atlas body only"
+    },
+    {
+      "family": "C",
+      "grade": 2,
+      "source": "art_source\\ui\\part_cards_grade_color_20261121\\C_source.png",
+      "source_sha256": "fa42bcb3316aaaab913486bcb45517c8e7191b7b84ee25eb358366cba0f32e7d",
+      "bounds": [
+        1347,
+        43,
+        565,
+        690
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 18,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_grade_colors_20261121\\art\\C_2.png",
+      "sha256": "90820fbfc8fc0261c2b048b337f583fbed3f8c3c5442bad1b38ce9b441be1dcb",
+      "alpha": "0/255; largest atlas body only"
+    }
+  ],
+  "render": "native Godot4.7;128x148 card at1x and2x; same part/text; no grade labels or ordinal marks on card",
+  "production_frame_sources_unchanged": {
+    "새-게임-프로젝트/redesign/ui/part_grade_style.gd": "6a3ff3e0f7e292a5ce915ac04e423f23423e8f1bbcc55d6485096f62759c4214",
+    "새-게임-프로젝트/redesign/ui/part_grade_frame.gd": "e7e391e4b6516e2847477074a0f4f06aee8aa11b41edb64dcf660a097022f785",
+    "새-게임-프로젝트/redesign/part_card_view.gd": "6e9273f4690eef342768be4235d10ce947c7a3cd3133230382e2f4ffd40073ff",
+    "새-게임-프로젝트/redesign/part_equipment_art.gd": "65656a300834c241c4b452b27969e4c2e59db092ad42d2cf5087ee46c16be135"
+  },
+  "unchanged_part_pngs": 104,
+  "not_verified": [
+    "user palette preference",
+    "production integration",
+    "real phone",
+    "compact slots and selection/motion states"
+  ]
+}

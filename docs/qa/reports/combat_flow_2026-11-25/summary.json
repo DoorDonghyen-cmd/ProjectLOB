@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-25",
+  "checks": {
+    "before": 5121,
+    "after": 7375,
+    "after_capture": 7332,
+    "after_modes": 1201
+  },
+  "failures": [],
+  "timing": [
+    {
+      "stage": "before",
+      "elapsed_ms": 2171,
+      "concurrent": false,
+      "groups": {
+        "0": [
+          10001
+        ],
+        "1": [
+          10001,
+          10002
+        ]
+      }
+    },
+    {
+      "stage": "after",
+      "elapsed_ms": 1919,
+      "concurrent": true,
+      "groups": {
+        "0": [
+          10001
+        ],
+        "1": [
+          10001,
+          10002
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "actions": 4,
+      "case": "salvo_1280x800_normal",
+      "kind": "controlled current regional art fixture",
+      "phase": "ready"
+    },
+    {
+      "actions": 4,
+      "case": "natural_opening_1280x800",
+      "kind": "current new run",
+      "phase": "reward",
+      "policy": "fixed two-shot; cool at limit-4; swap empty; no future-draw search; not a balance proof"
+    },
+    {
+      "actions": 9,
+      "case": "earned_final_1280x800",
+      "kind": "existing earned inventory",
+      "phase": "reward",
+      "policy": "fixed two-shot; cool at limit-4; swap empty; no future-draw search; not a balance proof"
+    }
+  ],
+  "exact_saved_states": [
+    {
+      "file": "natural_opening_1280x800_resume.json",
+      "entire_campaign_combat_profile_equal": true,
+      "canonical_sha256": "43e445d52a912cab9782de75e412eb234b9a5c3b25b5cc5f82926ab9f48ff17c"
+    },
+    {
+      "file": "earned_final_1280x800_resume.json",
+      "entire_campaign_combat_profile_equal": true,
+      "canonical_sha256": "3523974f76bb8ebb66789fed084480479a4f0f9b5c489257f2dab73a49997ab5"
+    }
+  ],
+  "sources": [
+    {
+      "path": "redesign/model.gd",
+      "sha256": "a483ba0c09bd39fe3edd10fd3f62a3f0f9dd00cfb0d199d3c0eb82ffea1cae13",
+      "after_sha256": "a483ba0c09bd39fe3edd10fd3f62a3f0f9dd00cfb0d199d3c0eb82ffea1cae13",
+      "changed": false
+    },
+    {
+      "path": "redesign/ranged.gd",
+      "sha256": "92d6b56dd2d06e875c2399b2c242cf1f6c30571195fbc72eaf604b6b207af3fa",
+      "after_sha256": "92d6b56dd2d06e875c2399b2c242cf1f6c30571195fbc72eaf604b6b207af3fa",
+      "changed": false
+    },
+    {
+      "path": "redesign/faction_combat.gd",
+      "sha256": "5bf08a633432dd4e7dfbe1a11d5f29f2896fd3b33660c463928d318287be8d32",
+      "after_sha256": "5bf08a633432dd4e7dfbe1a11d5f29f2896fd3b33660c463928d318287be8d32",
+      "changed": false
+    },
+    {
+      "path": "redesign/wreckage.gd",
+      "sha256": "1ce43fc7bffb457c20d93ecc1a5882a23033fbe495bdb8477601f6b6e3543b11",
+      "after_sha256": "1ce43fc7bffb457c20d93ecc1a5882a23033fbe495bdb8477601f6b6e3543b11",
+      "changed": false
+    },
+    {
+      "path": "redesign/battle_view.gd",
+      "sha256": "d80a4c88ce2b46f293950f03215eb894693d358d13e022da9f746eabfd7ea633",
+      "after_sha256": "d80a4c88ce2b46f293950f03215eb894693d358d13e022da9f746eabfd7ea633",
+      "changed": false
+    },
+    {
+      "path": "redesign/samples/risk_battle_view.gd",
+      "sha256": "8eb48644e1cdac51bed05b0e65dfbdd790ec05dc66ba855151bfea8b2f6c7593",
+      "after_sha256": "0389a31d44bf845e5390e7438b3d0b7b67ff0953c84ebe19bb356b384630cdce",
+      "changed": true
+    },
+    {
+      "path": "redesign/samples/ranged_battle_view.gd",
+      "sha256": "4f86a43a777e3d27d997b10b9305b691cc2d59623d9145db10d2e6a35c47f9ae",
+      "after_sha256": "811cec3fc7431eba16429cb1243bad28b069729fe3469854e2499b1d8d287bec",
+      "changed": true
+    }
+  ],
+  "media": [
+    {
+      "case": "natural_opening_1280x800",
+      "file": "opening_flow.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "frames": 103,
+      "sample_ms": 100,
+      "cuts": "between-action test setup and PNG-writing waits omitted; action order unchanged",
+      "silent": true
+    },
+    {
+      "case": "earned_final_1280x800",
+      "file": "final_flow.webp",
+      "size": [
+        1280,
+        800
+      ],
+      "frames": 279,
+      "sample_ms": 100,
+      "cuts": "between-action test setup and PNG-writing waits omitted; action order unchanged",
+      "silent": true
+    }
+  ],
+  "limits": [
+    "Native Windows GL capture; not a 60fps movie or benchmark",
+    "1280x800 and 1920x1080 Windows; no Deck/mobile device evidence",
+    "Fixed public input sequence is not human enjoyment or balance evidence",
+    "No new source art or audio; no listening-quality claim"
+  ],
+  "regressions": {
+    "hud": {
+      "checks": 11564,
+      "failures": 0,
+      "stdout": "qa_runtime/combat_hud_20261031/steam_sync_20261124/ui/stdout.log"
+    },
+    "patrol_edges_and_save": {
+      "checks": 52,
+      "failures": 0,
+      "stdout": "qa_runtime/patrol_finish_20261125/checks/stdout.log"
+    }
+  }
+}

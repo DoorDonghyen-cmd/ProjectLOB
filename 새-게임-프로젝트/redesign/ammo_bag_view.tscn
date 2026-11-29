@@ -35,7 +35,7 @@ size_flags_horizontal = 3
 theme_override_styles/normal = ExtResource("button")
 text = "사용한 탄 0"
 [node name="Hint" type="Label" parent="."]
-text = "이번 등반의 보유 탄환 · 같은 성능끼리 수량으로 표시"
+text = "이번 원정의 보유 탄환 · 같은 성능끼리 수량으로 표시"
 theme_override_font_sizes/font_size = 17
 autowrap_mode = 2
 [node name="NextDraw" type="HBoxContainer" parent="."]

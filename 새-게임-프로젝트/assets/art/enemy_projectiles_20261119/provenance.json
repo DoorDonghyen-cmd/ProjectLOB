@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-19",
+  "status": "Runtime functional QA passed. Follow-up visual audit recommends shape revision for garden/noble, partial central refinement, and compact pixel-scaling review. User aesthetic approval pending; see validation report.",
+  "generator": "Built-in image_gen, one transparent asset per call, referenced actual shooter + world background.",
+  "exporter": "tools/export_enemy_projectiles.gd",
+  "export_rules": "Resolve alpha threshold 0.5, trim transparent margins, nearest resize, material palette, binary alpha.",
+  "assets": {
+    "slum": {
+      "source": "docs/art/source-backups/enemy_projectiles_20261119/slum.png",
+      "source_sha256": "fb12fba1880bc97a137aede1d816bf8b3bc0598207a1908be2eac63f1cd068b3",
+      "prompt": "Revise reference 1 into ONE tiny readable fired LEAD BULLET sprite for a side-view pixel game, horizontal travel LEFT, nose LEFT. Keep a compact pointed/rounded left nose and flat right base, no cartridge casing, no extra band machinery, no fins, no tail. It is only a fired bullet. Improve visibility on the dark desaturated blue background: use a broad LIGHT warm gray metal reflection across the top and nose, MID slate lead body, dark lower edge, small muted brass glint near right base. Use 4 clearly separated color values, make at least the top third a light material color (#b9b7a2); do not make it a black silhouette. Final sprite is 10x4 native pixels displayed at 20x8, so VERY simple thick pixel clusters. Aspect ratio 2.5:1. Reference 2 is the shooter only for material palette and game style; do NOT reproduce shooter or gun. Transparent background, ONE projectile centered, large visible sprite with clear transparent border. No text/UI/character/weapon. No glow, gradient, smoothing, lighting bloom, smoke, or trail. Crisp square low-resolution pixel blocks with muted material edges.",
+      "references": [
+        {
+          "path": "docs/art/source-backups/enemy_projectiles_20261119/slum_v1.png",
+          "sha256": "6feb65887063d4d463a25d7895b969e9d29ffced7624895fb2e568ee471e99b7"
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/slum_20261021/gunner_states.png",
+          "sha256": "8fd3cd8765e08bc01d27c60c78bc899df5fb9fa32cc35a6bc3ede9c59ea3c547"
+        }
+      ],
+      "export": "slum.png",
+      "export_sha256": "22d009d3c75d75f9acbef1e45d974de5675b090ea25d1433401e12902afb6fe8",
+      "native_size": [
+        10,
+        4
+      ],
+      "opaque_colors": 3
+    },
+    "garden": {
+      "source": "docs/art/source-backups/enemy_projectiles_20261119/garden.png",
+      "source_sha256": "a3a5711a71491522608b6c83492508c685c8802b7a93972354c357d7ed0a3a8a",
+      "prompt": "Create ONE isolated in-flight projectile sprite for a side-view pixel-art game. Transparent background. Travel direction LEFT, strictly horizontal side view, nose points LEFT. No gun, no character, no text, no UI, no casing around bullet, no surrounding smoke or glow, no trail baked in. Use crisp square pixel clusters, restrained chunky low-resolution game sprite, muted material-colored edges rather than black cartoon outline; flat discrete colors, no gradients, no anti-aliasing. Render the projectile large enough to see its design, with generous transparent empty border. Reference 1 is the SHOOTER: inherit its materials and colors only, do NOT reproduce the character. Reference 2 is the world palette/style only, do NOT reproduce the scene. Preserve an uncluttered silhouette that will read at the specified tiny final pixel grid. An ORGANIC COMPRESSED-WATER GLOB spat by a blue-gray toad. Broad rounded droplet nose on LEFT and short taper on RIGHT. Muted slate blue-gray translucent-looking body expressed only through 4 discrete opaque colors, one pale cool reflection, one darker lower crescent, tiny warm pale glint. No metal, brass straps, machinery, slime, poison green or neon. Final art 14 by 9 native pixels displayed 28 by 18, chunky irregular bubble shape about 1.6:1.",
+      "references": [
+        {
+          "path": "새-게임-프로젝트/assets/art/actor_cohesion_20261005/pressure_toad_atlas_v2.png",
+          "sha256": "9ee4552ce01e7a4d43e2c8c1af930d98d4cf6f1840215eddde812fd7962f2c51"
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b"
+        }
+      ],
+      "export": "garden.png",
+      "export_sha256": "a7f647949ecbc2ad57261a691b0b7bb2f2b03ec2f0b89a768f554e3035bedfb2",
+      "native_size": [
+        14,
+        9
+      ],
+      "opaque_colors": 3
+    },
+    "noble": {
+      "source": "docs/art/source-backups/enemy_projectiles_20261119/noble.png",
+      "source_sha256": "dbeaaa548b96ceda562e73ea99d7f811411cf870d053a92d0ae5544c0d68d38d",
+      "prompt": "Create ONE isolated in-flight projectile sprite for a side-view pixel-art game. Transparent background. Travel direction LEFT, strictly horizontal side view, nose points LEFT. No gun, no character, no text, no UI, no casing around bullet, no surrounding smoke or glow, no trail baked in. Use crisp square pixel clusters, restrained chunky low-resolution game sprite, muted material-colored edges rather than black cartoon outline; flat discrete colors, no gradients, no anti-aliasing. Render the projectile large enough to see its design, with generous transparent empty border. Reference 1 is the SHOOTER: inherit its materials and colors only, do NOT reproduce the character. Reference 2 is the world palette/style only, do NOT reproduce the scene. Preserve an uncluttered silhouette that will read at the specified tiny final pixel grid. A slender precision MACHINED STEEL DART for an aristocratic clockwork guard. Pointed pale steel nose on LEFT, long blue-gray steel body, exactly one narrow muted brass collar near the RIGHT rear, clean restrained finely-made silhouette. No fins, no rockets, no big armor plates. Final art 12 by 6 native pixels displayed 24 by 12, elongated tapered profile about 2:1.",
+      "references": [
+        {
+          "path": "새-게임-프로젝트/assets/art/noble_enemies_20261025/house_workers_v1.png",
+          "sha256": "44ddaa3566606e7e6cc58f7dbf899b43fdfc0eee91f88560e1d714ef56cbc554"
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b"
+        }
+      ],
+      "export": "noble.png",
+      "export_sha256": "faf4bf03281f2aaa9a307a04869c352e7382461828945336075f346066697d63",
+      "native_size": [
+        12,
+        6
+      ],
+      "opaque_colors": 5
+    },
+    "central": {
+      "source": "docs/art/source-backups/enemy_projectiles_20261119/central.png",
+      "source_sha256": "1575dccd3f1e8e095b46a81a648f11eebab6b585b35dea44ade2bda79264c110",
+      "prompt": "Create ONE isolated in-flight projectile sprite for a side-view pixel-art game. Transparent background. Travel direction LEFT, strictly horizontal side view, nose points LEFT. No gun, no character, no text, no UI, no casing around bullet, no surrounding smoke or glow, no trail baked in. Use crisp square pixel clusters, restrained chunky low-resolution game sprite, muted material-colored edges rather than black cartoon outline; flat discrete colors, no gradients, no anti-aliasing. Render the projectile large enough to see its design, with generous transparent empty border. Reference 1 is the SHOOTER: inherit its materials and colors only, do NOT reproduce the character. Reference 2 is the world palette/style only, do NOT reproduce the scene. Preserve an uncluttered silhouette that will read at the specified tiny final pixel grid. A stubby heavy MILITARY SHELL fired by the ivory-armored automaton. Tapered ivory-gray armored nose on LEFT, dark steel cylindrical body with one narrow muted brick-red identification stripe, short dark stepped base on RIGHT. No complete cartridge casing, no fins, no flames. Brutal military industrial form with broad pixel clusters. Final art 16 by 8 native pixels displayed 32 by 16, ratio 2:1. Red is a small stripe only.",
+      "references": [
+        {
+          "path": "새-게임-프로젝트/assets/art/central_guard_alt_20261025/guard_artillery_b.png",
+          "sha256": "23a37e780dc32777fac9351b55139882bb4467e3095127c7c6ea5a0a0cad9dcf"
+        },
+        {
+          "path": "새-게임-프로젝트/assets/art/tower_sample_20261003/residential_tower.png",
+          "sha256": "fc7cd0b2764ad02cd7245b6a5131a20bf09e2b2a7136f912356a59d972ed6f6b"
+        }
+      ],
+      "export": "central.png",
+      "export_sha256": "1981e7d663d66e43943a480abb452271a3fa9065aee19a21e6fa1bdb74e0f984",
+      "native_size": [
+        16,
+        8
+      ],
+      "opaque_colors": 6
+    }
+  },
+  "retained_foundry": {
+    "path": "새-게임-프로젝트/assets/art/pressure_projectile_20261119/pressure_slug.png",
+    "sha256": "8123820faa53015f7ba84c8fb9bb6b0b72a176014c8bdd7fc6d8facfd5f13987"
+  },
+  "runtime": "redesign/pressure_projectile_art.gd; species first, region fallback; no combat state fields.",
+  "direction": "docs/direction/enemy-projectile-art.md",
+  "validation": "docs/qa/reports/enemy_projectiles_2026-11-19/README.md"
+}

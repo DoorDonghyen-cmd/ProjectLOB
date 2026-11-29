@@ -7,6 +7,8 @@ func capture(label: String) -> void:
  await super.capture(label)
 func modern_place():
  var c=Campaign.new();c.start("burst",17,0,"balanced",Campaign.Content.RouteMap.VERSION,"carrier",true);c.advance_departure(true)
+ # The four-tab standard workshop of runs before 파츠 등급 v3 (place_roles_ui covers the v3 공방).
+ c.model.s.erase("parts_version")
  var rooms: Array=c.current_nodes()
  var wanted: Dictionary=rooms.filter(func(room):return Campaign.Content.room_kind(room)=="workshop")[0]
  var path: Array=[wanted]
@@ -85,11 +87,19 @@ func run()->void:
   check(c.s.resolved,"public operation consumes the single free work")
   check(canonical(c.model.s.deck)==expected_deck,"actual operation matches sandbox preview exactly")
   check(c.s.credits==money,"free work does not charge credits")
-  check(view()!=null and view().get_node("Inspector/Inset/BodyScroll/Content/Title").text=="정비 완료","receipt stays in the approved workshop scene")
-  save_matches(c)
-  v=view();v._apply() # Completed action exits instead of executing another operation.
-  await stable()
-  check(c.s.phase=="map","completed work returns to map")
+  if c.workshop_extra_open():
+   # Map version 5 (2026-11-19, place-roles.md §4): the 공방 stays open for a paid extra work.
+   check(view()!=null and str(view().get_node("Header/Budget").text).begins_with("추가 작업 2/3") and view().get_node("Header/Exit").text=="나가기","receipt keeps the 공방 open for a paid extra work")
+   save_matches(c)
+   var held=c.s.credits
+   await tap("Exit");await stable()
+   check(c.s.phase=="map" and c.s.credits==held,"exit after the free work buys nothing and returns to map")
+  else:
+   check(view()!=null and view().get_node("Inspector/Inset/BodyScroll/Content/Title").text=="정비 완료","receipt stays in the approved workshop scene")
+   save_matches(c)
+   v=view();v._apply() # Completed action exits instead of executing another operation.
+   await stable()
+   check(c.s.phase=="map","completed work returns to map")
   check(c.model.s.deck.size()==expected_deck.size(),"exit never reapplies the operation")
   save_matches(c)
  # Explicit unused-work exit preserves ammo and resolves the room through normal commands.

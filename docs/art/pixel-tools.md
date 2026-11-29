@@ -11,12 +11,12 @@
 
 활성 저장소 `D:/ProjectLoB/worktrees/core-redesign`에서 실행한다. 파일 이름은 영문·한글 모두 인용부호로 감쌀 수 있다.
 
-**pixelfx 갤러리** — `OPEN_PIXELFX.cmd`를 더블클릭한다. 브라우저에서 `http://127.0.0.1:8766/gallery/`가 열린다. 서버는 이 PC에서만 접속할 수 있다. 기존 UI 목업의 8765 포트와 별개다. 다른 포트를 쓰려면 `OPEN_PIXELFX.cmd -Port 8767`로 실행한다.
+**pixelfx 갤러리** — `tools/launchers/art/OPEN_PIXELFX.cmd`를 더블클릭한다. 브라우저에서 `http://127.0.0.1:8766/gallery/`가 열린다. 서버는 이 PC에서만 접속할 수 있다. 기존 UI 목업의 8765 포트와 별개다. 다른 포트를 쓰려면 `tools/launchers/art/OPEN_PIXELFX.cmd -Port 8767`로 실행한다.
 
 ```powershell
-.\PIXELFX.cmd list bullet
-.\PIXELFX.cmd render impacts/bullet-impact --sheet
-.\PIXELFX.cmd check impacts/bullet-impact
+.\tools\launchers\art\PIXELFX.cmd list bullet
+.\tools\launchers\art\PIXELFX.cmd render impacts/bullet-impact --sheet
+.\tools\launchers\art\PIXELFX.cmd check impacts/bullet-impact
 ```
 
 기본 출력은 `qa_runtime/pixelfx_exports/<분류>/<이름>/`이다. `contact.png`와 투명 PNG 시트·JSON을 만든다. `--out`으로 출력 폴더를 바꿀 수 있으며 `--opts` 등 원본 렌더 옵션을 그대로 전달한다. 실제 Godot 적용에는 프레임·재생 속도·원점 정보를 연결하고 현재 전장의 도트 크기와 팔레트로 검수한다. 시트를 내보낸 상태만으로 본편 통합을 완료했다고 보지 않는다.
@@ -24,8 +24,8 @@
 **PixelOE** — 도움말과 변환 명령은 다음과 같다. `-S`는 변환 후 가로·세로, `-P`는 내부 처리 배율이며 `--no_upscale`로 최종 확대를 생략한다.
 
 ```powershell
-.\PIXELOE.cmd --help
-.\PIXELOE.cmd "원화.png" -O "변환.png" -S 320 200 -P 4 --colors 32 --no_upscale
+.\tools\launchers\art\PIXELOE.cmd --help
+.\tools\launchers\art\PIXELOE.cmd "원화.png" -O "변환.png" -S 320 200 -P 4 --colors 32 --no_upscale
 ```
 
 프로젝트 실행기는 원본의 `pixeloe.pixelize` CPU CLI를 호출한다. GPU가 없어도 동작하며, 전용 Python 환경으로 다른 프로젝트 패키지와 분리했다. 이 CLI는 원본에서 legacy로 분류한다. 투명 알파를 보존하는 변환 경로가 아니므로 불투명 원화에 사용한다. 투명 캐릭터·UI 자산의 알파 유지나 프레임 간 일관성은 별도 검증이 필요하다. `--colors` 이후 색상 매칭이 수행되므로 최종 색 수가 지정 값으로 엄격히 제한된다고 가정하지 않는다.

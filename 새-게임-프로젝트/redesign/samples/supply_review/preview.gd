@@ -470,7 +470,7 @@ func rebuild_offers() -> void:
 		item.get_node("Content/Name").text = Ammo.AMMO[id].name
 		var owned: int = deck().count(id)
 		# Same family can come in different power profiles: show the power first.
-		item.get_node("Content/Count").text = "%s · %s" % [Comparison.power(str(id), run.model.s), ("보유 %d" % owned) if owned > 0 else "새 탄"]
+		item.get_node("Content/Count").text = "%s · %s" % [Comparison.power(str(id), run.model.s), ("보유 ×%d" % owned) if owned > 0 else "새 탄"]
 		item.get_node("Content/Count").text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		item.tooltip_text = Readability.description(str(id), run.model.s)
 		item.pressed.connect(pick_offer.bind(str(id)))
@@ -627,7 +627,7 @@ func refresh() -> void:
 			if outgoing.is_empty():
 				before_value.text = "아래 선반에서\n한 장 선택"
 				after_value.text = "%s %d → %d장\n탄약 %d / %d발" % [Ammo.AMMO[incoming].name, owned, owned + 1, count, limit()]
-				explanation.text = "내보낸 탄은 이번 등반에서 사라집니다."
+				explanation.text = "내보낸 탄은 이번 원정에서 사라집니다."
 				primary.text = "교체 확정"
 				primary.disabled = true
 			else:
@@ -646,7 +646,7 @@ func refresh() -> void:
 			explanation.text = receipt.get_slice(" · ", 1) if receipt.get_slice_count(" · ") > 1 and receipt.contains("내보냄") else ""
 			primary.text = "지도로 계속"
 			primary.disabled = false
-			primary.theme_type_variation = &"PrimaryButton"
+			preload("res://redesign/ui/button_roles.gd").flow(primary)
 	explanation.visible = not compact() and not explanation.text.is_empty()
 	cells.queue_redraw()
 

@@ -30,7 +30,7 @@ func _rules() -> void:
 	check(not lab.toggle_part("sequencer").is_empty(), "sixth part rejected")
 	check(lab.toggle_part("coil").is_empty() and not lab.parts.has("coil"), "part removal works")
 	check(not lab.toggle_part("loader").is_empty(), "incompatible part rejected")
-	check(Lab.catalog(0, "철갑").has("pierce"), "catalog filters localized name")
+	check(Lab.catalog(0, "관통").has("pierce"), "catalog filters localized name")
 	check(Lab.catalog(1, "cooling").has("cooling_breech"), "catalog filters internal id")
 	check(Lab.catalog(0, "no-such-ammo-xyz").is_empty(), "empty search supported")
 	check(not lab.configure("single", 999, 42, 0).is_empty(), "out of range fixture rejected")

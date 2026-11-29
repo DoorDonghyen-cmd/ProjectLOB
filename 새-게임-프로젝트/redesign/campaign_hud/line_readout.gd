@@ -1,6 +1,7 @@
 extends RefCounted
 ## Shared actor scale and line readouts for the live campaign and HUD preview.
 const LineSkin=preload("res://redesign/line_skin.gd")
+const CombatActorMotion=preload("res://redesign/combat_actor_motion.gd")
 # HTML reference: ~96px hero at 1280px width. Scene-script replacement resets
 # exported multipliers, so the HUD uses one explicit scale independent of sky height.
 const HERO_SCALE:=0.09
@@ -13,6 +14,8 @@ var _cards: Dictionary={}
 var _intents: Dictionary={}
 var _blockers: Dictionary={}
 var _idle_heights: Dictionary={}
+var _badge_key := PackedFloat64Array()
+var _badges: Dictionary = {}
 var row_layout:=false
 func _init(surface: Control,intent_width: float=294.0)->void:
 	view=surface
@@ -22,21 +25,65 @@ func draw_player(foot: Vector2)->void:
 	if not is_instance_valid(view.weapon_viewport):return
 	view.Pixel.shadow(view,foot+Vector2(0,1),21*view.actor_factor())
 	var factor: float=view.character_scale()*view.WeaponActor.BODY_SCALE
-	view.draw_texture_rect(view.weapon_viewport.get_texture(),Rect2((foot-view.WeaponActor.FOOT*factor).round(),(Vector2(view.weapon_viewport.size)*factor).round()),false)
+	# Receive the same recoil as the muzzle, through the torso instead of sliding both boots.
+	var rect:=Rect2((foot-view.WeaponActor.FOOT*factor).round(),(Vector2(view.weapon_viewport.size)*factor).round())
+	CombatActorMotion.draw_hero(view,view.weapon_viewport.get_texture(),rect,foot,view._recoil(),view.actor_factor())
 
 func named(index: int)->bool:
 	return str(view.enemies[index].get("rank","")) in ["elite","boss"]
 
+func body_bounds(index: int) -> Rect2:
+	if index < 0 or index >= view.enemies.size(): return Rect2()
+	if int(view.enemies[index].get("wreckage", 0)) > 0: return view._wreckage_rect(index)
+	return view.concept_rect(index) if view.has_method("concept_rect") else view.enemy_body_rect(index)
+
 func badge_numbers()->Dictionary:
-	var order: Array=view._alive_indices()
+	var order: Array = view._alive_indices()
 	order.sort_custom(func(a,b):return view.enemy_feet(a).x<view.enemy_feet(b).x if not is_equal_approx(view.enemy_feet(a).x,view.enemy_feet(b).x) else a<b)
-	var result: Dictionary={}
+	var blockers: Array = order.duplicate()
+	for i in range(view.enemies.size()):
+		if int(view.enemies[i].get("wreckage", 0)) > 0: blockers.append(i)
+	var key := PackedFloat64Array([view.size.x, view.size.y])
+	var bodies: Dictionary = {}
+	for index in blockers:
+		var rect := body_bounds(index)
+		bodies[index] = rect
+		key.append_array(PackedFloat64Array([index, rect.position.x, rect.position.y, rect.size.x, rect.size.y, view.enemy_feet(index).x, int(view.enemies[index].hp)]))
+	if key == _badge_key: return _badges
+	_badge_key = key
+	_badges = {}
 	for index in order:
-		for other in order:
-			if other!=index and absf(view.enemy_feet(index).x-view.enemy_feet(other).x)<46.0*view.actor_factor():
-				result[index]=order.find(index)+1
+		var rect: Rect2 = bodies[index]
+		for other in blockers:
+			if other == index: continue
+			var next: Rect2 = bodies[other]
+			var common := rect.intersection(next)
+			# Authored body sizes matter: a large boss can hide an escort whose
+			# feet are far apart. Ignore a thin transparent/idle edge crossing.
+			if common.size.x >= minf(rect.size.x, next.size.x) * 0.18 and common.size.y >= minf(rect.size.y, next.size.y) * 0.25 and common.has_area():
+				_badges[index] = order.find(index) + 1
 				break
-	return result
+	return _badges
+
+func readout_focus() -> int:
+	# A reading cue, never a target command or a prediction of a random roll.
+	if view.inspection_enabled and view.hovered in view._alive_indices(): return view.hovered
+	if not view.damage_popups.is_empty() and view.float_target in view._alive_indices(): return view.float_target
+	if bool(view.forecast.get("random", false)): return -1
+	return view.target if view.target in view._alive_indices() else -1
+
+func focus_color() -> Color:
+	return Color("f2eee3") if view.inspection_enabled and view.hovered >= 0 else LineSkin.GOLD
+
+func focus_connector() -> PackedVector2Array:
+	var index := readout_focus()
+	if not view.inspection_enabled or index != view.hovered or not badge_numbers().has(index): return PackedVector2Array()
+	if not row_layout: return connector(index)
+	var card := plaque(index)
+	var body := body_bounds(index)
+	var head := Vector2(clampf(view.enemy_feet(index).x, body.position.x + 3, body.end.x - 3), body.position.y - 3).round()
+	if head.y <= card.end.y + 4: return PackedVector2Array()
+	return PackedVector2Array([Vector2(card.get_center().x, card.end.y + 1).round(), head])
 
 func hud_width(index: int)->float:
 	return minf(144.0,(view.size.x-244.0)/4.0-8.0) if view.compact() else 180.0 if named(index) else 128.0
@@ -47,8 +94,12 @@ func layout(index: int)->Dictionary:
 	var x: float=hp_x+22.0+view.FONT.get_string_size(str(int(view.enemies[index].hp)),HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+8.0
 	var row:=0
 	var cells: Array=[]
-	for entry in view.EnemyStatusIcons.entries(view.enemies[index]):
-		var cell_width: float=16.0+view.FONT.get_string_size(str(entry.value),HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+	for entry in view.EnemyStatusIcons.entries(view.status_enemy(index)):
+		if entry.icon=="link":
+			var target: int=preload("res://redesign/faction_combat.gd").link_target(view.enemies,index)
+			entry.value="→%d"%int(badge_numbers().get(target,target+1)) if target>=0 else "대기"
+			if target>=0 and view.enemies[index].has("support_left"):entry.value+=" %d행동" % int(view.enemies[index].support_left)
+		var cell_width: float=16.0+view.FONT.get_string_size(str(entry.value),HORIZONTAL_ALIGNMENT_LEFT,-1,16).x
 		if x+cell_width>width-7.0:row+=1;x=7.0
 		cells.append({"entry":entry,"x":x,"y":5.0+18.0*row,"width":cell_width})
 		x+=cell_width+6.0
@@ -166,18 +217,29 @@ func draw_badges(canvas: CanvasItem)->void:
 		var points:=connector(index)
 		if points.size()==2:canvas.draw_line(points[0],points[1],Color("2c7a80"),1,false)
 	var badges:=badge_numbers()
+	var focus := readout_focus()
+	var link := focus_connector()
+	if link.size() == 2:
+		canvas.draw_line(link[0], link[1], focus_color(), 1, false)
+		canvas.draw_rect(Rect2(link[1] - Vector2(1, 0), Vector2(3, 2)), focus_color())
+	if view.inspection_enabled and focus == view.hovered and badges.has(focus):
+		var body := body_bounds(focus).grow(3)
+		for corner in [body.position, Vector2(body.end.x, body.position.y), body.end, Vector2(body.position.x, body.end.y)]:
+			var direction := Vector2(1 if corner.x == body.position.x else -1, 1 if corner.y == body.position.y else -1)
+			canvas.draw_line(corner.round(), (corner + Vector2(direction.x * 6, 0)).round(), focus_color(), 1, false)
+			canvas.draw_line(corner.round(), (corner + Vector2(0, direction.y * 6)).round(), focus_color(), 1, false)
 	var edge: float=-100.0
 	for index in badges:
 		var foot: Vector2=view.enemy_feet(index)
 		var left:=maxf(edge,foot.x-8.0)
 		var point:=Vector2(left,foot.y+6.0).round()
 		if absf(left+8-foot.x)>10:canvas.draw_line(foot+Vector2(0,2),point+Vector2(8,0),LineSkin.ACCENT,1,false)
-		_draw_badge(canvas,point,int(badges[index]))
+		_draw_badge(canvas,point,int(badges[index]),focus_color() if index == focus else LineSkin.ACCENT)
 		edge=left+20.0
 
-func _draw_badge(canvas: CanvasItem,point: Vector2,number: int)->void:
-	canvas.draw_rect(Rect2(point,Vector2(16,16)),LineSkin.ACCENT)
-	canvas.draw_string(view.FONT,point+Vector2(0,12),str(number),HORIZONTAL_ALIGNMENT_CENTER,16,12,Color("03141a"))
+func _draw_badge(canvas: CanvasItem,point: Vector2,number: int, color: Color = LineSkin.ACCENT)->void:
+	canvas.draw_rect(Rect2(point,Vector2(16,16)),color)
+	canvas.draw_string(view.FONT,point+Vector2(0,13),str(number),HORIZONTAL_ALIGNMENT_CENTER,16,16,Color("03141a"))
 
 func _draw_enemy_plaque(index: int,canvas: CanvasItem=null)->void:
 	if canvas==null:canvas=view
@@ -189,7 +251,10 @@ func _draw_enemy_plaque(index: int,canvas: CanvasItem=null)->void:
 	var danger:=str(threat.get("tone","quiet")) in ["danger","lethal"]
 	canvas.draw_style_box(LineSkin.surface("tag_reach" if danger else "tag_named" if named(index) else "tag"),rect)
 	var badges:=badge_numbers()
-	if badges.has(index):_draw_badge(canvas,p+Vector2(6,5),int(badges[index]))
+	if badges.has(index):
+		var selected := index == readout_focus()
+		_draw_badge(canvas,p+Vector2(6,5),int(badges[index]),focus_color() if selected else LineSkin.ACCENT)
+		if selected: canvas.draw_rect(Rect2(p + Vector2(1, 1), Vector2(2, rect.size.y - 2)), focus_color())
 	_draw_hud_text(p+Vector2(info.hp_x,18),"HP",HORIZONTAL_ALIGNMENT_LEFT,20,12,LineSkin.MUTED,canvas)
 	_draw_hud_text(p+Vector2(info.hp_x+22,19),str(int(e.hp)),HORIZONTAL_ALIGNMENT_LEFT,48,16,LineSkin.INK,canvas)
 	for cell in info.cells:
@@ -218,7 +283,7 @@ func _line_remaining_hp(index: int)->int:
 
 func _draw_hud_text(position: Vector2,text: String,alignment: int,width: float,font_size: int,color: Color,canvas: CanvasItem=null)->void:
 	if canvas==null:canvas=view
-	var step:=LineSkin.font_step(font_size)
+	var step:=LineSkin.hud_step(font_size)
 	if text.begins_with("정예 ·") or text.begins_with("관문 ·"):color=LineSkin.ACCENT
 	canvas.draw_string(view.FONT,position+Vector2(0,2),text,alignment,width,step,Color("01080a"))
 	canvas.draw_string(view.FONT,position,text,alignment,width,step,color)

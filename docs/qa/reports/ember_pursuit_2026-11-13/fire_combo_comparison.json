@@ -1,0 +1,1422 @@
+[
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 10,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 9,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 10,
+          "turns": 9
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 10,
+          "turns": 9
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 10,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 9,
+          "turns": 10
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c"
+    ],
+    "gun": "single",
+    "next_node": 10201,
+    "reward_node": 10101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 9
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 9
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 11,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 11,
+          "turns": 10
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 8,
+          "turns": 9
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 8,
+          "turns": 9
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce"
+    ],
+    "gun": "single",
+    "next_node": 10301,
+    "reward_node": 10201.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 12,
+          "turns": 11
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 12,
+          "turns": 11
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 11,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 9,
+          "turns": 11
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 13,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 13,
+          "turns": 12
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce"
+    ],
+    "gun": "single",
+    "next_node": 10401,
+    "reward_node": 10301.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "arc": {
+        "control": {
+          "hits": {},
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 9,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 9,
+          "turns": 10
+        }
+      },
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 9,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 9,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 8
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 18,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 8,
+          "turns": 8
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce",
+      "pierce",
+      "bore_c",
+      "pierce",
+      "bore_c"
+    ],
+    "gun": "single",
+    "next_node": 20201,
+    "reward_node": 20101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 3,
+          "shots": 10,
+          "turns": 10
+        },
+        "part": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 3,
+          "shots": 10,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 10,
+          "turns": 10
+        },
+        "part": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 10,
+          "turns": 10
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 10,
+          "turns": 10
+        },
+        "part": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 10,
+          "turns": 10
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "bypass",
+      "arc",
+      "bore_c",
+      "arc",
+      "bore_c"
+    ],
+    "gun": "single",
+    "next_node": 10201,
+    "reward_node": 10101.0,
+    "seed": 23.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 3,
+          "shots": 13,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 3,
+          "shots": 12,
+          "turns": 12
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 14,
+          "turns": 13
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 12,
+          "turns": 12
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 3,
+          "shots": 13,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 30,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 3,
+          "shots": 12,
+          "turns": 12
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "detonate",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "bypass",
+      "arc",
+      "bore_c",
+      "arc",
+      "bore_c",
+      "pierce",
+      "pierce"
+    ],
+    "gun": "single",
+    "next_node": 10701,
+    "reward_node": 10601.0,
+    "seed": 23.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 13,
+          "turns": 13
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 2,
+          "shots": 13,
+          "turns": 13
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 14,
+          "turns": 11
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 14,
+          "turns": 11
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c"
+    ],
+    "gun": "burst",
+    "next_node": 10201,
+    "reward_node": 10101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 14,
+          "turns": 12
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 14,
+          "turns": 12
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 15,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 15,
+          "turns": 15
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce"
+    ],
+    "gun": "burst",
+    "next_node": 10301,
+    "reward_node": 10201.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 16,
+          "turns": 16
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 28,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 16,
+          "turns": 16
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 15,
+          "turns": 15
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 16,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 26,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 16,
+          "turns": 15
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce"
+    ],
+    "gun": "burst",
+    "next_node": 10401,
+    "reward_node": 10301.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 23,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 22,
+          "turns": 19
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 23,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 22,
+          "turns": 19
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 22,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 23,
+          "turns": 17
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 22,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 23,
+          "turns": 17
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 21,
+          "turns": 17
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 1,
+          "shots": 21,
+          "turns": 17
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c"
+    ],
+    "gun": "heavy",
+    "next_node": 10201,
+    "reward_node": 10101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 24,
+          "turns": 20
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 20,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 21,
+          "turns": 17
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 25,
+          "turns": 20
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 25,
+          "turns": 20
+        }
+      },
+      "pierce": {
+        "control": {
+          "hits": {},
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 15,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 27,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 15,
+          "turns": 10
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce"
+    ],
+    "gun": "heavy",
+    "next_node": 10301,
+    "reward_node": 10201.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore": {
+        "control": {
+          "hits": {},
+          "nearest": 22,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 29,
+          "turns": 24
+        },
+        "part": {
+          "hits": {
+            "detonate": 2
+          },
+          "nearest": 22,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 29,
+          "turns": 24
+        }
+      },
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 17,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 38,
+          "turns": 42
+        },
+        "part": {
+          "hits": {
+            "detonate": 2
+          },
+          "nearest": 17,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 38,
+          "turns": 42
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 25,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 25,
+          "turns": 20
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 25,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 25,
+          "turns": 20
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce"
+    ],
+    "gun": "heavy",
+    "next_node": 10401,
+    "reward_node": 10301.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "arc": {
+        "control": {
+          "hits": {},
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 14,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 16,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 2,
+          "shots": 14,
+          "turns": 10
+        }
+      },
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 15,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 5,
+          "shots": 13,
+          "turns": 10
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 15,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 5,
+          "shots": 13,
+          "turns": 10
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 12,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 23,
+          "turns": 18
+        },
+        "part": {
+          "hits": {
+            "detonate": 1
+          },
+          "nearest": 12,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 23,
+          "turns": 18
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce",
+      "bore_c",
+      "bore_c",
+      "pierce",
+      "bore_c"
+    ],
+    "gun": "heavy",
+    "next_node": 20201,
+    "reward_node": 20101.0,
+    "seed": 17.0
+  },
+  {
+    "choices": {
+      "bore": {
+        "control": {
+          "hits": {},
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 20,
+          "turns": 15
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 4,
+          "shots": 20,
+          "turns": 15
+        }
+      },
+      "bore_c": {
+        "control": {
+          "hits": {},
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 5,
+          "shots": 23,
+          "turns": 17
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 1
+          },
+          "nearest": 24,
+          "phase": "reward",
+          "picked_buffed": 1,
+          "picked_fired": 5,
+          "shots": 23,
+          "turns": 17
+        }
+      },
+      "credits": {
+        "control": {
+          "hits": {},
+          "nearest": 19,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 26,
+          "turns": 19
+        },
+        "part": {
+          "hits": {
+            "bore": 1,
+            "detonate": 2
+          },
+          "nearest": 19,
+          "phase": "reward",
+          "picked_buffed": 0,
+          "picked_fired": 0,
+          "shots": 26,
+          "turns": 19
+        }
+      }
+    },
+    "deck": [
+      "bore",
+      "bore",
+      "disrupt",
+      "bore_c",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p2",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "basic_p3",
+      "arc",
+      "detonate",
+      "bore",
+      "arc",
+      "detonate_c",
+      "pierce",
+      "bore_c",
+      "bore_c",
+      "pierce",
+      "bore_c",
+      "arc"
+    ],
+    "gun": "heavy",
+    "next_node": 20602,
+    "reward_node": 20502.0,
+    "seed": 17.0
+  }
+]

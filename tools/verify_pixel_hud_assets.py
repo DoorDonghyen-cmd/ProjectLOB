@@ -10,6 +10,11 @@ SOURCE=ROOT/'art_source/ui/combat_pixel_study_20261101/fonts'
 OUT=ROOT/'새-게임-프로젝트/assets/ui/combat_pixel_20261101'
 results={}
 for name in ['Galmuri9','Galmuri11']:
+    # 2026-11-15: the unused Galmuri fonts left the game folder (font audit); build_pixel_hud_assets.py
+    # can still regenerate them from the BDF sources, and then they are checked again.
+    if not (OUT/(name+'.fnt')).exists():
+        results[name]={'removed':True}
+        continue
     fnt=(OUT/(name+'.fnt')).read_text(encoding='utf-8')
     pages={int(m[1]):Image.open(OUT/m[2]).convert('RGBA') for m in re.finditer(r'^page id=(\d+) file="([^"]+)"',fnt,re.M)}
     assert all(im.width<=2048 and im.height<=2048 for im in pages.values())

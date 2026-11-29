@@ -8,6 +8,8 @@ var gun_index := 0
 var eject_mode := false
 var eject_selected: Array[int] = []
 var eject_preview: Dictionary = {}
+var swap_preview: Dictionary = {}
+var cool_preview: Dictionary = {}
 var slot_count := 9
 
 func _ready() -> void:
@@ -94,10 +96,10 @@ func refresh() -> void:
 		if projected.eject_magazine_rounds(eject_selected):
 			eject_preview = projected.s; prediction_state = eject_preview
 	last_prediction = Forecast.analyze(prediction_state, true) if prediction_state.phase == "ready" and not prediction_state.magazine.is_empty() else {}
-	var swap := action_preview("swap") if active else {}
-	var cooling := action_preview("cool") if active else {}
-	var lethal_swap := bool(swap.get("lethal", false))
-	var lethal_cool := bool(cooling.get("lethal", false))
+	swap_preview = action_preview("swap") if active else {}
+	cool_preview = action_preview("cool") if active else {}
+	var lethal_swap := bool(swap_preview.get("lethal", false))
+	var lethal_cool := bool(cool_preview.get("lethal", false))
 	var forced := int(last_prediction.get("heat", {}).get("forced_cost_max", 0))
 	# The heat forecast names below are shared with the existing exact resolver.
 	var overheats: bool = float(last_prediction.get("heat", {}).get("forced_probability", 0.0)) > 0.0
@@ -124,11 +126,11 @@ func refresh() -> void:
 	if str(last_prediction.get("phase", "")) in ["won", "reward"]: node("Fire").text = "%d발 사격 · 마무리" % last_prediction.shots.size()
 	if overheats: node("Fire").text = "사격 · 과열 주의"
 	var emergency: bool = model.can_emergency_resupply()
-	node("Reload").disabled = not active or (not emergency and (model.s.hand + model.s.draw).is_empty())
+	node("Reload").disabled = not active or (not emergency and not model.can_recycle() and (model.s.hand + model.s.draw).is_empty())
 	node("Reload").text = "비상 보급 · 적 %d행동" % model.emergency_cost() if emergency else "탄창 교체 · 적 %d행동" % model.reload_cost()
-	if lethal_swap: node("Reload").text = "교체 시 피격 위험" if swap.get("reason", "") == "projectile" else "교체 시 접촉 위험"
+	if lethal_swap: node("Reload").text = "교체 시 피격 위험" if swap_preview.get("reason", "") == "projectile" else "교체 시 접촉 위험"
 	node("Cool").disabled = not active or int(model.s.heat) <= 0
-	node("Cool").text = ("냉각 · 피격 위험" if cooling.get("reason", "") == "projectile" else "냉각 · 접촉 위험") if lethal_cool else "냉각 · 적 1행동"
+	node("Cool").text = ("냉각 · 피격 위험" if cool_preview.get("reason", "") == "projectile" else "냉각 · 접촉 위험") if lethal_cool else "냉각 · 적 1행동"
 	for pair in [["Reload", lethal_swap], ["Cool", lethal_cool]]: node(pair[0]).modulate = Color("f4ad89") if pair[1] else Color.WHITE
 	var title := weapon_hint()
 	var hint := "냉각은 잔탄 유지 · 교체는 예비로 복귀"
@@ -136,14 +138,14 @@ func refresh() -> void:
 		title = "계속 쏘면 과열됩니다"
 		hint = "강제 냉각 중 적 %d행동 · 남은 탄은 보존됩니다" % (forced if forced > 0 else model.base_reload_cost() + 1)
 	if lethal_swap or lethal_cool:
-		var projectile_danger: bool = (lethal_swap and swap.get("reason", "") == "projectile") or (lethal_cool and cooling.get("reason", "") == "projectile")
-		title = "압력탄이 곧 도달합니다" if projectile_danger else "적이 눈앞까지 다가왔습니다"
+		var projectile_danger: bool = (lethal_swap and swap_preview.get("reason", "") == "projectile") or (lethal_cool and cool_preview.get("reason", "") == "projectile")
+		title = "발사체가 곧 도달합니다" if projectile_danger else "적이 눈앞까지 다가왔습니다"
 		hint = "사격으로 요격하거나 행동별 위험을 확인하세요" if projectile_danger else "행동 전 접촉 위험을 확인하세요"
 	if str(last_prediction.get("phase", "")) == "lost":
 		title = "사격 후에도 피격 위험이 있습니다" if last_prediction.get("loss_reason", "") == "projectile" else "사격 후에도 접촉 위험이 있습니다"
 		hint = "사격 결과와 도달하는 위협을 확인하세요"
 	if not active:
-		title = "길을 열었습니다" if model.s.phase in ["reward", "won"] else "압력탄에 맞았습니다" if model.s.get("loss_reason", "") == "projectile" else "적이 도달했습니다"
+		title = "길을 열었습니다" if model.s.phase in ["reward", "won"] else "발사체에 맞았습니다" if model.s.get("loss_reason", "") == "projectile" else "적이 도달했습니다"
 		hint = "재시작으로 다른 판단을 비교하거나 다른 전투를 선택하세요"
 	node("IntentTitle").text = title
 	node("IntentHint").text = hint
@@ -155,7 +157,7 @@ func refresh() -> void:
 		var occupied := i < stack.size()
 		var removed := eject_mode and eject_selected.has(i)
 		var predicted_index: int = i - eject_selected.filter(func(index): return index < i).size() if eject_mode else i
-		var firing := not removed and predicted_index < shots.size() and float(shots[predicted_index].get("used_probability",1.0)) > 0
+		var firing := occupied and not removed and predicted_index >= 0 and predicted_index < shots.size() and float(shots[predicted_index].get("used_probability",1.0)) > 0
 		var selector: Button = node("Select%d" % i)
 		selector.visible = eject_mode and occupied
 		selector.disabled = not occupied or (not removed and eject_selected.size() >= model.ejection_remaining())
@@ -203,7 +205,8 @@ func refresh() -> void:
 	node("Help").disabled = false
 	node("Weapon").text = Content.GUNS[model.s.gun].name + " · " + Content.OUTFITS[model.s.outfit].name
 	node("StatusNote").text = "전투 %d / 4 · 별도 저장" % (case_index+1) if save_ok else "저장 실패 · 현재 플레이 유지"
-	if model.s.gun == "amplifier" and active and not stack.is_empty(): node("Fire").text = "단발 · 처치 시 연속"
+	if model.s.gun == "amplifier" and active and not stack.is_empty():
+		node("Fire").text = "1발 사격" if Model.FireHeatTrial.spike_single_shot(model.s) else "단발 · 처치 시 연속"
 	var lost_chance: float = float(last_prediction.get("lost_probability", 1.0 if last_prediction.get("phase", "") == "lost" else 0.0))
 	node("Fire").modulate = Color("f4ad89") if lost_chance > 0 else Color.WHITE
 	if active and last_prediction.get("random",false):
@@ -229,6 +232,7 @@ func lock_actions() -> void:
 	for i in range(slot_count): node("Select%d" % i).disabled = true
 
 func weapon_hint() -> String:
+	if Model.FireHeatTrial.spike_single_shot(model.s): return "한 번에 1발 · 탄의 피해·관통·효과 2배"
 	if Model.WeaponRoles.enabled(model.s): return Model.WeaponRoles.TEXT[Model.WeaponRoles.kind(model.s)]
 	var normal: int=Model.MagazineTrial.WEAPON_PULSES[model.s.gun]+Model.Roles.pulse_bonus(model.s)
 	return ("최대 %d발 · "%normal if model.s.gun!="amplifier" else "")+{"single":"공격탄 피해 +1", "burst":"같은 적 3회 적중 시 +4", "scatter":"탄마다 무작위 표적", "heavy":"과열 뒤 1발 강행", "amplifier":"단발 효과 2배 · 처치하면 연속"}[model.s.gun]

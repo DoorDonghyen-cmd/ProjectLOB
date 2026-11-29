@@ -4,6 +4,8 @@ extends RefCounted
 const COPPER:=[Color("56382e"),Color("bb7851"),Color("e4b783")]
 const STEEL:=[Color("303e48"),Color("81949e"),Color("ced4c8")]
 const Enhanced=preload("res://redesign/enhanced_shot_fx.gd")
+const HOT:=Color("f4ead0")
+const RIM:=Color("0b1214")
 
 static func spec(source: String, attack: bool) -> Dictionary:
 	var shape:="round"
@@ -36,7 +38,8 @@ static func draw(canvas: CanvasItem, path: Dictionary, data: Dictionary, reduced
 	if path.tail_length>0:
 		var tier := int(data.get("tier", Enhanced.Tier.STANDARD))
 		if tier == Enhanced.Tier.STANDARD:
-			canvas.draw_line(path.tail.round(),path.rear.round(),Color(color,0.38 if data.attack else 0.2),2,false)
+			# Warm-white streak, not the ammo hue, so it reads against the teal stages (2026-11-17).
+			canvas.draw_line(path.tail.round(),path.rear.round(),Color(HOT,0.5) if data.attack else Color(color,0.2),2,false)
 		else:
 			Enhanced.draw_trail(canvas, path, path.tail_length, tier, color, camera)
 	# Nose is at (0,0); the stepped body grows out from the muzzle, never behind it.
@@ -50,6 +53,9 @@ static func draw(canvas: CanvasItem, path: Dictionary, data: Dictionary, reduced
 		outline=PackedVector2Array([Vector2(-length,-radius),Vector2(-2,-radius),Vector2(0,-radius+2),Vector2(0,radius-2),Vector2(-2,radius),Vector2(-length,radius)])
 	var ramp:Array=STEEL if data.projectile.steel else COPPER
 	if not data.attack:ramp=[Color("34444c"),Color("7d9098"),Color("a7bbc4")]
+	# A 1px dark rim separates the slug from the background (2026-11-17).
+	var rim := Geometry2D.offset_polygon(outline, 1.0, Geometry2D.JOIN_MITER)
+	if not rim.is_empty(): canvas.draw_colored_polygon(rim[0], RIM)
 	canvas.draw_colored_polygon(outline,ramp[0])
 	var inner:=Transform2D(0,Vector2(0,0)).scaled(Vector2(0.82,0.66))
 	canvas.draw_colored_polygon(inner*outline,ramp[1])
@@ -61,4 +67,5 @@ static func draw(canvas: CanvasItem, path: Dictionary, data: Dictionary, reduced
 		if int(data.rank)>0 or not data.attack:
 			canvas.draw_rect(Rect2(-length+2,-radius+1,2,radius*2-2),color)
 			if int(data.rank)>=2 and not reduced:canvas.draw_rect(Rect2(-length+5,-radius+1,1,radius*2-2),color)
+	if data.attack and not reduced: canvas.draw_rect(Rect2(-3,-1,3,2),HOT)
 	canvas.draw_set_transform_matrix(camera)

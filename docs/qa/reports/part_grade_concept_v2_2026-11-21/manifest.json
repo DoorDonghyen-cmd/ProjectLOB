@@ -1,0 +1,141 @@
+{
+  "status": "v2 proposal; no rarity labels or ordinal grade marks on proposed cards; not integrated",
+  "generator": "Godot code-authored pixel frames, current font and part bitmaps",
+  "source_sha256": {
+    "새-게임-프로젝트/redesign/samples/part_grade_concept_v2_20261121/card.gd": "243b1fc422c2b3ee67e8730b4a52fba900c464aa0262a70a31843be1009409ff",
+    "새-게임-프로젝트/redesign/samples/part_grade_concept_v2_20261121/gallery.gd": "99b1865ff619eb1008dbdea79039312d19e75861d64f24be471d7b12898f1a96",
+    "새-게임-프로젝트/redesign/samples/part_grade_concept_v2_20261121/gallery.tscn": "2b459ebc1403cab088cf632199ca1abf8cc01d8a9077cd50d3b8097586550a8e",
+    "새-게임-프로젝트/tests/part_grade_concept_v2_capture.gd": "a2e74a3c24ba871ee02b80234b01b8b651b7068ec8694e6735369f0388fdbacd"
+  },
+  "screens": {
+    "overview.png": [
+      1280,
+      520
+    ],
+    "native_scale.png": [
+      900,
+      650
+    ],
+    "current_1170x540.png": [
+      1170,
+      540
+    ],
+    "proposed_1170x540.png": [
+      1170,
+      540
+    ],
+    "current_844x390.png": [
+      844,
+      390
+    ],
+    "proposed_844x390.png": [
+      844,
+      390
+    ]
+  },
+  "unchanged_production_frame_sources": {
+    "새-게임-프로젝트/redesign/part_equipment_art.gd": "65656a300834c241c4b452b27969e4c2e59db092ad42d2cf5087ee46c16be135",
+    "새-게임-프로젝트/redesign/part_card_view.gd": "6e9273f4690eef342768be4235d10ce947c7a3cd3133230382e2f4ffd40073ff",
+    "새-게임-프로젝트/redesign/ui/part_grade_style.gd": "6a3ff3e0f7e292a5ce915ac04e423f23423e8f1bbcc55d6485096f62759c4214",
+    "새-게임-프로젝트/redesign/ui/part_grade_frame.gd": "e7e391e4b6516e2847477074a0f4f06aee8aa11b41edb64dcf660a097022f785",
+    "새-게임-프로젝트/redesign/weapon_art.gd": "e7d8f574aacb8e2507b754a719736d7c419c9dc9b9035b0f005669c0cf9ae8c2"
+  },
+  "unchanged_part_pngs": 104,
+  "other_baseline_source_differences_during_session": [
+    "새-게임-프로젝트/redesign/campaign_content.gd",
+    "새-게임-프로젝트/redesign/part_grades_v3.gd",
+    "새-게임-프로젝트/redesign/rewards/campaign_screen.gd",
+    "새-게임-프로젝트/redesign/rewards/screen.gd"
+  ],
+  "compile_fix": {
+    "file": "redesign/ui/epic_reveal.gd",
+    "change": "Explicit Vector2 for p, instead of inferring from untyped TWINKLES entry; no timing/color/logic change",
+    "original_failure": "qa_runtime\\part_grade_concept_v2_20261121\\failed_epic_reveal_compile"
+  },
+  "capture_checks": {
+    "bounds": [
+      {
+        "grade": 0,
+        "rect": [
+          63.0,
+          272.0,
+          128.0,
+          148.0
+        ],
+        "viewport": [
+          1170,
+          540
+        ]
+      },
+      {
+        "grade": 1,
+        "rect": [
+          199.0,
+          272.0,
+          128.0,
+          148.0
+        ],
+        "viewport": [
+          1170,
+          540
+        ]
+      },
+      {
+        "grade": 2,
+        "rect": [
+          335.0,
+          272.0,
+          128.0,
+          148.0
+        ],
+        "viewport": [
+          1170,
+          540
+        ]
+      },
+      {
+        "grade": 0,
+        "rect": [
+          63.0,
+          171.0,
+          128.0,
+          128.0
+        ],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "grade": 1,
+        "rect": [
+          199.0,
+          171.0,
+          128.0,
+          128.0
+        ],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "grade": 2,
+        "rect": [
+          335.0,
+          171.0,
+          128.0,
+          128.0
+        ],
+        "viewport": [
+          844,
+          390
+        ]
+      }
+    ],
+    "checks": 18,
+    "failures": [],
+    "status": "mockup only; no production style change"
+  },
+  "human_review": "Internal visual inspection only. User taste and real Galaxy S26 recognition pending."
+}

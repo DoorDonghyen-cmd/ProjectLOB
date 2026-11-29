@@ -1,0 +1,210 @@
+{
+  "date": "2026-11-24",
+  "engine": "Godot 4.7 stable",
+  "renderer": "Compatibility, RTX 4060 Ti",
+  "capture": "Native Godot, fixed-fps 60 offline presentation capture; not real-time frame-cost evidence",
+  "baseline_failures_preserved": [
+    "reduced or skipped feedback suppresses transient motion multiply_reduced",
+    "reduced or skipped feedback suppresses transient motion multiply_skip"
+  ],
+  "comparison_checks": 576,
+  "live_entry_checks": 30,
+  "hud_checks": 11564,
+  "reaction_checks": 76,
+  "failures": [],
+  "observations": [
+    {
+      "size": "1920x1080",
+      "case": "plain",
+      "frames": 22,
+      "flash_frames": 3,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1920x1080",
+      "case": "multiply",
+      "frames": 25,
+      "flash_frames": 6,
+      "held_contact_ages": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_contact_age": 0.0
+    },
+    {
+      "size": "1920x1080",
+      "case": "finish",
+      "frames": 121,
+      "flash_frames": 2,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1920x1080",
+      "case": "power_shield",
+      "frames": 22,
+      "flash_frames": 0,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1920x1080",
+      "case": "arc",
+      "frames": 22,
+      "flash_frames": 3,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1920x1080",
+      "case": "multiply_fast",
+      "frames": 14,
+      "flash_frames": 3,
+      "held_contact_ages": [
+        0.0,
+        0.0
+      ],
+      "first_contact_age": 0.0
+    },
+    {
+      "size": "1920x1080",
+      "case": "multiply_reduced",
+      "frames": 22,
+      "flash_frames": 0,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0
+    },
+    {
+      "size": "1920x1080",
+      "case": "multiply_skip",
+      "frames": 2,
+      "flash_frames": 0,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1280x800",
+      "case": "plain",
+      "frames": 22,
+      "flash_frames": 3,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1280x800",
+      "case": "multiply",
+      "frames": 25,
+      "flash_frames": 6,
+      "held_contact_ages": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_contact_age": 0.0
+    },
+    {
+      "size": "1280x800",
+      "case": "finish",
+      "frames": 121,
+      "flash_frames": 2,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1280x800",
+      "case": "power_shield",
+      "frames": 22,
+      "flash_frames": 0,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1280x800",
+      "case": "arc",
+      "frames": 22,
+      "flash_frames": 3,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    },
+    {
+      "size": "1280x800",
+      "case": "multiply_fast",
+      "frames": 14,
+      "flash_frames": 3,
+      "held_contact_ages": [
+        0.0,
+        0.0
+      ],
+      "first_contact_age": 0.0
+    },
+    {
+      "size": "1280x800",
+      "case": "multiply_reduced",
+      "frames": 22,
+      "flash_frames": 0,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0
+    },
+    {
+      "size": "1280x800",
+      "case": "multiply_skip",
+      "frames": 2,
+      "flash_frames": 0,
+      "held_contact_ages": [],
+      "first_contact_age": 0.0166666666666667
+    }
+  ],
+  "captures": [
+    {
+      "source": "before_1920x1080/arc_contact.png",
+      "copy": "arc_before_1920.png",
+      "sha256": "8e949dc3b980696fe94934208670b822ce8ffb62b741db56362c2154748e7338"
+    },
+    {
+      "source": "after_1920x1080/arc_contact.png",
+      "copy": "arc_after_1920.png",
+      "sha256": "98942b978f41a7bf45e5c538149b2ef065a8675b302cf92d2b204ce9a67abafb"
+    },
+    {
+      "source": "after_1920x1080/multiply_hold.png",
+      "copy": "multiply_hold_1920.png",
+      "sha256": "9e6fc77c7245871f5f3bbb5dd8526f7c5d1ac70855a4c53f0235e764ba94cba6"
+    },
+    {
+      "source": "after_1920x1080/multiply_settle.png",
+      "copy": "multiply_after_1920.png",
+      "sha256": "7334a8b9b37d6d3ff4395734d524b099506b441c4d245b2636528348502ee6ec"
+    },
+    {
+      "source": "after_live_1920x1080/live_contact.png",
+      "copy": "live_contact_1920.png",
+      "sha256": "1adb5aef27d0227eba7b7b131503b717c86d58ce54664082fa51a1ee42bce354"
+    },
+    {
+      "source": "after_1280x800/arc_contact.png",
+      "copy": "arc_after_1280.png",
+      "sha256": "dc76053dd98d99df26e36b7ff0af1074f4387050193a620cd3664875261c3246"
+    }
+  ],
+  "owned_runtime_files": [
+    "새-게임-프로젝트/redesign/battle_view.gd"
+  ],
+  "before_sha256": "7bd18fa11e19220e232f31b197e69cdd09903a95ae02ce2561b8da6eecaac068",
+  "after_sha256": "e943e86d00d9f96558ad58b6a2e567ed9d8d7cf793956d4f8e9ac5927a7f0cf2",
+  "changes_since_previous_skills_baseline_including_other_session": [
+    "새-게임-프로젝트/redesign/battle_view.gd",
+    "새-게임-프로젝트/redesign/preferences.gd",
+    "새-게임-프로젝트/redesign/presentation_feedback.gd",
+    "새-게임-프로젝트/redesign/screen.gd",
+    "새-게임-프로젝트/redesign/common/windows.gd",
+    "새-게임-프로젝트/redesign/story/scene_view.gd"
+  ],
+  "limits": [
+    "Controlled visual fixtures are not balance evidence",
+    "No new art assets, audio or paid generation",
+    "No human feel test or Deck/mobile performance measurement",
+    "Other session ending work preserved"
+  ]
+}

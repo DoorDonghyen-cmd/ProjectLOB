@@ -139,9 +139,11 @@ func part_checks() -> void:
 	check(not has_effect(effects(ejected), "triad"), "broken triad pays nothing")
 	# Afterburner: a boost anywhere in the magazine readies the last single-hit attack.
 	var after = rig(["afterburner"], ["charge", "basic_p2", pierce])
+	after.s.erase("focus_build_version")
 	after.fire(); after.fire()
 	check(has_effect(effects(after), "afterburner", pierce), "afterburner fires with a non-adjacent boost")
 	var after_legacy = rig(["afterburner"], ["charge", "basic_p2", pierce], false)
+	after_legacy.s.erase("focus_build_version")
 	after_legacy.fire(); after_legacy.fire()
 	check(not has_effect(effects(after_legacy), "afterburner"), "legacy afterburner still needs the boost on that shot")
 	# Compression stabiliser: an ordinary tactical round anywhere in the magazine.
@@ -160,7 +162,7 @@ func part_checks() -> void:
 	# HUD readout.
 	var combo = rig(["triad"], ["charge", "basic_p2", pierce, precise, arc])
 	var line := Build.combo_line(combo.s)
-	check(line.contains("증폭탄→기본탄") and line.contains("삼중 4종"), "combo line names boost target and triad: " + line)
+	check(line.contains("증폭→일반탄") and line.contains("삼중 4종"), "combo line names boost target and triad: " + line)
 	check(Build.combo_line(rig([], ["basic_p2", "basic_p3"]).s).is_empty(), "plain magazine shows no combo")
 	# Part text switches only in the new mode.
 	var c = new_run(true)

@@ -18,6 +18,6 @@ static func costs(before: String, after: String, state: Dictionary) -> String:
 	var result:="발열 %s → %s"%[Ammo.heat_label(before,state),Ammo.heat_label(after,state)]
 	result+=" · 탄창 %d → %d칸"%[Ammo.slot_cost(before),Ammo.slot_cost(after)]
 	var anchor:=Ammo.anchor(after)
-	if anchor=="first": result+=" · 첫 발 고정"
-	elif anchor=="last": result+=" · 마지막 발 고정"
+	if anchor=="first": result+=" · 맨 앞 장전"
+	elif anchor=="last": result+=" · 맨 뒤 장전"
 	return result

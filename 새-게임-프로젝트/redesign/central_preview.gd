@@ -12,7 +12,13 @@ static func campaign(stage: int = -1, encounter: String = "", roster_version: in
 			current.model.s.weapon_version=1
 			if stage<0 and current.s.phase=="combat":current._begin_combat(current.node())
 		current.s.message="중앙 통제구 전투 미리보기 · 저장되지 않습니다"
-		return preload("res://redesign/ascent_preview.gd").select_stage(current,stage,encounter)
+		var preview = preload("res://redesign/ascent_preview.gd").select_stage(current,stage,encounter)
+		if preview != null and combat_revision >= 2:
+			var guard = preload("res://redesign/central_guard.gd")
+			var room: Dictionary = preview.node()
+			if room.get("kind", "") == "boss": guard.tune_final_boss(preview.model.s.enemies)
+			elif not room.is_empty(): guard.tune_captain_orders(room, preview.model.s.enemies)
+		return preview
 	var run = preload("res://redesign/noble_preview.gd").campaign(-1, "", roster_version)
 	if run == null: return null
 	var preview = preload("res://redesign/ascent_preview.gd")

@@ -9,7 +9,7 @@
 
 ## 확인 방법
 
-- 저장소 루트의 [OUTFIT_PREVIEW.cmd](../../../OUTFIT_PREVIEW.cmd)를 실행한다.
+- [OUTFIT_PREVIEW.cmd](../../../tools/launchers/previews/OUTFIT_PREVIEW.cmd)를 실행한다.
 - 또는 PLAY.cmd → 메인 메뉴 개발자 테스트 → 복장 작업실.
 - 상단4종으로 앞·뒤 시안을 비교한다. 원정복 선택 시 전투/상점/보급/작업대 탭이 열린다.
 - 전투는5총기,6자세, 발사/재장전 재생,2배 확대를 지원한다. 기본은 약110px 인물 높이이며 확대는 세부 검토용이다.

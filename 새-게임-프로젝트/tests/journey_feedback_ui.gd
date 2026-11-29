@@ -72,7 +72,7 @@ func run()->void:
  var oracle=preview.Model.new();oracle.s=preview.model.s.duplicate(true);check(oracle.fire(),"Same-state oracle fires")
  await tap("Fire")
  check(canonical(preview.model.s)==canonical(oracle.s),"Feedback preserves full actual combat state and RNG")
- check(cues.has("fire") and cues.has("hit"),"Actual opening shot and impact are audible")
+ check(cues.any(func(cue): return cue=="fire" or cue.begins_with("fire_")) and (cues.has("hit") or cues.has("kill")),"Actual opening shot and impact are audible")
  check(heat_events.any(func(e):return e.kind=="heat_added"),"Actual heat advances during individual shots")
  check(preview.node("HeatCells").current==preview.model.s.heat,"Final gauge returns to actual idle state")
  check(preview.node("HeatCells").peak==int(preview.last_prediction.heat.peak_max),"Idle forecast returns after playback")
@@ -83,7 +83,7 @@ func run()->void:
  check(cues.count("reload")==1 and cues.count("ready")==1,"Real swap emits one start and one completion")
  var rounds: int=preview.model.s.magazine.size()
  clear_events();await tap("Select1");await tap("EjectToggle")
- check(preview.model.s.magazine.size()==rounds-1 and not cues.has("fire") and not cues.has("hit"),"Ejection never fakes a shot or hit")
+ check(preview.model.s.magazine.size()==rounds-1 and not cues.any(func(cue): return cue=="fire" or cue.begins_with("fire_")) and not cues.has("hit"),"Ejection never fakes a shot or hit")
  # Retry through the existing public menu, then earn the real first reward.
  await tap("Menu");await tap("Reset");await tap("JourneyConfirm")
  while preview.flow_input_locked:await process_frame

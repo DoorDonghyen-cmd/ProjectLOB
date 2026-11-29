@@ -1,12 +1,19 @@
 extends RefCounted
 ## Tag-based rounds and parts, prototype (2026-11-10, user: "태그 기반 탄환 파츠 설계를 별도로
-##진행해주고 두 가지 다 테스트"). Chosen per run in 등반 설정 (model.s.tag_build_version).
+##진행해주고 두 가지 다 테스트"). Chosen per run in 원정 설정 (model.s.tag_build_version).
 ## Rounds carry tags; tag parts read tags instead of naming a round, so every new round
 ## combines with the existing parts. Design: docs/direction/tag-build.md.
 ## In a tag run the round-specific additive parts (RETIRED) leave the offer pools and the
 ## tag parts (PARTS) take their place. Positional, rule, drive and handling parts stay.
 const Content = preload("res://redesign/content.gd")
+const Conditional = preload("res://redesign/conditional_parts.gd")
 const VERSION := 1
+const SHARED_SINGLE := "tag_single_add"
+const SHARED_SINGLE_BONUS := 1
+const SHARED_FIRE := "tag_fire_add"
+const SHARED_FIRE_BONUS := 1
+## 처형 회로: a 희귀 multiplier in the single v3 part list (part_grades_v3.gd).
+const LOW_MULT := "tag_low_mult"
 
 ## Element and role per round family. Form (단타/다회) comes from the actual hit count.
 const FAMILY_TAGS := {
@@ -62,6 +69,53 @@ static func tags(state: Dictionary, id: String) -> Array:
 static func has_tag(state: Dictionary, id: String, tag: String) -> bool:
 	return tags(state, id).has(tag)
 
+static func shared_match(state: Dictionary, id: String) -> bool:
+	return Conditional.shared_ammo_enabled(state) and Content.AMMO.has(id) and has_tag(state, id, "단타")
+
+static func shared_note(state: Dictionary, id: String) -> String:
+	if shared_match(state, id) and Content.equipped_parts(state).has(SHARED_SINGLE):
+		return "단타 조준경 · 직접 피해 +%d" % SHARED_SINGLE_BONUS
+	return ""
+
+static func fire_combo_match(state: Dictionary, id: String) -> bool:
+	return Conditional.fire_combo_enabled(state) and Content.AMMO.has(id) and Content.is_attack(id) and has_tag(state, id, "화염")
+
+static func fire_combo_note(state: Dictionary, id: String) -> String:
+	if not fire_combo_match(state, id) or not Content.equipped_parts(state).has(SHARED_FIRE): return ""
+	return "다른 화염탄 뒤 직접 피해 %s" % label(SHARED_FIRE, state)
+
+static func ammo_connections(state: Dictionary, id: String) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	for line in [shared_note(state, id), fire_combo_note(state, id)]:
+		if not line.is_empty(): lines.append(line)
+	return lines
+
+static func fire_combo_partner(state: Dictionary, pool: Array, main: String) -> String:
+	if not Conditional.fire_combo_enabled(state) or not Content.equipped_parts(state).has(SHARED_FIRE): return ""
+	var owned := {}
+	for id in state.get("deck", []):
+		if fire_combo_match(state, str(id)): owned[Content.source_id(str(id))] = true
+	if owned.size() != 1: return ""
+	for id in pool:
+		if fire_combo_match(state, str(id)) and Content.source_id(str(id)) != main and not owned.has(Content.source_id(str(id))):
+			return str(id)
+	return ""
+
+static func shared_offerable(state: Dictionary, part: String = SHARED_SINGLE) -> bool:
+	var families := {}
+	for id in state.get("deck", []):
+		var matches := fire_combo_match(state, str(id)) if part == SHARED_FIRE else shared_match(state, str(id))
+		if matches:
+			families[Content.source_id(str(id))] = true
+	return not families.is_empty() if part == SHARED_FIRE else families.size() >= 2
+
+static func _fire_combo(state: Dictionary, id: String, recent_sources: Array) -> bool:
+	var family := Content.source_id(id)
+	for i in range(recent_sources.size() - 1, -1, -1):
+		var previous := str(recent_sources[i])
+		if fire_combo_match(state, previous): return previous != family
+	return false
+
 static func deck_count(state: Dictionary, tag: String) -> int:
 	return state.get("deck", []).filter(func(value): return has_tag(state, str(value), tag)).size()
 
@@ -78,6 +132,13 @@ static func growth(state: Dictionary, part: String) -> int:
 ## Tag parts in slot order, each copy replaced by the nearest tag part on its left (if any).
 ## Plain parts between do not break it: equipping a copy last copies the latest tag part.
 static func effective(state: Dictionary, parts: Array) -> Array:
+	if not enabled(state):
+		var shared: Array = []
+		if Conditional.shared_ammo_enabled(state) and parts.has(SHARED_SINGLE): shared.append({"id": SHARED_SINGLE, "via": SHARED_SINGLE})
+		if Conditional.fire_combo_enabled(state) and parts.has(SHARED_FIRE): shared.append({"id": SHARED_FIRE, "via": SHARED_FIRE})
+		# 파츠 등급 v3 (2026-11-20): 처형 회로 joins the single part list as a 희귀 multiplier.
+		if int(state.get("parts_version", 0)) >= 1 and parts.has(LOW_MULT): shared.append({"id": LOW_MULT, "via": LOW_MULT})
+		return shared
 	var result: Array = []
 	var previous := ""
 	for value in parts:
@@ -91,15 +152,22 @@ static func effective(state: Dictionary, parts: Array) -> Array:
 	return result
 
 ## {add, percent, labels} for one attack shot on enemy e.
-static func shot(state: Dictionary, id: String, parts: Array, enemy: Dictionary, heat_before: int, hot_threshold: int) -> Dictionary:
+static func shot(state: Dictionary, id: String, parts: Array, enemy: Dictionary, heat_before: int, hot_threshold: int, recent_sources: Array = []) -> Dictionary:
 	var out := {"add": 0, "percent": 100, "labels": []}
-	if not enabled(state) or not Content.is_attack(id) or Content.source_id(id) == "basic": return out
+	if (not enabled(state) and not Conditional.shared_ammo_enabled(state)) or not Content.is_attack(id) or Content.source_id(id) == "basic": return out
 	for item in effective(state, parts):
 		var spec: Dictionary = PARTS[item.id]
 		var applied := false
+		var add := 0
 		match str(spec.kind):
 			"add":
-				if has_tag(state, id, str(spec.tag)): out.add += int(spec.value); applied = true
+				applied = has_tag(state, id, str(spec.tag))
+				if applied and item.id == SHARED_FIRE and Conditional.fire_combo_enabled(state):
+					applied = _fire_combo(state, id, recent_sources)
+					if applied: out.fire_combo = SHARED_FIRE_BONUS
+				if applied:
+					add = additive_value(state, item.id)
+					out.add += add
 			"mult":
 				var ok := false
 				if spec.has("tag"): ok = has_tag(state, id, str(spec.tag))
@@ -107,7 +175,7 @@ static func shot(state: Dictionary, id: String, parts: Array, enemy: Dictionary,
 				elif spec.condition == "low_hp": ok = int(enemy.get("hp", 0)) * 2 <= int(enemy.get("max_hp", 0))
 				elif spec.condition == "controlled": ok = int(enemy.get("slow_left", 0)) > 0 or int(enemy.get("jammed", 0)) > 0
 				elif spec.condition == "burning": ok = int(enemy.get("burn", 0)) > 0
-				if ok: out.percent = out.percent * int(spec.percent) / 100; applied = true
+				if ok: out.percent = out.percent * (int(spec.percent) + 50 * preload("res://redesign/part_tuning.gd").star(state, item.id)) / 100; applied = true
 			"deck":
 				if has_tag(state, id, str(spec.tag)) and deck_count(state, str(spec.tag)) >= int(spec.count): out.percent = out.percent * int(spec.percent) / 100; applied = true
 			"burn":
@@ -118,7 +186,10 @@ static func shot(state: Dictionary, id: String, parts: Array, enemy: Dictionary,
 			"growth":
 				var bonus := mini(int(spec.limit), growth(state, item.id) / int(spec.step))
 				if bonus > 0 and has_tag(state, id, str(spec.tag)): out.add += bonus; applied = true
-		if applied: out.labels.append({"id": item.via, "source": item.id, "label": label(item.id) + (" (복제)" if item.via != item.id else "")})
+		if applied:
+			var effect := {"id": item.via, "source": item.id, "label": label(item.id, state) + (" (복제)" if item.via != item.id else "")}
+			if not enabled(state): effect.tag_add = add
+			out.labels.append(effect)
 	return out
 
 ## Tags that equipped tag parts read (copies included).
@@ -133,7 +204,7 @@ static func read_tags(state: Dictionary, parts: Array) -> Array:
 ## Plain-words explanation for round details (reward, shop, depot, bag, combat).
 static func round_summary(state: Dictionary, id: String, parts: Array) -> String:
 	var own := tags(state, id)
-	if own.is_empty(): return "태그 없음 · 기본탄에는 태그 파츠가 붙지 않습니다."
+	if own.is_empty(): return "태그 없음 · 일반탄에는 태그 파츠가 붙지 않습니다."
 	var text := "태그 · " + " · ".join(own)
 	if not Content.is_attack(id): return text + "\n지원탄 · 태그 파츠 효과는 받지 않고 덱 구성·탄창 태그 수에만 셉니다."
 	var now: PackedStringArray = []
@@ -168,19 +239,19 @@ static func round_summary(state: Dictionary, id: String, parts: Array) -> String
 
 ## Hit float label (2026-11-11, user: "태그 식별이 어렵고 효과가 있는지 잘 모르겠어"): the tag
 ## parts that acted on this shot, by tag, e.g. "화염+2 · 단타×1.5". Copies are summed into their tag.
-static func hit_label(effects: Array) -> Dictionary:
+static func hit_label(effects: Array, conditional_parts: Dictionary = {}) -> Dictionary:
 	var order: Array = []
 	var adds := {}
 	var mults := {}
 	for effect in effects:
 		var part := str(effect.get("source", effect.get("id", "")))
-		if not PARTS.has(part): continue
+		if not PARTS.has(part) or conditional_parts.has(part): continue
 		var spec: Dictionary = PARTS[part]
 		var key := str(spec.get("tag", {"hot": "고열", "low_hp": "처형", "controlled": "제어", "burning": "화상"}.get(str(spec.get("condition", "")), "혼합" if str(spec.kind) == "variety" else "")))
 		if key.is_empty(): continue
 		if not order.has(key): order.append(key)
 		match str(spec.kind):
-			"add", "variety": adds[key] = int(adds.get(key, 0)) + int(spec.value)
+			"add", "variety": adds[key] = int(adds.get(key, 0)) + int(effect.get("tag_add", spec.value))
 			"mult", "deck": mults[key] = int(mults.get(key, 100)) * int(spec.percent) / 100
 			"burn": adds[key + "_burn"] = int(adds.get(key + "_burn", 0)) + int(spec.value)
 	var parts: PackedStringArray = []
@@ -198,13 +269,14 @@ static func hit_label(effects: Array) -> Dictionary:
 ## are left to the round details. {add, percent, tag} — tag is the first tag that was boosted.
 static func card_bonus(state: Dictionary, id: String, parts: Array) -> Dictionary:
 	var out := {"add": 0, "percent": 100, "tag": ""}
-	if not enabled(state) or not Content.is_attack(id) or Content.source_id(id) == "basic": return out
+	if (not enabled(state) and not shared_match(state, id)) or not Content.is_attack(id) or Content.source_id(id) == "basic": return out
 	for item in effective(state, parts):
 		var spec: Dictionary = PARTS[item.id]
 		var hit := ""
 		match str(spec.kind):
 			"add":
-				if has_tag(state, id, str(spec.tag)): out.add += int(spec.value); hit = str(spec.tag)
+				if item.id == SHARED_FIRE and Conditional.fire_combo_enabled(state): continue
+				if has_tag(state, id, str(spec.tag)): out.add += additive_value(state, item.id); hit = str(spec.tag)
 			"mult":
 				if spec.has("tag") and has_tag(state, id, str(spec.tag)): out.percent = out.percent * int(spec.percent) / 100; hit = str(spec.tag)
 			"deck":
@@ -217,11 +289,19 @@ static func card_bonus(state: Dictionary, id: String, parts: Array) -> Dictionar
 		if not hit.is_empty() and str(out.tag).is_empty(): out.tag = hit
 	return out
 
-static func label(part: String) -> String:
+static func additive_value(state: Dictionary, part: String) -> int:
+	var star: int = preload("res://redesign/part_tuning.gd").star(state, part)
+	if part == SHARED_SINGLE and Conditional.shared_ammo_enabled(state): return SHARED_SINGLE_BONUS + star
+	if part == SHARED_FIRE and Conditional.fire_combo_enabled(state): return SHARED_FIRE_BONUS + star
+	return int(PARTS[part].value)
+
+static func label(part: String, state: Dictionary = {}) -> String:
 	var spec: Dictionary = PARTS[part]
 	match str(spec.kind):
-		"add", "variety": return "+%d" % int(spec.value)
-		"mult", "deck": return "×%s" % ("%.2f" % (int(spec.percent) / 100.0)).rstrip("0").rstrip(".")
+		"add", "variety": return "+%d" % additive_value(state, part)
+		"mult", "deck":
+			var percent: int = int(spec.percent) + (50 * preload("res://redesign/part_tuning.gd").star(state, part) if str(spec.kind) == "mult" else 0)
+			return "×%s" % ("%.2f" % (percent / 100.0)).rstrip("0").rstrip(".")
 		"growth": return "기록"
 		"burn": return "화상 +%d" % int(spec.value)
 	return ""
@@ -243,6 +323,13 @@ static func record_kill(state: Dictionary, id: String, parts: Array) -> void:
 			state.tag_growth[part] = mini(int(PARTS[part].step) * int(PARTS[part].limit), growth(state, part) + 1)
 
 static func offerable(state: Dictionary, part: String) -> bool:
+	if part == Conditional.PART and Conditional.enabled(state): return Content.has_incendiary_round(state)
+	if Conditional.expanded(state):
+		if part == Conditional.CONTROL: return state.get("deck", []).any(func(id): return Content.source_id(str(id)) == "disrupt")
+		if part == Conditional.HEAT: return true
+	if part == SHARED_SINGLE and Conditional.shared_ammo_enabled(state): return shared_offerable(state, part)
+	if part == SHARED_FIRE and Conditional.fire_combo_enabled(state): return shared_offerable(state, part)
+	if part == LOW_MULT and int(state.get("parts_version", 0)) >= 1: return not enabled(state)
 	if PARTS.has(part): return enabled(state)
 	return not (enabled(state) and RETIRED.has(part))
 

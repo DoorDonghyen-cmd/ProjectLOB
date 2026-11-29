@@ -1,0 +1,2818 @@
+{
+  "accepted_mask": 5,
+  "rejected_preparation_mask": 7,
+  "checks": {
+    "smoke1": 1888,
+    "matrix1": 19635,
+    "landing1": 898,
+    "journey1": 12392,
+    "preparation2": 12621,
+    "topology_matrix1": 7294,
+    "topology_journey1": 2909,
+    "integrated_rules1": 622,
+    "integrated_ui1": 63,
+    "integrated_journey1": 5717,
+    "regression_engine": 671,
+    "regression_growth": 682,
+    "regression_hud": 11564,
+    "regression_supply": 915
+  },
+  "total_checks": 77871,
+  "failures": 0,
+  "final_integrated_routes": [
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 193,
+      "turns": 219,
+      "emergency": 0,
+      "final_shots": 12,
+      "final_turns": 15,
+      "before_final_credits": 5,
+      "preparation_choices": []
+    },
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 5,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 211,
+      "turns": 245,
+      "emergency": 0,
+      "final_shots": 12,
+      "final_turns": 15,
+      "before_final_credits": 1,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 163,
+      "turns": 216,
+      "emergency": 0,
+      "final_shots": 11,
+      "final_turns": 16,
+      "before_final_credits": 19,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 5,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 178,
+      "turns": 242,
+      "emergency": 0,
+      "final_shots": 11,
+      "final_turns": 16,
+      "before_final_credits": 19,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 142,
+      "turns": 202,
+      "emergency": 0,
+      "final_shots": 9,
+      "final_turns": 14,
+      "before_final_credits": 14,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 5,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 156,
+      "turns": 225,
+      "emergency": 0,
+      "final_shots": 9,
+      "final_turns": 14,
+      "before_final_credits": 14,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 156,
+      "turns": 221,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 4,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 5,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 161,
+      "turns": 225,
+      "emergency": 0,
+      "final_shots": 11,
+      "final_turns": 16,
+      "before_final_credits": 4,
+      "preparation_choices": []
+    }
+  ],
+  "rejected_initial_routes": [
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 193,
+      "turns": 219,
+      "emergency": 0,
+      "final_shots": 12,
+      "final_turns": 15,
+      "before_final_credits": 5,
+      "preparation_choices": []
+    },
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 193,
+      "turns": 219,
+      "emergency": 0,
+      "final_shots": 12,
+      "final_turns": 15,
+      "before_final_credits": 5,
+      "preparation_choices": [
+        {
+          "floor": 7.0,
+          "id": "charge_c",
+          "kind": "reward",
+          "region": 4
+        }
+      ]
+    },
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 275,
+      "turns": 318,
+      "emergency": 0,
+      "final_shots": 17,
+      "final_turns": 20,
+      "before_final_credits": 0,
+      "preparation_choices": []
+    },
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 275,
+      "turns": 318,
+      "emergency": 0,
+      "final_shots": 17,
+      "final_turns": 20,
+      "before_final_credits": 0,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 163,
+      "turns": 216,
+      "emergency": 0,
+      "final_shots": 11,
+      "final_turns": 16,
+      "before_final_credits": 19,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 163,
+      "turns": 216,
+      "emergency": 0,
+      "final_shots": 11,
+      "final_turns": 16,
+      "before_final_credits": 19,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 242,
+      "turns": 352,
+      "emergency": 0,
+      "final_shots": 13,
+      "final_turns": 19,
+      "before_final_credits": 11,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 242,
+      "turns": 352,
+      "emergency": 0,
+      "final_shots": 13,
+      "final_turns": 19,
+      "before_final_credits": 11,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 142,
+      "turns": 202,
+      "emergency": 0,
+      "final_shots": 9,
+      "final_turns": 14,
+      "before_final_credits": 14,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 142,
+      "turns": 202,
+      "emergency": 0,
+      "final_shots": 9,
+      "final_turns": 14,
+      "before_final_credits": 14,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 211,
+      "turns": 317,
+      "emergency": 0,
+      "final_shots": 13,
+      "final_turns": 19,
+      "before_final_credits": 10,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 211,
+      "turns": 317,
+      "emergency": 0,
+      "final_shots": 13,
+      "final_turns": 19,
+      "before_final_credits": 10,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 156,
+      "turns": 221,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 4,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 156,
+      "turns": 221,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 4,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 212,
+      "turns": 323,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 6,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 212,
+      "turns": 323,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 6,
+      "preparation_choices": []
+    }
+  ],
+  "rejected_restock_routes": [
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 193,
+      "turns": 219,
+      "emergency": 0,
+      "final_shots": 12,
+      "final_turns": 15,
+      "before_final_credits": 5,
+      "preparation_choices": []
+    },
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 193,
+      "turns": 219,
+      "emergency": 0,
+      "final_shots": 12,
+      "final_turns": 15,
+      "before_final_credits": 32,
+      "preparation_choices": [
+        {
+          "after": 38.0,
+          "before": 41,
+          "floor": 5.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24,
+              "response_role": "pressure",
+              "response_stock_version": 2,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "tag_burning_mult",
+              "new": true,
+              "price": 30,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24.0,
+              "response_role": "pressure",
+              "response_stock_version": 2.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "reclaimer",
+              "new": true,
+              "price": 30.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 4
+        },
+        {
+          "floor": 7.0,
+          "id": "charge_c",
+          "kind": "reward_priority",
+          "offered": {
+            "ammo": [
+              "pierce_c",
+              "cool",
+              "charge_c"
+            ],
+            "parts": []
+          },
+          "region": 4
+        }
+      ]
+    },
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 275,
+      "turns": 318,
+      "emergency": 0,
+      "final_shots": 17,
+      "final_turns": 20,
+      "before_final_credits": 0,
+      "preparation_choices": []
+    },
+    {
+      "case": "single_mixed_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 275,
+      "turns": 318,
+      "emergency": 0,
+      "final_shots": 17,
+      "final_turns": 20,
+      "before_final_credits": 0,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 163,
+      "turns": 216,
+      "emergency": 0,
+      "final_shots": 11,
+      "final_turns": 16,
+      "before_final_credits": 19,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 207,
+      "turns": 299,
+      "emergency": 0,
+      "final_shots": 16,
+      "final_turns": 26,
+      "before_final_credits": 26,
+      "preparation_choices": [
+        {
+          "after": 38.0,
+          "before": 41,
+          "floor": 4.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "disrupt",
+              "price": 12,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "overbore",
+              "new": true,
+              "price": 30,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "arc_starter_c",
+              "price": 24.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "momentum",
+              "new": true,
+              "price": 30.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 3
+        },
+        {
+          "after": 46.0,
+          "before": 49,
+          "floor": 5.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24,
+              "response_role": "pressure",
+              "response_stock_version": 2,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "rammer",
+              "intel": "7층 · 발사체 대응",
+              "price": 30,
+              "response_role": "pressure",
+              "response_stock_version": 2,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24.0,
+              "response_role": "pressure",
+              "response_stock_version": 2.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "rammer",
+              "intel": "7층 · 발사체 대응",
+              "price": 30.0,
+              "response_role": "pressure",
+              "response_stock_version": 2.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 4
+        },
+        {
+          "floor": 7.0,
+          "id": "charge_c",
+          "kind": "reward_priority",
+          "offered": {
+            "ammo": [
+              "pierce_c",
+              "cool",
+              "charge_c"
+            ],
+            "parts": []
+          },
+          "region": 4
+        }
+      ]
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 242,
+      "turns": 352,
+      "emergency": 0,
+      "final_shots": 13,
+      "final_turns": 19,
+      "before_final_credits": 11,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 287,
+      "turns": 423,
+      "emergency": 0,
+      "final_shots": 20,
+      "final_turns": 28,
+      "before_final_credits": 13,
+      "preparation_choices": [
+        {
+          "after": 38.0,
+          "before": 41,
+          "floor": 4.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "disrupt",
+              "price": 12,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "overbore",
+              "new": true,
+              "price": 30,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "arc_starter_c",
+              "price": 24.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "momentum",
+              "new": true,
+              "price": 30.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 3
+        },
+        {
+          "after": 48.0,
+          "before": 51,
+          "floor": 5.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24,
+              "response_role": "pressure",
+              "response_stock_version": 2,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "rammer",
+              "intel": "7층 · 발사체 대응",
+              "price": 30,
+              "response_role": "pressure",
+              "response_stock_version": 2,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24.0,
+              "response_role": "pressure",
+              "response_stock_version": 2.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "rammer",
+              "intel": "7층 · 발사체 대응",
+              "price": 30.0,
+              "response_role": "pressure",
+              "response_stock_version": 2.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 4
+        }
+      ]
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 142,
+      "turns": 202,
+      "emergency": 0,
+      "final_shots": 9,
+      "final_turns": 14,
+      "before_final_credits": 14,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 147,
+      "turns": 198,
+      "emergency": 0,
+      "final_shots": 9,
+      "final_turns": 13,
+      "before_final_credits": 8,
+      "preparation_choices": [
+        {
+          "after": 57.0,
+          "before": 60,
+          "floor": 4.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "disrupt",
+              "price": 12,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "tag_low_mult",
+              "new": true,
+              "price": 30,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "arc_starter_c",
+              "price": 24.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "momentum",
+              "new": true,
+              "price": 30.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 3
+        },
+        {
+          "after": 40.0,
+          "before": 43,
+          "floor": 5.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24,
+              "response_role": "pressure",
+              "response_stock_version": 2,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "tag_single_add",
+              "intro_discount": true,
+              "new": true,
+              "price": 18,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24.0,
+              "response_role": "pressure",
+              "response_stock_version": 2.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "executioner",
+              "new": true,
+              "price": 30.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 4
+        }
+      ]
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 211,
+      "turns": 317,
+      "emergency": 0,
+      "final_shots": 13,
+      "final_turns": 19,
+      "before_final_credits": 10,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 206,
+      "turns": 299,
+      "emergency": 0,
+      "final_shots": 12,
+      "final_turns": 18,
+      "before_final_credits": 6,
+      "preparation_choices": [
+        {
+          "after": 57.0,
+          "before": 60,
+          "floor": 4.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "disrupt",
+              "price": 12,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "tag_low_mult",
+              "new": true,
+              "price": 30,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "arc_starter_c",
+              "price": 24.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "momentum",
+              "new": true,
+              "price": 30.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 3
+        },
+        {
+          "after": 42.0,
+          "before": 45,
+          "floor": 5.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24,
+              "response_role": "pressure",
+              "response_stock_version": 2,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "tag_single_add",
+              "intro_discount": true,
+              "new": true,
+              "price": 18,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24.0,
+              "response_role": "pressure",
+              "response_stock_version": 2.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "executioner",
+              "new": true,
+              "price": 30.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 4
+        }
+      ]
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 156,
+      "turns": 221,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 4,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 0,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 156,
+      "turns": 221,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 4,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": false,
+      "completed": true,
+      "battles": 21,
+      "shots": 212,
+      "turns": 323,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 6,
+      "preparation_choices": []
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal",
+      "variant": 7,
+      "prepared_policy": true,
+      "completed": true,
+      "battles": 21,
+      "shots": 212,
+      "turns": 323,
+      "emergency": 0,
+      "final_shots": 10,
+      "final_turns": 15,
+      "before_final_credits": 3,
+      "preparation_choices": [
+        {
+          "after": 37.0,
+          "before": 40,
+          "floor": 5.0,
+          "kind": "restock",
+          "offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24,
+              "response_role": "pressure",
+              "response_stock_version": 2,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "rammer",
+              "new": true,
+              "price": 30,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "old_offers": [
+            {
+              "id": "bypass_g1",
+              "intel": "7층 · 발사체 대응",
+              "price": 24.0,
+              "response_role": "pressure",
+              "response_stock_version": 2.0,
+              "sold": false,
+              "type": "ammo"
+            },
+            {
+              "id": "tag_single_add",
+              "new": true,
+              "price": 30.0,
+              "sold": false,
+              "type": "part"
+            },
+            {
+              "id": "arc_c",
+              "price": 24.0,
+              "purpose": "전격탄+ · 열방출탄",
+              "replace_basics": 2.0,
+              "rounds": [
+                "arc_c",
+                "vent"
+              ],
+              "sold": false,
+              "title": "전이·방열",
+              "type": "ammo"
+            }
+          ],
+          "region": 4
+        }
+      ]
+    }
+  ],
+  "accepted_matrix_pairs": [
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_4_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 8,
+      "old_shots": 7,
+      "new_shots": 7,
+      "old_distance": 17,
+      "new_distance": 17
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_4_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 7,
+      "new_turns": 9,
+      "old_shots": 6,
+      "new_shots": 8,
+      "old_distance": 20,
+      "new_distance": 17
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_4_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 10,
+      "old_shots": 8,
+      "new_shots": 9,
+      "old_distance": 17,
+      "new_distance": 14
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_4_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 9,
+      "new_turns": 9,
+      "old_shots": 8,
+      "new_shots": 8,
+      "old_distance": 17,
+      "new_distance": 14
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_5_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 10,
+      "new_turns": 16,
+      "old_shots": 9,
+      "new_shots": 12,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_5_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 26,
+      "new_distance": 26
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_5_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 10,
+      "new_turns": 10,
+      "old_shots": 9,
+      "new_shots": 10,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_5_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 12,
+      "old_shots": 11,
+      "new_shots": 11,
+      "old_distance": 25,
+      "new_distance": 25
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 14,
+      "new_shots": 14,
+      "old_distance": 23,
+      "new_distance": 23
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 15,
+      "new_turns": 15,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 16,
+      "new_turns": 16,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 23,
+      "new_distance": 23
+    },
+    {
+      "case": "legacy_supply_single_mixed_394886_r3_normal_6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 13,
+      "new_shots": 13,
+      "old_distance": 22,
+      "new_distance": 22
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_4_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 8,
+      "old_shots": 5,
+      "new_shots": 7,
+      "old_distance": 20,
+      "new_distance": 11
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_4_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 8,
+      "old_shots": 5,
+      "new_shots": 7,
+      "old_distance": 20,
+      "new_distance": 11
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_4_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 5,
+      "new_turns": 5,
+      "old_shots": 5,
+      "new_shots": 5,
+      "old_distance": 24,
+      "new_distance": 24
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_4_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 5,
+      "new_turns": 5,
+      "old_shots": 5,
+      "new_shots": 5,
+      "old_distance": 24,
+      "new_distance": 24
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_5_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 13,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_5_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 13,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_5_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 7,
+      "old_shots": 7,
+      "new_shots": 6,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_5_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 7,
+      "old_shots": 7,
+      "new_shots": 6,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 12,
+      "old_shots": 10,
+      "new_shots": 9,
+      "old_distance": 28,
+      "new_distance": 28
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 12,
+      "old_shots": 10,
+      "new_shots": 9,
+      "old_distance": 28,
+      "new_distance": 28
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 18,
+      "new_turns": 18,
+      "old_shots": 13,
+      "new_shots": 13,
+      "old_distance": 18,
+      "new_distance": 18
+    },
+    {
+      "case": "legacy_supply_amplifier_mixed_394886_r3_normal_6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 18,
+      "new_turns": 18,
+      "old_shots": 13,
+      "new_shots": 13,
+      "old_distance": 18,
+      "new_distance": 18
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_4_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 7,
+      "new_turns": 7,
+      "old_shots": 6,
+      "new_shots": 6,
+      "old_distance": 20,
+      "new_distance": 11
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_4_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 7,
+      "new_turns": 7,
+      "old_shots": 6,
+      "new_shots": 6,
+      "old_distance": 20,
+      "new_distance": 11
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_4_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 6,
+      "old_shots": 5,
+      "new_shots": 5,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_4_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 6,
+      "old_shots": 5,
+      "new_shots": 5,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_5_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_5_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_5_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 9,
+      "new_turns": 9,
+      "old_shots": 7,
+      "new_shots": 7,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_5_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 9,
+      "new_turns": 9,
+      "old_shots": 7,
+      "new_shots": 7,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 13,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 19,
+      "new_distance": 19
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 13,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 19,
+      "new_distance": 19
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 10,
+      "new_shots": 10,
+      "old_distance": 18,
+      "new_distance": 18
+    },
+    {
+      "case": "legacy_supply_amplifier_focus_394886_r3_normal_6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 10,
+      "new_shots": 10,
+      "old_distance": 18,
+      "new_distance": 18
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_4_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 7,
+      "new_turns": 11,
+      "old_shots": 6,
+      "new_shots": 7,
+      "old_distance": 11,
+      "new_distance": 2
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_4_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 7,
+      "new_turns": 11,
+      "old_shots": 6,
+      "new_shots": 7,
+      "old_distance": 11,
+      "new_distance": 2
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_4_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 13,
+      "old_shots": 7,
+      "new_shots": 9,
+      "old_distance": 17,
+      "new_distance": 11
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_4_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 13,
+      "old_shots": 7,
+      "new_shots": 9,
+      "old_distance": 17,
+      "new_distance": 11
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_5_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 13,
+      "old_shots": 8,
+      "new_shots": 9,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_5_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 13,
+      "old_shots": 8,
+      "new_shots": 9,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_5_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 10,
+      "new_shots": 10,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_5_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 10,
+      "new_shots": 10,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 20,
+      "new_turns": 20,
+      "old_shots": 13,
+      "new_shots": 13,
+      "old_distance": 16,
+      "new_distance": 16
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 20,
+      "new_turns": 20,
+      "old_shots": 13,
+      "new_shots": 13,
+      "old_distance": 16,
+      "new_distance": 16
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "legacy_supply_amplifier_no_copy_394886_r3_normal_6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_4_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 8,
+      "old_shots": 7,
+      "new_shots": 7,
+      "old_distance": 17,
+      "new_distance": 17
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_4_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 7,
+      "new_turns": 9,
+      "old_shots": 6,
+      "new_shots": 8,
+      "old_distance": 20,
+      "new_distance": 17
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_4_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 10,
+      "old_shots": 8,
+      "new_shots": 9,
+      "old_distance": 17,
+      "new_distance": 14
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_4_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 9,
+      "new_turns": 9,
+      "old_shots": 8,
+      "new_shots": 8,
+      "old_distance": 17,
+      "new_distance": 14
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_5_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 10,
+      "new_turns": 16,
+      "old_shots": 9,
+      "new_shots": 12,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_5_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 26,
+      "new_distance": 26
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_5_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 10,
+      "new_turns": 10,
+      "old_shots": 9,
+      "new_shots": 10,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_5_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 12,
+      "old_shots": 11,
+      "new_shots": 11,
+      "old_distance": 25,
+      "new_distance": 25
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 14,
+      "new_shots": 14,
+      "old_distance": 23,
+      "new_distance": 23
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 15,
+      "new_turns": 15,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 16,
+      "new_turns": 16,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 23,
+      "new_distance": 23
+    },
+    {
+      "case": "factory_supply_single_mixed_394886_r3_normal_factory_6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 13,
+      "new_shots": 13,
+      "old_distance": 22,
+      "new_distance": 22
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_4_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 8,
+      "old_shots": 5,
+      "new_shots": 7,
+      "old_distance": 20,
+      "new_distance": 11
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_4_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 8,
+      "old_shots": 5,
+      "new_shots": 7,
+      "old_distance": 20,
+      "new_distance": 11
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_4_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 6,
+      "old_shots": 5,
+      "new_shots": 5,
+      "old_distance": 23,
+      "new_distance": 23
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_4_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 6,
+      "old_shots": 5,
+      "new_shots": 5,
+      "old_distance": 23,
+      "new_distance": 23
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_5_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 12,
+      "old_shots": 8,
+      "new_shots": 8,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_5_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 12,
+      "old_shots": 8,
+      "new_shots": 8,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_5_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 15,
+      "old_shots": 7,
+      "new_shots": 11,
+      "old_distance": 27,
+      "new_distance": 23
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_5_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 8,
+      "new_turns": 15,
+      "old_shots": 7,
+      "new_shots": 11,
+      "old_distance": 27,
+      "new_distance": 23
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 16,
+      "new_turns": 16,
+      "old_shots": 11,
+      "new_shots": 11,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 16,
+      "new_turns": 16,
+      "old_shots": 11,
+      "new_shots": 11,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_mixed_394886_r3_normal_factory_6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 12,
+      "new_shots": 12,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_4_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 7,
+      "old_shots": 5,
+      "new_shots": 6,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_4_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 7,
+      "old_shots": 5,
+      "new_shots": 6,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_4_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 6,
+      "old_shots": 5,
+      "new_shots": 5,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_4_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 6,
+      "old_shots": 5,
+      "new_shots": 5,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_5_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 15,
+      "old_shots": 8,
+      "new_shots": 10,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_5_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 15,
+      "old_shots": 8,
+      "new_shots": 10,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_5_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 9,
+      "new_turns": 9,
+      "old_shots": 7,
+      "new_shots": 7,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_5_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 9,
+      "new_turns": 9,
+      "old_shots": 7,
+      "new_shots": 7,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 22,
+      "new_distance": 22
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 22,
+      "new_distance": 22
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_focus_394886_r3_normal_factory_6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 14,
+      "new_turns": 14,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_4_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 7,
+      "old_shots": 5,
+      "new_shots": 6,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_4_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 6,
+      "new_turns": 7,
+      "old_shots": 5,
+      "new_shots": 6,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_4_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 7,
+      "new_turns": 8,
+      "old_shots": 6,
+      "new_shots": 7,
+      "old_distance": 20,
+      "new_distance": 17
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_4_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 7,
+      "new_turns": 8,
+      "old_shots": 6,
+      "new_shots": 7,
+      "old_distance": 20,
+      "new_distance": 17
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_5_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 10,
+      "new_turns": 12,
+      "old_shots": 7,
+      "new_shots": 8,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_5_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 10,
+      "new_turns": 12,
+      "old_shots": 7,
+      "new_shots": 8,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_5_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 13,
+      "old_shots": 8,
+      "new_shots": 9,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_5_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 12,
+      "new_turns": 13,
+      "old_shots": 8,
+      "new_shots": 9,
+      "old_distance": 27,
+      "new_distance": 27
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 15,
+      "new_turns": 15,
+      "old_shots": 10,
+      "new_shots": 10,
+      "old_distance": 22,
+      "new_distance": 22
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 15,
+      "new_turns": 15,
+      "old_shots": 10,
+      "new_shots": 10,
+      "old_distance": 22,
+      "new_distance": 22
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 13,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 23,
+      "new_distance": 23
+    },
+    {
+      "case": "factory_supply_amplifier_no_copy_394886_r3_normal_factory_6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 13,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 23,
+      "new_distance": 23
+    },
+    {
+      "case": "early_single_mixed_394886",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "lost",
+      "new_phase": "lost",
+      "old_turns": 9,
+      "new_turns": 9,
+      "old_shots": 7,
+      "new_shots": 7,
+      "old_distance": 10,
+      "new_distance": 10
+    },
+    {
+      "case": "early_single_mixed_394886",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 23,
+      "new_turns": 23,
+      "old_shots": 19,
+      "new_shots": 19,
+      "old_distance": 2,
+      "new_distance": 2
+    },
+    {
+      "case": "early_single_mixed_394886",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "lost",
+      "new_phase": "lost",
+      "old_turns": 9,
+      "new_turns": 9,
+      "old_shots": 7,
+      "new_shots": 7,
+      "old_distance": 10,
+      "new_distance": 10
+    },
+    {
+      "case": "early_single_mixed_394886",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "lost",
+      "new_phase": "lost",
+      "old_turns": 11,
+      "new_turns": 11,
+      "old_shots": 9,
+      "new_shots": 9,
+      "old_distance": 0,
+      "new_distance": 0
+    },
+    {
+      "case": "early_amplifier_mixed_394886",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 23,
+      "new_turns": 23,
+      "old_shots": 15,
+      "new_shots": 15,
+      "old_distance": 10,
+      "new_distance": 10
+    },
+    {
+      "case": "early_amplifier_mixed_394886",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 23,
+      "new_turns": 23,
+      "old_shots": 15,
+      "new_shots": 15,
+      "old_distance": 10,
+      "new_distance": 10
+    },
+    {
+      "case": "early_amplifier_mixed_394886",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 22,
+      "new_turns": 22,
+      "old_shots": 15,
+      "new_shots": 15,
+      "old_distance": 9,
+      "new_distance": 9
+    },
+    {
+      "case": "early_amplifier_mixed_394886",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 22,
+      "new_turns": 22,
+      "old_shots": 15,
+      "new_shots": 15,
+      "old_distance": 9,
+      "new_distance": 9
+    },
+    {
+      "case": "early_amplifier_focus_394886",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 24,
+      "new_turns": 24,
+      "old_shots": 15,
+      "new_shots": 15,
+      "old_distance": 10,
+      "new_distance": 10
+    },
+    {
+      "case": "early_amplifier_focus_394886",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 24,
+      "new_turns": 24,
+      "old_shots": 15,
+      "new_shots": 15,
+      "old_distance": 10,
+      "new_distance": 10
+    },
+    {
+      "case": "early_amplifier_focus_394886",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 25,
+      "new_turns": 25,
+      "old_shots": 16,
+      "new_shots": 16,
+      "old_distance": 2,
+      "new_distance": 2
+    },
+    {
+      "case": "early_amplifier_focus_394886",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 25,
+      "new_turns": 25,
+      "old_shots": 16,
+      "new_shots": 16,
+      "old_distance": 2,
+      "new_distance": 2
+    },
+    {
+      "case": "historical_deadbolt_historical_r6_elite",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 18,
+      "new_turns": 18,
+      "old_shots": 17,
+      "new_shots": 17,
+      "old_distance": 24,
+      "new_distance": 24
+    },
+    {
+      "case": "historical_deadbolt_historical_r6_elite",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 16,
+      "new_turns": 16,
+      "old_shots": 17,
+      "new_shots": 17,
+      "old_distance": 20,
+      "new_distance": 20
+    },
+    {
+      "case": "historical_deadbolt_historical_r6_elite",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 13,
+      "new_turns": 13,
+      "old_shots": 15,
+      "new_shots": 15,
+      "old_distance": 28,
+      "new_distance": 28
+    },
+    {
+      "case": "historical_deadbolt_historical_r6_elite",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 17,
+      "new_turns": 17,
+      "old_shots": 15,
+      "new_shots": 15,
+      "old_distance": 25,
+      "new_distance": 25
+    },
+    {
+      "case": "historical_deadbolt_historical_r6_boss",
+      "draw": "original",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 22,
+      "new_turns": 22,
+      "old_shots": 19,
+      "new_shots": 19,
+      "old_distance": 16,
+      "new_distance": 16
+    },
+    {
+      "case": "historical_deadbolt_historical_r6_boss",
+      "draw": "original",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 21,
+      "new_turns": 21,
+      "old_shots": 20,
+      "new_shots": 20,
+      "old_distance": 17,
+      "new_distance": 17
+    },
+    {
+      "case": "historical_deadbolt_historical_r6_boss",
+      "draw": "43",
+      "policy": "routine",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 21,
+      "new_turns": 21,
+      "old_shots": 17,
+      "new_shots": 17,
+      "old_distance": 21,
+      "new_distance": 21
+    },
+    {
+      "case": "historical_deadbolt_historical_r6_boss",
+      "draw": "43",
+      "policy": "aware",
+      "old_phase": "reward",
+      "new_phase": "reward",
+      "old_turns": 18,
+      "new_turns": 18,
+      "old_shots": 17,
+      "new_shots": 17,
+      "old_distance": 22,
+      "new_distance": 22
+    }
+  ],
+  "accepted_no_new_losses": true,
+  "same_integrated_route_and_draw": true,
+  "scope_limit": "One seed 394886; two entry draws. Actual natural middle continuations: Rivet/Spike only. Historical Deadbolt points are combat probes, not a new full route. No human/physical S26 fun or global balance claim."
+}

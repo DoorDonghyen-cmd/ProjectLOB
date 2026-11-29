@@ -26,7 +26,7 @@ static func build(base: Dictionary) -> Dictionary:
 				compressed.heat = maxi(1,(heat + 2 if family == "precise" else heat * 2 - 1) - (1 if tune == "cool" else 0))
 				if family == "basic":
 					compressed.slot_cost=2
-					compressed.text="탄창 2칸에 두 기본탄의 화력을 한 발로 집약합니다."
+					compressed.text="탄창 2칸에 두 일반탄의 화력을 한 발로 집약합니다."
 				result[id + "_c"] = compressed
 				var temporary := compressed.duplicate(true)
 				temporary.temporary=true

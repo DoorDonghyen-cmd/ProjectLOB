@@ -1,0 +1,454 @@
+{
+  "decision": "Keep opening/third/mastery/drive numbers. Numeric candidates rejected as a general fix. Add receipt provenance only.",
+  "entry_count": 22,
+  "current_acquisition_entries": 16,
+  "historical_early_entries": 6,
+  "diagnostic_comparisons": 616,
+  "numeric_comparisons": 352,
+  "joint_final_comparisons": 32,
+  "checks": {
+    "diagnosis2": 19858,
+    "numeric1": 11652,
+    "joint_final1": 1574,
+    "ledger_rules2": 2120,
+    "live_ui1": 20
+  },
+  "failures": 0,
+  "final_table": [
+    {
+      "case": "single_mixed_394886_r3_normal_6_boss",
+      "name": "리벳 혼합",
+      "turns_by_layer": {
+        "0": 17,
+        "1": 17,
+        "2": 17,
+        "4": 17,
+        "3": 17,
+        "7": 20,
+        "8": 24
+      },
+      "joint15_turns": 24,
+      "joint15_shots": 21,
+      "joint15_distance": 15,
+      "phase_by_layer": {
+        "0": "reward",
+        "1": "reward",
+        "2": "reward",
+        "4": "reward",
+        "3": "reward",
+        "7": "reward",
+        "8": "reward"
+      }
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal_6_boss",
+      "name": "스파이크 혼합",
+      "turns_by_layer": {
+        "0": 16,
+        "1": 16,
+        "2": 16,
+        "4": 16,
+        "3": 16,
+        "7": 16,
+        "8": 27
+      },
+      "joint15_turns": 32,
+      "joint15_shots": 21,
+      "joint15_distance": 6,
+      "phase_by_layer": {
+        "0": "reward",
+        "1": "reward",
+        "2": "reward",
+        "4": "reward",
+        "3": "reward",
+        "7": "reward",
+        "8": "reward"
+      }
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal_6_boss",
+      "name": "스파이크 전격 집중",
+      "turns_by_layer": {
+        "0": 14,
+        "1": 14,
+        "2": 14,
+        "4": 17,
+        "3": 14,
+        "7": 19,
+        "8": 21
+      },
+      "joint15_turns": 26,
+      "joint15_shots": 16,
+      "joint15_distance": 15,
+      "phase_by_layer": {
+        "0": "reward",
+        "1": "reward",
+        "2": "reward",
+        "4": "reward",
+        "3": "reward",
+        "7": "reward",
+        "8": "reward"
+      }
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal_6_boss",
+      "name": "스파이크 성장품 복제 거절",
+      "turns_by_layer": {
+        "0": 16,
+        "1": 16,
+        "2": 20,
+        "4": 20,
+        "3": 20,
+        "7": 24,
+        "8": 27
+      },
+      "joint15_turns": 30,
+      "joint15_shots": 16,
+      "joint15_distance": 10,
+      "phase_by_layer": {
+        "0": "reward",
+        "1": "reward",
+        "2": "reward",
+        "4": "reward",
+        "3": "reward",
+        "7": "reward",
+        "8": "reward"
+      }
+    }
+  ],
+  "numeric_late_aggregates": [
+    {
+      "variant": 0,
+      "policy": "routine",
+      "n": 24,
+      "phases": {
+        "reward": 24
+      },
+      "turns": 285
+    },
+    {
+      "variant": 0,
+      "policy": "aware",
+      "n": 24,
+      "phases": {
+        "reward": 24
+      },
+      "turns": 287
+    },
+    {
+      "variant": 1,
+      "policy": "routine",
+      "n": 24,
+      "phases": {
+        "lost": 1,
+        "reward": 23
+      },
+      "turns": 318
+    },
+    {
+      "variant": 1,
+      "policy": "aware",
+      "n": 24,
+      "phases": {
+        "reward": 24
+      },
+      "turns": 317
+    },
+    {
+      "variant": 2,
+      "policy": "routine",
+      "n": 24,
+      "phases": {
+        "reward": 24
+      },
+      "turns": 297
+    },
+    {
+      "variant": 2,
+      "policy": "aware",
+      "n": 24,
+      "phases": {
+        "reward": 24
+      },
+      "turns": 293
+    },
+    {
+      "variant": 3,
+      "policy": "routine",
+      "n": 24,
+      "phases": {
+        "lost": 1,
+        "reward": 23
+      },
+      "turns": 331
+    },
+    {
+      "variant": 3,
+      "policy": "aware",
+      "n": 24,
+      "phases": {
+        "reward": 24
+      },
+      "turns": 332
+    }
+  ],
+  "numeric_new_policy_losses": [
+    {
+      "case": "single_mixed_394886_r3_normal_4_boss",
+      "variant": 1,
+      "current_acquisition": true,
+      "shuffle": "original",
+      "policy": "routine",
+      "turns": 8,
+      "loss": "projectile"
+    },
+    {
+      "case": "single_mixed_394886_r3_normal_4_boss",
+      "variant": 3,
+      "current_acquisition": true,
+      "shuffle": "original",
+      "policy": "routine",
+      "turns": 8,
+      "loss": "projectile"
+    },
+    {
+      "case": "early_single_mixed_394886_2_boss",
+      "variant": 1,
+      "current_acquisition": false,
+      "shuffle": "original",
+      "policy": "aware",
+      "turns": 11,
+      "loss": ""
+    },
+    {
+      "case": "early_single_mixed_394886_2_boss",
+      "variant": 3,
+      "current_acquisition": false,
+      "shuffle": "original",
+      "policy": "aware",
+      "turns": 11,
+      "loss": ""
+    },
+    {
+      "case": "early_amplifier_mixed_394886_2_boss",
+      "variant": 1,
+      "current_acquisition": false,
+      "shuffle": "43",
+      "policy": "routine",
+      "turns": 11,
+      "loss": ""
+    },
+    {
+      "case": "early_amplifier_mixed_394886_2_boss",
+      "variant": 3,
+      "current_acquisition": false,
+      "shuffle": "43",
+      "policy": "routine",
+      "turns": 11,
+      "loss": ""
+    },
+    {
+      "case": "early_amplifier_focus_394886_2_boss",
+      "variant": 1,
+      "current_acquisition": false,
+      "shuffle": "43",
+      "policy": "routine",
+      "turns": 11,
+      "loss": ""
+    },
+    {
+      "case": "early_amplifier_focus_394886_2_boss",
+      "variant": 1,
+      "current_acquisition": false,
+      "shuffle": "43",
+      "policy": "aware",
+      "turns": 11,
+      "loss": ""
+    },
+    {
+      "case": "early_amplifier_focus_394886_2_boss",
+      "variant": 3,
+      "current_acquisition": false,
+      "shuffle": "43",
+      "policy": "routine",
+      "turns": 11,
+      "loss": ""
+    },
+    {
+      "case": "early_amplifier_focus_394886_2_boss",
+      "variant": 3,
+      "current_acquisition": false,
+      "shuffle": "43",
+      "policy": "aware",
+      "turns": 11,
+      "loss": ""
+    }
+  ],
+  "boss_events": [
+    {
+      "case": "single_mixed_394886_r3_normal_6_boss",
+      "boss_hp": 80,
+      "boss_start_distance": 37,
+      "boss_death_turn": 11,
+      "battle_end_turn": 17,
+      "released": [
+        {
+          "turn": 4,
+          "order": "advance",
+          "tactic": "advance"
+        },
+        {
+          "turn": 10,
+          "order": "shield",
+          "tactic": "rally"
+        }
+      ],
+      "actual_pulls": [
+        {
+          "turn": 4,
+          "target": 0,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 3,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 4,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 5,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 10,
+          "target": 3,
+          "distance": 4,
+          "tactic": "rally"
+        }
+      ]
+    },
+    {
+      "case": "amplifier_mixed_394886_r3_normal_6_boss",
+      "boss_hp": 80,
+      "boss_start_distance": 37,
+      "boss_death_turn": 9,
+      "battle_end_turn": 16,
+      "released": [
+        {
+          "turn": 4,
+          "order": "advance",
+          "tactic": "advance"
+        }
+      ],
+      "actual_pulls": [
+        {
+          "turn": 4,
+          "target": 0,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 3,
+          "distance": 2,
+          "tactic": "advance"
+        }
+      ]
+    },
+    {
+      "case": "amplifier_focus_394886_r3_normal_6_boss",
+      "boss_hp": 80,
+      "boss_start_distance": 37,
+      "boss_death_turn": 9,
+      "battle_end_turn": 14,
+      "released": [
+        {
+          "turn": 4,
+          "order": "advance",
+          "tactic": "advance"
+        }
+      ],
+      "actual_pulls": [
+        {
+          "turn": 4,
+          "target": 0,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 3,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 6,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 7,
+          "distance": 2,
+          "tactic": "advance"
+        }
+      ]
+    },
+    {
+      "case": "amplifier_no_copy_394886_r3_normal_6_boss",
+      "boss_hp": 80,
+      "boss_start_distance": 37,
+      "boss_death_turn": 12,
+      "battle_end_turn": 16,
+      "released": [
+        {
+          "turn": 4,
+          "order": "advance",
+          "tactic": "advance"
+        },
+        {
+          "turn": 10,
+          "order": "shield",
+          "tactic": "rally"
+        }
+      ],
+      "actual_pulls": [
+        {
+          "turn": 4,
+          "target": 0,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 2,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 4,
+          "target": 3,
+          "distance": 2,
+          "tactic": "advance"
+        },
+        {
+          "turn": 10,
+          "target": 5,
+          "distance": 4,
+          "tactic": "rally"
+        }
+      ]
+    }
+  ],
+  "scope": "Earned same-state combat comparisons, not new full expeditions, new acquisitions, human win rates or an optimal policy. Seed394886/original+43 draw, Rivet/Spike.7 guns are logging/functional fixtures only."
+}

@@ -12,7 +12,7 @@ func _run()->void:
 		economy_version=int(endpoint.get("economy_version",0))
 		var c=Campaign.new();c.start(run_gun,run_seed,0,"balanced",4,outfit_id,true)
 		if economy_version==0:
-			for key in ["economy_version","intro_part_bought","gate_bag_used","gate_ammo_used"]:c.s.erase(key)
+			for key in ["economy_version","intro_part_bought","gate_bag_used","gate_ammo_used","opening_parts_version","gate_part_bought","shopless_wins"]:c.s.erase(key)
 		commands=[];metrics={};var fights:=0
 		for step in endpoint.commands:
 			var phase: String=c.s.phase

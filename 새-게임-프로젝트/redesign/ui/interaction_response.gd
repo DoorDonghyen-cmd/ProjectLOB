@@ -83,6 +83,11 @@ func pulse(role: String) -> void:
 		var duration := 0.16 if mode == "fast" else 0.30
 		if role == "input": duration = 0.10 if mode == "fast" else 0.18
 		elif role == "installed": duration = 0.20 if mode == "fast" else 0.42
+		elif role == "rare":
+			# Starts as the part seats in its slot, then a glint crosses the gun.
+			duration = 0.30 if mode == "fast" else 0.62
+			progress = 1.0
+			tween.tween_interval(0.12 if mode == "fast" else 0.26)
 		var transition := Tween.TRANS_LINEAR if role == "installed" else Tween.TRANS_QUAD
 		tween.tween_method(func(value:float):progress=value;queue_redraw(),0.0,1.0,duration).set_trans(transition).set_ease(Tween.EASE_OUT)
 	queue_redraw()
@@ -113,6 +118,9 @@ func _draw() -> void:
 	if kind == "installed":
 		_draw_installation(rect, mode)
 		return
+	if kind == "rare":
+		_draw_rare(rect, mode)
+		return
 	var alpha:=0.65 if mode=="instant" else (1.0-progress)*0.75
 	if kind=="input":
 		if surface is BaseButton and surface.disabled:return
@@ -124,6 +132,23 @@ func _draw() -> void:
 		if mode!="instant":
 			var x:=roundf(lerpf(2,maxf(2,size.x-8),progress))
 			draw_line(Vector2(x,y),Vector2(x+6,y),Color(color,alpha),3,false)
+
+## A drive/core install on the gun: a warm frame and one pixel glint across the art.
+func _draw_rare(rect: Rect2, mode: String) -> void:
+	var color := Color("edc47a")
+	var weight := 1.0 if mode == "instant" else 1.0 - smoothstep(0.55, 1.0, progress)
+	draw_rect(rect, Color(color, weight * 0.7), false, 2.0)
+	for corner in [rect.position, rect.end]:
+		var facing := 1.0 if corner == rect.position else -1.0
+		draw_line(corner, corner + Vector2(facing * 14, 0), Color(color, weight), 3.0)
+		draw_line(corner, corner + Vector2(0, facing * 10), Color(color, weight), 3.0)
+	if mode == "instant": return
+	var eased := 1.0 - pow(1.0 - clampf(progress / 0.8, 0, 1), 2.0)
+	var x := roundf(lerpf(rect.position.x - 24.0, rect.end.x, eased))
+	for band in [[0.0, 8.0, 0.34], [12.0, 3.0, 0.22]]:
+		var left := maxf(rect.position.x, x + float(band[0]))
+		var right := minf(rect.end.x, x + float(band[0]) + float(band[1]))
+		if right > left: draw_rect(Rect2(left, rect.position.y + 2, right - left, rect.size.y - 4), Color(color, float(band[2]) * weight))
 
 func _draw_installation(rect: Rect2, mode: String) -> void:
 	var color := Color("dac28e")

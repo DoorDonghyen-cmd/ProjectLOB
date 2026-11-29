@@ -1,6 +1,7 @@
 @tool
 extends Control
 const Content=preload("res://redesign/content.gd")
+const Art=preload("res://redesign/ammo_art.gd")
 @export var item_id: String="basic_p3":
  set(value):
   item_id=value
@@ -8,6 +9,9 @@ const Content=preload("res://redesign/content.gd")
 var textures: Dictionary={}
 func _ready()->void:resized.connect(queue_redraw)
 func _draw()->void:
+ if Art.revised:
+  Art.draw(self,item_id,Rect2(Vector2.ZERO,size))
+  return
  var source: String=Content.source_id(item_id)
  if not textures.has(source):
   var path: String="res://assets/ui/prototype_20261101/round_%s.png"%source

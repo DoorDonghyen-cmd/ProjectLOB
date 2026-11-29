@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>3구역 기계형 보행 · Godot 검증</title>
+<style>body{margin:24px auto;max-width:1400px;padding:0 16px;background:#161919;color:#e6e0d4;font-family:system-ui,sans-serif}p{line-height:1.6;color:#c5c6bf}img{width:100%;height:auto;image-rendering:pixelated}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{margin:40px 0}a{color:#dfbd80}@media(max-width:800px){.pair{grid-template-columns:1fr}}</style>
+<h1>3구역 기계형 이동 — 본편 적용</h1><p>순찰견·장각 순찰기·차단 경비기·전개 포대는 기존 대기 1 + 신규 보행 4자세. 부유형 2종은 단일 원화와 강체 활공. 폐쇄 당직은 고정형·문판 2자세 유지.</p>
+<p>Godot 전용 417 / 6구역 화면 164 검사 통과. 1280×800·844×390에서 확인. 실제 휴대폰과 사용자 미감은 확인 전. 전투 밸런스 완주 검사가 아니다.</p>
+<p><a href="README.md">구현·재현·한계</a> · <a href="result.json">세부 검사</a></p>
+<h2>동일 본편 화면 — 적용 전 / 적용 후</h2><div class="pair"><div><p>이전 단일 자세</p><img src="before.png"></div><div><p>적용 후 대기 (기존 원화 유지)</p><img src="opening_1280x800_idle.png"></div></div>
+<article><h2>초반 · 순찰견 / 장각 / 경비기</h2><p>실제 전투 이동 2행동 반복. 렌더 프레임을 색/크기 수정 없이 lossless WEBP로 인코딩.</p><img src="opening.webp" alt="초반 · 순찰견 / 장각 / 경비기 실제 이동"><details><summary>844×390 작은 화면</summary><img src="opening_844x390_after.png"></details></article>
+<article><h2>후반 · 부유 감시기 / 흡수 경비기</h2><p>실제 전투 이동 2행동 반복. 렌더 프레임을 색/크기 수정 없이 lossless WEBP로 인코딩.</p><img src="late.webp" alt="후반 · 부유 감시기 / 흡수 경비기 실제 이동"><details><summary>844×390 작은 화면</summary><img src="late_844x390_after.png"></details></article>
+<article><h2>정예 · 전개 포대</h2><p>실제 전투 이동 2행동 반복. 렌더 프레임을 색/크기 수정 없이 lossless WEBP로 인코딩.</p><img src="elite.webp" alt="정예 · 전개 포대 실제 이동"><details><summary>844×390 작은 화면</summary><img src="elite_844x390_after.png"></details></article><h2>고정형 관문 유지</h2><img src="boss_1280x800_after.png"></html>

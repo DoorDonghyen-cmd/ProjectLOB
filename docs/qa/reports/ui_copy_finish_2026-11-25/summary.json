@@ -1,0 +1,558 @@
+{
+  "date": "2026-11-25",
+  "scope": "UI copy only: conditions, effect and restrictions preserved; no new layout/art or combat/economy rules.",
+  "source_files": 19,
+  "changed_string_literals": 170,
+  "native_tours": [
+    {
+      "phase": "before",
+      "captures": 64,
+      "checks": 30,
+      "failures": [],
+      "native_source_folder": "qa_runtime/ui_copy_finish_20261125/before/qa_runtime/art_finish_20261125"
+    },
+    {
+      "phase": "after",
+      "captures": 64,
+      "checks": 30,
+      "failures": [],
+      "native_source_folder": "qa_runtime/ui_copy_finish_20261125/after/qa_runtime/art_finish_20261125"
+    }
+  ],
+  "gallery_images": [
+    {
+      "phase": "before",
+      "key": "title",
+      "file": "before/title_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "current production title; isolated profile",
+      "sha256": "1664f061fb9b418c7087530142a5bd741c0a993186025a0603ccfb9fa8919404"
+    },
+    {
+      "phase": "before",
+      "key": "settings",
+      "file": "before/settings_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "current production title; isolated profile",
+      "sha256": "a33c710d42f70a36128f60d5273367a7a96de83641ba06af03a465c6ca990251"
+    },
+    {
+      "phase": "before",
+      "key": "combat_parts_detail",
+      "file": "before/combat_parts_detail_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "sha256": "86a5a8547d371c3b606de189360f22e8db23c2d4e22881ad93f9325385e5b837"
+    },
+    {
+      "phase": "before",
+      "key": "build_comparison",
+      "file": "before/build_comparison_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "sha256": "671ca238806043e29b7c3efea03e7d59376ca8ef307009108dde4e89b8b785d0"
+    },
+    {
+      "phase": "before",
+      "key": "forge_selected",
+      "file": "before/forge_selected_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "b8113f1b5142751baea6b391eca23beff4fc8d349557612d25fc38e326f5c905"
+    },
+    {
+      "phase": "before",
+      "key": "forge_upgraded",
+      "file": "before/forge_upgraded_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "5386e575cd3abaeea659cfaa9041b0fe3df9af69ac98e83801ed764a1277ea97"
+    },
+    {
+      "phase": "before",
+      "key": "forge_parts",
+      "file": "before/forge_parts_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "1e4e472a2af68fe498ff13dd5173ff410caf4af7bdcaf9339ae419bc8b1088d9"
+    },
+    {
+      "phase": "before",
+      "key": "event",
+      "file": "before/event_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current event route; no result granted",
+      "sha256": "64437f2ee1b1d57d70bd7be4df7aedcae7e07c6cb4356615e282c13349ff8e9b"
+    },
+    {
+      "phase": "before",
+      "key": "gate",
+      "file": "before/gate_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled boss-complete gate staging, not an earned gate or balance test",
+      "sha256": "0267808623830c2b54922b08c910a081eaa5b9ca3c4e8710d5b7e0bd06a35cf3"
+    },
+    {
+      "phase": "before",
+      "key": "title",
+      "file": "before/title_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "current production title; isolated profile",
+      "sha256": "9e408e94983feb0138c6b3fea029fa796683061e68566ce750d23e2dd60b4e81"
+    },
+    {
+      "phase": "before",
+      "key": "settings",
+      "file": "before/settings_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "current production title; isolated profile",
+      "sha256": "1cc6c7bc4553edff193aabe3abbe9267bd4c55fd686fc5597130896a1951f6e9"
+    },
+    {
+      "phase": "before",
+      "key": "combat_parts_detail",
+      "file": "before/combat_parts_detail_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "sha256": "bbdd0fa698822102b6ace1a15b8594763196947b5ea4c76da406aa0ad6d5ee8f"
+    },
+    {
+      "phase": "before",
+      "key": "build_comparison",
+      "file": "before/build_comparison_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "sha256": "01249bfb0918613df5f6918f17dde3a65af9210c410c56a7508a792b1f539ada"
+    },
+    {
+      "phase": "before",
+      "key": "forge_selected",
+      "file": "before/forge_selected_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "de621cf8eac748ba90abdd843587bbe984490dbb9691732e631e7d8c03856b7c"
+    },
+    {
+      "phase": "before",
+      "key": "forge_upgraded",
+      "file": "before/forge_upgraded_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "6dc9db8ac1ddbaa399fe59114d70fa32938fead12bbb73acd038ab3da3b76193"
+    },
+    {
+      "phase": "before",
+      "key": "forge_parts",
+      "file": "before/forge_parts_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "00441649c592d00b1e43c15b61cb0b22c9bf1a6e5165937488e7c19dfbb97918"
+    },
+    {
+      "phase": "before",
+      "key": "event",
+      "file": "before/event_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current event route; no result granted",
+      "sha256": "777cbcc6392dd0f7c3e383a52df46d36dc6a213046639fd37d23bb47df00beb1"
+    },
+    {
+      "phase": "before",
+      "key": "gate",
+      "file": "before/gate_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled boss-complete gate staging, not an earned gate or balance test",
+      "sha256": "a8e742bad1fdea888fbd9b6e657b029c271d1a0bab94c6a9642f2666c88bfe74"
+    },
+    {
+      "phase": "after",
+      "key": "title",
+      "file": "after/title_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "current production title; isolated profile",
+      "sha256": "db00b66bc1ed36f66476e87e07d2b84d5cf4b7858bc4ef0cb7a5f64fb138fce7"
+    },
+    {
+      "phase": "after",
+      "key": "settings",
+      "file": "after/settings_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "current production title; isolated profile",
+      "sha256": "f054dd8278381ef7fc4eaeaa6a01b9466ca56ba9d3104601e0889e3e138e8ef4"
+    },
+    {
+      "phase": "after",
+      "key": "combat_parts_detail",
+      "file": "after/combat_parts_detail_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "sha256": "7a519f1467273d3718e508ca943909b93c8e1ec50b260d2a7d6b90459cf9ff6f"
+    },
+    {
+      "phase": "after",
+      "key": "build_comparison",
+      "file": "after/build_comparison_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "sha256": "d8fe059c5bc026c2598bcb6c020790c086d0f5176e48fa7d7a445c76b8fea725"
+    },
+    {
+      "phase": "after",
+      "key": "forge_selected",
+      "file": "after/forge_selected_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "9bad3df64ee007db3909ec6a8bd77744c77ff9ac39c575a6f59962fe0e396c38"
+    },
+    {
+      "phase": "after",
+      "key": "forge_upgraded",
+      "file": "after/forge_upgraded_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "d9f772ffba527303ad49a24f29c4d3ebc531d5a7bd818fd6be5d8f98ae5b8594"
+    },
+    {
+      "phase": "after",
+      "key": "forge_parts",
+      "file": "after/forge_parts_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "cccdc3afc30a9e3cf97db915a13bac52aaeee76637b329461fa0137930f902f2"
+    },
+    {
+      "phase": "after",
+      "key": "event",
+      "file": "after/event_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current event route; no result granted",
+      "sha256": "6f3fd37d2e42fb34691e4fabd751f4e6944a9a65f57022bba536496a245e0c56"
+    },
+    {
+      "phase": "after",
+      "key": "gate",
+      "file": "after/gate_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled boss-complete gate staging, not an earned gate or balance test",
+      "sha256": "0267808623830c2b54922b08c910a081eaa5b9ca3c4e8710d5b7e0bd06a35cf3"
+    },
+    {
+      "phase": "after",
+      "key": "title",
+      "file": "after/title_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "current production title; isolated profile",
+      "sha256": "f290ff32b5599a2c3d98d9161599d62ba5469fdd4b27093e3d9a650352284e14"
+    },
+    {
+      "phase": "after",
+      "key": "settings",
+      "file": "after/settings_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "current production title; isolated profile",
+      "sha256": "5da3608e445f3482c62d86e8abef8e40291c62e1a23753119dae0f07f7ff513e"
+    },
+    {
+      "phase": "after",
+      "key": "combat_parts_detail",
+      "file": "after/combat_parts_detail_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "sha256": "659fb1a240a84783f62ad1c8d2f12f0772f65eb5a6f3323934c56274874ea5ca"
+    },
+    {
+      "phase": "after",
+      "key": "build_comparison",
+      "file": "after/build_comparison_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "sha256": "1a3ae50806d5779ef6354dd39afc14e738d59da5d5a255f10e1f24877f777bdf"
+    },
+    {
+      "phase": "after",
+      "key": "forge_selected",
+      "file": "after/forge_selected_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "1a128efe486cd56d56b6e1dbdb6b1cd2a5211669a15b0e2f451bce20784b1aaa"
+    },
+    {
+      "phase": "after",
+      "key": "forge_upgraded",
+      "file": "after/forge_upgraded_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "cc6b60ad3ec2fe0617aa624fa61793e19841318cedea1a3e8eee2794706d9ffd"
+    },
+    {
+      "phase": "after",
+      "key": "forge_parts",
+      "file": "after/forge_parts_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "sha256": "4b2c3da876241fcfb62c50c51d00c31f5fe19389baa7c4941465dbf928f3fcd1"
+    },
+    {
+      "phase": "after",
+      "key": "event",
+      "file": "after/event_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current event route; no result granted",
+      "sha256": "aa1b651c903b50c9a7c3d53d5c2e79ca30ea5081ea5be1767f77fcd32eb9ff38"
+    },
+    {
+      "phase": "after",
+      "key": "gate",
+      "file": "after/gate_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled boss-complete gate staging, not an earned gate or balance test",
+      "sha256": "a8e742bad1fdea888fbd9b6e657b029c271d1a0bab94c6a9642f2666c88bfe74"
+    }
+  ],
+  "extra_captures": [
+    "extras/guide_1280x800.png",
+    "extras/rules_1280x800.png"
+  ],
+  "regression_suites": [
+    {
+      "suite": "shop_terminal_live_runner",
+      "checks": 428,
+      "failures": 0,
+      "summary": "SHOP TERMINAL LIVE COMPLETE checks=428 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/shop_terminal_live_runner/qa_runtime/shop_terminal_live"
+    },
+    {
+      "suite": "results_live_runner",
+      "checks": 1944,
+      "failures": 0,
+      "summary": "RESULTS LIVE checks=1944 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/results_live_runner/qa_runtime/results_live_20261104"
+    },
+    {
+      "suite": "preart_ux_runner",
+      "checks": 35,
+      "failures": 0,
+      "summary": "PREART UX COMPLETE checks=35 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/preart_ux_runner/qa_runtime/preart"
+    },
+    {
+      "suite": "part_tuning_rules",
+      "checks": 30,
+      "failures": 0,
+      "summary": "PART TUNING RULES checks=30 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/part_tuning_rules/qa_runtime/part_tuning_rules"
+    },
+    {
+      "suite": "part_slots_ui",
+      "checks": 117,
+      "failures": 0,
+      "summary": "PART SLOTS UI checks=117 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/part_slots_ui/qa_runtime/part_slots_ui"
+    },
+    {
+      "suite": "part_grades_v3_ui",
+      "checks": 50,
+      "failures": 0,
+      "summary": "PART GRADES V3 UI COMPLETE checks=50 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_183300/part_grades_v3_ui/qa_runtime/part_grades_20261119/ui"
+    },
+    {
+      "suite": "part_grades_v3_rules",
+      "checks": 99,
+      "failures": 0,
+      "summary": "PART GRADES V3 RULES COMPLETE checks=99 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/part_grades_v3_rules/qa_runtime/part_grades_20261119"
+    },
+    {
+      "suite": "gate_live_ui",
+      "checks": 153,
+      "failures": 0,
+      "summary": "GATE LIVE UI checks=153 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/gate_live_ui/qa_runtime/gate_live"
+    },
+    {
+      "suite": "forge_ui",
+      "checks": 24,
+      "failures": 0,
+      "summary": "FORGE UI COMPLETE checks=24 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_183300/forge_ui/qa_runtime/steam_quality_20261124/forge"
+    },
+    {
+      "suite": "first_steps_ui",
+      "checks": 14,
+      "failures": 0,
+      "summary": "FIRST STEPS UI COMPLETE checks=14 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_184245/first_steps_ui/qa_runtime/steam_quality_20261124/first_steps"
+    },
+    {
+      "suite": "event_live_ui",
+      "checks": 72,
+      "failures": 0,
+      "summary": "EVENT LIVE UI checks=72 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_183531/event_live_ui/qa_runtime/event_live"
+    },
+    {
+      "suite": "common_windows_ui",
+      "checks": 136,
+      "failures": 0,
+      "summary": "COMMON WINDOWS UI checks=136 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_184245/common_windows_ui/qa_runtime/common"
+    },
+    {
+      "suite": "build_live_ui",
+      "checks": 154,
+      "failures": 0,
+      "summary": "BUILD LIVE UI checks=154 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/build_live_ui/qa_runtime/build_live"
+    },
+    {
+      "suite": "build_engine_rules",
+      "checks": 25,
+      "failures": 0,
+      "summary": "BUILD ENGINE RULES checks=25 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_182921/build_engine_rules/qa_runtime/build_engine_rules"
+    },
+    {
+      "suite": "ammo_growth_ui",
+      "checks": 613,
+      "failures": 0,
+      "summary": "AMMO GROWTH UI checks=613 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_183300/ammo_growth_ui/qa_runtime/ammo_growth_20261122/ui"
+    },
+    {
+      "suite": "title_ui_runner",
+      "checks": 287,
+      "failures": 0,
+      "summary": "TITLE UI COMPLETE checks=287 failures=0",
+      "folder": "qa_runtime/current_ui_checks/20261125_183531/title_ui_runner/qa_runtime/title/ui"
+    }
+  ],
+  "regression_checks": 4181,
+  "references": [
+    {
+      "title": "Balatro official press kit / Jokers and UI assets",
+      "url": "https://www.playbalatro.com/press-kit/",
+      "image_url": "https://www.playbalatro.com/press-kit/Screenshots/Jokers.png"
+    },
+    {
+      "title": "Mega Crit official Slay the Spire press kit",
+      "url": "https://www.megacrit.com/press-kits/slay-the-spire/"
+    }
+  ],
+  "reference_limits": "Image search descriptions and official asset catalogues were accessible. Direct PNG download failed DNS; local browser unavailable. No 100% source-pixel inspection or asset reuse claimed.",
+  "limits": [
+    "Controlled place/end states and earned inventory staging; not a new whole-climb balance test.",
+    "Agent readability observation; no first-time human comprehension or physical-device pass.",
+    "Historical training/old-save copy touched only where shared with production or clearly exposed; no forced rewrite of every archived prototype.",
+    "Old literal-text test expectations were updated while disabled, wallet, selection and action assertions stayed in place."
+  ],
+  "source_audit": "17 files are copy-only. common/windows.gd and campaign_hud/first_steps.gd additionally connect current/legacy help context and actual reload cost to presentation. No combat/economy/save calculation, callback ID or authored layout changed."
+}

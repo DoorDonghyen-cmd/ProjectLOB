@@ -146,7 +146,7 @@ func show_details() -> void:
 		elif id == "lens":
 			field("Change").text = "철갑탄 관통   %d → %d" % [Data.penetration("pierce_p2", state), Data.penetration("pierce_p2", proposed)]
 			field("Affinity").text = "보유 철갑탄 2장에 적용\n관통이 있는 탄환을 강화합니다."
-			field("Cost").text = "기본탄·연타탄에 관통을 부여하지 않음"
+			field("Cost").text = "일반탄·연타탄에 관통을 부여하지 않음"
 		else:
 			field("Change").text = str(spec.value)
 			field("Affinity").text = str(spec.get("role", ""))

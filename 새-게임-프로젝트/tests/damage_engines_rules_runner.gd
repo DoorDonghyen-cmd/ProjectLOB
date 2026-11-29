@@ -34,6 +34,13 @@ func _run() -> void:
 	check(shots[1].math.raw==12 and shots[1].damage==2 and shots[1].relay_damage==7,"single x2 overkill 10 becomes 6+1 through armor")
 	check(shots[1].secondary[0].damage==6 and shots[1].secondary[1].damage==1,"overflow decreases monotonically")
 	check(m.s.engine.siege and not m.s.engine.settled,"growth qualification waits for win")
+	m=fixture(["charge","basic"],[["runner",2,0,1,24],["wall",3,1,1,27],["wall",20,2,1,30]])
+	m.s.growth_structure_version=2
+	equip(m,"siege_drive")
+	shots=fire(m,["charge","basic"])
+	check(shots[1].math.raw==12 and shots[1].damage==2 and shots[1].engine_percent==200,"collectible drive preserves the direct single-hit multiplier")
+	check(shots[1].secondary.size()==2 and shots[1].secondary[0].damage==3 and shots[1].secondary[1].damage==2,"overkill of 10 becomes 8 once, then armor and kills consume it")
+	check(Engines.siege_overflow(m.s, 1)==1 and Engines.siege_overflow(m.s, 0)==0,"a positive spill keeps the next-target interaction")
 	m=fixture(["charge","basic"],[["runner",2,0,1,24],["wall",6,0,1,27],["runner",5,0,1,30]])
 	equip(m,"siege_drive"); m.s.enemies[1].barrier=1
 	shots=fire(m,["charge","basic"])

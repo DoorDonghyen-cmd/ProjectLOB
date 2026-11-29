@@ -33,9 +33,12 @@ static func stage_index(depth: int, length: int) -> int:
 	var position := clampi(depth, 1, count) - 1
 	return mini(STAGE_COUNT - 1, floori(float(position * STAGE_COUNT) / count))
 
-static func profile(region: int, depth: int, length: int) -> Dictionary:
+static func profile(region: int, depth: int, length: int, map_version: int = 5) -> Dictionary:
 	var stage := stage_index(depth, length)
-	var entries: Array = REGION_ART.get(region, [])
+	var entries: Array = REGION_ART.get(0 if region == 5 else region, [])
+	if map_version >= 6 and region == 0:
+		entries = []
+		for band in range(STAGE_COUNT): entries.append({"path":"res://assets/art/six_regions_20261119/slum_lower.png","floor_y":740.0})
 	var ready := entries.size() == STAGE_COUNT
 	var result: Dictionary = (entries[stage] if ready else FALLBACK).duplicate()
 	result.stage = stage

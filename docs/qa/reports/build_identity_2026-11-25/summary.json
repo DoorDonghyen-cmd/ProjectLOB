@@ -1,0 +1,2137 @@
+{
+  "cases": [
+    {
+      "intent": "direct",
+      "seed": 17,
+      "natural_completed": true,
+      "legal_final_completion": true,
+      "before_final_credits": 18,
+      "end_parts": [
+        "lens",
+        "third_striker",
+        "radiator",
+        "siege_drive",
+        "opening"
+      ],
+      "part_stars": {
+        "lens": 1,
+        "opening": 0,
+        "radiator": 0,
+        "siege_drive": 2,
+        "third_striker": 0
+      },
+      "composition": {
+        "basic": 0,
+        "pierce": 9,
+        "precise": 3,
+        "arc": 7,
+        "bore": 2,
+        "disrupt": 2,
+        "push": 0,
+        "cool": 0,
+        "vent": 2
+      },
+      "deck_size": 26,
+      "distinct_shop_offer_snapshots": 12,
+      "shop_family_exposure": {
+        "pierce": 4,
+        "precise": 0,
+        "arc": 7,
+        "bore": 0,
+        "disrupt": 0,
+        "push": 0,
+        "cool": 0,
+        "vent": 4
+      },
+      "normal_payouts": [
+        {
+          "region": 3.0,
+          "policy": "routine",
+          "shots": 6,
+          "turns": 3,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 9,
+            "used": 6
+          }
+        },
+        {
+          "region": 3.0,
+          "policy": "aware",
+          "shots": 6,
+          "turns": 4,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 9,
+            "used": 6
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "routine",
+          "shots": 5,
+          "turns": 3,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 9,
+            "used": 5
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "aware",
+          "shots": 5,
+          "turns": 3,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 9,
+            "used": 5
+          }
+        }
+      ],
+      "final": [
+        {
+          "policy": "routine",
+          "phase": "reward",
+          "shots": 10,
+          "turns": 11,
+          "counts": {
+            "cool": 1,
+            "fire": 4,
+            "reload": 1
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "aware",
+          "phase": "reward",
+          "shots": 14,
+          "turns": 16,
+          "counts": {
+            "cool": 2,
+            "fire": 6,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "decline_first_edit",
+          "phase": "reward",
+          "shots": 14,
+          "turns": 16,
+          "counts": {
+            "cool": 2,
+            "fire": 6,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": []
+        }
+      ],
+      "zero_search": true,
+      "emergency_uses": 0,
+      "route": [
+        101,
+        201,
+        301,
+        402,
+        501,
+        601,
+        702,
+        10101,
+        10201,
+        10301,
+        10401,
+        10501,
+        10601,
+        10702,
+        50101,
+        50202,
+        50301,
+        50402,
+        50502,
+        50602,
+        50702,
+        20101,
+        20201,
+        20301,
+        20401,
+        20501,
+        20601,
+        20702,
+        30101,
+        30202,
+        30303,
+        30404,
+        30503,
+        30603,
+        30702,
+        40101,
+        40201,
+        40301,
+        40401,
+        40501,
+        40602,
+        40701,
+        40801,
+        40901,
+        41002
+      ]
+    },
+    {
+      "intent": "direct",
+      "seed": 43,
+      "natural_completed": true,
+      "legal_final_completion": true,
+      "before_final_credits": 27,
+      "end_parts": [
+        "magazine_tail",
+        "lens",
+        "third_striker",
+        "opening",
+        "siege_drive"
+      ],
+      "part_stars": {
+        "lens": 1,
+        "magazine_tail": 0,
+        "opening": 0,
+        "siege_drive": 1,
+        "third_striker": 0
+      },
+      "composition": {
+        "basic": 0,
+        "pierce": 5,
+        "precise": 2,
+        "arc": 7,
+        "bore": 2,
+        "disrupt": 0,
+        "push": 0,
+        "cool": 1,
+        "vent": 2
+      },
+      "deck_size": 24,
+      "distinct_shop_offer_snapshots": 13,
+      "shop_family_exposure": {
+        "pierce": 3,
+        "precise": 0,
+        "arc": 8,
+        "bore": 1,
+        "disrupt": 0,
+        "push": 0,
+        "cool": 1,
+        "vent": 5
+      },
+      "normal_payouts": [
+        {
+          "region": 3.0,
+          "policy": "routine",
+          "shots": 9,
+          "turns": 6,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 9,
+            "used": 9
+          }
+        },
+        {
+          "region": 3.0,
+          "policy": "aware",
+          "shots": 9,
+          "turns": 6,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 9,
+            "used": 9
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "routine",
+          "shots": 7,
+          "turns": 9,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 9,
+            "used": 7
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "aware",
+          "shots": 7,
+          "turns": 8,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 9,
+            "used": 7
+          }
+        }
+      ],
+      "final": [
+        {
+          "policy": "routine",
+          "phase": "reward",
+          "shots": 15,
+          "turns": 15,
+          "counts": {
+            "cool": 2,
+            "fire": 5,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "aware",
+          "phase": "reward",
+          "shots": 13,
+          "turns": 15,
+          "counts": {
+            "cool": 2,
+            "eject": 2,
+            "fire": 5,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "decline_first_edit",
+          "phase": "reward",
+          "shots": 15,
+          "turns": 12,
+          "counts": {
+            "cool": 3,
+            "fire": 5,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": [
+            {
+              "declined": {
+                "indices": [
+                  2
+                ],
+                "kind": "eject",
+                "reason": "visible current-card order before command"
+              },
+              "enemies": [
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 5.0,
+                  "command_left": 4,
+                  "command_order": "shield",
+                  "def": 0.0,
+                  "distance": 20,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "final_command_version": 1.0,
+                  "hp": 80.0,
+                  "kind": "absorber",
+                  "lane": 0.0,
+                  "max_hp": 80.0,
+                  "name": "탑의 지배자",
+                  "rank": "boss",
+                  "species": "tower_ruler",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 30.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 1.0,
+                  "max_hp": 8.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 32.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "absorber",
+                  "lane": 2.0,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 22,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 12.0,
+                  "kind": "wall",
+                  "lane": 3.0,
+                  "max_hp": 16.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 31,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "wall",
+                  "lane": 1,
+                  "max_hp": 18.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 32,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0.0,
+                  "kind": "runner",
+                  "lane": 2,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 3.0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 20,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 12.0,
+                  "kind": "absorber",
+                  "lane": 1,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 19,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 9.0,
+                  "kind": "runner",
+                  "lane": 2,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                }
+              ],
+              "heat": 0,
+              "instead": {
+                "kind": "fire",
+                "rounds": 4
+              },
+              "magazine": [
+                "bypass_c",
+                "cool",
+                "precise_p1",
+                "bore_starter",
+                "pierce_p1_g1",
+                "vent"
+              ],
+              "turn": 276.0
+            }
+          ]
+        }
+      ],
+      "zero_search": true,
+      "emergency_uses": 0,
+      "route": [
+        101,
+        201,
+        302,
+        402,
+        501,
+        601,
+        702,
+        10101,
+        10202,
+        10302,
+        10402,
+        10503,
+        10603,
+        10702,
+        50101,
+        50201,
+        50302,
+        50402,
+        50502,
+        50602,
+        50702,
+        20101,
+        20201,
+        20402,
+        20502,
+        20602,
+        20702,
+        30101,
+        30202,
+        30302,
+        30502,
+        30601,
+        30702,
+        40101,
+        40201,
+        40301,
+        40402,
+        40502,
+        40603,
+        40703,
+        40804,
+        40904,
+        41002
+      ]
+    },
+    {
+      "intent": "chain",
+      "seed": 17,
+      "natural_completed": true,
+      "legal_final_completion": true,
+      "before_final_credits": 21,
+      "end_parts": [
+        "capacitor",
+        "third_striker",
+        "radiator",
+        "volley_drive",
+        "breaker"
+      ],
+      "part_stars": {
+        "breaker": 1,
+        "capacitor": 1,
+        "radiator": 1,
+        "third_striker": 1,
+        "volley_drive": 2
+      },
+      "composition": {
+        "basic": 0,
+        "pierce": 7,
+        "precise": 5,
+        "arc": 8,
+        "bore": 2,
+        "disrupt": 1,
+        "push": 0,
+        "cool": 0,
+        "vent": 2
+      },
+      "deck_size": 26,
+      "distinct_shop_offer_snapshots": 12,
+      "shop_family_exposure": {
+        "pierce": 4,
+        "precise": 0,
+        "arc": 7,
+        "bore": 0,
+        "disrupt": 0,
+        "push": 0,
+        "cool": 0,
+        "vent": 4
+      },
+      "normal_payouts": [
+        {
+          "region": 3.0,
+          "policy": "routine",
+          "shots": 13,
+          "turns": 10,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 1,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 7,
+            "used": 13
+          }
+        },
+        {
+          "region": 3.0,
+          "policy": "aware",
+          "shots": 13,
+          "turns": 10,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 1,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 7,
+            "used": 13
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "routine",
+          "shots": 7,
+          "turns": 4,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 9,
+            "used": 7
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "aware",
+          "shots": 8,
+          "turns": 7,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 9,
+            "used": 8
+          }
+        }
+      ],
+      "final": [
+        {
+          "policy": "routine",
+          "phase": "reward",
+          "shots": 14,
+          "turns": 11,
+          "counts": {
+            "cool": 2,
+            "fire": 5,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "aware",
+          "phase": "reward",
+          "shots": 14,
+          "turns": 14,
+          "counts": {
+            "eject": 1,
+            "fire": 6,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "decline_first_edit",
+          "phase": "reward",
+          "shots": 14,
+          "turns": 14,
+          "counts": {
+            "fire": 6,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": [
+            {
+              "declined": {
+                "indices": [
+                  2
+                ],
+                "kind": "eject",
+                "reason": "visible current-card order before command"
+              },
+              "enemies": [
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 5.0,
+                  "command_left": 1,
+                  "command_order": "shield",
+                  "def": 0.0,
+                  "distance": 17,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "final_command_version": 1.0,
+                  "hp": 60.0,
+                  "kind": "absorber",
+                  "lane": 0.0,
+                  "max_hp": 80.0,
+                  "name": "탑의 지배자",
+                  "rank": "boss",
+                  "species": "tower_ruler",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 30.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 1.0,
+                  "max_hp": 8.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 32.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "absorber",
+                  "lane": 2.0,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "slow_left": 2,
+                  "slow_used": true,
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 19,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 10.0,
+                  "kind": "wall",
+                  "lane": 3.0,
+                  "max_hp": 16.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 2,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 32.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "wall",
+                  "lane": 1,
+                  "max_hp": 18.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 23,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 2,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 3.0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 27,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 12.0,
+                  "kind": "absorber",
+                  "lane": 1,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 25,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 9.0,
+                  "kind": "runner",
+                  "lane": 2,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                }
+              ],
+              "heat": 0,
+              "instead": {
+                "kind": "fire",
+                "rounds": 4
+              },
+              "magazine": [
+                "pierce_c",
+                "arc_g1",
+                "pierce_p1",
+                "precise_p1",
+                "arc_g1"
+              ],
+              "turn": 340.0
+            }
+          ]
+        }
+      ],
+      "zero_search": true,
+      "emergency_uses": 0,
+      "route": [
+        101,
+        201,
+        301,
+        402,
+        501,
+        601,
+        702,
+        10101,
+        10201,
+        10301,
+        10401,
+        10501,
+        10601,
+        10702,
+        50101,
+        50202,
+        50301,
+        50402,
+        50502,
+        50602,
+        50702,
+        20101,
+        20201,
+        20301,
+        20401,
+        20501,
+        20601,
+        20702,
+        30101,
+        30202,
+        30303,
+        30404,
+        30503,
+        30603,
+        30702,
+        40101,
+        40201,
+        40301,
+        40401,
+        40501,
+        40602,
+        40701,
+        40801,
+        40901,
+        41002
+      ]
+    },
+    {
+      "intent": "chain",
+      "seed": 43,
+      "natural_completed": false,
+      "legal_final_completion": true,
+      "before_final_credits": 1,
+      "end_parts": [
+        "capacitor",
+        "radiator",
+        "arc_splitter",
+        "breaker",
+        "support_link"
+      ],
+      "part_stars": {
+        "arc_splitter": 1,
+        "breaker": 1,
+        "capacitor": 1,
+        "radiator": 0,
+        "support_link": 0
+      },
+      "composition": {
+        "basic": 0,
+        "pierce": 5,
+        "precise": 3,
+        "arc": 10,
+        "bore": 3,
+        "disrupt": 1,
+        "push": 0,
+        "cool": 0,
+        "vent": 2
+      },
+      "deck_size": 25,
+      "distinct_shop_offer_snapshots": 13,
+      "shop_family_exposure": {
+        "pierce": 3,
+        "precise": 0,
+        "arc": 10,
+        "bore": 0,
+        "disrupt": 1,
+        "push": 0,
+        "cool": 0,
+        "vent": 5
+      },
+      "normal_payouts": [
+        {
+          "region": 3.0,
+          "policy": "routine",
+          "shots": 11,
+          "turns": 9,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 2,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 8,
+            "used": 11
+          }
+        },
+        {
+          "region": 3.0,
+          "policy": "aware",
+          "shots": 11,
+          "turns": 9,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 2,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 8,
+            "used": 11
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "routine",
+          "shots": 12,
+          "turns": 10,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 2,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 11,
+            "used": 12
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "aware",
+          "shots": 12,
+          "turns": 10,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 3,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 2,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 11,
+            "used": 12
+          }
+        }
+      ],
+      "final": [
+        {
+          "policy": "routine",
+          "phase": "reward",
+          "shots": 20,
+          "turns": 18,
+          "counts": {
+            "cool": 3,
+            "fire": 11,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "aware",
+          "phase": "lost",
+          "shots": 17,
+          "turns": 18,
+          "counts": {
+            "eject": 1,
+            "fire": 10,
+            "reload": 2
+          },
+          "completed": false,
+          "declined": []
+        },
+        {
+          "policy": "decline_first_edit",
+          "phase": "reward",
+          "shots": 20,
+          "turns": 18,
+          "counts": {
+            "cool": 2,
+            "eject": 4,
+            "fire": 12,
+            "reload": 2
+          },
+          "completed": true,
+          "declined": [
+            {
+              "declined": {
+                "indices": [
+                  0
+                ],
+                "kind": "eject",
+                "reason": "visible current-card order before command"
+              },
+              "enemies": [
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 5.0,
+                  "command_left": 3,
+                  "command_order": "shield",
+                  "def": 0.0,
+                  "distance": 19,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "final_command_version": 1.0,
+                  "hp": 68,
+                  "kind": "absorber",
+                  "lane": 0.0,
+                  "max_hp": 80.0,
+                  "name": "탑의 지배자",
+                  "rank": "boss",
+                  "species": "tower_ruler",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 30.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 1.0,
+                  "max_hp": 8.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 31,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "absorber",
+                  "lane": 2.0,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "slow_left": 2,
+                  "slow_used": true,
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 39.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0.0,
+                  "kind": "wall",
+                  "lane": 3.0,
+                  "max_hp": 16.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 30,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "wall",
+                  "lane": 1,
+                  "max_hp": 18.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 32,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0.0,
+                  "kind": "runner",
+                  "lane": 3,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 2,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 19,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 12.0,
+                  "kind": "absorber",
+                  "lane": 2,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 19,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 3,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                }
+              ],
+              "heat": 14,
+              "instead": {
+                "kind": "cool"
+              },
+              "magazine": [
+                "charge",
+                "arc_starter",
+                "pierce_p2",
+                "pierce_p1_g1",
+                "arc_g1"
+              ],
+              "turn": 381.0
+            }
+          ]
+        }
+      ],
+      "zero_search": true,
+      "emergency_uses": 0,
+      "route": [
+        101,
+        201,
+        302,
+        402,
+        501,
+        601,
+        702,
+        10101,
+        10202,
+        10302,
+        10402,
+        10503,
+        10603,
+        10702,
+        50101,
+        50201,
+        50302,
+        50402,
+        50502,
+        50602,
+        50702,
+        20101,
+        20201,
+        20402,
+        20502,
+        20602,
+        20702,
+        30101,
+        30202,
+        30302,
+        30502,
+        30601,
+        30702,
+        40101,
+        40201,
+        40301,
+        40402,
+        40502,
+        40603,
+        40703,
+        40804,
+        40904,
+        41002
+      ]
+    },
+    {
+      "intent": "control",
+      "seed": 17,
+      "natural_completed": true,
+      "legal_final_completion": true,
+      "before_final_credits": 10,
+      "end_parts": [
+        "rammer",
+        "cooling_breech",
+        "radiator",
+        "momentum",
+        "coil"
+      ],
+      "part_stars": {
+        "coil": 1,
+        "cooling_breech": 1,
+        "momentum": 1,
+        "radiator": 0,
+        "rammer": 1
+      },
+      "composition": {
+        "basic": 0,
+        "pierce": 5,
+        "precise": 2,
+        "arc": 7,
+        "bore": 2,
+        "disrupt": 1,
+        "push": 1,
+        "cool": 2,
+        "vent": 2
+      },
+      "deck_size": 23,
+      "distinct_shop_offer_snapshots": 12,
+      "shop_family_exposure": {
+        "pierce": 4,
+        "precise": 0,
+        "arc": 7,
+        "bore": 0,
+        "disrupt": 0,
+        "push": 0,
+        "cool": 0,
+        "vent": 4
+      },
+      "normal_payouts": [
+        {
+          "region": 3.0,
+          "policy": "routine",
+          "shots": 12,
+          "turns": 8,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 1,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 7,
+            "used": 12
+          }
+        },
+        {
+          "region": 3.0,
+          "policy": "aware",
+          "shots": 12,
+          "turns": 8,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 1,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 7,
+            "used": 12
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "routine",
+          "shots": 14,
+          "turns": 9,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 2,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 2,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 10,
+            "used": 14
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "aware",
+          "shots": 15,
+          "turns": 10,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 2,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 2,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 10,
+            "used": 15
+          }
+        }
+      ],
+      "final": [
+        {
+          "policy": "routine",
+          "phase": "lost",
+          "shots": 26,
+          "turns": 18,
+          "counts": {
+            "cool": 1,
+            "fire": 9,
+            "reload": 4
+          },
+          "completed": false,
+          "declined": []
+        },
+        {
+          "policy": "aware",
+          "phase": "reward",
+          "shots": 33,
+          "turns": 23,
+          "counts": {
+            "cool": 1,
+            "eject": 1,
+            "fire": 12,
+            "reload": 5
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "decline_first_edit",
+          "phase": "lost",
+          "shots": 23,
+          "turns": 18,
+          "counts": {
+            "cool": 1,
+            "fire": 9,
+            "reload": 4
+          },
+          "completed": false,
+          "declined": [
+            {
+              "declined": {
+                "indices": [
+                  0
+                ],
+                "kind": "eject",
+                "reason": "visible current-card order before command"
+              },
+              "enemies": [
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 2,
+                  "barrier_max": 3.0,
+                  "burn": 0,
+                  "central_version": 5.0,
+                  "command_left": 2,
+                  "command_order": "shield",
+                  "def": 0.0,
+                  "distance": 18,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "final_command_version": 1.0,
+                  "hp": 77,
+                  "kind": "absorber",
+                  "lane": 0.0,
+                  "max_hp": 80.0,
+                  "name": "탑의 지배자",
+                  "rank": "boss",
+                  "species": "tower_ruler",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 30.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 1.0,
+                  "max_hp": 8.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0,
+                  "barrier_max": 3.0,
+                  "burn": 5,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 31,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "absorber",
+                  "lane": 2.0,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 20,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 13,
+                  "kind": "wall",
+                  "lane": 3.0,
+                  "max_hp": 16.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 3,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 23,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "wall",
+                  "lane": 1,
+                  "max_hp": 18.0,
+                  "name": "친위 중장병",
+                  "slow_left": 2,
+                  "slow_used": true,
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 20,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 2,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 3.0,
+                  "barrier_max": 3.0,
+                  "burn": 0.0,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 32,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 12.0,
+                  "kind": "absorber",
+                  "lane": 1,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 32,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 9.0,
+                  "kind": "runner",
+                  "lane": 2,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                }
+              ],
+              "heat": 3,
+              "instead": {
+                "kind": "fire",
+                "rounds": 4
+              },
+              "magazine": [
+                "arc_g1",
+                "arc_g1",
+                "pierce_c",
+                "arc_g1",
+                "pierce_p2"
+              ],
+              "turn": 518.0
+            }
+          ]
+        }
+      ],
+      "zero_search": true,
+      "emergency_uses": 0,
+      "route": [
+        101,
+        201,
+        301,
+        402,
+        501,
+        601,
+        702,
+        10101,
+        10201,
+        10301,
+        10401,
+        10501,
+        10601,
+        10702,
+        50101,
+        50202,
+        50301,
+        50402,
+        50502,
+        50602,
+        50702,
+        20101,
+        20201,
+        20301,
+        20401,
+        20501,
+        20601,
+        20702,
+        30101,
+        30202,
+        30303,
+        30404,
+        30503,
+        30603,
+        30702,
+        40101,
+        40201,
+        40301,
+        40401,
+        40501,
+        40602,
+        40701,
+        40801,
+        40901,
+        41002
+      ]
+    },
+    {
+      "intent": "control",
+      "seed": 43,
+      "natural_completed": false,
+      "legal_final_completion": true,
+      "before_final_credits": 3,
+      "end_parts": [
+        "coil",
+        "igniter",
+        "support_link",
+        "inferno",
+        "radiator"
+      ],
+      "part_stars": {
+        "coil": 1,
+        "igniter": 0,
+        "inferno": 1,
+        "radiator": 0,
+        "support_link": 0
+      },
+      "composition": {
+        "basic": 0,
+        "pierce": 5,
+        "precise": 2,
+        "arc": 7,
+        "bore": 3,
+        "disrupt": 0,
+        "push": 1,
+        "cool": 0,
+        "vent": 2
+      },
+      "deck_size": 22,
+      "distinct_shop_offer_snapshots": 13,
+      "shop_family_exposure": {
+        "pierce": 3,
+        "precise": 0,
+        "arc": 9,
+        "bore": 0,
+        "disrupt": 0,
+        "push": 0,
+        "cool": 1,
+        "vent": 5
+      },
+      "normal_payouts": [
+        {
+          "region": 3.0,
+          "policy": "routine",
+          "shots": 14,
+          "turns": 12,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 0,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 6,
+            "used": 14
+          }
+        },
+        {
+          "region": 3.0,
+          "policy": "aware",
+          "shots": 14,
+          "turns": 12,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 0,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 0,
+            "route": 0,
+            "summary_only": true,
+            "target": 13,
+            "total": 6,
+            "used": 14
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "routine",
+          "shots": 14,
+          "turns": 11,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 2,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 2,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 10,
+            "used": 14
+          }
+        },
+        {
+          "region": 4.0,
+          "policy": "aware",
+          "shots": 14,
+          "turns": 11,
+          "payout": {
+            "base": 6,
+            "deduction": 0,
+            "efficiency": 2,
+            "emergency": false,
+            "emergency_count": 0,
+            "intercept": 2,
+            "route": 0,
+            "summary_only": true,
+            "target": 17,
+            "total": 10,
+            "used": 14
+          }
+        }
+      ],
+      "final": [
+        {
+          "policy": "routine",
+          "phase": "reward",
+          "shots": 26,
+          "turns": 20,
+          "counts": {
+            "cool": 4,
+            "fire": 8,
+            "reload": 4
+          },
+          "completed": true,
+          "declined": []
+        },
+        {
+          "policy": "aware",
+          "phase": "lost",
+          "shots": 21,
+          "turns": 18,
+          "counts": {
+            "cool": 2,
+            "eject": 1,
+            "fire": 8,
+            "reload": 2
+          },
+          "completed": false,
+          "declined": []
+        },
+        {
+          "policy": "decline_first_edit",
+          "phase": "reward",
+          "shots": 25,
+          "turns": 23,
+          "counts": {
+            "cool": 2,
+            "eject": 1,
+            "fire": 9,
+            "reload": 4
+          },
+          "completed": true,
+          "declined": [
+            {
+              "declined": {
+                "indices": [
+                  2
+                ],
+                "kind": "eject",
+                "reason": "visible current-card order before command"
+              },
+              "enemies": [
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 2,
+                  "barrier_max": 3.0,
+                  "burn": 0,
+                  "central_version": 5.0,
+                  "command_left": 6,
+                  "command_order": "shield",
+                  "def": 0.0,
+                  "distance": 28,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "final_command_version": 1.0,
+                  "hp": 75,
+                  "kind": "absorber",
+                  "lane": 0.0,
+                  "max_hp": 80.0,
+                  "name": "탑의 지배자",
+                  "rank": "boss",
+                  "species": "tower_ruler",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 30.0,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 1.0,
+                  "max_hp": 8.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0,
+                  "barrier_max": 3.0,
+                  "burn": 6,
+                  "central_version": 4.0,
+                  "def": 0.0,
+                  "distance": 31,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "absorber",
+                  "lane": 2.0,
+                  "max_hp": 12.0,
+                  "name": "친위 방패병",
+                  "species": "guard_shield",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0.0,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 30,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 16.0,
+                  "kind": "wall",
+                  "lane": 3.0,
+                  "max_hp": 16.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0,
+                  "central_version": 2.0,
+                  "def": 5.0,
+                  "distance": 25,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 8,
+                  "kind": "wall",
+                  "lane": 1,
+                  "max_hp": 18.0,
+                  "name": "친위 중장병",
+                  "species": "guard_heavy",
+                  "speed": 1.0
+                },
+                {
+                  "arc_shield_version": 1.0,
+                  "barrier": 0.0,
+                  "barrier_max": 1.0,
+                  "burn": 0,
+                  "central_version": 2.0,
+                  "def": 0.0,
+                  "distance": 32,
+                  "faction_region": 4.0,
+                  "faction_version": 1.0,
+                  "hp": 0,
+                  "kind": "runner",
+                  "lane": 2,
+                  "max_hp": 9.0,
+                  "name": "친위 돌격병",
+                  "species": "guard_rusher",
+                  "speed": 2.0
+                }
+              ],
+              "heat": 9,
+              "instead": {
+                "kind": "cool"
+              },
+              "magazine": [
+                "bore_starter_g1",
+                "pierce_p2",
+                "precise_p1",
+                "arc_g1",
+                "arc_g1",
+                "pierce_p2",
+                "detonate_c"
+              ],
+              "turn": 418.0
+            }
+          ]
+        }
+      ],
+      "zero_search": true,
+      "emergency_uses": 0,
+      "route": [
+        101,
+        201,
+        302,
+        402,
+        501,
+        601,
+        702,
+        10101,
+        10202,
+        10302,
+        10402,
+        10503,
+        10603,
+        10702,
+        50101,
+        50201,
+        50302,
+        50402,
+        50502,
+        50602,
+        50702,
+        20101,
+        20201,
+        20402,
+        20502,
+        20602,
+        20702,
+        30101,
+        30202,
+        30302,
+        30502,
+        30601,
+        30702,
+        40101,
+        40201,
+        40301,
+        40402,
+        40502,
+        40603,
+        40703,
+        40804,
+        40904,
+        41002
+      ]
+    }
+  ],
+  "checks": 11383,
+  "natural_battles": 189,
+  "matched_comparisons": 162,
+  "additional_comparisons": 42,
+  "failures": [],
+  "source_changes": [],
+  "same_routes": [
+    {
+      "seed": 17,
+      "same": true
+    },
+    {
+      "seed": 43,
+      "same": true
+    }
+  ],
+  "same_starts": [
+    {
+      "seed": 17,
+      "same": true
+    },
+    {
+      "seed": 43,
+      "same": true
+    }
+  ],
+  "scope": "same gun/outfit/difficulty and shared draw seed stream; actual purchases/rewards. Policy outcomes, not human win rates; shop exposure depends on chosen route and prior purchases."
+}

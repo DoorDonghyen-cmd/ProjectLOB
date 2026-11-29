@@ -22,6 +22,12 @@ var gate_id := 0
 var viewport_height := 400.0
 var tick := 0.0
 var flow_step := 0
+## 지나온 길 (2026-11-26): on the first look after a place, light runs along the edge just
+## travelled into the current place. Drawing only; nothing waits on it.
+const ARRIVAL_SECONDS := 0.7
+const ARRIVAL_LIGHT := Color("ffd98a")
+var arrival_from := -1
+var arrival := 1.0
 
 func _ready() -> void:
 	resized.connect(_layout)
@@ -44,7 +50,7 @@ func setup(campaign) -> void:
 		var button := Place.instantiate()
 		button.name = "map_node_" + str(item.id)
 		button.feedback_scale = feedback_scale
-		button.tooltip_text = str(item.name)
+		button.tooltip_text = place_tooltip(item)
 		add_child(button)
 		button.configure(Data.room_kind(item), place_state(int(item.id)), str(item.route) == "duct")
 		button.pressed.connect(func():
@@ -53,6 +59,15 @@ func setup(campaign) -> void:
 			else: inspected.emit(int(item.id)))
 	set_process(feedback_scale > 0)
 	_layout()
+
+## PC hover (2026-11-25): the place's kind and name, and what makes it different, before a click.
+static func place_tooltip(item: Dictionary) -> String:
+	var lines: PackedStringArray = ["%s · %s" % [Data.kind_name(Data.room_kind(item)), str(item.name)]]
+	if item.get("elite", false): lines.append("강한 적 · 파츠 보상")
+	elif item.get("workshop", false): lines.append("무료 정비 1회")
+	elif str(item.kind) == "event": lines.append("결과는 고른 뒤 공개")
+	if str(item.get("route", "")) == "duct": lines.append("시작 거리 −2m · 추가 보상")
+	return "\n".join(lines)
 
 func descendants(starts: Array) -> Array:
 	var result: Array = []
@@ -144,8 +159,27 @@ func _add_path(from: int, to: int, points: PackedVector2Array, shortcut: bool=fa
 	elif accessible.has(from) and accessible.has(to): state="preview" if reachable.has(from) else "later"
 	paths.append({"from":from,"to":to,"points":points,"state":state,"shortcut":shortcut})
 
+## The edge into the current place: from the place visited before it (0 is the region's entry).
+func arrival_edge() -> int:
+	if visited.is_empty() or int(visited.back()) != current: return -1
+	return 0 if visited.size() == 1 else int(visited[visited.size() - 2])
+
+func play_arrival() -> bool:
+	arrival_from = arrival_edge()
+	if arrival_from < 0 or feedback_scale <= 0: return false
+	if not paths.any(func(path): return int(path.from) == arrival_from and int(path.to) == current): return false
+	arrival = 0.0
+	set_process(true)
+	return true
+
+func arrival_running() -> bool:
+	return arrival < 1.0
+
 func _process(delta: float) -> void:
 	if not is_visible_in_tree(): return
+	if arrival < 1.0:
+		arrival = minf(1.0, arrival + delta / (ARRIVAL_SECONDS * maxf(0.3, feedback_scale)))
+		queue_redraw()
 	tick += delta
 	if tick>=0.125: tick=0; flow_step=(flow_step+1)%4; queue_redraw()
 
@@ -177,6 +211,7 @@ func _draw() -> void:
 				var chevron:=PackedVector2Array([arrow+Vector2(-6,3),arrow+Vector2(0,-3),arrow+Vector2(6,3)])
 				draw_polyline(chevron,MapMaterial.BACKGROUND,6,false)
 				draw_polyline(chevron,color,2,false)
+		if arrival < 1.0 and int(path.from) == arrival_from and int(path.to) == current: _draw_arrival(points)
 		if path.shortcut:
 			var mark := (points[2]+points[3])*0.5
 			draw_rect(Rect2(mark-Vector2(38,12),Vector2(76,24)),MapMaterial.BACKGROUND)
@@ -191,3 +226,19 @@ func _draw() -> void:
 		var p: Vector2=positions[id]
 		for sign_y in [-1,1]:
 			draw_line(p+Vector2(-4,sign_y*_half(item)),p+Vector2(4,sign_y*_half(item)),color,2,false)
+
+## The lit part of the edge grows from its start; a small bright head leads it.
+func _draw_arrival(points: PackedVector2Array) -> void:
+	var total := 0.0
+	for i in range(points.size() - 1): total += points[i].distance_to(points[i + 1])
+	var left := total * (1.0 - pow(1.0 - arrival, 2.0))
+	var head := points[0]
+	for i in range(points.size() - 1):
+		if left <= 0.0: break
+		var length := points[i].distance_to(points[i + 1])
+		var end := points[i].move_toward(points[i + 1], minf(length, left))
+		draw_line(points[i], end, ARRIVAL_LIGHT, 8, false)
+		head = end
+		left -= length
+	draw_rect(Rect2((head - Vector2(7, 7)).round(), Vector2(14, 14)), MapMaterial.BACKGROUND)
+	draw_rect(Rect2((head - Vector2(5, 5)).round(), Vector2(10, 10)), MapMaterial.INK)

@@ -8,21 +8,37 @@ extends Control
 ## 닫기, Esc and focus return work like the other workspaces.
 const Data = preload("res://redesign/campaign_content.gd")
 const Lore = preload("res://redesign/city_story.gd")
+const Ascension = preload("res://redesign/ascension.gd")
+const SEAL := Color("d8644a")
 const GOLD := Color("e9c27f")
 const IVORY := Color("ebe2d1")
 const MUTED := Color("a59c8b")
 const REGIONS := ["승강장·주거 통로", "축열 주조장", "우수 정원", "귀족 거주구", "중앙 통제구"]
+const World = preload("res://redesign/world_regions.gd")
 ## Where each of a region's four records is found (campaign.gd collect_lore).
-const SOURCES := ["빈 통로", "조우", "탄약고", "구역 관문"]
+const SOURCES := ["샛길", "조우", "탄약고", "구역 관문"]
 
 var ui
 var presenter
 var campaign
 var tab := "records"
 var selected := 0
+func archive_version() -> int:
+	return 6 if int(campaign.s.get("map_version",1))>=6 or campaign.profile.lore.any(func(id):return int(id)>20) else 5
+
+func region_label(region: int) -> String:
+	return World.NAMES[region] if archive_version()>=6 else REGIONS[region]
+
+func record_total() -> int:
+	return 24 if archive_version()>=6 else 20
+
+func record_source(id: int) -> String:
+	return "첫 순찰" if id==21 else SOURCES[(id-1)%4]
 var summary: Label
 var records_tab: Button
 var supply_tab: Button
+var masters_tab: Button
+var masters_page: Control
 var close_button: Button
 var records_page: Control
 var supply_page: Control
@@ -82,7 +98,8 @@ func build() -> void:
 	summary.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	summary.clip_text = true
 	summary.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	summary.text = "완주 %d / 등반 %d · 최고 난도 %d" % [profile.wins, profile.runs, profile.ascension]
+	summary.text = "완주 %d / 원정 %d" % [profile.wins, profile.runs]
+	if int(profile.ascension) > 0: summary.text += " · 최고 " + Ascension.label(int(profile.ascension))
 	if Data.SUPPLY_PREFERENCE_VISIBLE: summary.text += " · 전술 데이터 %d" % int(profile.cores)
 	header.add_child(summary)
 	close_button = Button.new()
@@ -97,12 +114,16 @@ func build() -> void:
 	tabs.add_theme_constant_override("separation", 6)
 	frame.add_child(tabs)
 	var group := ButtonGroup.new()
-	records_tab = tab_button(tabs, "RecordsTab", "도시 기록 %d / 20" % profile.lore.size(), group)
+	records_tab = tab_button(tabs, "RecordsTab", "도시 기록 %d / %d" % [profile.lore.size(),record_total()], group)
 	records_tab.pressed.connect(open_tab.bind("records"))
 	supply_tab = tab_button(tabs, "SupplyTab", "보급 선호", group)
 	supply_tab.pressed.connect(open_tab.bind("supply"))
 	# Hidden until the unlocks are redesigned (campaign_content.gd SUPPLY_PREFERENCE_VISIBLE).
 	supply_tab.visible = Data.SUPPLY_PREFERENCE_VISIBLE
+	# 승천 (docs/direction/ascension-endgame.md): shown once the first win opened 승천 1.
+	masters_tab = tab_button(tabs, "MastersTab", "승천", group)
+	masters_tab.pressed.connect(open_tab.bind("masters"))
+	masters_tab.visible = int(profile.ascension) > 0
 	var line := ColorRect.new()
 	line.custom_minimum_size.y = 1
 	line.color = Color(0.28, 0.25, 0.20, 1)
@@ -117,6 +138,9 @@ func build() -> void:
 	supply_page = build_supply()
 	supply_page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	pages.add_child(supply_page)
+	masters_page = build_masters()
+	masters_page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pages.add_child(masters_page)
 
 func tab_button(parent: Control, id: String, label: String, group: ButtonGroup) -> Button:
 	var button := Button.new()
@@ -130,11 +154,13 @@ func tab_button(parent: Control, id: String, label: String, group: ButtonGroup) 
 	return button
 
 func open_tab(id: String) -> void:
-	tab = "supply" if id == "supply" and Data.SUPPLY_PREFERENCE_VISIBLE else "records"
+	tab = "supply" if id == "supply" and Data.SUPPLY_PREFERENCE_VISIBLE else "masters" if id == "masters" and masters_tab.visible else "records"
 	records_tab.set_pressed_no_signal(tab == "records")
 	supply_tab.set_pressed_no_signal(tab == "supply")
+	masters_tab.set_pressed_no_signal(tab == "masters")
 	records_page.visible = tab == "records"
 	supply_page.visible = tab == "supply"
+	masters_page.visible = tab == "masters"
 	ui._workspace_focus_chain.call_deferred()
 
 # ---------------------------------------------------------------- 도시 기록
@@ -158,21 +184,22 @@ func build_records() -> Control:
 	var small := compact()
 	var group := ButtonGroup.new()
 	var found: Array = campaign.profile.lore
-	for region in range(5):
+	for region in World.order(archive_version()):
 		var row := HBoxContainer.new()
 		row.name = "Region%d" % (region + 1)
 		row.add_theme_constant_override("separation", 6)
 		rows.add_child(row)
 		var name_label := Label.new()
-		name_label.text = ("%d구역" % (region + 1)) if small else ("%d  %s" % [region + 1, REGIONS[region]])
+		var number := World.ordinal(region,archive_version())+1
+		name_label.text = ("%d구역" % number) if small else ("%d  %s" % [number,region_label(region)])
 		name_label.theme_type_variation = &"Caption"
 		name_label.custom_minimum_size.x = 56.0 if small else 170.0
 		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(name_label)
 		for k in range(4):
-			var id := region * 4 + k + 1
+			var id: int = region * 4 + k + 1
 			var known := found.any(func(value): return int(value) == id)
-			row.add_child(record_cell(id, known, SOURCES[k], group, small))
+			row.add_child(record_cell(id, known, record_source(id), group, small))
 	var reader := PanelContainer.new()
 	reader.name = "RecordReader"
 	reader.theme_type_variation = &"Inspector"
@@ -232,14 +259,14 @@ func show_record(id: int) -> void:
 	selected = id
 	if id <= 0 or not record_buttons.has(id):
 		record_title.text = "아직 복원한 기록이 없습니다"
-		record_meta.text = "구역마다 네 편 · 빈 통로, 조우, 탄약고, 구역 관문"
-		record_text.text = "등반 중 발견한 도시 기록이 이곳에 쌓입니다. 발견한 기록은 다음 등반에서도 남습니다."
+		record_meta.text = "구역마다 네 편 · " + ", ".join(SOURCES)
+		record_text.text = "원정 중 발견한 도시 기록이 이곳에 쌓입니다. 발견한 기록은 다음 원정에서도 남습니다."
 		return
 	record_buttons[id].set_pressed_no_signal(true)
 	var entry := Lore.entry(id)
 	var region := int((id - 1) / 4)
 	record_title.text = str(entry.title)
-	record_meta.text = "%d구역 %s · %s · %02d / 20" % [region + 1, REGIONS[region], SOURCES[(id - 1) % 4], id]
+	record_meta.text = "%d구역 %s · %s · %02d / %d" % [World.ordinal(region,archive_version())+1,region_label(region),record_source(id),id,record_total()]
 	record_text.text = str(entry.text)
 
 func wrap_label(parent: Control, id: String, value: String) -> Label:
@@ -250,6 +277,82 @@ func wrap_label(parent: Control, id: String, value: String) -> Label:
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(label)
 	return label
+
+# ---------------------------------------------------------------- 승천
+
+func build_masters() -> Control:
+	var page := HBoxContainer.new()
+	page.name = "MastersPage"
+	page.add_theme_constant_override("separation", 16)
+	var profile: Dictionary = campaign.profile
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_stretch_ratio = 1.6
+	page.add_child(scroll)
+	var rows := VBoxContainer.new()
+	rows.name = "MasterRows"
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 8)
+	scroll.add_child(rows)
+	var small := compact()
+	for gun in Data.Ammo.GUNS:
+		var row := HBoxContainer.new()
+		row.name = "Master_" + gun
+		row.add_theme_constant_override("separation", 8)
+		rows.add_child(row)
+		var name_label := Label.new()
+		name_label.text = str(Data.Ammo.GUNS[gun].name)
+		name_label.theme_type_variation = &"Caption"
+		name_label.custom_minimum_size.x = 80.0
+		row.add_child(name_label)
+		var open := Ascension.open_level(profile, gun)
+		var cleared := Ascension.clear_level(profile, gun)
+		var bar := HBoxContainer.new()
+		bar.add_theme_constant_override("separation", 2)
+		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(bar)
+		for i in range(Ascension.MAX):
+			var cell := ColorRect.new()
+			cell.custom_minimum_size = Vector2(8 if small else 12, 12)
+			cell.color = SEAL if i < cleared else (Color(0.45, 0.25, 0.2) if i == cleared and open > cleared else Color(0.15, 0.14, 0.12))
+			bar.add_child(cell)
+		var status := Label.new()
+		status.name = "MasterStatus_" + gun
+		status.theme_type_variation = &"Caption"
+		if cleared >= Ascension.MAX: status.text = "★ 승천 20 클리어 · 최고 %s" % Ascension.label(cleared)
+		elif open == 0: status.text = "기본 원정만"
+		elif cleared <= 0: status.text = "기본 클리어 · 해금 %s" % Ascension.label(open)
+		else: status.text = "클리어 %s · 해금 %s" % [Ascension.label(cleared), Ascension.label(open)]
+		if cleared >= Ascension.MAX: status.add_theme_color_override("font_color", GOLD)
+		row.add_child(status)
+	var reader := PanelContainer.new()
+	reader.name = "MasterNotes"
+	reader.theme_type_variation = &"Inspector"
+	reader.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_child(reader)
+	var reader_scroll := ScrollContainer.new()
+	reader_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	reader.add_child(reader_scroll)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 6)
+	reader_scroll.add_child(body)
+	# Saved numbers come back as floats; compare as whole numbers.
+	var notes: Array = profile.get("ascension_notes", []).map(func(n): return int(n))
+	var heading := wrap_label(body, "MasterNotesTitle", "제어반 일지 %d / %d" % [notes.size(), Ascension.MILESTONES.size()])
+	heading.add_theme_color_override("font_color", GOLD)
+	for level in Ascension.MILESTONES:
+		var note: Dictionary = Ascension.NOTES.get(level, {})
+		if notes.has(level):
+			var title := wrap_label(body, "MasterNote%d" % level, "%s · %s" % [str(note.get("title", "")), Ascension.label(level)])
+			title.add_theme_color_override("font_color", IVORY)
+			var text := wrap_label(body, "", preload("res://redesign/ui_readability.gd").keep_words(str(note.get("text", ""))))
+			text.add_theme_color_override("font_color", MUTED)
+		else:
+			var locked := wrap_label(body, "MasterNoteLocked%d" % level, "%s · 잠김" % Ascension.label(level))
+			locked.add_theme_color_override("font_color", Color(0.45, 0.43, 0.39))
+	return page
 
 # ---------------------------------------------------------------- 보급 선호
 
@@ -262,7 +365,7 @@ func build_supply() -> Control:
 	column.add_theme_constant_override("separation", 8)
 	scroll.add_child(column)
 	var profile: Dictionary = campaign.profile
-	var lead := wrap_label(column, "SupplyLead", "첫 특수탄 보급 선호 · 첫 승리 후 선택 후보를 바꿉니다. 해금한 선호는 등반 설정에서 고릅니다.")
+	var lead := wrap_label(column, "SupplyLead", "첫 특수탄 보급 선호 · 첫 승리 후 선택 후보를 바꿉니다. 해금한 선호는 원정 설정에서 고릅니다.")
 	lead.theme_type_variation = &"Caption"
 	var data := wrap_label(column, "SupplyData", "전술 데이터 %d · 해금 30" % int(profile.cores))
 	data.add_theme_color_override("font_color", GOLD)

@@ -79,6 +79,12 @@ func run() -> void:
 		var saved := FileAccess.get_file_as_string(Campaign.SAVE)
 		await tap("DetailsButton")
 		check(result_view().details_open(), "detail opens")
+		# 원정 여정 (2026-11-25): one row per region reached, each with a bar for its biggest shot.
+		var journey := result_view().find_child("Journey", true, false) as Control
+		var region_rows: Array = [] if journey == null else journey.find_children("Region*", "", true, false)
+		check(journey != null and journey.is_visible_in_tree() and region_rows.size() >= 5, "details show the region journey %s (%d rows)" % [resolution, region_rows.size()])
+		check(region_rows.all(func(r): return r.find_child("Bar", true, false) != null), "each region row has its biggest-shot bar " + resolution)
+		check(region_rows.any(func(r): return (r.find_child("Bar", true, false) as Control).anchor_top <= 0.001), "the run's biggest shot fills its bar " + resolution)
 		result_bounds("details " + resolution, can_scroll)
 		await capture("details_" + resolution)
 		await tap("Archive")
@@ -128,6 +134,11 @@ func run() -> void:
 			await settle()
 			check(result_view().details_open(), "resize preserves expanded record")
 			check(node("Stage") == stage and not stage.light_fade.is_running(), "resize keeps the result and does not replay defeat animation")
+			# 원정 여정 on a defeat: the region where it ended is the last column.
+			var lost_journey := result_view().find_child("Journey", true, false) as Control
+			check(lost_journey != null and lost_journey.is_visible_in_tree() and not lost_journey.find_children("Region*", "", true, false).is_empty(), "defeat details show the journey so far")
+			result_bounds("defeat details 1008x630", false)
+			await capture("lost_details_1008x630")
 	if is_instance_valid(host):
 		host.free()
 	await settle()

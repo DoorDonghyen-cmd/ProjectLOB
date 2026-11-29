@@ -13,7 +13,7 @@ func _ready() -> void:
 	node("Cool").pressed.connect(cool)
 	node("Reset").pressed.connect(func(): mount(pressure))
 	node("Pressure").pressed.connect(func(): mount(not pressure))
-	node("Other").pressed.connect(func(): show_detail("탄창 비교 플레이", "다음 두 발 사격 → 적 1행동\n냉각 → 열 -%d · 적 1행동 · 잔탄 유지\n탄창 교체 → 적 2행동 · 미사용 탄은 예비 뒤로\n과열 → 강제 냉각 2행동 · 잔탄 유지\n사용한 탄은 이번 전투에 돌아오지 않습니다.\n기존 등반과 분리해 자동 저장합니다." % Model.MagazineTrial.cooling_amount(Content.reload_cooling(model.s))))
+	node("Other").pressed.connect(func(): show_detail("탄창 비교 플레이", "다음 두 발 사격 → 적 1행동\n냉각 → 열 -%d · 적 1행동 · 잔탄 유지\n탄창 교체 → 적 2행동 · 미사용 탄은 예비 뒤로\n과열 → 강제 냉각 2행동 · 잔탄 유지\n사용한 탄은 이번 전투에 돌아오지 않습니다.\n기존 원정과 분리해 자동 저장합니다." % Model.MagazineTrial.cooling_amount(Content.reload_cooling(model.s))))
 	node("Bag").pressed.connect(func(): show_detail("이번 전투의 탄약", "탄창 %d발 · 예비 %d발 · 사용 %d발\n보유 덱에서 섞인 순서대로 탄창을 채웁니다.\n첫 발/마지막 발 고정과 차지하는 칸을 지킵니다.\n넣지 못한 탄은 예비에 남습니다.\n미사용 탄을 버리지 않지만 교체 중 적이 접근합니다." % [model.s.magazine.size(), model.s.draw.size() + model.s.hand.size(), model.s.discard.size()]))
 	node("Parts").pressed.connect(func(): show_detail("돌파 코어 · 실제 획득 상태", "적 처치의 초과 피해가 다음 적에게 이어집니다.\n마지막 탄 보너스는 탄창의 실제 끝에서 발동합니다.\n두 발마다 멈춰도 새 탄창으로 계산하지 않습니다.\n리벳+돌파 코어 6칸을 먼저 비교합니다."))
 	node("CloseDetail").pressed.connect(close_detail)
@@ -49,7 +49,15 @@ func action_preview(action: String) -> Dictionary:
 	var copy = Model.new()
 	copy.s = Model.simulation_state(model.s)
 	var success := copy.cool_magazine() if action == "cool" else copy.emergency_resupply() if copy.can_emergency_resupply() else copy.reload_magazine()
-	return {"valid": success, "lethal": success and copy.s.phase == "lost", "reason": copy.s.get("loss_reason", ""), "turns": int(copy.s.turns) - int(model.s.turns)}
+	var result := {"valid": success, "lethal": success and copy.s.phase == "lost", "reason": copy.s.get("loss_reason", ""), "turns": int(copy.s.turns) - int(model.s.turns), "ready": copy.s.phase == "ready", "enemies": copy.s.enemies, "projectiles": copy.s.get("projectiles", [])}
+	if action == "cool" and success and copy.s.phase == "ready" and copy.s.gun != "scatter" and not Model.Ranged.is_projectile(model.target_index()):
+		var target: int = copy.target_index()
+		if Model.Ranged.is_projectile(target) and Model.Ranged.arrival(copy.target_entity(target)) == 1:
+			if copy.FireHeatTrial.enabled(copy.s): copy.s.fire_heat_trial.rounds = 1
+			var forecast := Forecast.analyze(copy.s, true)
+			result.intercept_ready = (not forecast.get("random", false) and forecast.get("phase", "") != "lost"
+				and forecast.get("shots", []).any(func(shot): return bool(shot.get("intercept", false))))
+	return result
 
 func refresh() -> void:
 	for id in ["Reset", "Pressure", "Other", "Bag", "Parts"]: node(id).disabled = false
@@ -82,7 +90,7 @@ func refresh() -> void:
 	if str(last_prediction.get("phase", "")) in ["won", "reward"]: node("Fire").text = "%d발 사격 · 마무리" % last_prediction.shots.size()
 	if overheats: node("Fire").text = "사격 · 과열 주의"
 	var emergency: bool = model.can_emergency_resupply()
-	node("Reload").disabled = not active or (not emergency and (model.s.hand + model.s.draw).is_empty())
+	node("Reload").disabled = not active or (not emergency and not model.can_recycle() and (model.s.hand + model.s.draw).is_empty())
 	node("Reload").text = "비상 보급 · 적 %d행동" % model.emergency_cost() if emergency else "탄창 교체 · 적 %d행동" % model.reload_cost()
 	if lethal_swap: node("Reload").text = "교체 시 피격 위험" if swap.get("reason", "") == "projectile" else "교체 시 접촉 위험"
 	node("Cool").disabled = not active or int(model.s.heat) <= 0
@@ -174,7 +182,7 @@ func reload_magazine() -> void:
 	var returned: int = model.s.magazine.size()
 	var emergency: bool = model.can_emergency_resupply()
 	if not (model.emergency_resupply() if emergency else model.reload_magazine()): return
-	receipt = "비상 보급 · 적 %d행동" % model.last_reload_detail.cost if emergency else "탄창 교체 · 미사용 %d발 예비 복귀 · 새 탄창 %d발" % [returned, model.s.magazine.size()]
+	receipt = "사용탄 다시 섞기 · 적 %d행동" % model.last_reload_detail.cost if model.last_reload_detail.get("recycle", false) else "비상 보급 · 적 %d행동" % model.last_reload_detail.cost if emergency else "탄창 교체 · 미사용 %d발 예비 복귀 · 새 탄창 %d발" % [returned, model.s.magazine.size()]
 	persist(); lock_actions()
 	await board.play_action(before, model.s, [], model.last_reload_detail.advance_events, true, model.last_reload_detail.deployments)
 	busy = false; refresh()

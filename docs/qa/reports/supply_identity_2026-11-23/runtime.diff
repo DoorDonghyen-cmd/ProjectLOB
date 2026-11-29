@@ -1,0 +1,163 @@
+--- baseline/redesign/ammo_supply.gd
++++ current/redesign/ammo_supply.gd
+@@ -0,0 +1,17 @@
++extends RefCounted
++## An owned cartridge's workshop growth is not a factory-stock specification.
++## Explicit fixed grown stock is separate; already rolled offers stay untouched.
++const VERSION := 1
++static var legacy_for_qa := false
++
++static func enabled(state: Dictionary) -> bool:
++	return int(state.get("ammo_supply_version",0))==VERSION
++
++static func profile(id: String, state: Dictionary, specs: Dictionary) -> String:
++	if not enabled(state): return id
++	return str(specs.get(id,{}).get("growth_base",id))
++
++static func valid(state: Dictionary) -> bool:
++	var version: Variant=state.get("ammo_supply_version",0)
++	if not (version is int or version is float) or version!=int(version) or version<0 or version>VERSION: return false
++	return version==0 or (int(state.get("ammo_growth_version",0))==1 and int(state.get("parts_version",0))==1 and int(state.get("weapon_magazine_version",0))==1 and int(state.get("focus_build_version",0))==1)
+--- baseline/redesign/build_choices.gd
++++ current/redesign/build_choices.gd
+@@ -100,7 +100,7 @@
+ 	if id=="tally":return "성장"
+ 	return "운용"
+ static func shop_ammo(state: Dictionary,node: Dictionary,revision: int)->String:
+-	var main:=Focus.main_round(state)
++	var main:=Focus.supply_round(state)
+ 	if main.is_empty():return ""
+ 	var supports: Array=Focus.supports_for(state,Ammo.source_id(main))
+ 	var slot:=posmod(int(node.id)+int(state.seed)+revision,3)
+--- baseline/redesign/campaign.gd
++++ current/redesign/campaign.gd
+@@ -715,7 +715,7 @@
+ ## another attack round (the family held least), one support round; the old cards fill gaps.
+ func _mixed_rewards(options: Array) -> Array:
+ 	if not Model.RewardMix.enabled(model.s): return options
+-	var main := Model.FocusBuild.main_round(model.s)
++	var main := Model.FocusBuild.supply_round(model.s)
+ 	if main.is_empty(): return options
+ 	var family := Ammo.source_id(main)
+ 	var improved := Model.FocusBuild.upgrade(main)
+@@ -1260,7 +1260,7 @@
+ func _stock_shop(shop_node: Dictionary) -> void:
+ 	s.offers = Content.offers(shop_node, int(s.seed), int(s.shop_revision), str(s.gun), _offer_owned(), s.get("shop_seen_parts", []), s.get("shop_seen_ammo", []), s.equipped_parts if int(s.get("roster_version",1))>=3 else [], int(s.get("discovery_version",0)), int(s.get("focus_build_version",0)),model.s)
+ 	if Model.FocusBuild.enabled(s):
+-		var main := Model.FocusBuild.main_round(model.s)
++		var main := Model.FocusBuild.supply_round(model.s)
+ 		if Model.Roles.builds(model.s):main=preload("res://redesign/build_choices.gd").shop_ammo(model.s,shop_node,int(s.shop_revision))
+ 		if not main.is_empty():
+ 			s.offers[0].id = main
+--- baseline/redesign/combat_log.gd
++++ current/redesign/combat_log.gd
+@@ -12,6 +12,7 @@
+ 
+ static func add_encounter_details(node: Dictionary, state: Dictionary) -> void:
+ 	var entry: Dictionary = state.history.back().detail
++	if state.has("ammo_supply_version"): entry.ammo_supply_version=int(state.ammo_supply_version)
+ 	entry.merge({"region": preload("res://redesign/world_regions.gd").ordinal(int(node.region),int(node.get("map_version",1))) + 1, "floor": node.floor, "name": node.name,
+ 		"rank": "boss" if node.kind == "boss" else "elite" if node.get("elite", false) else "normal",
+ 		"deck": state.deck.duplicate(), "parts": state.equipped_parts.duplicate(),
+@@ -22,7 +23,7 @@
+ 	return JSON.stringify({"format": "orvask_combat_log", "version": FORMAT_VERSION,
+ 		"exported_utc": Time.get_datetime_string_from_system(true) + "Z",
+ 		"game_version": ProjectSettings.get_setting("application/config/version", ""),
+-		"rules": {"map": run.get("map_version",1), "region_id": run.region, "roster": run.get("roster_version", 0), "combat": state.get("combat_revision", 0), "recycle": state.get("recycle_version", 0)},
++		"rules": {"map": run.get("map_version",1), "region_id": run.region, "roster": run.get("roster_version", 0), "combat": state.get("combat_revision", 0), "recycle": state.get("recycle_version", 0), "ammo_supply": state.get("ammo_supply_version",0)},
+ 		"run": {"seed": run.seed, "difficulty": run.difficulty, "ascension": bool(run.get("ascension_version", 0)),
+ 			"weapon": run.gun, "outfit": state.outfit, "phase": run.phase,
+ 			"region": preload("res://redesign/world_regions.gd").ordinal(int(run.region),int(run.get("map_version",1))) + 1, "floor": run.floor, "node": run.node},
+--- baseline/redesign/content.gd
++++ current/redesign/content.gd
+@@ -6,6 +6,7 @@
+ ## Every round exposes two numbers, one attribute, and at most one effect.
+ const Merge = preload("res://redesign/ammo_merge.gd")
+ const Growth = preload("res://redesign/ammo_growth.gd")
++const Supply = preload("res://redesign/ammo_supply.gd")
+ const Variants = preload("res://redesign/ammo_variants.gd")
+ const COMBAT_REVISION := 2
+ # Existing saves omit combat_revision and retain the original part rules.
+--- baseline/redesign/focus_build.gd
++++ current/redesign/focus_build.gd
+@@ -87,6 +87,19 @@
+ 	var spec: Dictionary = Content.AMMO[id]
+ 	return int(spec.dmg) * int(spec.get("hits", 2 if spec.effect == "double" else 1)) + int(spec.get("value", 0)) + int(spec.pen)
+ 
++## Keep main_round exact for build inspection/mastery. Only procurement removes
++## workshop growth, retaining profile power/tuning/compression and physical costs.
++static func supply_round(state: Dictionary) -> String:
++	var main := main_round(state)
++	if main.is_empty() or not Content.Supply.enabled(state): return main
++	var family := Content.source_id(main)
++	var best := Content.Supply.profile(main,state,Content.AMMO)
++	for owned in state.get("deck",[]):
++		if Content.source_id(str(owned))!=family: continue
++		var candidate := Content.Supply.profile(str(owned),state,Content.AMMO)
++		if potency(candidate)>potency(best): best=candidate
++	return best
++
+ ## A better physical copy is offered, never a silent upgrade to every owned card.
+ ## Existing profile/compression rules carry their normal heat and slot costs.
+ static func upgrade(id: String) -> String:
+@@ -96,7 +109,7 @@
+ 	return ""
+ 
+ static func rewards(state: Dictionary, node: Dictionary, fallback: Array) -> Array:
+-	var main := main_round(state)
++	var main := supply_round(state)
+ 	if main.is_empty(): return fallback
+ 	var family := Content.source_id(main)
+ 	var supports: Array = supports_for(state,family)
+@@ -114,8 +127,9 @@
+ 	return result
+ 
+ static func offer_label(state: Dictionary, id: String) -> String:
+-	var main := main_round(state)
++	var main := supply_round(state)
+ 	if not main.is_empty() and id == upgrade(main): return "주력 강화 · 새 1장"
++	if id==main and Content.Supply.enabled(state): return "주력 탄 · 같은 탄종 %d발 보유" % state.deck.filter(func(owned):return Content.source_id(str(owned))==Content.source_id(id)).size()
+ 	if id == main: return "집중 보충 · 같은 탄 %d장 보유" % state.deck.count(id)
+ 	if not main.is_empty() and supports_for(state,Content.source_id(main)).has(id): return "보조 · " + str(Content.AMMO[main].name)
+ 	return "처음 얻는 탄" if not state.deck.any(func(owned): return Content.source_id(str(owned)) == Content.source_id(id)) else "다른 선택"
+--- baseline/redesign/live_campaign.gd
++++ current/redesign/live_campaign.gd
+@@ -16,6 +16,7 @@
+ func start(gun: String, seed_value: int, difficulty: int = 0, loadout: String = "balanced", map_version: int = Content.RouteMap.VERSION, outfit: String = "work", magazine_mode: bool = false) -> void:
+ 	super.start(gun, seed_value, difficulty, loadout, map_version, outfit, magazine_mode)
+ 	_enable_ammo_growth()
++	_enable_ammo_supply()
+ 	credit_rewards = _supports_flow()
+ 	opening = Opening.FIRST_FIGHT
+ 	early_terminal_used = false
+@@ -75,6 +76,7 @@
+ 	if _supports_flow():
+ 		model.s.draw_shuffle_version = Model.Reserve.SHUFFLE_VERSION
+ 		model.s.recycle_version = Model.Reserve.RECYCLE_VERSION
++	_enable_ammo_supply()
+ 	super._begin_combat(selected)
+ 
+ func _uses_patrol_identity(selected: Dictionary) -> bool:
+@@ -160,6 +162,12 @@
+ 		s.ammo_growth_version = Ammo.Growth.VERSION
+ 		model.s.ammo_growth_version = Ammo.Growth.VERSION
+ 
++func _enable_ammo_supply() -> void:
++	# Loading never changes a pending reward, rolled shop, owned round or clip.
++	# Old runs opt in on their next encounter; new runs opt in at departure.
++	if not Ammo.Supply.legacy_for_qa and int(s.get("map_version",0))>=6 and _supports_flow() and Ammo.Growth.enabled(model.s):
++		model.s.ammo_supply_version=Ammo.Supply.VERSION
++
+ func _migrate_pending_credit() -> void:
+ 	# Old reward saves normalized their physical zones. Recover the expenditure
+ 	# from the finished encounter before using the approved settlement calculation.
+--- baseline/redesign/model.gd
++++ current/redesign/model.gd
+@@ -1658,6 +1658,7 @@
+ 
+ func restore_state(source: Dictionary) -> bool:
+ 	if not Content.Growth.valid(source, Content.AMMO): return false
++	if not Content.Supply.valid(source): return false
+ 	var parsed: Dictionary = source.duplicate(true)
+ 	Ranged.normalize_legacy_burn(parsed)
+ 	if not FireHeatTrial.valid(parsed):return false

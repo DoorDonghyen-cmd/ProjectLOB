@@ -60,6 +60,6 @@
 
 ## 확인 경로와 다음 작업
 
-[PLAY_CENTRAL_GUARDS.cmd](../../../PLAY_CENTRAL_GUARDS.cmd) 또는 게임 메인 → 개발 → **몬스터 시안 · 중앙 친위대**.
+[PLAY_CENTRAL_GUARDS.cmd](../../../tools/launchers/previews/PLAY_CENTRAL_GUARDS.cmd) 또는 게임 메인 → 개발 → **몬스터 시안 · 중앙 친위대**.
 
 다음 제작 단위는 친위대장·탑의 지배자 시안이다. 이후 상태 동작과 전투 규칙·예고를 연결하고 실제 획득 덱의 4→5구역→엔딩 진행을 검증한다. 이번 시안 제작만으로 5구역 본편 구현이나 밸런스가 완료된 것은 아니다.

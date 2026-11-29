@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://redesign/rewards/campaign_screen.gd" id="logic"]
 
 [node name="CampaignReward" instance=ExtResource("screen")]
-custom_minimum_size = Vector2(0, 454)
+custom_minimum_size = Vector2(0, 360)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("logic")

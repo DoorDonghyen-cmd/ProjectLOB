@@ -1,0 +1,45 @@
+{
+  "before": {
+    "checks": 8,
+    "failures": 0
+  },
+  "after": {
+    "checks": 394,
+    "failures": 0
+  },
+  "after_live": {
+    "checks": 71,
+    "failures": 0
+  },
+  "neutral_reference_matches": {
+    "single": true,
+    "deadbolt": true
+  },
+  "seven_gun_native_pixels": {
+    "checks": 259,
+    "samples": 28,
+    "max_abs_boot_shift": 0.0,
+    "chest_shift_range": [
+      -7.15921526955277,
+      -2.26657859566208
+    ]
+  },
+  "natural_clip": {
+    "frames": 22,
+    "sample_ms": 50,
+    "crop": [
+      0,
+      110,
+      1920,
+      650
+    ],
+    "preview_scale": 0.5,
+    "audio": false
+  },
+  "natural_followup": {
+    "frames": 23,
+    "death_frames": 9,
+    "sample_ms": 50,
+    "audio": false
+  }
+}

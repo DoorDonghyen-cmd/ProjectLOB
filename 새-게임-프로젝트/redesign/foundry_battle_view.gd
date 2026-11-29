@@ -4,6 +4,7 @@ const Foundry = preload("res://redesign/foundry_roster.gd")
 const Workers = preload("res://redesign/foundry_workers.gd")
 const WorkerArt = preload("res://redesign/foundry_art.gd")
 const CUTOUT = preload("res://redesign/monster_alpha_cutout.gdshader")
+const PressureVent=preload("res://redesign/boss_pressure_vent.gd")
 var command_source := -1
 var command_target := -1
 var command_amount := 0
@@ -12,6 +13,10 @@ var reserve_sprites: Dictionary = {}
 var surge_targets: Array = []
 var anticipating := -1
 var firing_machine := -1
+
+func surface_material(index: int) -> String:
+	if index>=0 and index<enemies.size() and Workers.active(enemies[index]):return "metal"
+	return super.surface_material(index)
 
 func art_factor(index: int) -> float:
 	# Leave an explicit overhead lane for HP and the windup warning.
@@ -27,7 +32,10 @@ func live_pose(index: int) -> Dictionary:
 func sync(state: Dictionary, prediction: Dictionary = {}) -> void:
 	super.sync(state,prediction)
 	surge_targets.clear();anticipating=-1;firing_machine=-1
-	for sprite in machine_sprites.values(): sprite.hide()
+	for sprite in machine_sprites.values():
+		sprite.hide()
+		var vent=sprite.get_node_or_null("PressureVent")
+		if vent!=null:vent.configure(Vector2.ZERO,0.0,false)
 	for sprite in reserve_sprites.values(): sprite.hide()
 
 func machine_frame(index: int) -> int:
@@ -35,7 +43,7 @@ func machine_frame(index: int) -> int:
 	# Static telegraph remains readable with motion disabled.
 	if anticipating==index: return 1
 	if firing_machine==index or surge_targets.has(index): return 2
-	if Workers.winding(enemy): return 1 if int(enemy.windup)>0 and not bool(enemy.recovering) else 0
+	if Workers.winding(enemy): return 2 if bool(enemy.recovering) else 1 if int(enemy.windup)>0 else 0
 	if str(enemy.get("species",""))=="pressure_worker":
 		return 1 if str(enemy.get("ranged_phase",""))=="prepare" and int(enemy.get("ranged_left",2))<=1 else 0
 	return 0
@@ -56,6 +64,11 @@ func enemy_head_y(index: int) -> float:
 func enemy_hud_width(index: int) -> float:
 	if Workers.winding(enemies[index]): return 216.0
 	return super.enemy_hud_width(index)
+
+func actor_rect(index: int, rect: Rect2) -> Rect2:
+	if not Workers.winding(enemies[index]) or not pattern_motion.has(index) or not actor_motion_enabled() or fast_forward:return super.actor_rect(index,rect)
+	var motion: Dictionary=pattern_motion[index]
+	return PatternMotion.body_rect(rect,"foundry",str(motion.stage),float(motion.progress))
 
 func enemy_position(index: int) -> Vector2:
 	if not Ranged.is_projectile(index) and index>=0 and index<enemies.size() and Workers.active(enemies[index]):
@@ -83,6 +96,14 @@ func _draw_enemy_actor(index: int, foot: Vector2, lift: float, stride: float) ->
 	actor.z_index = actor_layer(index)
 	actor.modulate=actor_tint(index)
 	ActorArtStyle.apply(actor.material, float(pose.scale), cohesive_actor_art)
+	var vent=actor.get_node_or_null("PressureVent")
+	if Workers.winding(enemies[index]):
+		if vent==null:
+			vent=PressureVent.new();vent.name="PressureVent";actor.add_child(vent)
+		var motion: Dictionary=pattern_motion.get(index,{})
+		var point:=base.size*Vector2(0.47,0.32) if str(enemies[index].species)==Workers.BOSS else base.size*Vector2(0.77,0.30)
+		vent.configure(point,float(motion.get("progress",0.0)),str(motion.get("stage",""))=="settle" and actor_motion_enabled() and not fast_forward)
+	elif vent!=null:vent.configure(Vector2.ZERO,0.0,false)
 	actor.show()
 
 func _draw_reinforcement_actor(index: int, rect: Rect2) -> void:
@@ -155,18 +176,25 @@ func _before_enemy_movement(events: Array) -> void:
 		visual_events.append(event.duplicate(true))
 		if str(event.action)=="surge":
 			anticipating=index
+			pattern_motion[index]={"stage":"brace","progress":0.0}
 			caption="축압 해제 · 본체 %dm 전진" % int(event.step)
-			await _animate(0.28,func(_t:float):pass)
+			await _animate(0.20,func(t: float): pattern_motion[index].progress=t)
 			anticipating=-1
 			surge_targets.append(index)
+			pattern_motion[index]={"stage":"travel","progress":0.0}
 			visual_events.append({"kind":"foundry_surge","target":index,"step":int(event.step)})
 
 func _after_advance_tick(events: Array) -> void:
+	for index in surge_targets:pattern_motion[index]={"stage":"settle","progress":0.0}
+	if not surge_targets.is_empty():
+		await _animate(0.18,func(t: float):
+			for index in surge_targets:pattern_motion[index].progress=t
+		)
+	pattern_motion.clear()
 	for event in events:
 		if str(event.kind)=="projectile_launch" and Workers.active(enemies[int(event.source)]):
 			firing_machine=int(event.source)
 	await super._after_advance_tick(events)
-	if not surge_targets.is_empty(): await _animate(0.18,func(_t:float):pass)
 	surge_targets.clear();firing_machine=-1
 
 func _charge_released(event: Dictionary) -> void:

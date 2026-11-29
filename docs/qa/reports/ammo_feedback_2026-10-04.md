@@ -1,6 +1,6 @@
 # 고출력·과열 화면 반응 보강
 
-2026-10-04 · `prototype/core-redesign` 작업 트리 · Godot 4.7 / Compatibility · [실행](../../../PLAY_AMMO_RISK.cmd).
+2026-10-04 · `prototype/core-redesign` 작업 트리 · Godot 4.7 / Compatibility · [실행](../../../tools/launchers/previews/PLAY_AMMO_RISK.cmd).
 
 ## 요청과 범위
 

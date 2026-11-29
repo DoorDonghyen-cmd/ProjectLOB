@@ -31,12 +31,29 @@ static func opening_options(state: Dictionary) -> Array:
 static func package(id: String) -> Array:
 	return [id, id, "disrupt" if Content.source_id(id) in ["bore","arc"] else "charge_heat" if Content.source_id(id) == "vent" else "charge"]
 
-static func package_text(id: String) -> String:
-	return "%s 2장 + %s 1장" % [Content.AMMO[id].name, Content.AMMO[package(id)[2]].name]
+static func opening_note(id: String) -> String:
+	match Content.source_id(id):
+		"precise": return "증폭이 연타의 각 타격을 강화"
+		"pierce": return "닫힌 장갑에도 관통으로 피해"
+		"vent": return "쌓인 열을 소모해 피해 증가"
+		"bore": return "냉각·교체 중에도 화상 피해"
+		"arc": return "맞은 적 뒤로 전기 피해 전이"
+	return ""
 
-static func replace_opening(deck: Array, id: String) -> Array:
+static func package_text(id: String, contents: Array = []) -> String:
+	var rounds := package(id) if contents.is_empty() else contents
+	var labels := PackedStringArray()
+	var counted := {}
+	for round_id: String in rounds:
+		if counted.has(round_id): continue
+		counted[round_id] = true
+		labels.append("%s %d장" % [Content.AMMO[round_id].name, rounds.count(round_id)])
+	return " + ".join(labels)
+
+static func replace_opening(deck: Array, id: String, contents: Array = []) -> Array:
 	var result := deck.duplicate()
-	for incoming in package(id):
+	var rounds := package(id) if contents.is_empty() else contents
+	for incoming in rounds:
 		var weakest := -1
 		for i in range(result.size()):
 			if Content.source_id(str(result[i])) != "basic" or Content.is_compressed(str(result[i])): continue
@@ -70,6 +87,19 @@ static func potency(id: String) -> int:
 	var spec: Dictionary = Content.AMMO[id]
 	return int(spec.dmg) * int(spec.get("hits", 2 if spec.effect == "double" else 1)) + int(spec.get("value", 0)) + int(spec.pen)
 
+## Keep main_round exact for build inspection/mastery. Only procurement removes
+## workshop growth, retaining profile power/tuning/compression and physical costs.
+static func supply_round(state: Dictionary) -> String:
+	var main := main_round(state)
+	if main.is_empty() or not Content.Supply.enabled(state): return main
+	var family := Content.source_id(main)
+	var best := Content.Supply.profile(main,state,Content.AMMO)
+	for owned in state.get("deck",[]):
+		if Content.source_id(str(owned))!=family: continue
+		var candidate := Content.Supply.profile(str(owned),state,Content.AMMO)
+		if potency(candidate)>potency(best): best=candidate
+	return best
+
 ## A better physical copy is offered, never a silent upgrade to every owned card.
 ## Existing profile/compression rules carry their normal heat and slot costs.
 static func upgrade(id: String) -> String:
@@ -79,7 +109,7 @@ static func upgrade(id: String) -> String:
 	return ""
 
 static func rewards(state: Dictionary, node: Dictionary, fallback: Array) -> Array:
-	var main := main_round(state)
+	var main := supply_round(state)
 	if main.is_empty(): return fallback
 	var family := Content.source_id(main)
 	var supports: Array = supports_for(state,family)
@@ -97,8 +127,9 @@ static func rewards(state: Dictionary, node: Dictionary, fallback: Array) -> Arr
 	return result
 
 static func offer_label(state: Dictionary, id: String) -> String:
-	var main := main_round(state)
+	var main := supply_round(state)
 	if not main.is_empty() and id == upgrade(main): return "주력 강화 · 새 1장"
-	if id == main: return "집중 보충 · 동일 성능 %d장 보유" % state.deck.count(id)
+	if id==main and Content.Supply.enabled(state): return "주력 탄 · 같은 탄종 %d발 보유" % state.deck.filter(func(owned):return Content.source_id(str(owned))==Content.source_id(id)).size()
+	if id == main: return "집중 보충 · 같은 탄 %d장 보유" % state.deck.count(id)
 	if not main.is_empty() and supports_for(state,Content.source_id(main)).has(id): return "보조 · " + str(Content.AMMO[main].name)
-	return "새 조합" if not state.deck.any(func(owned): return Content.source_id(str(owned)) == Content.source_id(id)) else "다른 선택"
+	return "처음 얻는 탄" if not state.deck.any(func(owned): return Content.source_id(str(owned)) == Content.source_id(id)) else "다른 선택"

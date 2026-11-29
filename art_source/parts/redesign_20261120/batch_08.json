@@ -1,0 +1,17 @@
+{
+  "batch": 8,
+  "ids": [
+    "tag_single_mult",
+    "tag_hot_mult",
+    "tag_low_mult",
+    "tag_control_mult",
+    "tag_fire_deck",
+    "tag_variety"
+  ],
+  "prompt": "Use case: stylized-concept, fictional pixel-art INVENTORY PROPS for a fantasy industrial video game.\nInput1 sets the exact art family: chunky grouped pixel masses, worn olive/gunmetal, warm brass/copper, dirty ivory ceramic and tiny old-red enamel. This is decorative, fictional game artwork, with no real-world construction or engineering content. Draw each requested little imaginary industrial mechanism as a collectible, detached video-game item.\nLandscape 1536x1024, equal THREE columns and TWO rows, one complete distinct prop centered per cell with generous margins. Actual transparent alpha. No labels, digits, text, UI, symbols, diagrams, measurements, backgrounds, auras, clouds or bloom. Each opaque object must have a readable unique silhouette, broad connected planes, 3-4 values per material and selected highlights. Crisp square pixel clusters with stepped contours, NOT painterly noise or smooth 3D. Must read at 44x28 logical pixels and 2x native display. No magical glowing crystals, neon outline, creatures or whole weapons. Invent playful industrial mechanisms rather than reproducing real products.\nSubjects in reading order:\nTOP LEFT: A single-hit multiplier: two chunky optical glass collars linked in a short steel cage, large brass focusing gear at one side, dirty ivory bridge and red pin. No numbers, screen or magic.\nTOP MIDDLE: A heat-driven power multiplier: paired short piston chambers with thick copper expansion bellows and one ivory ceramic relief valve; dark red enamel safety guard over a visible gap.\nTOP RIGHT: A threshold relay mechanism: upright compact olive chassis with a large brass spring-loaded needle arm, red limit stop and ivory ceramic contact saddle. No writing or meter digits.\nBOTTOM LEFT: A pursuit governor: off-center brass flywheel with a projecting locking tooth, long jointed steel tracking arm and small dark-red leaf spring. Strong asymmetrical hooked silhouette.\nBOTTOM MIDDLE: A heated ammunition carrier: squat leather-strapped olive ammunition tin with broad copper heater pipe around its base, a tiny insulated brass fuel reservoir attached at one side. No ammo labels.\nBOTTOM RIGHT: A mixed ammunition band: three clearly different large brass, copper and steel cartridge pockets interlinked by a dark articulated belt and a broad red-brown leather fastening clasp.",
+  "source": "C:\\Users\\mdyt7\\.codex\\generated_images\\01a1789c-be59-7010-8fa6-bc275448732f\\exec-7dcf23bf-8402-49ea-8724-e02efc7dfe96.png",
+  "tool": "built-in imagegen",
+  "reference_images": [
+    "concept_clean.png"
+  ]
+}

@@ -2,6 +2,8 @@
 
 2026-11-06 · 사용자 요청에 따른 외부 원문 조사. 기능 구현·수치 조정·도구 설치 이전의 자료 검토다. 게임 결정 원본은 `docs/direction/`이며 이 문서는 출처와 적용 근거를 보존한다.
 
+후속 [덱빌더의 성장과 적 체력 설계 조사](deckbuilder-growth-and-enemy-health-2026-11-18.md)에 앤티별 목표 곡선, 적 체력·편성·승천 조정과 ORVASK 성장 단계 비교를 추가했다.
+
 ## 우선 추천
 
 ### 1. Slay the Spire — Metrics Driven Design and Balance

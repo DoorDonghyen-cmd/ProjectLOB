@@ -2,6 +2,28 @@ extends "res://tests/campaign_magazine_ui.gd"
 
 const Trial = preload("res://redesign/samples/wreckage_trial_data.gd")
 
+func exercise_campaign() -> void:
+	root.size = Vector2i(1008, 454)
+	var campaign := Campaign.new()
+	campaign.start("single", 17, 0, "balanced", Trial.Data.RouteMap.VERSION, "carrier", true)
+	campaign.s.visited = Trial.Setup.path_to(campaign.current_nodes(), func(room): return room.kind == "boss")
+	campaign.s.region = 1
+	var rooms := campaign.choices().filter(func(room): return room.kind == "combat")
+	if not check(not rooms.is_empty() and campaign.enter(int(rooms[0].id)), "enter the foundry through the production map"): return
+	var state: Dictionary = campaign.model.s
+	var index: int = state.enemies.find_custom(func(enemy): return enemy.get("wreckage", 0) == -1)
+	if not check(index >= 0, "seed 17 arms a live mold worker through the campaign"): return
+	var mold: Dictionary = state.enemies[index]
+	mold.hp = 1
+	mold.distance = 12
+	await mount(campaign)
+	host.save_enabled = false
+	var hud = host.campaign_hud
+	hud.select_budget(1, false)
+	await tap("Fire")
+	check(int(hud.board.enemies[index].get("wreckage", 0)) == 2 and hud.combo_label.text.contains("잔해"), "a normal encounter shows the spawned cover and next hit")
+	await capture("campaign_wreckage_1008")
+
 func exercise(extent: Vector2i) -> void:
 	root.size = extent
 	var campaign := Trial.make()
@@ -43,5 +65,6 @@ func run() -> void:
 	root.content_scale_factor = 1
 	await exercise(Vector2i(1280, 800))
 	await exercise(Vector2i(1008, 454))
+	await exercise_campaign()
 	if is_instance_valid(host): host.free()
 	print("WRECKAGE UI COMPLETE checks=%d failures=%d" % [checks, failures.size()]); quit(0 if failures.is_empty() else 1)

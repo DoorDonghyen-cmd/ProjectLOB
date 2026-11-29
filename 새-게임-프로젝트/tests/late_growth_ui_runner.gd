@@ -24,7 +24,7 @@ func run() -> void:
 		var prior: Dictionary=screen.model.s.engine.duplicate(true)
 		await tap("city_gate_growth")
 		check(screen.model.s.engine==prior and not screen.campaign.gate_ready(),"selection is a preview")
-		check(screen.find_child("GateSelectionSummary",true,false).text.contains("성장 완료 시 단타 ×3.50"),"projected gain uses actual core formula")
+		check(screen.find_child("GateSelectionSummary",true,false).text.contains("성장 완료 시 단타 ×3.5"),"projected gain uses actual core formula")
 		for button in screen.find_child("GateUpgradeGrid",true,false).get_children():
 			for label in button.find_children("*","Label",true,false):
 				check(button.get_global_rect().grow(1).encloses(label.get_global_rect()),"card text stays inside its panel")

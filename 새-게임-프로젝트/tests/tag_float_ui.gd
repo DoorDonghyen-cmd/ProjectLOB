@@ -60,5 +60,21 @@ func run() -> void:
 		print("FLOAT ", suffix, " ", entry.get("label", ""), " | ", entry.get("ledger", ""))
 		check(str(entry.get("label", "")).begins_with("단타+2×2.25") or str(entry.get("label", "")).begins_with("단타+2×1.5"), "hit float names 단타 with its + and × " + suffix)
 		check(entry.get("label_color", Color.BLACK) == Tags.COLORS["단타"], "tag label in the tag colour " + suffix)
+	root.size = Vector2i(1008, 454)
+	var standard = earned("combat_single_17_r3_n20101.json", [Tags.SHARED_SINGLE])
+	standard.model.s.ember_pursuit_version = Campaign.Model.ConditionalParts.VERSION
+	standard.s.equipped_parts = [Tags.SHARED_SINGLE]
+	standard._sync_equipped_parts()
+	standard.model.s.magazine = ["pierce", "bypass", "precise", "basic_p2"]
+	standard.model.s.deck = standard.model.s.hand + standard.model.s.draw + standard.model.s.discard + standard.model.s.magazine
+	await mount(standard)
+	var hud = host.campaign_hud
+	for i in range(standard.model.s.magazine.size()):
+		var chips: Control = hud.node("Face%d" % i).get_node_or_null("Tags")
+		check((chips != null and chips.visible) == (i < 2), "standard marks only matching rounds " + str(i))
+		if i < 2: check(chips.tags == ["단타"] and chips.lit == ["단타"], "standard shows the equipped connection only")
+	await capture("shared_ammo_combat_1008x454")
+	var hit := await catch_tag("shared_ammo_impact_1008x454")
+	check(str(hit.get("label", "")).begins_with("단타+1"), "standard hit shows +1")
 	print("TAG FLOAT UI checks=%d failures=%d" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)

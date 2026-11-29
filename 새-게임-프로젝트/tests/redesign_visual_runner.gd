@@ -52,7 +52,7 @@ func _run() -> void:
 	var basic := screen.find_child("load_basic", true, false) as Button
 	basic.grab_focus()
 	await settle()
-	check(screen.ammo_inspector.text.contains("기본탄") and screen.ammo_inspector.text.contains("피해 4"), "keyboard focus exposes current gun damage")
+	check(screen.ammo_inspector.text.contains("일반탄") and screen.ammo_inspector.text.contains("피해 4"), "keyboard focus exposes current gun damage")
 	check(basic.tooltip_text.contains("관통 1") and basic.tooltip_text.contains("명중 6"), "compact card retains exact gate stats in tooltip")
 	await click("details")
 	check(screen.find_child("CombatDetails", true, false) != null, "clickable combat information is available without hover")

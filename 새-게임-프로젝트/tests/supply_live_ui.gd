@@ -53,6 +53,18 @@ func tap(id: String) -> void:
 		await process_frame
 	await settle()
 
+## Shop details open by touching the product name (2026-11-14: core keys only, no 상세 key).
+func tap_product() -> void:
+	var name_label := find("ItemName") as Control
+	if not check(name_label != null and name_label.is_visible_in_tree(), "shop product visible"): return
+	var point: Vector2 = name_label.get_global_transform_with_canvas() * (name_label.size * 0.5)
+	for pressed in [true, false]:
+		var event := InputEventScreenTouch.new()
+		event.index = 0; event.position = point; event.pressed = pressed
+		root.push_input(event, true)
+		await process_frame
+	await settle()
+
 func reaches(nodes: Array, from_id: int, target: int) -> bool:
 	var queue: Array = [from_id]
 	var seen: Dictionary = {}
@@ -152,7 +164,7 @@ func run() -> void:
 		await tap("Primary")
 		check(c.s.resolved and c.model.s.deck.size() == size_before + 1 and c.model.s.deck.count(first) == owned + 1, "take adds one real round")
 		check(saved().model.s.deck.size() == size_before + 1, "taking is autosaved")
-		check(find("Offer_" + first).get_node("Content/Count").text.ends_with("보유 %d" % (owned + 1)), "offer count updates after taking")
+		check(find("Offer_" + first).get_node("Content/Count").text.ends_with("보유 ×%d" % (owned + 1)), "offer count updates after taking")
 		await capture("done_" + suffix)
 		await tap("Primary")
 		check(c.s.phase == "map" and find("PipeMapScreen") != null and find("DepotScreen") == null, "leaving returns to the map " + suffix)

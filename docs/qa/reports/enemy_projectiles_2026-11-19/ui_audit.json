@@ -1,0 +1,376 @@
+{
+  "checks": 178,
+  "failures": [],
+  "measurements": [
+    {
+      "family": "slum",
+      "front_gap": 28.0,
+      "point": [
+        621.0,
+        465.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 20,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 0,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 1,
+      "shape": [
+        20.0,
+        8.0
+      ],
+      "source": "압력총 사수",
+      "source_bounds": [
+        659.0,
+        412.0,
+        77.0,
+        105.0
+      ],
+      "source_distance": 20,
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "family": "foundry",
+      "front_gap": 12.0,
+      "point": [
+        870.0,
+        452.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 30,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 3,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 2,
+      "shape": [
+        36.0,
+        20.0
+      ],
+      "source": "압력공",
+      "source_bounds": [
+        900.0,
+        396.0,
+        102.0,
+        112.0
+      ],
+      "source_distance": 30,
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "family": "garden",
+      "front_gap": 29.0,
+      "point": [
+        879.0,
+        455.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 30,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 3,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 3,
+      "shape": [
+        28.0,
+        18.0
+      ],
+      "source": "압력두꺼비",
+      "source_bounds": [
+        922.0,
+        405.0,
+        100.0,
+        100.0
+      ],
+      "source_distance": 30,
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "family": "noble",
+      "front_gap": 24.0,
+      "point": [
+        936.0,
+        454.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 32,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 2,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 4,
+      "shape": [
+        24.0,
+        12.0
+      ],
+      "source": "사설 경호기",
+      "source_bounds": [
+        972.0,
+        400.0,
+        104.0,
+        108.0
+      ],
+      "source_distance": 32,
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "family": "central",
+      "front_gap": 15.0,
+      "point": [
+        922.0,
+        454.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 38,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 2,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 5,
+      "shape": [
+        32.0,
+        16.0
+      ],
+      "source": "친위 포격병",
+      "source_bounds": [
+        953.0,
+        400.0,
+        132.0,
+        108.0
+      ],
+      "source_distance": 38,
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "family": "slum",
+      "front_gap": 17.0,
+      "point": [
+        385.0,
+        110.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 20,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 0,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 1,
+      "shape": [
+        14.0,
+        6.0
+      ],
+      "source": "압력총 사수",
+      "source_bounds": [
+        409.0,
+        81.0,
+        42.0,
+        58.0
+      ],
+      "source_distance": 20,
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    {
+      "family": "foundry",
+      "front_gap": 8.0,
+      "point": [
+        502.0,
+        103.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 30,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 3,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 2,
+      "shape": [
+        26.0,
+        14.0
+      ],
+      "source": "압력공",
+      "source_bounds": [
+        523.0,
+        72.0,
+        56.0,
+        62.0
+      ],
+      "source_distance": 30,
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    {
+      "family": "garden",
+      "front_gap": 4.0,
+      "point": [
+        499.0,
+        103.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 30,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 3,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 3,
+      "shape": [
+        20.0,
+        12.0
+      ],
+      "source": "압력두꺼비",
+      "source_bounds": [
+        513.0,
+        53.0,
+        100.0,
+        100.0
+      ],
+      "source_distance": 30,
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    {
+      "family": "noble",
+      "front_gap": 17.0,
+      "point": [
+        534.0,
+        105.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 32,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 2,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 4,
+      "shape": [
+        16.0,
+        8.0
+      ],
+      "source": "사설 경호기",
+      "source_bounds": [
+        559.0,
+        75.0,
+        57.0,
+        59.0
+      ],
+      "source_distance": 32,
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    {
+      "family": "central",
+      "front_gap": 10.0,
+      "point": [
+        536.0,
+        105.0
+      ],
+      "projectile": {
+        "burn": 0,
+        "def": 0,
+        "distance": 38,
+        "hp": 1,
+        "kind": "pressure",
+        "max_hp": 1,
+        "name": "압력탄",
+        "source": 2,
+        "speed": 6,
+        "uid": 1
+      },
+      "region": 5,
+      "shape": [
+        22.0,
+        12.0
+      ],
+      "source": "친위 포격병",
+      "source_bounds": [
+        557.0,
+        75.0,
+        73.0,
+        59.0
+      ],
+      "source_distance": 38,
+      "viewport": [
+        844,
+        390
+      ]
+    }
+  ]
+}

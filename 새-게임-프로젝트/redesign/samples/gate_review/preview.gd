@@ -7,6 +7,7 @@ const Readability = preload("res://redesign/ui_readability.gd")
 const GateUI = preload("res://redesign/gate_reward_ui.gd")
 const Actors = preload("res://redesign/service_actor_catalog.gd")
 const Actor = preload("res://redesign/weapon_actor.gd")
+const PartChoice = preload("res://redesign/part_choice.gd")
 const ACTIVE := Color("e9c27f")
 const MUTED := Color("9b9586")
 
@@ -82,7 +83,7 @@ func enter_live() -> void:
 	%Gate.work_profile = Actors.resolve(outfit, "workshop").profile
 	%Gate.operator_texture = Actor.portrait(outfit)
 	%Region.text = run.region_info().name
-	%Destination.text = run.region_info(int(run.s.region) + 1).name
+	%Destination.text = run.region_info(run.next_region_id()).name
 	%Gate.travel = 0.0
 	add_live_menu()
 	show_mode(Mode.SERVICE if run.gate_ready() else Mode.MODS)
@@ -130,6 +131,7 @@ func command(name: String, value: Variant = "", extra: String = "") -> bool:
 		"gate_production": return run.gate("production", extra, value)
 		"gate_bag": return run.buy_gate_bag()
 		"gate_copy": return run.buy_gate_copy(str(value))
+		"gate_part": return run.buy_gate_part(str(value))
 		"gate_depart": return run.depart_gate()
 	return false
 
@@ -170,7 +172,7 @@ func load_gate() -> void:
 		push_error("Cannot advance from loot to the gate fixture.")
 		return
 	%Region.text = run.region_info().name
-	%Destination.text = run.region_info(int(run.s.region) + 1).name
+	%Destination.text = run.region_info(run.next_region_id()).name
 	%Gate.travel = 0.0
 	specimen = ""
 	sources.clear()
@@ -182,7 +184,7 @@ func show_mode(next: Mode) -> void:
 	match mode:
 		Mode.MODS:
 			for id in run.gate_options():
-				labels[id] = Gates.NAMES[id]
+				labels[id] = Gates.name_of(id, run.model.s)
 		Mode.SPECIMENS:
 			for id in Gates.specimens(run.model.s.deck):
 				labels[id] = ammo_label(id)
@@ -191,7 +193,10 @@ func show_mode(next: Mode) -> void:
 				labels[id] = ammo_label(id)
 		Mode.SERVICE:
 			if paid_service():
-				labels = {"bag": "가방 확장  ·  %d Cr" % run.Economy.BAG_PRICE, "copy": "보유 탄 1장 복제"}
+				var part := run.gate_part_offer()
+				if not part.is_empty(): labels[part] = str(Ammo.PARTS[part].name)
+				labels["bag"] = "가방 확장  ·  %d Cr" % run.gate_charge(run.Economy.BAG_PRICE)
+				labels["copy"] = "보유 탄 1장 복제"
 		Mode.COPIES:
 			for id in run.gate_copy_options():
 				labels[id] = "%s · %d Cr" % [ammo_label(id), run.gate_copy_price(id)]
@@ -211,7 +216,7 @@ func rebuild_options(labels: Dictionary) -> void:
 		var button := template.duplicate() as Button
 		button.name = "Option_" + str(id)
 		set_option_label(button, str(labels[id]))
-		button.tooltip_text = Gates.description(id) if mode == Mode.MODS else str(labels[id])
+		button.tooltip_text = Gates.description(id, run.model.s) if mode == Mode.MODS else str(labels[id])
 		if shelf_layout:
 			var icon = button.get_node("Icon")
 			icon.item_id = id
@@ -243,10 +248,12 @@ func ammo_label(id: String) -> String:
 	return "%s · %s %s" % [Ammo.AMMO[id].name, stat.label, stat.value]
 
 func service_used() -> bool:
-	return bool(run.s.get("gate_bag_used", false)) or bool(run.s.get("gate_ammo_used", false))
+	return run.Economy.gate_service_used(run.s)
 
 ## Runs started before the run economy (older map saves) have no paid gate service.
 func paid_service() -> bool:
+	# 파츠 등급 v3 (2026-11-20): the gate sets direction only; bag and copies moved to the 공방·상점.
+	if Ammo.PartsV3.enabled(run.model.s): return false
 	return run.Economy.enabled(run.s)
 
 func can_copy() -> bool:
@@ -259,7 +266,7 @@ func refresh() -> void:
 	%DepartStep.modulate = ACTIVE if traveling or mode == Mode.DEPARTED else MUTED
 	%Gate.release_ready = ready or traveling
 	%Gate.queue_redraw()
-	%GateState.text = "차단문 개방 중" if traveling else "통과 완료" if mode == Mode.DEPARTED else "다음 구역 · 출발 대기" if ready else "다음 구역 · 차단문 잠김"
+	%GateState.text = "차단문 개방 중" if traveling else "통과 완료" if mode == Mode.DEPARTED else "출발 가능" if ready else "차단문 잠김"
 	if shelf_layout:
 		%GateState.text = %GateState.text.get_slice(" · ", 1) if %GateState.text.contains(" · ") else %GateState.text
 		%SelectionTitle.text = inspector_title()
@@ -275,7 +282,8 @@ func refresh() -> void:
 	%Secondary.disabled = traveling
 	var primary := &"PrimaryButton" if shelf_layout else &"Primary"
 	%Secondary.theme_type_variation = primary if mode == Mode.SERVICE else &""
-	%Apply.theme_type_variation = &"" if mode == Mode.SERVICE else primary
+	# 2026-11-14 button rule: the paid service is a use action (brass); the door's 출발 carries the flow.
+	%Apply.theme_type_variation = &"" if mode == Mode.SERVICE and not shelf_layout else primary
 	%Apply.disabled = false
 	%Receipt.visible = mode == Mode.SERVICE or mode == Mode.COPIES
 	%Receipt.text = upgrade_receipt() if %Receipt.visible else ""
@@ -298,14 +306,16 @@ func refresh() -> void:
 			%Apply.text = "견본 고르기" if selected == "production" else "개조 적용"
 			%Apply.disabled = selected.is_empty()
 			if selected == "production":
-				show_values("기본탄 3장", "견본 탄환 3장", "탄약 수 그대로 · 보유 특수탄을 견본으로 사용")
+				show_values("일반탄 3장", "견본 탄환 3장", "탄약 수 그대로 · 보유 특수탄을 견본으로 사용")
 			elif selected.is_empty():
 				show_values("개조 한도 도달", "변경 없음", "개조를 보류하고 재정비로 이동할 수 있습니다.")
 			else:
 				var state: Dictionary = run.model.s
-				var detail := GateUI.growth_projection(state) if selected == "growth" else Gates.caution(selected)
+				var detail := GateUI.growth_projection(state) if selected == "growth" else Gates.caution(selected, state)
+				if Gates.Ammo.AmmoV3.is_mastery_option(selected):
+					detail = Gates.Ammo.AmmoV3.mastery_line(state, selected) + " · " + detail
 				if selected == "efficiency":
-					detail = "기본 발열 최저 1 · 연속 사격 추가 열 유지"
+					detail = "탄의 기본 열은 1 아래로 내려가지 않습니다 · 연속 사격으로 붙는 열은 그대로"
 				show_values(Gates.summary(selected, state), Gates.summary(selected, state, true), detail)
 		Mode.DEFER:
 			%Condition.text = "무료 개조 보류"
@@ -315,36 +325,44 @@ func refresh() -> void:
 		Mode.SPECIMENS:
 			%Condition.text = "복제할 견본을 고르세요"
 			%Back.text = "개조로"
-			%Apply.text = "기본탄 고르기"
+			%Apply.text = "일반탄 고르기"
 			%Apply.disabled = selected.is_empty()
-			show_values("기본탄 3장", "견본 탄환 3장" if selected.is_empty() else "%s 3장" % Ammo.AMMO[selected].name, "견본은 그대로 남습니다.")
+			show_values("일반탄 3장", "견본 탄환 3장" if selected.is_empty() else "%s 3장" % Ammo.AMMO[selected].name, "견본은 그대로 남습니다.")
 		Mode.SOURCES:
-			%Condition.text = "교체할 기본탄  %d / 3" % sources.size()
+			%Condition.text = "교체할 일반탄  %d / 3" % sources.size()
 			%Back.text = "견본으로"
 			%Secondary.text = "한 장 취소"
 			%Apply.text = "3장 교체"
 			%Apply.disabled = not Gates.can_produce(run.model.s, specimen, sources)
-			show_values("기본탄 %d장 선택" % sources.size(), "%s 3장" % Ammo.AMMO[specimen].name, "탄약 %d장 그대로" % deck.size())
+			show_values("일반탄 %d장 선택" % sources.size(), "%s 3장" % Ammo.AMMO[specimen].name, "탄약 %d장 그대로" % deck.size())
 		Mode.SERVICE:
 			if not paid_service():
 				%Condition.text = "보유 %d Cr" % credits
 				%Secondary.text = "출발"
 				%Apply.text = "정비 없음"
 				%Apply.disabled = true
-				show_values(%Region.text, %Destination.text, "이 등반에는 관문 유료 정비가 없습니다. 표찰에서 출발하세요.")
+				var note := "관문 보상: 총기 개조 · 탄환 구매: 상점" if Ammo.PartsV3.enabled(run.model.s) else "추가 정비 없음 · 출발 가능"
+				show_values(%Region.text, %Destination.text, note)
 				return
 			%Condition.text = "유료 정비 %s   ·   보유 %d Cr" % ["완료" if service_used() else "1회", credits]
 			%Secondary.text = "출발"
 			var bag := selected == "bag"
-			%Apply.text = "가방 확장" if bag else "복제할 탄 고르기"
-			%Apply.disabled = traveling or (not run.can_buy_gate_bag() if bag else not can_copy())
+			var part := Ammo.PARTS.has(selected)
+			var price: int = run.gate_charge(run.Economy.GATE_PART_PRICE)
+			%Apply.text = "구매 · %d Cr" % price if part else "가방 확장" if bag else "복제할 탄 고르기"
+			%Apply.disabled = traveling or (not run.can_buy_gate_part(selected) if part else not run.can_buy_gate_bag() if bag else not can_copy())
 			var capacity: int = run.model.deck_limit()
 			if service_used():
 				%BeforeLabel.text = "보유 탄약"
 				%AfterLabel.text = "잔액"
 				show_values("탄약 %d / %d발" % [deck.size(), capacity], "%d Cr" % credits, str(run.s.message))
+			elif part:
+				%BeforeLabel.text = "잔액"
+				%AfterLabel.text = "구매 후"
+				var balance := "%d Cr" % (credits - price) if credits >= price else "%d Cr 부족" % (price - credits)
+				show_values("%d Cr" % credits, balance, PartChoice.effect(selected, run.model.s))
 			elif bag:
-				var cost := run.Economy.BAG_PRICE
+				var cost: int = run.gate_charge(run.Economy.BAG_PRICE)
 				var detail := "%d Cr · 상한만 늘어납니다" % cost
 				if not run.can_grow_bag():
 					detail = "이 구역에서는 더 늘릴 수 없습니다."
@@ -376,7 +394,7 @@ func show_values(before: String, after: String, explanation: String) -> void:
 
 func inspector_title() -> String:
 	match mode:
-		Mode.MODS: return str(Gates.NAMES.get(selected, "무료 개조"))
+		Mode.MODS: return Gates.name_of(selected, run.model.s) if not selected.is_empty() else "무료 개조"
 		Mode.DEFER: return "개조 보류"
 		Mode.SPECIMENS, Mode.SOURCES: return "전용 탄약 생산"
 		Mode.SERVICE:
@@ -384,6 +402,7 @@ func inspector_title() -> String:
 				return "출발 준비"
 			if service_used():
 				return "재정비 완료"
+			if Ammo.PARTS.has(selected): return str(Ammo.PARTS[selected].name)
 			return "가방 확장" if selected == "bag" else "탄환 복제"
 		Mode.COPIES: return "탄환 복제" if selected.is_empty() else str(Ammo.AMMO[selected].name)
 	return "통과 완료"
@@ -398,7 +417,7 @@ func upgrade_receipt() -> String:
 			return "무료 개조 보류"
 		if id == "production":
 			return "%s 3장 교체 완료" % Ammo.AMMO[entry.detail.ammo].name
-		return "%s · %s" % [Gates.NAMES[id], Gates.summary(id, run.model.s)]
+		return "%s · %s" % [Gates.name_of(id, run.model.s), Gates.summary(id, run.model.s)]
 	return ""
 
 func apply() -> void:
@@ -423,6 +442,8 @@ func apply() -> void:
 		Mode.SERVICE:
 			if selected == "copy":
 				show_mode(Mode.COPIES)
+			elif Ammo.PARTS.has(selected):
+				if command("gate_part", selected): show_mode(Mode.SERVICE)
 			elif command("gate_bag"):
 				refresh()
 		Mode.COPIES:

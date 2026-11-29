@@ -3,7 +3,10 @@ extends Control
 const Content = preload("res://redesign/content.gd")
 const CampaignContent = preload("res://redesign/campaign_content.gd")
 const EquipmentSkin = preload("res://redesign/equipment/skin.gd")
+const Equipment = preload("res://redesign/equipment_unlocks.gd")
 const Reserve = preload("res://redesign/ammo_reserve.gd")
+const Ascension = preload("res://redesign/ascension.gd")
+const AscensionView = preload("res://redesign/ascension_view.gd")
 @onready var launch: Button = %Launch
 var host: Control
 var profile: Dictionary
@@ -21,7 +24,7 @@ func bind_screen(owner_screen: Control, run_profile: Dictionary) -> void:
 	host = owner_screen
 	profile = run_profile
 	if not host.preferences.dev_tools(): host.selected_tag_build = false
-	%Heading.text = "훈련 장비" if host.preparation_training else "등반 장비"
+	%Heading.text = "훈련 장비" if host.preparation_training else "원정 장비"
 	%loadout_back.pressed.connect(host._to_menu)
 	%preparation_options.pressed.connect(_options)
 	%starting_deck.pressed.connect(_deck_details)
@@ -29,6 +32,7 @@ func bind_screen(owner_screen: Control, run_profile: Dictionary) -> void:
 	launch.pressed.connect(func(): host._request_start(host.selected_weapon_id, false))
 	for id in Content.GUNS:
 		var button := find_child("weapon_select_" + id, true, false) as Button
+		button.set_meta("caption", Content.GUNS[id].name)
 		button.get_node("Name").text = Content.GUNS[id].name
 		button.disabled=host.preparation_training and id in Content.WeaponRoles.KINDS
 		button.pressed.connect(_select_weapon.bind(id))
@@ -45,6 +49,7 @@ func bind_screen(owner_screen: Control, run_profile: Dictionary) -> void:
 		if host.preparation_training: stats.text = "손패 %d · 교환 %d회" % [outfit.hand, outfit.exchange]
 		button.disabled = host.preparation_training and id != "work"
 		button.pressed.connect(_select_outfit.bind(id))
+	_build_ascension()
 	for button in find_children("*", "Button", true, false):
 		button.pressed.connect(func(): host.feedback.play("click"))
 		button.add_theme_font_size_override("font_size", host._scaled(18))
@@ -59,17 +64,43 @@ func bind_screen(owner_screen: Control, run_profile: Dictionary) -> void:
 	host._focus_control.call_deferred(find_child("weapon_select_" + host.selected_weapon_id, true, false))
 
 func _select_weapon(id: String) -> void:
+	if _weapon_locked(id):
+		refresh()
+		_show_unlock(id, Equipment.WEAPON_GOALS[id])
+		return
 	host.selected_weapon_id = id
+	# Each gun climbs its own ladder: switching guns starts at that gun's highest open 대.
+	host.selected_difficulty = Ascension.open_level(profile, id)
 	refresh()
 	%WeaponScroll.ensure_control_visible.call_deferred(find_child("weapon_select_"+id,true,false))
 
 func _select_outfit(id: String) -> void:
+	if _outfit_locked(id):
+		refresh()
+		_show_unlock(id, "원정을 %d회 더 완주하세요.\n%s" % [Equipment.wins_needed(profile, id), _outfit_capacity(id)])
+		return
 	host.selected_outfit_id = id
 	refresh()
 	%OutfitScroll.ensure_control_visible.call_deferred(find_child("outfit_select_" + id,true,false))
 
+func _weapon_locked(id: String) -> bool:
+	return not host.preparation_training and not host.preferences.dev_tools() and not Equipment.weapon_owned(profile, id)
+
+func _outfit_locked(id: String) -> bool:
+	return not host.preparation_training and not host.preferences.dev_tools() and not Equipment.outfit_owned(profile, id)
+
+func _show_unlock(id: String, condition: String) -> void:
+	var column: VBoxContainer = host._dialog(Equipment.item_name(id), true)
+	column.name = "EquipmentUnlock"
+	var dialog: Control = column.get_meta("dialog")
+	dialog.set_meta("preferred_size", Vector2(520, 184))
+	dialog._fit()
+	var label: Label = host._label(column, condition, 20)
+	label.name = "UnlockCondition"
+
 func refresh() -> void:
-	var gun: Dictionary = Content.weapon_spec({"gun":host.selected_weapon_id,"weapon_version":1,"combat_revision":0 if host.preparation_training else Content.COMBAT_REVISION})
+	# New runs use 파츠 등급 v3 and its tuned gun values (gun_balance_v3.gd); training keeps the authored ones.
+	var gun: Dictionary = Content.weapon_spec({"gun":host.selected_weapon_id,"weapon_version":1,"combat_revision":0 if host.preparation_training else Content.COMBAT_REVISION,"parts_version":0 if host.preparation_training else Content.PartsV3.VERSION})
 	var outfit_id: String = "work" if host.preparation_training else host.selected_outfit_id
 	var outfit: Dictionary = Content.OUTFITS[outfit_id]
 	%WeaponName.text = gun.name
@@ -80,37 +111,100 @@ func refresh() -> void:
 	%Reload.text = "재장전  %d턴" % gun.reload
 	%Heat.text = "열 한계  %d" % gun.heat_limit
 	%Cooling.text = "냉각  %d" % gun.reload_cooling
-	%FireMode.text = "전탄 연쇄" if gun.mode == "chain" else "단발 발사"
+	%FireMode.text = "연속 발사" if gun.mode == "chain" else "단발 발사"
 	if not host.preparation_training:
 		%Reload.text="탄창 교체  적 %d행동"%maxi(2,int(gun.reload))
 		%Cooling.text="냉각  열 0 · 적 1행동"
-		%FireMode.text="처치 연속" if host.selected_weapon_id=="amplifier" else "시작 최대 %d발"%preload("res://redesign/magazine_trial.gd").WEAPON_PULSES[host.selected_weapon_id]
 	%OutfitName.text = outfit.name
 	%OutfitSummary.text = "손패 %d장 · 교환 %d회" % [outfit.hand, outfit.exchange]
 	if not host.preparation_training:
-		%WeaponIdentity.text = {"single":"공격탄 피해 +1","burst":"같은 적 3회 적중 시 +4","scatter":"탄마다 무작위 표적","heavy":"과열 뒤 1발 강행","amplifier":"단발 효과 2배 · 처치 연속","rewinder":"냉각 때 잔탄 역순 · 첫 발 ×3","deadbolt":"무작위 1발 ×3·봉인"}[host.selected_weapon_id]
-		%OutfitSummary.text = "덱 %d~%d발 · 시작 %d발 · 공방 확장 +6" % [Content.Roles.MINIMUM[outfit_id],Content.Roles.CARRY[outfit_id],preload("res://redesign/magazine_build.gd").start_deck(host.selected_weapon_id).size()]
+		%WeaponIdentity.text = preload("res://redesign/gun_balance_v3.gd").identity(host.selected_weapon_id, {"single":"공격탄 피해 +1","burst":"같은 적 3회 적중 시 +4","scatter":"탄마다 무작위 표적","heavy":"과열 뒤 1발 강행","amplifier":"단발 효과 2배 · 처치 연속","rewinder":"냉각하면 남은 탄 순서 반대 · 첫 발 ×3","deadbolt":"무작위 1발 ×3 · 그 탄은 못 빼냄"}[host.selected_weapon_id])
+		# 파츠 등급 v3: no bag expansion; the outfit sets the round limit.
+		%OutfitSummary.text = "탄약 %d~%d발 · 시작 %d발" % [Content.Roles.MINIMUM[outfit_id],Content.Roles.CARRY[outfit_id],preload("res://redesign/magazine_build.gd").start_deck(host.selected_weapon_id).size()]
 		%Reload.text = "교체  적 %d행동" % maxi(2,int(gun.reload))
 		%Cooling.text = "냉각  적 1행동"
 		%Heat.text = "열 한계  %d" % gun.heat_limit
-		%FireMode.text = {"single":"사격 1~2발","burst":"사격 1~3발","scatter":"사격 1~3발","heavy":"기본 사격 1~3발","amplifier":"사격 1발 · 처치 시 연속","rewinder":"사격 1~3발","deadbolt":"사격 1~3발"}[host.selected_weapon_id]
+		%FireMode.text = {"single":"사격 1~2발","burst":"사격 1~3발","scatter":"사격 1~3발","heavy":"기본 사격 1~3발","amplifier":"사격 1발","rewinder":"사격 1~3발","deadbolt":"사격 1~3발"}[host.selected_weapon_id]
 		if host.selected_weapon_id=="amplifier":%WeaponIdentity.text="단발 피해·효과 ×2"
-	%OutfitHint.text = "훈련은 기본 작업복을 사용합니다." if host.preparation_training else ""
+	%OutfitHint.text = "훈련 복장 · " + Content.OUTFITS.work.name if host.preparation_training else ""
 	%OutfitHint.visible = host.preparation_training
 	%OutfitPortrait.set_loadout(outfit_id, host.selected_weapon_id)
 	for id in Content.GUNS:
-		_style_choice(find_child("weapon_select_" + id, true, false), id == host.selected_weapon_id)
+		var button := find_child("weapon_select_" + id, true, false) as Button
+		var locked := _weapon_locked(id)
+		_style_choice(button, id == host.selected_weapon_id, locked)
+		if locked: button.tooltip_text = "%s · 잠김\n%s" % [Content.GUNS[id].name, Equipment.WEAPON_GOALS[id]]
+		button.accessibility_name = button.tooltip_text
 	for id in Content.OUTFITS:
 		var button:=find_child("outfit_select_" + id, true, false) as Button
-		_style_choice(button, id == outfit_id)
-		if not host.preparation_training:button.tooltip_text=Content.OUTFITS[id].name+"\n"+_outfit_capacity(id)
+		var locked := _outfit_locked(id)
+		_style_choice(button, id == outfit_id, locked)
+		if not host.preparation_training:
+			var stats: Label = button.get_node("Content/Copy/Stats")
+			stats.text = "잠김 · 완주 %d회" % Equipment.wins_needed(profile, id) if locked else "탄약 최대 %d발" % Content.Roles.CARRY[id]
+			button.tooltip_text = Content.OUTFITS[id].name + "\n" + stats.text if locked else Content.OUTFITS[id].name + "\n" + _outfit_capacity(id)
+		button.accessibility_name = button.tooltip_text
 	launch.name = "start_" + host.selected_weapon_id
-	launch.text = "훈련 시작  ›" if host.preparation_training else "등반 시작  ›"
+	launch.text = "훈련 시작  ›" if host.preparation_training else "원정 시작  ›"
 	%SelectionSummary.text = "%s  /  %s" % [gun.name, outfit.name]
 	%starting_deck.text = "시작 탄환  %d장  ›" % _start_deck().size()
-	%preparation_options.text = "등반 설정" if host.selected_difficulty == 0 else "등반 설정 · 난도 %d" % host.selected_difficulty
+	%preparation_options.text = "원정 설정"
+	_refresh_ascension()
 	if host.selected_tag_build and not host.preparation_training: %preparation_options.text += " · 태그"
 	_fit_layout.call_deferred()
+
+## 승천 (ascension.gd, docs/direction/ascension-endgame.md): a two-line selector key in
+## the footer and a 대 badge on each gun card. Hidden until the first win opens 1대 for any gun.
+var ascension_key: Button
+
+func _ladder_visible() -> bool:
+	return not host.preparation_training and int(profile.get("ascension", 0)) > 0
+
+func _build_ascension() -> void:
+	host.selected_difficulty = clampi(host.selected_difficulty, 0, Ascension.open_level(profile, host.selected_weapon_id))
+	if host.selected_difficulty == 0: host.selected_difficulty = Ascension.open_level(profile, host.selected_weapon_id)
+	ascension_key = Button.new()
+	ascension_key.name = "ascension_select"
+	ascension_key.custom_minimum_size = Vector2(host._scaled(176), 0)
+	ascension_key.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	ascension_key.add_theme_color_override("font_color", AscensionView.SEAL)
+	ascension_key.add_theme_color_override("font_hover_color", AscensionView.SEAL)
+	ascension_key.pressed.connect(_ladder)
+	launch.get_parent().add_child(ascension_key)
+	launch.get_parent().move_child(ascension_key, launch.get_index())
+	for id in Content.GUNS:
+		var card := find_child("weapon_select_" + id, true, false) as Button
+		var badge := Label.new()
+		badge.name = "AscensionBadge"
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		badge.offset_left = -host._scaled(84); badge.offset_right = -6; badge.offset_top = 4; badge.offset_bottom = 24
+		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		badge.add_theme_font_size_override("font_size", 16)
+		card.add_child(badge)
+
+func _refresh_ascension() -> void:
+	if ascension_key == null: return
+	ascension_key.visible = _ladder_visible()
+	ascension_key.text = AscensionView.key_text(host.selected_difficulty)
+	for id in Content.GUNS:
+		var badge := find_child("weapon_select_" + id, true, false).get_node_or_null("AscensionBadge") as Label
+		if badge == null: continue
+		var open := Ascension.open_level(profile, id)
+		var top := Ascension.clear_level(profile, id) >= Ascension.MAX
+		var locked := _weapon_locked(id)
+		badge.visible = locked or (_ladder_visible() and open > 0)
+		badge.text = "잠김" if locked else ("★ " if top else "") + Ascension.label(open)
+		badge.add_theme_color_override("font_color", AscensionView.GOLD if top else AscensionView.SEAL)
+
+func _ladder() -> void:
+	var column: VBoxContainer = host._dialog("승천", false)
+	column.name = "AscensionLadder"
+	var dialog: Control = column.get_meta("dialog")
+	AscensionView.build(column, host, profile, host.selected_weapon_id, host.selected_difficulty, func(level: int):
+		host.selected_difficulty = level
+		dialog.close()
+		refresh())
 
 func _fit_layout() -> void:
 	var stage_min := maxf(%SelectedWeaponPanel.get_combined_minimum_size().y, %OutfitSelection.get_combined_minimum_size().y) + 8.0
@@ -118,20 +212,28 @@ func _fit_layout() -> void:
 	# The authored middle scroll owns overflow; header and launch stay outside it.
 	# Never force the whole screen taller than the host's safe area.
 
-func _style_choice(button: Button, chosen: bool) -> void:
+func _style_choice(button: Button, chosen: bool, locked: bool = false) -> void:
 	button.set_pressed_no_signal(chosen)
-	EquipmentSkin.apply_choice(button, chosen)
+	EquipmentSkin.apply_choice(button, chosen, locked)
 	button.tooltip_text = ("선택됨 · " if chosen else "선택 · ") + button.get_meta("caption", "")
-	if button.disabled: button.tooltip_text = "탄창 사격 모드에서 사용하는 총기입니다." if str(button.name).begins_with("weapon_select_") else "훈련은 기본 작업복을 사용합니다."
+	if button.disabled: button.tooltip_text = "탄창 사격 모드에서 사용하는 총기입니다." if str(button.name).begins_with("weapon_select_") else "훈련 복장 · " + Content.OUTFITS.work.name
 
 func _start_deck() -> Array:
 	if host.preparation_training: return Content.cycle_start_deck(Content.COURSE_GRANTS[0])
 	# New climbs use the leaner magazine-build start deck (magazine_build.gd).
-	return preload("res://redesign/magazine_build.gd").start_deck(host.selected_weapon_id)
+	var deck: Array = preload("res://redesign/magazine_build.gd").start_deck(host.selected_weapon_id)
+	if host.selected_tag_build: return deck
+	# 탄환 v3 (2026-11-28): a new run loads its specials by hand with the gun's v3 starters; the preview
+	# shows exactly the bag the title flow prepares (live_campaign.gd prepare_hand_bag).
+	var state := {"deck": deck, "gun": host.selected_weapon_id}
+	load("res://redesign/live_campaign.gd").prepare_hand_bag(state, true)
+	return state.deck
+
+func _v3_preview() -> bool:
+	return not host.preparation_training and not host.selected_tag_build
 
 func _outfit_capacity(id: String) -> String:
-	var expanded:=Content.Roles.carry({"outfit":id,"bag_upgrades":Content.Roles.BAG_STEPS})
-	return "덱 %d~%d발 · 공방 확장 시 최대 %d발" % [Content.Roles.MINIMUM[id],Content.Roles.CARRY[id],expanded]
+	return "탄약 %d~%d발" % [Content.Roles.MINIMUM[id],Content.Roles.CARRY[id]]
 
 func _deck_details() -> void:
 	var column: VBoxContainer = host._dialog("시작 탄환 · " + str(Content.GUNS[host.selected_weapon_id].name), false)
@@ -143,16 +245,23 @@ func _deck_details() -> void:
 		if seen.has(id): continue
 		seen.append(id)
 		var row: HBoxContainer = host._row(column)
+		# Steam quality (2026-11-24): the round's picture leads its row (×2 of the 14×28 art).
+		var art := preload("res://redesign/ammo_art_view.gd").new()
+		art.ammo_id = str(id)
+		art.custom_minimum_size = Vector2(30, 58)
+		row.add_child(art)
 		var caption: Label = host._label(row, "%s ×%d" % [Content.AMMO[id].name, deck.count(id)], 21)
+		caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		caption.name = "StartingRound_" + str(id)
 		if host.preparation_training:
 			host._label(row, preload("res://redesign/readability.gd").stats(id,{"gun":host.selected_weapon_id},true), 18, host.MUTED)
 		else:
 			var state := {"gun":host.selected_weapon_id,"weapon_version":1,"combat_revision":Content.COMBAT_REVISION}
+			if _v3_preview(): state.ammo_v3 = Content.AmmoV3.VERSION
 			var stat: Dictionary = Content.primary_stat(id, state)
 			host._label(row, "%s %s · 열 %s" % [stat.label, stat.value, Content.heat_label(id, state)], 18, host.MUTED)
 	if not host.preparation_training:
-		host._label(column,"전투가 끝나면 쓴 탄이 모두 돌아옵니다. 첫 승리 보상에서 주력 탄을 고릅니다.",18,host.MUTED)
+		host._label(column,"특수탄은 탄창마다 손패로 받아 직접 장전합니다. 전투가 끝나면 쓴 탄이 모두 돌아옵니다." if _v3_preview() else "전투가 끝나면 쓴 탄이 모두 돌아옵니다. 첫 승리 보상에서 주력 탄을 고릅니다.",18,host.MUTED)
 		var capacity: Label=host._label(column,Content.OUTFITS[host.selected_outfit_id].name+" · "+_outfit_capacity(host.selected_outfit_id),18,host.MUTED)
 		capacity.name="OutfitCapacityRule"
 
@@ -163,13 +272,13 @@ func _pick_scheme(tags: bool, dialog: Control) -> void:
 	_options.call_deferred()
 
 func _options() -> void:
-	var column: VBoxContainer = host._dialog("등반 설정", false)
+	var column: VBoxContainer = host._dialog("원정 설정", false)
 	column.name = "PreparationOptions"
 	var dialog: Control = column.get_meta("dialog")
 	if not host.preparation_training:
 		if CampaignContent.SUPPLY_PREFERENCE_VISIBLE:
 			host._label(column, "첫 특수탄 보급 선호", 22)
-			host._label(column, "시작 덱은 기본탄입니다. 첫 승리 후 후보에 선호 탄종이 포함됩니다.", 17, host.MUTED)
+			host._label(column, "시작 덱은 일반탄입니다. 첫 승리 후 후보에 선호 탄종이 포함됩니다.", 17, host.MUTED)
 			var choices: HBoxContainer = host._row(column)
 			choices.name = "LoadoutSelection"
 			for id in profile.unlocks:
@@ -180,31 +289,23 @@ func _options() -> void:
 					_options.call_deferred()
 				)
 				if id == host.selected_loadout_id: host._primary_button(button)
-		# Difficulty (launch pass 2026-11-12): a − / + stepper instead of a number box.
-		var highest := int(profile.ascension)
+		# 2026-11-15: 승천 replaces the 난도 stepper (ascension.gd). Same row name.
 		var difficulty: HBoxContainer = host._row(column)
 		difficulty.name = "CityDifficulty"
-		var level: Label = host._label(difficulty, "난도 %d" % host.selected_difficulty, 22)
+		var level: Label = host._label(difficulty, Ascension.title(host.selected_difficulty), 22)
 		level.name = "DifficultyValue"
 		level.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		if highest > 0:
-			for entry in [["−", "difficulty_less", -1], ["+", "difficulty_more", 1]]:
-				var step: Button = host._button(difficulty, str(entry[0]), str(entry[1]), func():
-					host.selected_difficulty = clampi(host.selected_difficulty + int(entry[2]), 0, highest)
-					dialog.close()
-					refresh()
-					_options.call_deferred()
-				)
-				step.custom_minimum_size = Vector2(72, 52)
-				step.size_flags_horizontal = Control.SIZE_SHRINK_END
-				step.disabled = host.selected_difficulty + int(entry[2]) < 0 or host.selected_difficulty + int(entry[2]) > highest
-		# What the level changes (launch_balance.gd: enemy HP; campaign_content.gd: start distance;
-		# campaign.gd: fight credits).
-		var chosen: int = host.selected_difficulty
-		var effect: Label = host._label(column, "기본 난도" if chosen == 0 else "적 체력 +%d%%(첫 구역) ~ +%d%%(마지막 구역) · 시작 거리 −%dm · 전투 보상 −%d Cr" % [preload("res://redesign/launch_balance.gd").harden_percent(chosen, 0) - 100, preload("res://redesign/launch_balance.gd").harden_percent(chosen, 4) - 100, mini(4, chosen / 2), chosen], 18)
+		if _ladder_visible():
+			var open_ladder: Button = host._button(difficulty, "승천 규칙 ›", "ascension_open", func():
+				dialog.close()
+				_ladder.call_deferred())
+			open_ladder.size_flags_horizontal = Control.SIZE_SHRINK_END
+			open_ladder.autowrap_mode = TextServer.AUTOWRAP_OFF
+			open_ladder.custom_minimum_size = Vector2(host._scaled(240), 52)
+		var effect: Label = host._label(column, Ascension.newest(host.selected_difficulty), 18)
 		effect.name = "DifficultyEffect"
-		effect.visible = highest > 0
-		host._label(column, "최고 난도 %d까지 선택할 수 있습니다." % highest if highest > 0 else "등반에 성공하면 다음 난도가 열립니다.", 17, host.MUTED)
+		effect.visible = _ladder_visible()
+		host._label(column, "총기마다 해금한 승천까지 고를 수 있습니다." if _ladder_visible() else "첫 원정을 마치면 다음 대가 열립니다.", 17, host.MUTED)
 		# Tag-based rounds and parts prototype (2026-11-10, tag_build.gd): a comparison build,
 		# shown only with the developer switch (title_screen.gd).
 		if host.preferences.dev_tools():

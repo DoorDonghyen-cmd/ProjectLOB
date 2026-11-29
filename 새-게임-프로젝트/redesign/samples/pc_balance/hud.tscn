@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://redesign/campaign_hud/combat.tscn" id="base"]
+[ext_resource type="Script" path="res://redesign/samples/pc_balance/hud.gd" id="script"]
+[ext_resource type="Script" path="res://redesign/samples/pc_balance/slum.gd" id="board_preview"]
+[node name="PCBalanceHUD" instance=ExtResource("base")]
+script=ExtResource("script")
+[node name="Battle" parent="Safe/Screen"]
+script=ExtResource("board_preview")

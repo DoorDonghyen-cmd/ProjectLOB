@@ -1,0 +1,106 @@
+{
+  "before_ui": {
+    "checks": 12,
+    "failures": 0
+  },
+  "after_ui": {
+    "checks": 577,
+    "failures": 0
+  },
+  "after_rules": {
+    "checks": 1184,
+    "failures": 0
+  },
+  "neutral_pixels_unchanged": {
+    "single": true,
+    "rewinder": true,
+    "deadbolt": true
+  },
+  "native_clips": {
+    "deadbolt_Cool": {
+      "frames": 16,
+      "sample_ms": 50,
+      "scale": 1.0,
+      "audio": false
+    },
+    "deadbolt_Reload": {
+      "frames": 23,
+      "sample_ms": 50,
+      "scale": 1.0,
+      "audio": false
+    },
+    "rewinder_Cool": {
+      "frames": 17,
+      "sample_ms": 50,
+      "scale": 1.0,
+      "audio": false
+    },
+    "rewinder_Reload": {
+      "frames": 22,
+      "sample_ms": 50,
+      "scale": 1.0,
+      "audio": false
+    }
+  },
+  "surface_ui": {
+    "checks": 552,
+    "frames": 164,
+    "failures": 0
+  },
+  "impact_samples": {
+    "plain": {
+      "image": "plain_1280x800_shot_0_2.png",
+      "pulse": 0.300527777777779,
+      "profile": {
+        "armor_contact": "",
+        "broken": false,
+        "burn": false,
+        "chips": false,
+        "contact": true,
+        "fire": false,
+        "ground": false,
+        "intercept": false,
+        "kind": "shot",
+        "metal": false,
+        "shield": false,
+        "transfer": false
+      }
+    },
+    "metal": {
+      "image": "metal_1280x800_shot_0_2.png",
+      "pulse": 0.319052427048261,
+      "profile": {
+        "armor_contact": "metal",
+        "broken": false,
+        "burn": false,
+        "chips": false,
+        "contact": true,
+        "fire": false,
+        "ground": false,
+        "intercept": false,
+        "kind": "shot",
+        "metal": true,
+        "shield": false,
+        "transfer": false
+      }
+    },
+    "shield": {
+      "image": "shield_1280x800_shot_0_2.png",
+      "pulse": 0.310762191358026,
+      "profile": {
+        "armor_contact": "",
+        "broken": false,
+        "burn": false,
+        "chips": false,
+        "contact": false,
+        "fire": false,
+        "ground": false,
+        "intercept": false,
+        "kind": "shot",
+        "metal": false,
+        "shield": true,
+        "transfer": false
+      }
+    }
+  }
+}

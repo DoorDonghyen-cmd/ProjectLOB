@@ -1,0 +1,139 @@
+{
+  "status": "visual proposal only; awaiting user taste review; production unchanged",
+  "date": "2026-11-21",
+  "method": "Godot native code-authored pixel frames, current game font, unchanged weapon-matched part textures",
+  "samples": [
+    "magazine_tail",
+    "third_striker",
+    "siege_drive"
+  ],
+  "comparison_only": "native_scale.png repeats lens across 3 frames to isolate grade appearance; no item promotion rule",
+  "overview": {
+    "logical_card": [
+      128,
+      148
+    ],
+    "integer_scale": 2,
+    "viewport": [
+      1280,
+      620
+    ]
+  },
+  "native_scale": {
+    "logical_card": [
+      128,
+      148
+    ],
+    "integer_scale": 1,
+    "viewport": [
+      900,
+      650
+    ]
+  },
+  "context": {
+    "viewports": [
+      [
+        1170,
+        540
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "source": "tests/fixtures/part_art_reward.json",
+    "note": "actual restored reward component, with a preview-only visual cover; no new live flow"
+  },
+  "source_sha256": {
+    "새-게임-프로젝트/redesign/samples/part_grade_concept_20261121/card.gd": "7112c1f02f6a808dcb6b4bdb408544c35208b6077fd97e75d32dc278c0293c76",
+    "새-게임-프로젝트/redesign/samples/part_grade_concept_20261121/gallery.gd": "53bb7883f153da1065e88920974322c9efe5c4f7a1bd21bfcf0de8f95caf2747",
+    "새-게임-프로젝트/redesign/samples/part_grade_concept_20261121/gallery.tscn": "14b515e9dd72d2f85616d1023099cb36af6fc551c0d72ce58da2e65fc63f03cf",
+    "새-게임-프로젝트/tests/part_grade_concept_capture.gd": "5c0d5f851e7344484d3a37b6330ba9f3c08d8638dbfa9e6b696f4bba81dd8518"
+  },
+  "existing_runtime_sources_unchanged": 527,
+  "checks": {
+    "bounds": [
+      {
+        "grade": 0,
+        "rect": [
+          63.0,
+          272.0,
+          128.0,
+          148.0
+        ],
+        "viewport": [
+          1170,
+          540
+        ]
+      },
+      {
+        "grade": 1,
+        "rect": [
+          199.0,
+          272.0,
+          128.0,
+          148.0
+        ],
+        "viewport": [
+          1170,
+          540
+        ]
+      },
+      {
+        "grade": 2,
+        "rect": [
+          335.0,
+          272.0,
+          128.0,
+          148.0
+        ],
+        "viewport": [
+          1170,
+          540
+        ]
+      },
+      {
+        "grade": 0,
+        "rect": [
+          63.0,
+          171.0,
+          128.0,
+          128.0
+        ],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "grade": 1,
+        "rect": [
+          199.0,
+          171.0,
+          128.0,
+          128.0
+        ],
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      {
+        "grade": 2,
+        "rect": [
+          335.0,
+          171.0,
+          128.0,
+          128.0
+        ],
+        "viewport": [
+          844,
+          390
+        ]
+      }
+    ],
+    "checks": 18,
+    "failures": [],
+    "status": "mockup only; no production style change"
+  }
+}

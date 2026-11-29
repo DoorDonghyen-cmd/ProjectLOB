@@ -1,0 +1,870 @@
+{
+  "scope": "Existing human export and 3 existing natural-run states re-audited; no new combat, rule changes, or visual playback",
+  "source": {
+    "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\docs\\qa\\reports\\player_spike_2026-11-23\\source.json",
+    "sha256": "505d2bd9b3d7b92487bfa6eef470a79c17b854eadc44df4ddb10dbdf6f476ce2"
+  },
+  "audit_errors": [],
+  "battles": [
+    {
+      "region": 3,
+      "floor": 1,
+      "rank": "normal",
+      "shots": 8,
+      "turns": 10,
+      "minimum_distance": 19,
+      "event_kinds": {
+        "move": 29
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 3,
+      "floor": 2,
+      "rank": "elite",
+      "shots": 11,
+      "turns": 19,
+      "minimum_distance": 11,
+      "event_kinds": {
+        "move": 42,
+        "stance": 5,
+        "burn": 7,
+        "fire_zone_tick": 4
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 3,
+      "floor": 5,
+      "rank": "normal",
+      "shots": 12,
+      "turns": 23,
+      "minimum_distance": 12,
+      "event_kinds": {
+        "move": 45,
+        "burn": 6,
+        "fire_zone_tick": 4
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 3,
+      "floor": 7,
+      "rank": "boss",
+      "shots": 18,
+      "turns": 32,
+      "minimum_distance": 18,
+      "event_kinds": {
+        "burn": 2,
+        "fire_zone_tick": 2,
+        "move": 53,
+        "gatekeeper_state": 22,
+        "projectile_launch": 6,
+        "projectile_move": 13
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 6,
+      "intercepts": 6
+    },
+    {
+      "region": 4,
+      "floor": 1,
+      "rank": "normal",
+      "shots": 9,
+      "turns": 12,
+      "minimum_distance": 22,
+      "event_kinds": {
+        "move": 34,
+        "ranged_prepare": 3,
+        "projectile_launch": 1,
+        "projectile_move": 1,
+        "ranged_recover": 1,
+        "fire_zone_tick": 1
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 4,
+      "floor": 2,
+      "rank": "elite",
+      "shots": 5,
+      "turns": 5,
+      "minimum_distance": 18,
+      "event_kinds": {
+        "burn": 5,
+        "fire_zone_tick": 4,
+        "garden_state": 2,
+        "move": 13,
+        "ranged_prepare": 1
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 1,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 4,
+      "floor": 3,
+      "rank": "normal",
+      "shots": 9,
+      "turns": 12,
+      "minimum_distance": 19,
+      "event_kinds": {
+        "move": 31,
+        "ranged_prepare": 5,
+        "projectile_launch": 1,
+        "ranged_recover": 1
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 4,
+      "floor": 4,
+      "rank": "normal",
+      "shots": 11,
+      "turns": 18,
+      "minimum_distance": 22,
+      "event_kinds": {
+        "move": 41,
+        "ranged_prepare": 6,
+        "projectile_launch": 1,
+        "projectile_move": 1,
+        "ranged_recover": 1,
+        "burn": 1,
+        "fire_zone_tick": 3
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 4,
+      "floor": 7,
+      "rank": "boss",
+      "shots": 4,
+      "turns": 4,
+      "minimum_distance": 22,
+      "event_kinds": {
+        "fire_zone_tick": 2,
+        "brood_call": 2,
+        "garden_state": 2,
+        "move": 4
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 1,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 5,
+      "floor": 1,
+      "rank": "normal",
+      "shots": 7,
+      "turns": 10,
+      "minimum_distance": 25,
+      "event_kinds": {
+        "noble_state": 8,
+        "move": 23,
+        "ranged_prepare": 1,
+        "projectile_launch": 1,
+        "ranged_recover": 1
+      },
+      "noble_actions": {
+        "exposed": 3,
+        "guard": 5
+      },
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 5,
+      "floor": 2,
+      "rank": "normal",
+      "shots": 7,
+      "turns": 11,
+      "minimum_distance": 25,
+      "event_kinds": {
+        "burn": 2,
+        "fire_zone_tick": 2,
+        "noble_state": 9,
+        "move": 28,
+        "ranged_prepare": 1,
+        "projectile_launch": 1,
+        "ranged_recover": 1
+      },
+      "noble_actions": {
+        "guard": 6,
+        "exposed": 3
+      },
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 5,
+      "floor": 3,
+      "rank": "elite",
+      "shots": 8,
+      "turns": 11,
+      "minimum_distance": 27,
+      "event_kinds": {
+        "noble_state": 17,
+        "move": 27,
+        "ranged_prepare": 4,
+        "burn": 4,
+        "fire_zone_tick": 3,
+        "projectile_launch": 1,
+        "projectile_move": 4,
+        "ranged_recover": 1
+      },
+      "noble_actions": {
+        "guard": 8,
+        "timed_open": 1,
+        "exposed": 8
+      },
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 5,
+      "floor": 5,
+      "rank": "elite",
+      "shots": 8,
+      "turns": 14,
+      "minimum_distance": 27,
+      "event_kinds": {
+        "fire_zone_tick": 4,
+        "noble_state": 14,
+        "move": 27,
+        "ranged_prepare": 9,
+        "projectile_launch": 1,
+        "projectile_move": 2,
+        "ranged_recover": 1
+      },
+      "noble_actions": {
+        "guard": 7,
+        "timed_open": 1,
+        "exposed": 6
+      },
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 5,
+      "floor": 7,
+      "rank": "boss",
+      "shots": 12,
+      "turns": 18,
+      "minimum_distance": 10,
+      "event_kinds": {
+        "fire_zone_tick": 3,
+        "noble_state": 21,
+        "move": 47,
+        "ranged_prepare": 11,
+        "burn": 1,
+        "projectile_launch": 1,
+        "projectile_move": 4,
+        "ranged_recover": 1
+      },
+      "noble_actions": {
+        "guard": 6,
+        "exposed": 11,
+        "timed_open": 1,
+        "pressure_hold": 2,
+        "rearm": 1
+      },
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 6,
+      "floor": 1,
+      "rank": "normal",
+      "shots": 9,
+      "turns": 12,
+      "minimum_distance": 32,
+      "event_kinds": {
+        "move": 26,
+        "ranged_prepare": 1,
+        "projectile_launch": 1,
+        "ranged_recover": 1,
+        "fire_zone_tick": 2
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 6,
+      "floor": 2,
+      "rank": "elite",
+      "shots": 10,
+      "turns": 17,
+      "minimum_distance": 25,
+      "event_kinds": {
+        "central_command": 7,
+        "move": 41,
+        "pull": 3
+      },
+      "noble_actions": {},
+      "command_releases": {
+        "advance": 1
+      },
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 6,
+      "floor": 3,
+      "rank": "normal",
+      "shots": 8,
+      "turns": 11,
+      "minimum_distance": 33,
+      "event_kinds": {
+        "burn": 4,
+        "fire_zone_tick": 2,
+        "move": 22,
+        "ranged_prepare": 1,
+        "projectile_launch": 1
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 1,
+      "intercepts": 1
+    },
+    {
+      "region": 6,
+      "floor": 5,
+      "rank": "normal",
+      "shots": 13,
+      "turns": 19,
+      "minimum_distance": 27,
+      "event_kinds": {
+        "move": 51,
+        "ranged_prepare": 4,
+        "projectile_launch": 4,
+        "projectile_move": 6,
+        "ranged_recover": 4
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 4,
+      "intercepts": 4
+    },
+    {
+      "region": 6,
+      "floor": 6,
+      "rank": "elite",
+      "shots": 12,
+      "turns": 18,
+      "minimum_distance": 20,
+      "event_kinds": {
+        "central_command": 14,
+        "move": 43,
+        "pull": 10,
+        "central_shield": 6,
+        "burn": 5,
+        "fire_zone_tick": 4
+      },
+      "noble_actions": {},
+      "command_releases": {
+        "advance": 4,
+        "shield": 3
+      },
+      "shield_grants": 6,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 6,
+      "floor": 7,
+      "rank": "elite",
+      "shots": 12,
+      "turns": 19,
+      "minimum_distance": 14,
+      "event_kinds": {
+        "central_command": 18,
+        "move": 52,
+        "pull": 14,
+        "central_shield": 7,
+        "burn": 3,
+        "fire_zone_tick": 2
+      },
+      "noble_actions": {},
+      "command_releases": {
+        "advance": 5,
+        "shield": 4
+      },
+      "shield_grants": 7,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 6,
+      "floor": 8,
+      "rank": "normal",
+      "shots": 9,
+      "turns": 15,
+      "minimum_distance": 29,
+      "event_kinds": {
+        "move": 37,
+        "burn": 3,
+        "fire_zone_tick": 4
+      },
+      "noble_actions": {},
+      "command_releases": {},
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    },
+    {
+      "region": 6,
+      "floor": 10,
+      "rank": "boss",
+      "shots": 13,
+      "turns": 19,
+      "minimum_distance": 20,
+      "event_kinds": {
+        "central_command": 15,
+        "move": 55,
+        "fire_zone_tick": 4,
+        "pull": 2,
+        "burn": 1
+      },
+      "noble_actions": {},
+      "command_releases": {
+        "advance": 1,
+        "shield": 1
+      },
+      "shield_grants": 0,
+      "garden_leaps": 0,
+      "brood_release": 0,
+      "launches": 0,
+      "intercepts": 0
+    }
+  ],
+  "garden_leaders": [
+    {
+      "region": 4,
+      "floor": 2,
+      "species": "longleg_foldrunner",
+      "name": "긴발 숨접이",
+      "initial": {
+        "armor": 0,
+        "barrier": 0,
+        "distance": 24,
+        "hp": 42,
+        "max_hp": 42,
+        "name": "긴발 숨접이",
+        "species": "longleg_foldrunner"
+      },
+      "timeline": [
+        {
+          "turn_offset": 1,
+          "action": "fire",
+          "hp_after_action": 30,
+          "distance_after_action": 24,
+          "recovering": false,
+          "summon_left": null,
+          "actual_input_shots": [
+            "bore_starter"
+          ]
+        },
+        {
+          "turn_offset": 2,
+          "action": "fire",
+          "hp_after_action": 21,
+          "distance_after_action": 18,
+          "recovering": true,
+          "summon_left": null,
+          "actual_input_shots": [
+            "pierce_p1"
+          ]
+        },
+        {
+          "turn_offset": 3,
+          "action": "fire",
+          "hp_after_action": 0,
+          "distance_after_action": 18,
+          "recovering": true,
+          "summon_left": null,
+          "actual_input_shots": [
+            "arc_starter_g1"
+          ]
+        },
+        {
+          "turn_offset": 4,
+          "action": "fire",
+          "hp_after_action": 0,
+          "distance_after_action": 18,
+          "recovering": true,
+          "summon_left": null,
+          "actual_input_shots": [
+            "bore_starter"
+          ]
+        },
+        {
+          "turn_offset": 5,
+          "action": "fire",
+          "hp_after_action": 0,
+          "distance_after_action": 18,
+          "recovering": true,
+          "summon_left": null,
+          "actual_input_shots": [
+            "arc_starter_g2"
+          ]
+        }
+      ],
+      "finishing_shots": [
+        {
+          "turn_offset": 3,
+          "id": "arc_starter_g1",
+          "math": {
+            "armor": 0,
+            "armor_before": 0,
+            "armor_percent": 0,
+            "barrier_before": 0,
+            "barrier_removed": 0,
+            "base": 4,
+            "blocked_hits": 0,
+            "boost": 0,
+            "chase": 0,
+            "cross": 2,
+            "delivered": 22,
+            "engine_percent": 100,
+            "faction_percent": 125,
+            "factor": 1,
+            "first_hit": 22,
+            "focus": 0,
+            "gate_charge": 0,
+            "gate_percent": 100,
+            "heat_percent": 100,
+            "hits": 1,
+            "hp_before": 21,
+            "overdrive_percent": 100,
+            "part_bonus": 0,
+            "part_factor": 3,
+            "penetrated": 0,
+            "per_hit": 22,
+            "raw": 22,
+            "sequence": 0,
+            "subtotal": 6,
+            "thermal": 0,
+            "vent": 0,
+            "weakness": 0
+          },
+          "combo": [
+            "3번째 ×3",
+            "교차 +2",
+            "열 +2",
+            "전이 2명"
+          ]
+        }
+      ],
+      "garden_events": [
+        {
+          "turn_offset": 1,
+          "action": "prepare",
+          "kind": "garden_state",
+          "left": 1,
+          "recovering": false,
+          "step": 0,
+          "target": 0,
+          "turn": 0
+        },
+        {
+          "turn_offset": 2,
+          "action": "leap",
+          "kind": "garden_state",
+          "left": 2,
+          "recovering": true,
+          "step": 6,
+          "target": 0,
+          "turn": 0
+        }
+      ],
+      "first_dead_snapshot": {
+        "turn_offset": 3,
+        "action": "fire",
+        "hp_after_action": 0,
+        "distance_after_action": 18,
+        "recovering": true,
+        "summon_left": null,
+        "actual_input_shots": [
+          "arc_starter_g1"
+        ]
+      }
+    },
+    {
+      "region": 4,
+      "floor": 7,
+      "species": "waterway_mother",
+      "name": "수로의 어미",
+      "initial": {
+        "armor": 0,
+        "barrier": 0,
+        "distance": 29,
+        "hp": 42,
+        "max_hp": 42,
+        "name": "수로의 어미",
+        "species": "waterway_mother"
+      },
+      "timeline": [
+        {
+          "turn_offset": 1,
+          "action": "fire",
+          "hp_after_action": 36,
+          "distance_after_action": 29,
+          "recovering": false,
+          "summon_left": 2,
+          "actual_input_shots": [
+            "bore_starter"
+          ]
+        },
+        {
+          "turn_offset": 2,
+          "action": "fire",
+          "hp_after_action": 24,
+          "distance_after_action": 22,
+          "recovering": true,
+          "summon_left": 1,
+          "actual_input_shots": [
+            "arc_starter_g2"
+          ]
+        },
+        {
+          "turn_offset": 3,
+          "action": "fire",
+          "hp_after_action": 0,
+          "distance_after_action": 22,
+          "recovering": true,
+          "summon_left": 1,
+          "actual_input_shots": [
+            "pierce_p1"
+          ]
+        },
+        {
+          "turn_offset": 4,
+          "action": "fire",
+          "hp_after_action": 0,
+          "distance_after_action": 22,
+          "recovering": true,
+          "summon_left": 1,
+          "actual_input_shots": [
+            "basic_p2"
+          ]
+        }
+      ],
+      "finishing_shots": [
+        {
+          "turn_offset": 3,
+          "id": "pierce_p1",
+          "math": {
+            "armor": 0,
+            "armor_before": 0,
+            "armor_percent": 0,
+            "barrier_before": 0,
+            "barrier_removed": 0,
+            "base": 5,
+            "blocked_hits": 0,
+            "boost": 0,
+            "chase": 0,
+            "cross": 2,
+            "delivered": 52,
+            "engine_percent": 200,
+            "faction_percent": 125,
+            "factor": 1,
+            "first_hit": 52,
+            "focus": 0,
+            "gate_charge": 0,
+            "gate_percent": 100,
+            "heat_percent": 100,
+            "hits": 1,
+            "hp_before": 24,
+            "overdrive_percent": 100,
+            "part_bonus": 0,
+            "part_factor": 3,
+            "penetrated": 0,
+            "per_hit": 52,
+            "raw": 52,
+            "sequence": 0,
+            "subtotal": 7,
+            "thermal": 0,
+            "vent": 0,
+            "weakness": 0
+          },
+          "combo": [
+            "3번째 ×3",
+            "교차 +2",
+            "열 +2"
+          ]
+        }
+      ],
+      "garden_events": [
+        {
+          "turn_offset": 1,
+          "action": "prepare",
+          "kind": "garden_state",
+          "left": 1,
+          "recovering": false,
+          "step": 0,
+          "target": 0,
+          "turn": 0
+        },
+        {
+          "turn_offset": 2,
+          "action": "leap",
+          "kind": "garden_state",
+          "left": 2,
+          "recovering": true,
+          "step": 7,
+          "target": 0,
+          "turn": 0
+        }
+      ],
+      "first_dead_snapshot": {
+        "turn_offset": 3,
+        "action": "fire",
+        "hp_after_action": 0,
+        "distance_after_action": 22,
+        "recovering": true,
+        "summon_left": 1,
+        "actual_input_shots": [
+          "pierce_p1"
+        ]
+      }
+    }
+  ],
+  "shield_bypass_by_region": {
+    "5": 7,
+    "6": 16
+  },
+  "reused_natural_garden_bosses": [
+    {
+      "run": "single_mixed_394886",
+      "entry": "D:\\ProjectLoB\\worktrees\\core-redesign\\qa_runtime\\ammo_growth_common_rules_20261123\\main\\single_mixed_394886\\entry_2_7_20702.json",
+      "exit": "D:\\ProjectLoB\\worktrees\\core-redesign\\qa_runtime\\ammo_growth_common_rules_20261123\\main\\single_mixed_394886\\exit_2_7_20702.json",
+      "entry_sha256": "29ebcf8e377363d0c61fc6d7d2486acb42aa8a1bc85a4f98b0f7129b66e6f3e4",
+      "exit_sha256": "7c02ab018fe76ec3749cd4c6e091bef0b993065220c7f81e666076cae74dfa82",
+      "leaps": 1,
+      "brood_release": 1
+    },
+    {
+      "run": "amplifier_mixed_394886",
+      "entry": "D:\\ProjectLoB\\worktrees\\core-redesign\\qa_runtime\\ammo_growth_common_rules_20261123\\main\\amplifier_mixed_394886\\entry_2_7_20702.json",
+      "exit": "D:\\ProjectLoB\\worktrees\\core-redesign\\qa_runtime\\ammo_growth_common_rules_20261123\\main\\amplifier_mixed_394886\\exit_2_7_20702.json",
+      "entry_sha256": "e87f4a0d00499e3a61131476949db196e25e22ab666a03822b76230ad3b99e80",
+      "exit_sha256": "f93fc1548224261e58fda1a56244ec7d839ca068ea9b43f7cefa4f54d22cbbc8",
+      "leaps": 1,
+      "brood_release": 0
+    },
+    {
+      "run": "amplifier_focus_394886",
+      "entry": "D:\\ProjectLoB\\worktrees\\core-redesign\\qa_runtime\\ammo_growth_common_rules_20261123\\main\\amplifier_focus_394886\\entry_2_7_20702.json",
+      "exit": "D:\\ProjectLoB\\worktrees\\core-redesign\\qa_runtime\\ammo_growth_common_rules_20261123\\main\\amplifier_focus_394886\\exit_2_7_20702.json",
+      "entry_sha256": "8b1ffaf55627b0aedb42748b549dcc86c5e2491d71ba20f34e527ea01a54dc31",
+      "exit_sha256": "e091d8949300b43115aaf4b8d402e209d0fb8b9d57b62dc78bcb6d63d2adb797",
+      "leaps": 1,
+      "brood_release": 0
+    }
+  ],
+  "runtime_sha256": {
+    "garden_hunters.gd": "8bc896c9d09a9be057ffbd96b8fedf7010b16c1efe25f20a76c09ef3f51ae606",
+    "garden_roster.gd": "e395e56d81fd85a00af3587cc6ae53201439990f5471c5d3a88fbf6f39c7a09b",
+    "patrol_roster.gd": "46459dcd845dcdcee9241abd8d0eecb61f3d86b03feac628524a6c4ac9c319d1",
+    "faction_combat.gd": "50cd13dee190ae8489e2e8f2a9b132913b6c6d48db73ebf7957cd95759228692",
+    "boss_skills.gd": "5ab90b954383c2562ace0f256da84fedbd38d46ae67955d5eb1c7aa996084ed2",
+    "central_guard.gd": "ef7cfa02be8235da111b84285a4e950c55fc47daf80903ff43c789173d8872b3",
+    "noble_house.gd": "a4b74d0013451b8e19719f131d4cdcacf041e1004f20b717fd07cce98ab4b0c2",
+    "model.gd": "9d349777ab80af54327638f1d799e8a4dca7c9350975d97fbac8d1cb627288c2",
+    "garden_battle_view.gd": "289faf30b828c2eb291468864aa8f8e494cf8dbf25aecf298fd00af912a16b59"
+  },
+  "limits": [
+    "Observed Spike build, not every build/gun/seed.",
+    "Command countdown events are not completed commands.",
+    "No visual/animation readability or mobile test.",
+    "Movement cycle averages assume survival and no interruption; not actual contact forecasts."
+  ]
+}

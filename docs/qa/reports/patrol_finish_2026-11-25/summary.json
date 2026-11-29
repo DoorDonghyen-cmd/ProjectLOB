@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-25",
+  "scope": "Patrol visual signals, registered launch recoil, compact scale and existing foundry wreck reveal; no patrol wreck mechanic",
+  "checks": {
+    "before": 143,
+    "after": 506,
+    "edge_and_save": 52,
+    "compact": 1
+  },
+  "failures": [],
+  "compact_before": {
+    "error": 38.938117980957,
+    "expected": "(538.0, 134.0)",
+    "factor": 0.55,
+    "pivot": "(524.2396, 97.57436)",
+    "sprite_height": 45.1000005081296
+  },
+  "compact_after": {
+    "error": 0.347558915615082,
+    "expected": "(538.0, 134.0)",
+    "factor": 0.55,
+    "pivot": "(538.3447, 134.0443)",
+    "sprite_height": 81.9999980181456
+  },
+  "runtime_sources": {
+    "redesign/patrol_signal.gd": "593b8d8d4f8be5781c85e0c9ec6e2f8f52b2ef6c1cddccd9dedf0b0d9557922c",
+    "redesign/campaign_hud/patrol_view.gd": "e46ccf364fcfcb68fa9b62fe2e8c2ab2390d6a9b99a9d834f8b7c9ef6b575fe6",
+    "redesign/samples/ranged_battle_view.gd": "4f86a43a777e3d27d997b10b9305b691cc2d59623d9145db10d2e6a35c47f9ae",
+    "redesign/battle_view.gd": "d80a4c88ce2b46f293950f03215eb894693d358d13e022da9f746eabfd7ea633"
+  },
+  "unchanged_rules": [
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\model.gd",
+      "sha256": "A483BA0C09BD39FE3EDD10FD3F62A3F0F9DD00CFB0D199D3C0EB82FFEA1CAE13"
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\faction_combat.gd",
+      "sha256": "5BF08A633432DD4E7DFBE1A11D5F29F2896FD3B33660C463928D318287BE8D32"
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\patrol_roster.gd",
+      "sha256": "46459DCD845DCDCEE9241ABD8D0EECB61F3D86B03FEAC628524A6C4AC9C319D1"
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\ranged.gd",
+      "sha256": "92D6B56DD2D06E875C2399B2C242CF1F6C30571195FBC72EAF604B6B207AF3FA"
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\wreckage.gd",
+      "sha256": "1CE43FC7BFFB457C20D93ECC1A5882A23033FBE495BDB8477601F6B6E3543B11"
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\patrol_animation.gd",
+      "sha256": "31A0D09CC5EE9A9D8DA23F0D16EF56CCB88CFF7CC271601C9DBFFB2E63561A7F"
+    }
+  ],
+  "native_launch": {
+    "samples": 4,
+    "maximum_pivot_error": 0.91059011220932,
+    "maximum_radians": 0.0249682515859604
+  }
+}

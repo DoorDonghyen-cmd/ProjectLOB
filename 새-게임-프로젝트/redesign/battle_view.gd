@@ -25,6 +25,19 @@ var region := 0
 var cohesive_actor_art := true
 const ActorArtStyle = preload("res://redesign/actor_art_style.gd")
 const FONT = preload("res://redesign/combat_pixel_font.tres")
+## 증폭 박자 (2026-11-16): how long an amplified hit shows its plain value before the final number.
+const AMPLIFY_SECONDS := 0.11
+const NUMBER_MARKS := false
+## Short contact beats use the local presentation clock, not the machine's render time.
+const HIT_FLASH_MS := 50
+const FAST_HIT_TINT := Color(1.45, 1.35, 1.2, 1.0)
+const SPARK_SECONDS := 0.16
+const SHAKE_STEPS := [1.0, -1.0, 0.5, -0.5]
+const SPARK_ANGLES := [180.0, 150.0, 210.0, 130.0, 230.0, 165.0, 195.0]
+const BREAK_VELOCITIES := [Vector2(150, -280), Vector2(240, -170), Vector2(60, -340), Vector2(280, -80), Vector2(-50, -250), Vector2(190, -320), Vector2(110, -130)]
+const FINISH_NUMBER := Color("f7e3a1")
+const READOUT_CHIP := Vector2(36, 28)
+const PartIconArt = preload("res://redesign/part_icon_art.gd")
 var readout_layer: Node2D
 var threat_readouts: Dictionary = {}
 var proximity_warning_enabled := false
@@ -50,10 +63,30 @@ var damage_popups: Array = []
 var hit_hp_before: Dictionary = {}
 var damage_anchors: Dictionary = {}
 var pulse := 0.0
+var readout_shown_at := 0
+## Speed-scaled contact clock: holds with hitstop, without stretching the final flash/shake
+## through the cinematic slow motion used by falling chunks and actors.
+var contact_time := 0.0
+var contact_started := -100.0
+## Scene-clock seconds for impact effects, and the impact time of the current readouts.
+var impact_time := 0.0
+var impact_started := -100.0
+var shake_at := -100.0
+var shake_strength := 0.0
+## Finish break (2026-11-17): chunks thrown from each body the finishing shot destroys.
+var finish_breaks: Array = []
+## Magazine crescendo (2026-11-17): the shot's place in this action and the kills so far.
+var volley_index := 0
+var volley_size := 0
+var volley_kills := 0
+## Parts that fired on the current impact; each draws a streak from its chip to the number.
+var streak_parts: Array = []
 var deployment_flash := 0.0
 var new_enemy_indices: Array = []
 var fast_forward := false
 var speed_scale := 1.0
+## 보통 is 0.8 since 2026-11-27, 빠르게 0.55: at or above this the full shake and white hit flash apply.
+const NORMAL_SPEED_FLOOR := 0.7
 var visual_events: Array = []
 var first_shot: Dictionary = {}
 var hovered := -1
@@ -81,7 +114,19 @@ var finish_progress := 0.0
 var finish_focus := Vector2.ZERO
 var finish_frame := Rect2()
 
+## The world camera: finish zoom plus the impact shake. Numbers and HP plaques use
+## readout_camera() so they never shake (presentation feel 2026-11-17).
 func finish_camera() -> Transform2D:
+	var shake := shake_offset()
+	return readout_camera() if shake == Vector2.ZERO else readout_camera().translated(shake)
+
+func shake_offset() -> Vector2:
+	if shake_strength <= 0.0 or fast_forward or not actor_motion_enabled(): return Vector2.ZERO
+	var step := floori((contact_time - shake_at) / 0.03)
+	if step < 0 or step >= SHAKE_STEPS.size(): return Vector2.ZERO
+	return Vector2(roundf(shake_strength * (1.0 if speed_scale >= NORMAL_SPEED_FLOOR else 0.5) * float(SHAKE_STEPS[step])), 0)
+
+func readout_camera() -> Transform2D:
 	if not finish_active or fast_forward or not actor_motion_enabled() or finish_frame.size==Vector2.ZERO: return Transform2D.IDENTITY
 	var weight:=smoothstep(0.0,FINISH_APPROACH,finish_progress)*(1.0-smoothstep(FINISH_RELEASE,1.0,finish_progress))
 	var ceiling:=minf(FINISH_MAX_ZOOM,minf((size.x-16.0)/maxf(1,finish_frame.size.x),(size.y-16.0)/maxf(1,finish_frame.size.y)))
@@ -122,7 +167,12 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint() or not actor_motion_enabled(): return
 	var previous_frame := int(actor_clock * 8.0)
 	actor_clock = fmod(actor_clock + delta*visual_clock_scale(), 120.0)
-	if int(actor_clock * 8.0) != previous_frame: queue_redraw()
+	# Impact effects run on the scene clock: frozen in a hit stop, 0.18× in the finish slow
+	# motion, and scaled by the combat speed like every other animation (2026-11-17).
+	impact_time += delta * visual_clock_scale() / maxf(speed_scale, 0.01)
+	if visual_clock_scale() > 0.0:
+		contact_time += delta / maxf(speed_scale, 0.01)
+	if int(actor_clock * 8.0) != previous_frame or not finish_breaks.is_empty() or impact_time - impact_started < SPARK_SECONDS: queue_redraw()
 
 @export var minimum_battle_height: float = 264.0
 func _ready() -> void:
@@ -140,10 +190,14 @@ func sync(state: Dictionary, prediction: Dictionary = {}) -> void:
 	finish_allowed=false
 	finish_consumed=false
 	finish_active=false
+	# Chunks of the last kill keep falling after the action syncs; drop only finished ones.
+	finish_breaks = finish_breaks.filter(func(item): return impact_time - float(item.at) < float(item.get("life", 1.0)))
 	finish_progress=0.0
 	finish_focus=Vector2.ZERO
 	finish_frame=Rect2()
 	damage_popups.clear()
+	shake_strength = 0.0
+	contact_started = contact_time - 1.0
 	hit_hp_before.clear()
 	damage_anchors.clear()
 	wreckage_impact = false
@@ -252,7 +306,7 @@ func _enemy_at(point: Vector2) -> int:
 	return -1
 
 func _enemy_text(index: int) -> String:
-	var e: Dictionary = enemies[index]
+	var e: Dictionary = status_enemy(index)
 	var weakness := " · 전기 약점 +2" if str(e.get("weakness", "")) == "electric" else ""
 	var focus := "\n집중 %d/3 · 3회 적중마다 추가 피해 4" % int(e.get("focus_hits", 0)) if str(display_state.get("gun", "")) == "burst" and not Content.WeaponRoles.enabled(display_state) else ""
 	return "%s\nHP %d/%d · 장갑 %d · 화상 %d%s\n거리 %dm · 기본 접근 %dm\n%s%s\n누르면 상세 정보를 엽니다" % [e.name, e.hp, e.max_hp, e.def, e.burn, weakness, roundi(e.distance), e.speed, Content.enemy_rule(e,display_state) + "\n" + str(threat_readouts.get(index, {}).get("detail", "")), focus]
@@ -300,6 +354,12 @@ func actor_layer(index: int) -> int:
 	return 6 if index == hovered else 5 if index == target else 1 + _lane(index)
 
 func actor_tint(index: int) -> Color:
+	# A struck body flashes white for ~3 frames before it recoils (2026-11-17). Dark outline
+	# pixels stay dark under the bright modulate, so the silhouette keeps its shape.
+	# '빠르게' (speed_scale 0.55): shots come close together and repeated white flashes hurt the eyes
+	# (user, 2026-11-17). There the body only brightens warmly.
+	if actor_motion_enabled() and not fast_forward and hit_flashing(index):
+		return Color(4.0, 4.0, 4.0, 1.0) if speed_scale >= NORMAL_SPEED_FLOOR else FAST_HIT_TINT
 	var hit := _actor_hit(index) if index == float_target and actor_motion_enabled() else (0.4 if index == hovered else 0.0)
 	return Color(1.0 + hit * 0.3, 1.0 + hit * 0.2, 1.0 + hit * 0.1, 1.0 - pulse if int(enemies[index].hp) <= 0 else 1.0)
 
@@ -368,7 +428,12 @@ func _draw_wreckage() -> void:
 		if int(enemies[i].get("wreckage", 0)) <= 0: continue
 		var rect := _wreckage_rect(i)
 		Pixel.shadow(self, enemy_feet(i), rect.size.x - 12.0)
-		draw_texture_rect(MOLD_WRECKAGE, rect, false)
+		var opacity:=1.0
+		if actor_motion_enabled() and not fast_forward and damage_popups.any(func(entry):return int(entry.target)==i and bool(entry.kill)):
+			opacity=lerpf(0.2,1.0,clampf(pulse,0.0,1.0))
+		# Cover blocks immediately in the model; its original art emerges while
+		# the defeated body fades, before the next input becomes available.
+		draw_texture_rect(MOLD_WRECKAGE, rect, false,Color(1,1,1,opacity))
 
 func _draw_wreckage_readouts(canvas: CanvasItem) -> void:
 	for i in range(enemies.size()):
@@ -392,6 +457,74 @@ func distance_label_rect(index: int) -> Rect2:
 	var height := ceilf(FONT.get_height(20)) + 4.0
 	return Rect2(Vector2(clampf(enemy_feet(index).x - 40, 4, size.x - 84), size.y - height - 2 - BOTTOM_STATUS_HEIGHT).round(), Vector2(80, height))
 
+func _over_plaque(rect: Rect2) -> bool:
+	for other in _alive_indices():
+		if rect.intersects(enemy_plaque(other)): return true
+	return false
+
+func hit_flashing(index: int) -> bool:
+	if fast_forward or not actor_motion_enabled() or contact_time - contact_started >= HIT_FLASH_MS / 1000.0: return false
+	return damage_popups.any(func(entry): return int(entry.target) == index and int(entry.amount) > 0)
+
+## Warm metal sparks thrown back toward the shooter from the struck body (2026-11-17).
+## Deterministic angles; no random stream.
+func _draw_hit_sparks(canvas: CanvasItem) -> void:
+	if damage_popups.is_empty() or not actor_motion_enabled() or fast_forward: return
+	var t := (impact_time - impact_started) / SPARK_SECONDS
+	if t >= 1.0 or t < 0.0: return
+	var eased := 1.0 - pow(1.0 - t, 2.0)
+	for entry in damage_popups:
+		if int(entry.amount) <= 0 or str(entry.get("kind", "")) != "shot": continue
+		var index := int(entry.target)
+		if _visual_entity(index).is_empty(): continue
+		var point: Vector2 = damage_anchors.get(index, enemy_position(index)) + Vector2(-10, -4)
+		# Steam quality (2026-11-24): one more spark, thrown further and larger at first, so a plain hit
+		# reads at desk distance (3 sparks of 4px were lost on a 1080p stage).
+		var count := mini(SPARK_ANGLES.size(), 4 + int(entry.get("emphasis", 0)) + int(entry.get("crescendo", 0)))
+		for n in range(count):
+			var angle := deg_to_rad(float(SPARK_ANGLES[n]))
+			var reach := (12.0 + 30.0 * eased) * (1.0 - 0.12 * n)
+			var at := point + Vector2(cos(angle), sin(angle)) * reach + Vector2(0, 10.0 * t * t)
+			var side := 6.0 if t < 0.35 else 4.0 if t < 0.7 else 2.0
+			canvas.draw_rect(Rect2((at - Vector2(side, side) * 0.5).round(), Vector2(side, side)), Color("f4ead0").lerp(Color("edc47a"), t) * Color(1, 1, 1, 1.0 - t))
+
+## The finishing body breaks: stepped metal chunks fly away from the shot, fall and rest on the
+## floor, then fade. Fixed velocities, no random stream. On the scene clock (impact_time): in the
+## finish they rise slowly through the 0.18× slow motion while the camera holds, then fall as time
+## returns and the camera pulls out (user: 파편과 슬로우·확대 싱크, 2026-11-17).
+func _draw_finish_breaks(canvas: CanvasItem) -> void:
+	if finish_breaks.is_empty() or not actor_motion_enabled() or fast_forward: return
+	for item in finish_breaks:
+		# Plain kills throw lighter chunks: the finish's dark ramp vanished against the stage.
+		var ramp: Array = [Color("2b343a"), Color("6f7f86"), Color("b9b6a2"), Color("a8693f")] if item.get("finish", true) else [Color("6f7f86"), Color("b9b6a2"), Color("e6dcc0"), Color("c98a55")]
+		var t := impact_time - float(item.at)
+		var life := float(item.get("life", 1.0))
+		var gravity := float(item.get("gravity", 900.0))
+		if t < 0.0 or t > life: continue
+		var fade := 1.0 - smoothstep(life * 0.7, life, t)
+		var scale_value: float = item.scale
+		for n in range(int(item.get("count", BREAK_VELOCITIES.size()))):
+			var velocity: Vector2 = BREAK_VELOCITIES[(n + int(item.seed)) % BREAK_VELOCITIES.size()] * scale_value
+			velocity.y *= float(item.get("lift", 1.0))
+			var side := roundf((10.0 - (n % 3) * 2.0) * scale_value)
+			# Chunks start at the body's edge, so the break reads on the impact frame itself.
+			var origin: Vector2 = item.center + velocity.normalized() * 26.0 * scale_value
+			var at: Vector2 = origin + Vector2(velocity.x * t, velocity.y * t + 0.5 * gravity * t * t)
+			var floor_y: float = float(item.floor) - side
+			if at.y > floor_y:
+				# Landed: stop where it first touched the floor.
+				var land := (-velocity.y + sqrt(maxf(0.0, velocity.y * velocity.y + 2.0 * gravity * (floor_y - origin.y)))) / gravity
+				at = Vector2(origin.x + velocity.x * land, floor_y)
+			var chunk := Rect2(at.round(), Vector2(side, side))
+			canvas.draw_rect(chunk.grow(1), Color(Color("0b1214"), fade))
+			canvas.draw_rect(chunk, Color(ramp[n % 3], fade))
+			canvas.draw_rect(Rect2(chunk.position, Vector2(side, 2)), Color(ramp[2] if n % 3 != 2 else ramp[3], fade))
+
+func enemy_body_rect(index: int) -> Rect2:
+	var kind := str(enemies[index].kind)
+	var lift := 18.0 if kind in ["caster", "absorber", "stance"] else 0.0
+	return Pixel.sprite_rect(kind, enemy_feet(index) - Vector2(0, lift))
+
 func enemy_head_y(index: int) -> float:
 	var kind := str(enemies[index].kind)
 	var lift := 18.0 if kind in ["caster", "absorber", "stance"] else 0.0
@@ -400,13 +533,16 @@ func enemy_head_y(index: int) -> float:
 func enemy_hud_width(_index: int) -> float:
 	return minf(160, (size.x - 244.0) / 4.0 - 8)
 
+func status_enemy(index: int) -> Dictionary:
+	return preload("res://redesign/faction_combat.gd").view_enemy(enemies,index)
+
 func enemy_status_layout(index: int) -> Dictionary:
 	var width := enemy_hud_width(index)
 	var hp_right := 31.0 + FONT.get_string_size(str(int(enemies[index].hp)), HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 10.0
 	var right := width - 7.0
 	var row := 0
 	var cells: Array = []
-	for entry in EnemyStatusIcons.entries(enemies[index]):
+	for entry in EnemyStatusIcons.entries(status_enemy(index)):
 		var cell_width := 25.0 + ceilf(FONT.get_string_size(str(entry.value), HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x)
 		if right - cell_width < (hp_right if row == 0 else 7.0):
 			row += 1
@@ -548,6 +684,19 @@ func _capture_damage_anchors() -> void:
 
 func _set_damage_popups(result: Dictionary) -> void:
 	damage_popups = _damage_entries(result)
+	readout_shown_at = Time.get_ticks_msec()
+	contact_started = contact_time
+	impact_started = impact_time
+
+## The existing number swap follows the rising audio cue's 0.11s landing in real time.
+## Keep it independent of hitstop and the final slow motion.
+func amplify_elapsed() -> float:
+	return (Time.get_ticks_msec() - readout_shown_at) / 1000.0
+
+func amplifying(entry: Dictionary) -> bool:
+	# The finish shows its final number at once: a huge plain "2" deflated the climax (2026-11-17).
+	if finish_active: return false
+	return actor_motion_enabled() and not str(entry.get("base_number", "")).is_empty() and amplify_elapsed() < AMPLIFY_SECONDS
 
 func _damage_entries(result: Dictionary) -> Array:
 	var entries: Array = [preload("res://redesign/damage_readout.gd").entry(result)]
@@ -580,14 +729,22 @@ func damage_popup_layout(entries: Array = [], defeated: Array = []) -> Array:
 		var left := clampf(point.x-width*0.5,4,size.x-width-4)
 		var emphasis:=int(entry.get("emphasis",0))
 		var available := size.y-8
-		var font_size := int([36,44,56,64][emphasis])
-		if finish_active and entry.kill: font_size=72
-		var pop_height := 8 if emphasis >= 2 else 4
+		# Whole multiples of the font's 16px grid (font audit 2026-11-15); the pop below is a brief
+		# animation on top of a grid size.
+		var font_size := int([32,48,48,64][emphasis])
+		if finish_active and entry.kill: font_size=80
+		# Steam quality (2026-11-24): the plain number punches in too (4 → 8), big ones harder (8 → 12).
+		var pop_height := 12 if emphasis >= 2 else 8
 		if entry.get("activated", false): pop_height += 4
+		pop_height += 2 * int(entry.get("crescendo", 0))
 		var pop := 0 if not actor_motion_enabled() else int(pop_height * (1.0 - clampf(pulse / 0.25, 0, 1)))
+		# 증폭 박자: the amplified number pops harder, when it replaces the plain value.
+		if actor_motion_enabled() and not str(entry.get("base_number", "")).is_empty():
+			var grown := amplify_elapsed() - AMPLIFY_SECONDS
+			pop = 0 if grown < 0 else int((pop_height + 8) * (1.0 - clampf(grown / 0.14, 0, 1)))
+		while font_size > 16 and FONT.get_height(font_size+pop)+22 > available: font_size -= 16
+		while font_size > 16 and FONT.get_string_size(entry.number,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size+pop).x > width: font_size -= 16
 		font_size += pop
-		while font_size > 24 and FONT.get_height(font_size)+22 > available: font_size -= 2
-		while font_size > 24 and FONT.get_string_size(entry.number,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x > width: font_size -= 2
 		var rise := 0.0 if not actor_motion_enabled() else roundf(4.0*(1.0-pulse)*(1.0-pulse))
 		var extra_height := rise + 18.0 + (16.0 if not str(entry.get("ledger", "")).is_empty() else 0.0)
 		var top_limit := 4.0
@@ -596,15 +753,91 @@ func damage_popup_layout(entries: Array = [], defeated: Array = []) -> Array:
 			var clear_top := plaque.end.y + 3.0
 			var clear_height := size.y - clear_top - 4.0
 			if left < plaque.end.x and left + width > plaque.position.x and FONT.get_height(24) + extra_height <= clear_height:
-				while font_size > 24 and FONT.get_height(font_size) + extra_height > clear_height: font_size -= 2
+				while font_size - pop > 16 and FONT.get_height(font_size) + extra_height > clear_height: font_size -= 16
 				top_limit = maxf(top_limit, clear_top)
 		var height := FONT.get_height(font_size) + extra_height
 		var bottom_limit := maxf(4.0, size.y - height - 4.0)
+		# Stay above the lane badges and the reserve count drawn at the enemies' feet (2026-11-16).
+		bottom_limit = maxf(top_limit, minf(bottom_limit, ground_y() - (height - rise) - 2.0))
 		var top := clampf(point.y - height * 0.5, top_limit, bottom_limit)
+		# 2026-11-16 presentation audit: a plain hit ("3", 32px) centred on the body blended into the
+		# sprite. It sits above the head, on the background, instead.
+		# Above the head when it clears the HP plaque; on short stages, in front of the body (the side
+		# the shot came from).
+		if emphasis == 0 and index >= 0 and index < enemies.size() and int(enemies[index].get("wreckage", 0)) <= 0:
+			var block := height - rise
+			var above := enemy_head_y(index) - 4.0 - block
+			var clear := top_limit if int(enemies[index].hp) <= 0 else enemy_plaque(index).end.y + 3.0
+			if above >= maxf(top_limit, clear): top = above
+			else:
+				var body := enemy_body_rect(index)
+				var number_w := FONT.get_string_size(str(entry.number), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+				if not str(entry.get("label", "")).is_empty(): number_w = maxf(number_w, FONT.get_string_size(fitted_label(str(entry.label), width), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x)
+				left = clampf(body.position.x - 6.0 - number_w * 0.5 - width * 0.5, 4, size.x - width - 4)
+		# 2026-11-16 presentation audit: two readouts of one volley never share a spot (a "1" over a
+		# "15" read as "115"). Collide on the drawn text, not the 160px slot. A later readout steps
+		# above an earlier one, then below, then to the side when the stage is too short.
+		var content_w := FONT.get_string_size(str(entry.number), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		if not str(entry.get("label", "")).is_empty(): content_w = maxf(content_w, FONT.get_string_size(fitted_label(str(entry.label), width), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x)
+		if not str(entry.get("ledger", "")).is_empty(): content_w = maxf(content_w, FONT.get_string_size(str(entry.ledger), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x)
+		content_w = minf(width, content_w + 8.0)
+		# Kept off the HP plaques: when the lane-badge limit pushes a readout up into a plaque
+		# (1170×540, 2026-11-16), it steps in front of the struck body instead.
+		# Finish (2026-11-17): the finishing number never covers the body that breaks. Above the
+		# head when the stage allows, otherwise in front of the body.
+		if finish_active and entry.kill and index >= 0 and index < enemies.size():
+			var body := enemy_body_rect(index)
+			# Decide on the settled block (no pop, no rise) so the number never jumps sides mid-hold.
+			var settled := FONT.get_height(80) + 18.0 + (16.0 if not str(entry.get("ledger", "")).is_empty() else 0.0)
+			if body.position.y - 6.0 - settled >= top_limit: top = maxf(top_limit, body.position.y - 6.0 - (height - rise))
+			else:
+				# The widest line decides: the finishing ledger is wider than the number and used to
+				# reach into the body on 844×390 (2026-11-17).
+				var block_w := FONT.get_string_size(str(entry.number), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+				if not str(entry.get("label", "")).is_empty(): block_w = maxf(block_w, FONT.get_string_size(fitted_label(str(entry.label), width), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x)
+				if not str(entry.get("ledger", "")).is_empty(): block_w = maxf(block_w, FONT.get_string_size(str(entry.ledger), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 8.0)
+				left = clampf(body.position.x - 8.0 - block_w * 0.5 - width * 0.5, 4, size.x - width - 4)
+		elif index >= 0 and index < enemies.size() and int(enemies[index].get("wreckage", 0)) <= 0 and _over_plaque(Rect2(left + (width - content_w) * 0.5, top, content_w, height - rise)):
+			left = clampf(enemy_body_rect(index).position.x - 6.0 - content_w * 0.5 - width * 0.5, 4, size.x - width - 4)
+		# Part icons beside the number widen what other readouts must avoid.
+		var icon_count := mini(2, (entry.get("parts", []) as Array).size())
+		if icon_count > 0: content_w = minf(size.x - 8.0, content_w + 2.0 * (icon_count * (READOUT_CHIP.x + 4.0) + 6.0))
+		var body_h := height - rise
+		var content := func(l: float, t: float) -> Rect2: return Rect2(l + (width - content_w) * 0.5, t, content_w, body_h)
+		for attempt in range(6):
+			var hit: Rect2 = Rect2()
+			for placed in output:
+				if content.call(left, top).intersects(placed.content.grow(2)): hit = placed.content; break
+			if hit.size == Vector2.ZERO: break
+			var above := hit.position.y - body_h - 4.0
+			var below := hit.end.y + 4.0
+			if above >= top_limit: top = above
+			elif below <= bottom_limit: top = below
+			else:
+				# No vertical room: beside the earlier readout, on the side with more space.
+				var right_left := hit.end.x + 4.0 - (width - content_w) * 0.5
+				var left_left := hit.position.x - 4.0 - content_w - (width - content_w) * 0.5
+				left = clampf(right_left if hit.get_center().x < size.x * 0.5 else left_left, 4, size.x - width - 4)
 		var baseline := Vector2(left,top+rise+FONT.get_ascent(font_size))
 		var bounds := Rect2(left,top, width, height-rise)
-		output.append({"entry":entry,"baseline":baseline.round(),"font_size":font_size,"bounds":bounds})
+		output.append({"entry":entry,"baseline":baseline.round(),"font_size":font_size,"bounds":bounds,"content":content.call(left, top)})
 	return output
+
+## The label under a number at the 16px grid: the parts that fit, in order, keeping 처치 last.
+## Never shrinks the font below the grid (font audit 2026-11-15).
+static func fitted_label(label: String, width: float, font: Font = null) -> String:
+	if font == null: font = FONT
+	if font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= width: return label
+	var parts: Array = Array(label.split(" · "))
+	var kill := parts.has("처치")
+	parts.erase("처치")
+	var kept: Array = []
+	for part in parts:
+		var trial: Array = kept + [part] + (["처치"] if kill else [])
+		if font.get_string_size(" · ".join(trial), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= width: kept.append(part)
+		else: break
+	if kill: kept.append("처치")
+	return " · ".join(kept) if not kept.is_empty() else str(parts[0]) if not parts.is_empty() else label
 
 func _draw_damage_readouts(canvas: CanvasItem = null) -> void:
 	if canvas == null: canvas = self
@@ -615,16 +848,21 @@ func _draw_damage_readouts(canvas: CanvasItem = null) -> void:
 		var at: Vector2 = item.baseline
 		var width := float(item.bounds.size.x)
 		var font_size := int(item.font_size)
-		preload("res://redesign/impact_style.gd").number_marks(canvas,item,FONT,alpha)
-		canvas.draw_string_outline(FONT,at,entry.number,HORIZONTAL_ALIGNMENT_CENTER,width,font_size,5,Color("11222a",alpha))
-		canvas.draw_string(FONT,at+Vector2(2,3),entry.number,HORIZONTAL_ALIGNMENT_CENTER,width,font_size,Color("11222a",alpha))
-		canvas.draw_string(FONT,at,entry.number,HORIZONTAL_ALIGNMENT_CENTER,width,font_size,color)
+		# 2026-11-16: the operator marks beside the number did not read; colour, size and the label
+		# carry the enhancement instead.
+		if NUMBER_MARKS: preload("res://redesign/impact_style.gd").number_marks(canvas,item,FONT,alpha)
+		if finish_active and entry.kill: color = Color(FINISH_NUMBER, alpha)
+		var shown := str(entry.number)
+		if amplifying(entry):
+			shown = str(entry.base_number)
+			color = Color("e6e8d4", alpha)
+		canvas.draw_string_outline(FONT,at,shown,HORIZONTAL_ALIGNMENT_CENTER,width,font_size,5,Color("11222a",alpha))
+		canvas.draw_string(FONT,at+Vector2(2,3),shown,HORIZONTAL_ALIGNMENT_CENTER,width,font_size,Color("11222a",alpha))
+		canvas.draw_string(FONT,at,shown,HORIZONTAL_ALIGNMENT_CENTER,width,font_size,color)
 		if not str(entry.label).is_empty():
 			var label_at := at+Vector2(0,18)
-			var label: String = entry.label
-			if FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x>width: label = label.replace(" · 처치","")
+			var label: String = fitted_label(str(entry.label), width)
 			var label_size := 16
-			while label_size>12 and FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x>width: label_size-=1
 			canvas.draw_string_outline(FONT,label_at,label,HORIZONTAL_ALIGNMENT_CENTER,width,label_size,3,Color("11222a",alpha))
 			canvas.draw_string(FONT,label_at,label,HORIZONTAL_ALIGNMENT_CENTER,width,label_size,Color(entry.get("label_color",entry.color),alpha))
 		var ledger := str(entry.get("ledger",""))
@@ -643,6 +881,80 @@ func _draw_damage_readouts(canvas: CanvasItem = null) -> void:
 			for sign_x in [-1,1]:
 				canvas.draw_rect(Rect2(center+Vector2(sign_x*spread,-8),Vector2(4,4)),color)
 				canvas.draw_rect(Rect2(center+Vector2(sign_x*(spread+4),0),Vector2(6,2)),color)
+
+## 2026-11-16 presentation audit ("원인과 결과가 떨어져 있다"): the chip of each part that fired
+## lights, and a pixel streak runs from it to the number, arriving as the number grows.
+## Screen space: the strip does not follow the finish camera, the number does.
+func _draw_part_streaks(canvas: CanvasItem) -> void:
+	if streak_parts.is_empty() or damage_popups.is_empty() or not actor_motion_enabled(): return
+	var strip := get_node_or_null("PartStrip") as Control
+	if strip == null or not strip.visible: return
+	var layout := damage_popup_layout()
+	if layout.is_empty(): return
+	var item: Dictionary = layout[0]
+	var goal: Vector2 = readout_camera() * (Vector2(item.baseline) + Vector2(float(item.bounds.size.x) * 0.5, -float(item.font_size) * 0.35))
+	var elapsed := amplify_elapsed()
+	var lit := Color("f3cf73")
+	var order := 0
+	for chip in strip.get_children():
+		if not chip.visible or not streak_parts.has(str(chip.get_meta("part", ""))): continue
+		var t := (elapsed - order * 0.03) / AMPLIFY_SECONDS
+		order += 1
+		if t <= 0.0 or t > 2.6: continue
+		var chip_rect := Rect2(strip.position + chip.position, chip.size)
+		var flash := 1.0 - clampf((t - 1.0) / 1.6, 0, 1)
+		canvas.draw_rect(chip_rect.grow(2), Color(lit, 0.9 * flash), false, 2.0)
+		canvas.draw_rect(chip_rect, Color(lit, 0.22 * flash))
+		var source := chip_rect.get_center()
+		var head := clampf(t, 0, 1)
+		var tail := clampf(t - 0.45, 0, 1)
+		if tail >= 1.0: continue
+		var steps := maxi(1, int(source.distance_to(goal) / 6.0))
+		for s in range(steps + 1):
+			var f := float(s) / steps
+			if f < tail or f > head: continue
+			var near := (f - tail) / maxf(0.01, head - tail)
+			var w := 2.0 if near < 0.5 else 4.0
+			canvas.draw_rect(Rect2((source.lerp(goal, f) - Vector2(w, w) * 0.5).round(), Vector2(w, w)), Color(lit, 0.35 + 0.65 * near))
+
+## 2026-11-16 (user: "파츠 아이콘 숫자 옆에 붙이는 것도 진행해 줘"): the icons of the parts that
+## fired sit left of the number, in the part strip's chip style, from the moment the streak lands.
+## Screen space, because the icon art resets the canvas transform.
+func _draw_readout_parts(canvas: CanvasItem) -> void:
+	if damage_popups.is_empty(): return
+	var motion := actor_motion_enabled()
+	var since := amplify_elapsed() - AMPLIFY_SECONDS if motion else 1.0
+	if since < 0.0: return
+	var alpha := 1.0 if not motion else clampf((1.0 - pulse) / 0.24, 0, 1)
+	if alpha < 0.5: return
+	var lit := Color("f3cf73")
+	var cam := readout_camera()
+	for item in damage_popup_layout():
+		var entry: Dictionary = item.entry
+		var ids: Array = entry.get("parts", [])
+		if ids.is_empty(): continue
+		var font_size := int(item.font_size)
+		var width := float(item.bounds.size.x)
+		var at: Vector2 = item.baseline
+		var shown := str(entry.base_number) if amplifying(entry) else str(entry.number)
+		var text_w := FONT.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		var mid_y := at.y - FONT.get_ascent(font_size) * 0.45
+		var number_left: Vector2 = cam * Vector2(at.x + (width - text_w) * 0.5, mid_y)
+		var number_right: Vector2 = cam * Vector2(at.x + (width + text_w) * 0.5, mid_y)
+		var count := mini(2, ids.size())
+		var total := count * READOUT_CHIP.x + (count - 1) * 4.0
+		var x := number_left.x - 6.0 - total
+		if x < 4.0: x = number_right.x + 6.0
+		var lift := 0.0 if not motion else roundf(6.0 * (1.0 - clampf(since / 0.12, 0, 1)))
+		for n in range(count):
+			var chip := Rect2(Vector2(x + n * (READOUT_CHIP.x + 4.0), number_left.y - READOUT_CHIP.y * 0.5 - lift).round(), READOUT_CHIP)
+			canvas.draw_rect(chip, Color(0.031, 0.067, 0.067, 0.92))
+			canvas.draw_rect(chip, lit, false, 2.0)
+			PartIconArt.draw(canvas, str(ids[n]), chip.get_center().floor(), lit, 0.7)
+		if ids.size() > count:
+			var extra_at := Vector2(x - 4.0 - FONT.get_string_size("+%d" % (ids.size() - count), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, number_left.y + 6.0 - lift)
+			canvas.draw_string_outline(FONT, extra_at, "+%d" % (ids.size() - count), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 3, Color("11222a"))
+			canvas.draw_string(FONT, extra_at, "+%d" % (ids.size() - count), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, lit)
 
 func _draw_projectiles(_canvas: CanvasItem) -> void:
 	pass
@@ -721,6 +1033,7 @@ func _draw_enemy_plaque(index: int, canvas: CanvasItem = null) -> void:
 		canvas.draw_line(Vector2(rect.get_center().x, rect.end.y).round(), Vector2(enemy_feet(index).x, enemy_head_y(index) - 3).round(), Color("dfbd7e") if index == hovered else Color("718e99"), 2 if index == hovered else 1, false)
 
 func _draw_hud_text(position: Vector2, text: String, alignment: int, width: float, font_size: int, color: Color, canvas: CanvasItem = null) -> void:
+	font_size = preload("res://redesign/line_skin.gd").hud_step(font_size)
 	if canvas == null: canvas = self
 	# A narrow dark contour protects glyphs on bright architecture without a box.
 	canvas.draw_string(FONT, position + Vector2(1, 2), text, alignment, width, font_size, Color("102028"))
@@ -788,10 +1101,21 @@ func _draw_statuses(pos: Vector2, e: Dictionary) -> void:
 		draw_colored_polygon(PackedVector2Array([flame + Vector2(0, -7), flame + Vector2(5, 0), flame + Vector2(1, 7), flame + Vector2(-4, 3)]), Ammo.ATTRIBUTE_COLORS.fire)
 		draw_string(FONT, flame + Vector2(7, 5), str(e.burn), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Ammo.ATTRIBUTE_COLORS.fire)
 
+var _frame_clock: Node
+
+## The frame tick this view's animations wait on; freed with the view (redesign/frame_clock.gd).
+func _clock() -> Node:
+	if _frame_clock == null or not is_instance_valid(_frame_clock):
+		_frame_clock = preload("res://redesign/frame_clock.gd").new()
+		_frame_clock.name = "FrameClock"
+		add_child(_frame_clock, false, Node.INTERNAL_MODE_BACK)
+	return _frame_clock
+
 func _animate(duration: float, callback: Callable) -> void:
 	var elapsed := 0.0
+	var clock := _clock()
 	while elapsed < duration:
-		await get_tree().process_frame
+		await clock.tick
 		elapsed += get_process_delta_time() / maxf(speed_scale, 0.01) * (20.0 if fast_forward else 1.0)
 		callback.call(minf(1.0, elapsed / duration))
 		queue_redraw()
@@ -874,7 +1198,12 @@ func play_action(before: Dictionary, after: Dictionary, results: Array, advance_
 	finish_allowed=str(after.phase) in ["reward","won"] and after.get("reinforcements",[]).is_empty() and after.enemies.all(func(enemy): return int(enemy.hp)<=0)
 	compact_lanes = false
 	visual_events.clear()
+	volley_size = results.size()
+	volley_kills = 0
+	var shot_number := 0
 	for result in results:
+		volley_index = shot_number
+		shot_number += 1
 		focus_flash = -1
 		wreckage_impact = result.has("wreckage_hit")
 		projectile_target = int(result.target)
@@ -914,6 +1243,7 @@ func play_action(before: Dictionary, after: Dictionary, results: Array, advance_
 			_visual_entity(int(secondary.target)).hp = secondary.hp
 			if secondary.has("barrier"): _visual_entity(int(secondary.target)).barrier = secondary.barrier
 			if secondary.has("exposure_left"): _visual_entity(int(secondary.target)).exposure_left=int(secondary.exposure_left)
+			if secondary.has("shield_open_left"): _visual_entity(int(secondary.target)).shield_open_left=int(secondary.shield_open_left)
 			if secondary.has("focus_hits"): _visual_entity(int(secondary.target)).focus_hits = secondary.focus_hits
 			if secondary.has("burn"): _visual_entity(int(secondary.target)).burn = secondary.burn
 			if secondary.has("wreckage_left"): _visual_entity(int(secondary.target)).wreckage = int(secondary.wreckage_left)
@@ -934,6 +1264,32 @@ func play_action(before: Dictionary, after: Dictionary, results: Array, advance_
 		caption = "%s · %s" % [Ammo.SHORT[result.id], float_text]
 		if int(result.get("focus_damage", 0)) > 0: focus_flash = target
 		_set_damage_popups(result)
+		streak_parts = result.get("part_effects", []).map(func(effect): return str(effect.id))
+		# Weight on big hits and kills only: a 2px horizontal shake of the world (2026-11-17).
+		var kills := damage_popups.filter(func(entry): return entry.kill).size()
+		volley_kills += kills
+		var last_shot := volley_size > 1 and volley_index == volley_size - 1 and int(result.get("damage", 0)) > 0
+		for entry in damage_popups: entry["crescendo"] = mini(volley_index, 2)
+		# Weight rises through the magazine: finish 3px, a second kill in one action 3px, any kill or
+		# big hit 2px, the closing shot 1px.
+		# Steam quality (2026-11-24): any shot that does damage also lands 1px. The first ten minutes
+		# of a run are 3–4 damage 일반탄, which had no weight at all (feel_1920_x2 frames).
+		var landed := damage_popups.any(func(entry): return int(entry.get("amount", 0)) > 0 and str(entry.get("kind", "")) == "shot")
+		var strength := 3.0 if finish_active else 3.0 if kills > 0 and volley_kills >= 2 else 2.0 if kills > 0 or damage_popups.any(func(entry): return int(entry.get("emphasis", 0)) >= 2) else 1.0 if last_shot or landed else 0.0
+		if strength > 0.0:
+			shake_at = contact_time; shake_strength = strength
+		for entry in damage_popups:
+			var index := int(entry.target)
+			if not entry.kill or index < 0 or index >= enemies.size(): continue
+			var body := enemy_body_rect(index)
+			# A finish breaks into seven chunks; any other kill throws three small ones.
+			var chunk_scale := clampf(body.size.y / 96.0, 0.7, 1.6) * (1.0 if finish_active else 0.75)
+			var gravity := 1500.0 if finish_active else 900.0
+			# Short stages (844×390): the highest chunk peaks below the readouts at the top.
+			var rise := 340.0 * chunk_scale
+			var room := maxf(16.0, body.get_center().y - 26.0 * chunk_scale - 56.0)
+			var lift := minf(1.0, sqrt(room / (rise * rise / (2.0 * gravity))))
+			finish_breaks.append({"center": body.get_center(), "floor": enemy_feet(index).y, "scale": chunk_scale, "at": impact_time, "seed": index, "count": BREAK_VELOCITIES.size() if finish_active else 3, "life": 1.0 if finish_active else 0.8, "gravity": gravity, "lift": lift, "finish": finish_active})
 		shot_impacted.emit(result)
 		for effect in result.get("part_effects", []):
 			visual_events.append({"kind": "part", "id": effect.id, "label": effect.label, "target": target, "bullet": result.id})
@@ -943,6 +1299,7 @@ func play_action(before: Dictionary, after: Dictionary, results: Array, advance_
 		await _impact_motion(0.36, func(t: float): pulse = t; enemy.distance = lerpf(distance, distance + float(result.push), t))
 		float_target = -1
 		damage_popups.clear()
+		streak_parts.clear()
 		hit_hp_before.clear()
 		chain_targets.clear()
 		pulse = 0.0

@@ -2,6 +2,9 @@
 extends "res://redesign/samples/shop_terminal_review/item_glyph.gd"
 
 func _draw() -> void:
+	if preload("res://redesign/part_equipment_art.gd").enabled:
+		super._draw()
+		return
 	if item_id != "third_striker":
 		super._draw()
 		return

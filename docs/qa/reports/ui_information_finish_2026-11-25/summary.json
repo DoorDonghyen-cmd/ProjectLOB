@@ -1,0 +1,440 @@
+{
+  "date": "2026-11-25",
+  "scope": "Production information/typography only; approved composition and economy/combat/save rules retained.",
+  "targeted_checks": 58,
+  "targeted_failures": [],
+  "included_native_images": 28,
+  "screens": [
+    {
+      "phase": "before",
+      "key": "forge_initial",
+      "file": "before/forge_initial_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "b423a9e66bd9b9bbbbeca2731e158a41fa077910a13c8c8c923128e0c025017d"
+    },
+    {
+      "phase": "before",
+      "key": "forge_after",
+      "file": "before/forge_after_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "879f7b042e31d9cdd65391f46c500046be7a93676ca69b87856e3406b49240df"
+    },
+    {
+      "phase": "before",
+      "key": "forge_part",
+      "file": "before/forge_part_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "093eeb314d282190b87fe860e8a21d31ef53cbbeac553a05853678ed95873cf9"
+    },
+    {
+      "phase": "before",
+      "key": "forge_poor",
+      "file": "before/forge_poor_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "3844967390e9202d587e255d96f598c708bc0bf7409d00f527b3d914446c693d"
+    },
+    {
+      "phase": "before",
+      "key": "build_full",
+      "file": "before/build_full_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "2741e6e99dd08a27f11a223e5750faa3ed1b552835ae0b2bb45999fa18ddc487"
+    },
+    {
+      "phase": "before",
+      "key": "result_empty",
+      "file": "before/result_empty_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "190f4d76ecc42314a2c4d16ebdbc5091a55b0c8354f717e1299cfb4e9387f775"
+    },
+    {
+      "phase": "before",
+      "key": "forge_initial",
+      "file": "before/forge_initial_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "a01bdedb9a6a118e66ca3cbd5dd7ef999c546319aaa67384fa80f7961fede492"
+    },
+    {
+      "phase": "before",
+      "key": "forge_after",
+      "file": "before/forge_after_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "3e41586e1abd153c7b486a3b2c301f4cf03ed8b9abac9b551168a4dc13753571"
+    },
+    {
+      "phase": "before",
+      "key": "forge_part",
+      "file": "before/forge_part_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "a3f846bb61d67b917fd1c1d0f2feee8ef21fc52b5d2f18456e2653c23938e133"
+    },
+    {
+      "phase": "before",
+      "key": "forge_poor",
+      "file": "before/forge_poor_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "5637bca4610a32267b34c6c16ed27e8b8b73e390d608944a2af5279074abaa79"
+    },
+    {
+      "phase": "before",
+      "key": "build_full",
+      "file": "before/build_full_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "4c0d07c05cabf58064d4571e1127944cde3bd723042526579536460e3d55fa90"
+    },
+    {
+      "phase": "before",
+      "key": "result_empty",
+      "file": "before/result_empty_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "aa785781df5319ed44d85cbf5f528ef9fdb0d86d1b72ffef82c15faf15a6087b"
+    },
+    {
+      "phase": "after",
+      "key": "forge_initial",
+      "file": "after/forge_initial_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "280c0b8efe0e117a0ce645bdd588ff4a1e6e67a856e998e507e4e803e5ce1dd5"
+    },
+    {
+      "phase": "after",
+      "key": "forge_after",
+      "file": "after/forge_after_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "5386e575cd3abaeea659cfaa9041b0fe3df9af69ac98e83801ed764a1277ea97"
+    },
+    {
+      "phase": "after",
+      "key": "forge_part",
+      "file": "after/forge_part_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "3133a4db716c14f1ebb5a25d2291a87e154b002c48731cf61fd10438c3c6ddc8"
+    },
+    {
+      "phase": "after",
+      "key": "forge_poor",
+      "file": "after/forge_poor_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "dcafbdcb969da779b56f281bc3150565b12d41819a383e6caa603195166479a8"
+    },
+    {
+      "phase": "after",
+      "key": "build_full",
+      "file": "after/build_full_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "1dd7f3779683069c754cf9c914134f734a9edf9a66081d19a28d0edc2e79708d"
+    },
+    {
+      "phase": "after",
+      "key": "result_full",
+      "file": "after/result_full_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "3875c1999aab7fc41ee8c4c17c6588b4d82685ecbc367922a23ec40c39043676"
+    },
+    {
+      "phase": "after",
+      "key": "result_without_core",
+      "file": "after/result_without_core_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "72913185388f8ce37e3d12e6f0abb674afec7249076b0b143dba98b8f6148b64"
+    },
+    {
+      "phase": "after",
+      "key": "result_empty",
+      "file": "after/result_empty_1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "06fabe8ee9f3e50233ec830839b2337f00fa4072be0554298eafd744fa8a1c77"
+    },
+    {
+      "phase": "after",
+      "key": "forge_initial",
+      "file": "after/forge_initial_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "2e3c88e6a0f1c2d4c21c72f383990448058c1df1f61a64442873f8fc62ee4676"
+    },
+    {
+      "phase": "after",
+      "key": "forge_after",
+      "file": "after/forge_after_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "6dc9db8ac1ddbaa399fe59114d70fa32938fead12bbb73acd038ab3da3b76193"
+    },
+    {
+      "phase": "after",
+      "key": "forge_part",
+      "file": "after/forge_part_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "dc11cf890679fa8b580fde88034df0e1a84f0bc9c876ea6479902476b56b49ba"
+    },
+    {
+      "phase": "after",
+      "key": "forge_poor",
+      "file": "after/forge_poor_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "controlled current forge; actual growth/part commands, unchanged costs",
+      "sha256": "1668b22777364abc109f3a4e970f5d4637691e752e77b8ba3cad598a3ddba989"
+    },
+    {
+      "phase": "after",
+      "key": "build_full",
+      "file": "after/build_full_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "f212a8020162004e01e59ac28c06a9e8f13bf10de37f384f482ce72461867bfd"
+    },
+    {
+      "phase": "after",
+      "key": "result_full",
+      "file": "after/result_full_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "eb70e33f1b898b256aff7071d1d491f3ba6297ac08bfc4dfd55c7b56dfaf370b"
+    },
+    {
+      "phase": "after",
+      "key": "result_without_core",
+      "file": "after/result_without_core_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "19b8ef841ab6122ab2043ed1492d276a24fcd01a63c2e008b67824bb40683f5b"
+    },
+    {
+      "phase": "after",
+      "key": "result_empty",
+      "file": "after/result_empty_1280x800.png",
+      "size": [
+        1280,
+        800
+      ],
+      "context": "earned final inventory; controlled map phase solely to inspect full editable build",
+      "sha256": "17913db6abc85d494ef1581a67569cdb17a9bb43cc95016e326c44239970386b"
+    }
+  ],
+  "regression_suites": [
+    {
+      "suite": "results_live_runner",
+      "checks": 1944,
+      "failures": 0,
+      "output": "qa_runtime/current_ui_checks/20261125_175752/results_live_runner/qa_runtime/results_live_20261104",
+      "summary": "RESULTS LIVE checks=1944 failures=0"
+    },
+    {
+      "suite": "part_slots_ui",
+      "checks": 117,
+      "failures": 0,
+      "output": "qa_runtime/current_ui_checks/20261125_175752/part_slots_ui/qa_runtime/part_slots_ui",
+      "summary": "PART SLOTS UI checks=117 failures=0"
+    },
+    {
+      "suite": "pad_reach_ui",
+      "checks": 21,
+      "failures": 0,
+      "output": "qa_runtime/current_ui_checks/20261125_175752/pad_reach_ui/qa_runtime/steam_quality_20261124/pad_reach",
+      "summary": "PAD REACH UI checks=21 failures=0"
+    },
+    {
+      "suite": "build_live_ui",
+      "checks": 154,
+      "failures": 0,
+      "output": "qa_runtime/current_ui_checks/20261125_175752/build_live_ui/qa_runtime/build_live",
+      "summary": "BUILD LIVE UI checks=154 failures=0"
+    },
+    {
+      "suite": "ammo_growth_ui",
+      "checks": 613,
+      "failures": 0,
+      "output": "qa_runtime/current_ui_checks/20261125_175752/ammo_growth_ui/qa_runtime/ammo_growth_20261122/ui",
+      "summary": "AMMO GROWTH UI checks=613 failures=0"
+    },
+    {
+      "suite": "forge_ui",
+      "checks": 24,
+      "failures": 0,
+      "output": "qa_runtime/current_ui_checks/20261125_180159/forge_ui/qa_runtime/steam_quality_20261124/forge",
+      "summary": "FORGE UI COMPLETE checks=24 failures=0"
+    }
+  ],
+  "baseline_sources": [
+    {
+      "path": "새-게임-프로젝트/redesign/workbench/forge.gd",
+      "sha256": "562391efc98f7d82ba5e73bc9d6d2adf60312428febe09b8f7d390a17c8a58fc",
+      "after_sha256": "050f9065e799f335ad9686f18128ec54b07da5a6c0ab7a0c24580636179eb4f0",
+      "changed": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/readability.gd",
+      "sha256": "d721e713ffa5ae03ae9f60f70cecf8f1ad24cf6db8e9ddd322e7bab0dcc50e74",
+      "after_sha256": "9b23a239b13950323c6bc4a3cb4b9ce6d38b0f93de902efe0479772f789295d7",
+      "changed": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/build/part_slot.gd",
+      "sha256": "00c8572d02604b8998f2189bb816e832ec34ed74827cff1421cc38ee2564b7bb",
+      "after_sha256": "e70ec5648cac7aa811afe980ec5272541089c7c9c828ce74f4606015ef2a90b6",
+      "changed": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/build/part_slot.tscn",
+      "sha256": "d34756ebe22a2f610d9f6723497ef6b4f540321a43d30abf95d6201537db7f42",
+      "after_sha256": "de9ac78ad8d03ccc7b838f59ec4e88c7c35394733986a2253a2cb4c4a946d232",
+      "changed": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/build/part_mount_view.gd",
+      "sha256": "6e6e4449e0738c01c9eee740ce8c5294e65c669094594306c5eb5063611f2314",
+      "after_sha256": "3a1b9341cd16f83f5cbe445b2c8b7064da891c1740b67c9936d683ea4509b9aa",
+      "changed": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/results/screen.gd",
+      "sha256": "14baf0b002189cf6b1c8b0c1cd8ef1a78f71968ce818bf5be03a98d3b55ef06e",
+      "after_sha256": "212c27500bed24c3faa1fc2e45e3d2a6297e4acb29ccc33894232f49c4652bb2",
+      "changed": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/results/screen.tscn",
+      "sha256": "6b5f7bfd7021695e4d62b06ba60e4e9920cb045385ccc58d8c28ddf3689b4542",
+      "after_sha256": "1a13810624fd8ccb905d9a5370dc020e31e5eacc903d368fb98862e28cf34128",
+      "changed": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/campaign.gd",
+      "sha256": "e65fbb4a29f64936d04902e294b15b8309271bced0a344d4418bea0345c238e6",
+      "after_sha256": "e65fbb4a29f64936d04902e294b15b8309271bced0a344d4418bea0345c238e6",
+      "changed": false
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/content.gd",
+      "sha256": "e6362d131170c80d3b6269bbaf6424cceb12ea7b76ea3e33da4a67778cb41e91",
+      "after_sha256": "e6362d131170c80d3b6269bbaf6424cceb12ea7b76ea3e33da4a67778cb41e91",
+      "changed": false
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/part_grades_v3.gd",
+      "sha256": "105e3b63b2b930835eff27acda7e7b59496b784336575f06c2edee9504c2ccf9",
+      "after_sha256": "105e3b63b2b930835eff27acda7e7b59496b784336575f06c2edee9504c2ccf9",
+      "changed": false
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/model.gd",
+      "sha256": "a483ba0c09bd39fe3edd10fd3f62a3f0f9dd00cfb0d199d3c0eb82ffea1cae13",
+      "after_sha256": "a483ba0c09bd39fe3edd10fd3f62a3f0f9dd00cfb0d199d3c0eb82ffea1cae13",
+      "changed": false
+    }
+  ],
+  "excluded_before_images": [
+    "result_without_core_1920x1080",
+    "result_without_core_1280x800"
+  ],
+  "excluded_reason": "Initial QA fixture updated only model equipment, not campaign equipment; excluded from same-state comparisons. Corrected fixture synchronizes both and final after run proves core-free equipment. Not a product defect.",
+  "limits": [
+    "Controlled forge/end states; earned inventory for full build. Not a new full expedition clear.",
+    "No new human comprehension, real pad/Deck, ultrawide/DPI, audio or performance verdict.",
+    "Legacy workshop/screen.gd header expectation failures remain separate; latest live forge path tested.",
+    "PC-ratio and time-pressure prototypes remain pending home testing."
+  ]
+}

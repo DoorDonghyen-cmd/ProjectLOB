@@ -1,0 +1,181 @@
+{
+  "status": "two art-direction studies; not integrated; user taste review pending",
+  "date": "2026-11-21",
+  "user_feedback": "v2 feels dated/gaudy; no grade words or ordinal marks on cards",
+  "director_recommendation": "A for item focus and clear large value/color groups; B is the more expressive collectible finish",
+  "source": "built-in imagegen; actual registered gun sheet used as direct image input; no text/item sprite baked into generated plates",
+  "reference": "art_source/parts/weapon_style_20261121/current_weapons.png",
+  "normalization": "alpha128 connected bodies; nearest64x74; A16/B20color median-cut without dithering; 2x native display",
+  "runtime_composition": "current part bitmaps and game font drawn over separate texture plates in isolated sample scene",
+  "native_card": [
+    128,
+    148
+  ],
+  "overview_scale": 2,
+  "native_scale": 1,
+  "exports": [
+    {
+      "family": "A",
+      "grade": 0,
+      "source": "art_source\\ui\\part_cards_v3_20261121\\A_source.png",
+      "source_sha256": "ac12956079a37cc5253383195c902cdb10450d80fe7d6debfd09d2cad858966e",
+      "bounds": [
+        118,
+        48,
+        551,
+        680
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 16,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_prints_20261121\\art\\A_0.png",
+      "sha256": "fd65703e091fc02442541328b0c99db743d4012a798a8add27e404105e944574",
+      "alpha": "0/255; largest atlas body only"
+    },
+    {
+      "family": "A",
+      "grade": 1,
+      "source": "art_source\\ui\\part_cards_v3_20261121\\A_source.png",
+      "source_sha256": "ac12956079a37cc5253383195c902cdb10450d80fe7d6debfd09d2cad858966e",
+      "bounds": [
+        736,
+        48,
+        550,
+        680
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 16,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_prints_20261121\\art\\A_1.png",
+      "sha256": "2a4f8ea868f2817342ff077e6fa4398b31b267c68542375803d920e7c9abc254",
+      "alpha": "0/255; largest atlas body only"
+    },
+    {
+      "family": "A",
+      "grade": 2,
+      "source": "art_source\\ui\\part_cards_v3_20261121\\A_source.png",
+      "source_sha256": "ac12956079a37cc5253383195c902cdb10450d80fe7d6debfd09d2cad858966e",
+      "bounds": [
+        1351,
+        48,
+        551,
+        680
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 16,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_prints_20261121\\art\\A_2.png",
+      "sha256": "c5f8ebab5fc9f7e56822c97cc0a813c235e5b261a9bcf3225ce1d542b4cdc7c9",
+      "alpha": "0/255; largest atlas body only"
+    },
+    {
+      "family": "B",
+      "grade": 0,
+      "source": "art_source\\ui\\part_cards_v3_20261121\\B_source.png",
+      "source_sha256": "b49be7256d8fbb4ece682e39646f69c3cd576762d8190285a13e9433074e2107",
+      "bounds": [
+        47,
+        50,
+        561,
+        734
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 20,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_prints_20261121\\art\\B_0.png",
+      "sha256": "1dbefb8427de1895348e024b304bad05ad4cd48a8a867eae8e5a5b7544251bbd",
+      "alpha": "0/255; largest atlas body only"
+    },
+    {
+      "family": "B",
+      "grade": 1,
+      "source": "art_source\\ui\\part_cards_v3_20261121\\B_source.png",
+      "source_sha256": "b49be7256d8fbb4ece682e39646f69c3cd576762d8190285a13e9433074e2107",
+      "bounds": [
+        661,
+        51,
+        561,
+        733
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 20,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_prints_20261121\\art\\B_1.png",
+      "sha256": "09053e189bd10154110a4a4a5d63cc78bba8fba84ccd42b9d2eb6df73e307bf3",
+      "alpha": "0/255; largest atlas body only"
+    },
+    {
+      "family": "B",
+      "grade": 2,
+      "source": "art_source\\ui\\part_cards_v3_20261121\\B_source.png",
+      "source_sha256": "b49be7256d8fbb4ece682e39646f69c3cd576762d8190285a13e9433074e2107",
+      "bounds": [
+        1274,
+        51,
+        562,
+        733
+      ],
+      "logical_size": [
+        64,
+        74
+      ],
+      "display_size": [
+        128,
+        148
+      ],
+      "palette": 20,
+      "file": "새-게임-프로젝트\\redesign\\samples\\part_card_prints_20261121\\art\\B_2.png",
+      "sha256": "6c3cf0380a6718f0ecbc501dc28a104ea378e22c7e824ff22fbb619b780bc2c3",
+      "alpha": "0/255; largest atlas body only"
+    }
+  ],
+  "production_ui_unchanged": {
+    "새-게임-프로젝트/redesign/ui/part_grade_style.gd": "6a3ff3e0f7e292a5ce915ac04e423f23423e8f1bbcc55d6485096f62759c4214",
+    "새-게임-프로젝트/redesign/ui/part_grade_frame.gd": "e7e391e4b6516e2847477074a0f4f06aee8aa11b41edb64dcf660a097022f785",
+    "새-게임-프로젝트/redesign/part_card_view.gd": "6e9273f4690eef342768be4235d10ce947c7a3cd3133230382e2f4ffd40073ff",
+    "새-게임-프로젝트/redesign/part_equipment_art.gd": "65656a300834c241c4b452b27969e4c2e59db092ad42d2cf5087ee46c16be135"
+  },
+  "unchanged_part_textures": 104,
+  "not_verified": [
+    "user taste",
+    "real phone",
+    "live reward/shop/slot integration",
+    "selection/motion states"
+  ],
+  "sources": {
+    "새-게임-프로젝트/redesign/samples/part_card_prints_20261121/card.gd": "6f1409a1f153d558fcfb75ed84c32a9f7876c2b93fc77835bc6c491be42bfade",
+    "새-게임-프로젝트/redesign/samples/part_card_prints_20261121/board.gd": "c5514b849d1d162b9c0441ab8da222969f545ba0a75368c49c56d3b72f044a6a",
+    "새-게임-프로젝트/redesign/samples/part_card_prints_20261121/board.tscn": "dc00e6722bea2ca2378980639b8c0d1be2f19245deb5cc4c8f50f0cc2b6b4459",
+    "새-게임-프로젝트/tests/part_card_prints_capture.gd": "bc75ae074049450f2bff68e41043937209cc4c332d6a6e1bf37592ee08250619"
+  }
+}

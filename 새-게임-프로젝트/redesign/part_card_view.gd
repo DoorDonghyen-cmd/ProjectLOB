@@ -93,39 +93,53 @@ func _draw() -> void:
 		for x in [w*0.5-17,w*0.5+11]: draw_rect(Rect2(x,h*0.43,6,12),Color("465c5d"))
 		if not mini: Tag.text(self,"빈 장착대",Vector2(8,h-22),w-16,15,Color("91a39d"),true)
 		return
-	Tag.surface(self,Rect2(0,y,w,h-y),selected,disabled)
+	if GradeStyle.EquipmentArt.enabled:
+		GradeStyle.draw_surface(self,Rect2(0,y,w,h-y),Content.part_grade(part_id,state),selected,disabled,90+y if portrait else -1.0)
+		accent = GradeStyle.color(Content.part_grade(part_id,state))
+	else:
+		Tag.surface(self,Rect2(0,y,w,h-y),selected,disabled)
 	_draw_grade(Vector2(12,5+y))
 	if outgoing_visual:
 		for x in [3.0,w-5]: draw_rect(Rect2(x,10,2,h-24),Color("e6a580"))
 	if portrait:
 		# A device seated on mounting rails, with its own stamped specification plate.
-		draw_rect(Rect2(9,12+y,w-18,76),Color("162b30"))
-		for x in [19.0,w-24]:
-			draw_rect(Rect2(x,34+y,5,35),Color("435b58"))
-			draw_rect(Rect2(x+1,38+y,2,19),Color("75867b"))
+		if not GradeStyle.printed_active():
+			draw_rect(Rect2(9,12+y,w-18,76),Color("1b1e19") if GradeStyle.EquipmentArt.enabled else Color("162b30"))
+			for x in [19.0,w-24]:
+				draw_rect(Rect2(x,34+y,5,35),Color("514f43") if GradeStyle.EquipmentArt.enabled else Color("435b58"))
+				draw_rect(Rect2(x+1,38+y,2,19),Color("8a8270") if GradeStyle.EquipmentArt.enabled else Color("75867b"))
 		_draw_part_icon(Vector2(w*0.5,52+y),accent,1.0)
-		if Content.is_core_part(part_id): Tag.text(self,"코어",Vector2(w-45,24+y),34,13,Color("dac28b"))
+		if Content.is_core_part(part_id, state): Tag.text(self,"코어",Vector2(w-45,24+y),34,13,Color("dac28b"))
 		Tag.text(self,str(Content.PARTS[part_id].name),Vector2(9,105+y),w-18,19,Color("e9e2cc"),true)
-		draw_rect(Rect2(9,114+y,w-18,h-125-y),Color("c6c5ac"))
-		Tag.text(self,effect_value(),Vector2(15,136+y),w-30,23,Color("203236"),true)
+		if not GradeStyle.printed_active(): draw_rect(Rect2(9,114+y,w-18,h-125-y),Color("1a1c18") if GradeStyle.EquipmentArt.enabled else Color("c6c5ac"))
+		Tag.text(self,effect_value(),Vector2(15,136+y),w-30,23,Color("e6d6ad") if GradeStyle.EquipmentArt.enabled else Color("203236"),true)
 		var note := "교체 대상" if outgoing_visual else effect_title()
-		Tag.text(self,note,Vector2(13,h-13+y),w-26,12,Color("203236"),true)
+		Tag.text(self,note,Vector2(13,h-13+y),w-26,12,Color("aca38b") if GradeStyle.EquipmentArt.enabled else Color("203236"),true)
 	else:
 		var icon_w := 57.0 if mini else 80.0
-		draw_rect(Rect2(9,12+y,icon_w-9,h-27),Color("162b30"))
+		if not GradeStyle.printed_active(): draw_rect(Rect2(9,12+y,icon_w-9,h-27),Color("1b1e19") if GradeStyle.EquipmentArt.enabled else Color("162b30"))
 		_draw_part_icon(Vector2((icon_w+9)*0.5,h*0.5+y),accent,0.58 if mini else 1.0)
 		var title := str(Content.PARTS[part_id].name)
 		Tag.text(self,title,Vector2(icon_w+9,28+y),w-icon_w-21,17 if mini else 21,Color("e9e2cc"))
-		Tag.text(self,effect_value(),Vector2(icon_w+9,50+y),w-icon_w-21,15 if mini else 24,accent)
+		Tag.text(self,effect_value(),Vector2(icon_w+9,50+y),w-icon_w-21,15 if mini else 24,Color("e7dfcc") if GradeStyle.printed_active() else accent)
 		if not mini:
 			var downside := str(Content.part_spec(part_id,state).get("downside",""))
 			var note := "대가 · "+downside if not downside.is_empty() else effect_title()
 			Tag.text(self,note,Vector2(icon_w+9,h-15+y),w-icon_w-21,15,Color("e6a580") if not downside.is_empty() else Color("a5b4ac"))
+	# 파츠 등급 v3 (2026-11-19): 희귀·에픽 cards carry their grade frame (ui/part_grade_style.gd).
+	if Content.PartsV3.enabled(state):
+		GradeStyle.draw_frame(self, Rect2(Vector2(0, y), size), Content.part_grade(part_id, state), disabled)
+
+const GradeStyle = preload("res://redesign/ui/part_grade_style.gd")
 
 func _draw_grade(at: Vector2) -> void:
+	if GradeStyle.printed_active(): return
+	if Content.PartsV3.enabled(state):
+		GradeStyle.draw_bars(self, at, Content.part_grade(part_id, state))
+		return
 	# One/two/three short bars are readable without coloring the entire card.
-	for i in range(Content.part_grade(part_id) + 1):
-		draw_rect(Rect2(at + Vector2(i * 8, 0), Vector2(5, 6)), Content.part_grade_color(part_id))
+	for i in range(Content.part_grade(part_id, state) + 1):
+		draw_rect(Rect2(at + Vector2(i * 8, 0), Vector2(5, 6)), Content.part_grade_color(part_id, state))
 
 func _draw_part_icon(p: Vector2, accent: Color, scale_factor: float) -> void:
 	preload("res://redesign/part_icon_art.gd").draw(self, part_id, p, accent, scale_factor)

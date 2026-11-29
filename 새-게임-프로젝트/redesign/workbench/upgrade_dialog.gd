@@ -71,6 +71,7 @@ func _card(path: String, id: String, count: int, caption: String) -> void:
 	card.get_node("Content/Icon").item_id = id
 	card.get_node("Content/Name").text = Ammo.AMMO[id].name
 	card.get_node("Content/Count").text = "%s · %d발" % ["고급" if Ammo.grade(id) == 1 else "일반", count]
+	if Ammo.Growth.enabled(campaign.model.s): card.get_node("Content/Count").text = "%s · %d발" % [Ammo.Growth.label(id, Ammo.AMMO), count]
 	var profile := Plan.profile_mark(id)
 	if not profile.is_empty(): card.get_node("Content/Count").text += "\n" + profile
 
@@ -80,7 +81,7 @@ func refresh() -> void:
 	for item in sources.get_children(): item.set_pressed_no_signal(item.get_meta("ammo") == selected)
 	var target := str(proposal.target)
 	var valid: bool = proposal.valid
-	_card("Comparison/Before", selected, int(proposal.required), "소모 탄환")
+	_card("Comparison/Before", selected, int(proposal.required), "선택 탄환" if proposal.growth else "소모 탄환")
 	_card("Comparison/After", target if not target.is_empty() else selected, 1, "결과 탄환" if valid else "강화 불가")
 	body.get_node("Review/Rows/Comparison/After").modulate = Color.WHITE if valid else Color(0.5, 0.48, 0.43)
 	var stats := body.get_node("Review/Rows/Comparison/Stats")
@@ -98,12 +99,16 @@ func refresh() -> void:
 	if valid:
 		detail = "두 발을 한 발로 합칩니다. 사격 한 번에 두 발 몫이 나갑니다."
 		if Ammo.source_id(target) != "basic": detail = "강화 / 발\n" + Readability._description(target, campaign.model.s)
+		if proposal.growth: detail = "선택한 1발을 강화합니다.\n" + Readability._description(target, campaign.model.s)
 		if Ammo.anchor(target) == "first": detail += "\n탄창 맨 앞에 장전됩니다."
 		elif Ammo.anchor(target) == "last": detail += "\n탄창 맨 뒤에 장전됩니다."
 	body.get_node("Review/Rows/Details/Text").text = detail
-	body.get_node("Actions/Cost").text = "무료 정비 1회 사용" if not campaign.s.resolved else "정비 완료"
+	var short: bool = int(campaign.s.credits) < int(proposal.price)
+	body.get_node("Actions/Cost").text = (campaign.workshop_cost_text() + (" · 크레딧 부족" if short else "")) if campaign.workshop_open() else "정비 완료"
+	if proposal.growth and campaign.workshop_open(): body.get_node("Actions/Cost").text = "강화 %d Cr · 보유 %d Cr%s" % [proposal.price, campaign.s.credits, " · 부족" if short else ""]
+	if proposal.growth and target.is_empty(): body.get_node("Actions/Cost").text = "강화 불가 · 보유 %d Cr" % campaign.s.credits
 	body.get_node("Actions/Confirm").text = "강화 확정"
-	body.get_node("Actions/Confirm").disabled = not valid or committing
+	body.get_node("Actions/Confirm").disabled = not valid or committing or short
 
 func confirm() -> void:
 	if committing: return

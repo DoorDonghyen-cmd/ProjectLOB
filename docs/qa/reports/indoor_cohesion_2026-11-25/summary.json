@@ -1,0 +1,229 @@
+{
+  "date": "2026-11-25",
+  "checks": {
+    "current_screens": 42,
+    "costume_alpha": 28
+  },
+  "new_failures": [],
+  "unchanged_geometry_samples": 12,
+  "costume_masks": [
+    {
+      "alpha_errors": 0,
+      "label": "workshop_work",
+      "rgb_changed": 23351,
+      "visible": 25753
+    },
+    {
+      "alpha_errors": 0,
+      "label": "workshop_carrier",
+      "rgb_changed": 22696,
+      "visible": 25205
+    },
+    {
+      "alpha_errors": 0,
+      "label": "workshop_scout",
+      "rgb_changed": 22012,
+      "visible": 24206
+    },
+    {
+      "alpha_errors": 0,
+      "label": "workshop_heatworker",
+      "rgb_changed": 22462,
+      "visible": 25478
+    },
+    {
+      "alpha_errors": 0,
+      "label": "workshop_hoist",
+      "rgb_changed": 22982,
+      "visible": 25891
+    },
+    {
+      "alpha_errors": 0,
+      "label": "workshop_recovery",
+      "rgb_changed": 23718,
+      "visible": 25657
+    },
+    {
+      "alpha_errors": 0,
+      "label": "workshop_expedition",
+      "rgb_changed": 24272,
+      "visible": 26266
+    },
+    {
+      "alpha_errors": 0,
+      "label": "equipment_work",
+      "rgb_changed": 36455,
+      "visible": 68759
+    },
+    {
+      "alpha_errors": 0,
+      "label": "equipment_carrier",
+      "rgb_changed": 45861,
+      "visible": 72524
+    },
+    {
+      "alpha_errors": 0,
+      "label": "equipment_scout",
+      "rgb_changed": 37745,
+      "visible": 66607
+    },
+    {
+      "alpha_errors": 0,
+      "label": "equipment_heatworker",
+      "rgb_changed": 39534,
+      "visible": 69996
+    },
+    {
+      "alpha_errors": 0,
+      "label": "equipment_hoist",
+      "rgb_changed": 39128,
+      "visible": 71583
+    },
+    {
+      "alpha_errors": 0,
+      "label": "equipment_recovery",
+      "rgb_changed": 46489,
+      "visible": 71007
+    },
+    {
+      "alpha_errors": 0,
+      "label": "equipment_expedition",
+      "rgb_changed": 48287,
+      "visible": 71316
+    }
+  ],
+  "sources": [
+    {
+      "path": "redesign/equipment_actor.gd",
+      "sha256": "85bbb70c57d54fd0c21a2c1bda71173fa2ce00e428978ef1721d55174db315d8",
+      "after_sha256": "37e95c75c2ed3afbf8a663cfa5bc062735df465282b0fba4346178f5909fa9aa",
+      "changed": true
+    },
+    {
+      "path": "redesign/equipment_screen.gd",
+      "sha256": "6598e47fd540cb0576870f82906b609d6cd1676b6bbe4fd3d4ebb8356b004923",
+      "after_sha256": "6598e47fd540cb0576870f82906b609d6cd1676b6bbe4fd3d4ebb8356b004923",
+      "changed": false
+    },
+    {
+      "path": "redesign/equipment_screen.tscn",
+      "sha256": "51cf5c2b0ce484ca8be4b4a0b3db8f3393ba5ceef55893ba19be5cf55330d1c2",
+      "after_sha256": "51cf5c2b0ce484ca8be4b4a0b3db8f3393ba5ceef55893ba19be5cf55330d1c2",
+      "changed": false
+    },
+    {
+      "path": "redesign/workbench/actor.gd",
+      "sha256": "74afe820fee1e8fd59f54c289f3fe70db63d3ffbdaec5ac3c703c99b386ace4b",
+      "after_sha256": "cab6f30fb3d6d6ef9ea2b0b5739a848d91560850ef554b646b890abf91655e75",
+      "changed": true
+    },
+    {
+      "path": "redesign/workbench/room.gdshader",
+      "sha256": "062a6b08e57f702ccc081c94abfa3bc3dc6460608aff61b5ca6ffdd51d7aad09",
+      "after_sha256": "062a6b08e57f702ccc081c94abfa3bc3dc6460608aff61b5ca6ffdd51d7aad09",
+      "changed": false
+    },
+    {
+      "path": "redesign/workbench/screen.tscn",
+      "sha256": "7c3ecadf7fbeb38f98f24b4922de7ade884aa05aeef6e53361ecfec6a56c3777",
+      "after_sha256": "7c3ecadf7fbeb38f98f24b4922de7ade884aa05aeef6e53361ecfec6a56c3777",
+      "changed": false
+    },
+    {
+      "path": "redesign/service_actor_layer.gd",
+      "sha256": "cc7e08c7d626077ae26e34063465b31982634fa27f50ab790f4ae34ada00d13f",
+      "after_sha256": "cc7e08c7d626077ae26e34063465b31982634fa27f50ab790f4ae34ada00d13f",
+      "changed": false
+    },
+    {
+      "path": "redesign/weapon_actor.gd",
+      "sha256": "7c9a01cb52f76f6c762e4f37378423cbdb8d3d567c03f87d6a76c0d84e43432e",
+      "after_sha256": "7c9a01cb52f76f6c762e4f37378423cbdb8d3d567c03f87d6a76c0d84e43432e",
+      "changed": false
+    },
+    {
+      "path": "redesign/workbench/screen.gd",
+      "sha256": "96d4d1d5ad8f347dacd46b916cee922d33367472e3018ea2bb0720fa0ab9d966",
+      "after_sha256": "96d4d1d5ad8f347dacd46b916cee922d33367472e3018ea2bb0720fa0ab9d966",
+      "changed": false
+    },
+    {
+      "path": "redesign/model.gd",
+      "sha256": "a483ba0c09bd39fe3edd10fd3f62a3f0f9dd00cfb0d199d3c0eb82ffea1cae13",
+      "after_sha256": "a483ba0c09bd39fe3edd10fd3f62a3f0f9dd00cfb0d199d3c0eb82ffea1cae13",
+      "changed": false
+    },
+    {
+      "path": "redesign/indoor_actor_finish.gdshader",
+      "after_sha256": "65110d6d079b722d031904bae46789dd261d266cf2266aefa5ae29130bfa9d7b",
+      "new": true
+    }
+  ],
+  "media": [
+    {
+      "scene": "equipment",
+      "native_size": [
+        1920,
+        1080
+      ],
+      "crop": [
+        740,
+        230,
+        1120,
+        710
+      ],
+      "resampled": false
+    },
+    {
+      "scene": "workshop",
+      "native_size": [
+        1920,
+        1080
+      ],
+      "crop": [
+        760,
+        310,
+        1140,
+        940
+      ],
+      "resampled": false
+    }
+  ],
+  "regressions": {
+    "equipment_dialog": {
+      "checks": 75,
+      "failures": 0,
+      "failed_labels": [],
+      "stdout": "qa_runtime/equipment_dialog_20261106/after/stdout.log"
+    },
+    "place_roles_current": {
+      "checks": 72,
+      "failures": 4,
+      "failed_labels": [
+        "FAIL: 844x390 header offers the second work: 개조 20 Cr   보유 40 Cr",
+        "FAIL: 844x390 the third work costs 35 Cr",
+        "FAIL: 1170x540 header offers the second work: 개조 20 Cr   보유 40 Cr",
+        "FAIL: 1170x540 the third work costs 35 Cr"
+      ],
+      "stdout": "qa_runtime/current_ui_checks/20261125_102947/place_roles_ui/qa_runtime/place_roles_20261119/ui/stdout.log"
+    },
+    "place_roles_original_actor": {
+      "checks": 73,
+      "failures": 4,
+      "failed_labels": [
+        "FAIL: 844x390 header offers the second work: 개조 20 Cr   보유 40 Cr",
+        "FAIL: 844x390 the third work costs 35 Cr",
+        "FAIL: 1170x540 header offers the second work: 개조 20 Cr   보유 40 Cr",
+        "FAIL: 1170x540 the third work costs 35 Cr"
+      ],
+      "stdout": "qa_runtime/indoor_cohesion_20261125/legacy_regression/qa_runtime/place_roles_20261119/ui/stdout.log"
+    }
+  },
+  "decision": "Keep original source sampling and silhouettes. Reject spatial/value quantization; apply local light/contour and proportionate preparation contact only.",
+  "limits": [
+    "Windows1920x1080/1280x800, not Deck/mobile hardware",
+    "Authored wardrobe/workshop route fixture, not natural acquisition or release validation",
+    "Four pre-existing workshop header/price assertions reproduced with original actor rendering",
+    "No new raster art, PixelOE/image generation, audio or sustained performance claim"
+  ]
+}

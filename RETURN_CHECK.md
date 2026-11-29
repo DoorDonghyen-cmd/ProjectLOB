@@ -1,5 +1,14 @@
 # 최신 플레이 확인
 
+- [휴대폰 플레이 확인표 (2026-11-22)](docs/qa/reports/phone_playtest_2026-11-22/README.md) — 파츠 등급·에픽 연출·열 표시·문구 정리에서 사람이 봐야 할 것.
+- [본편 실행](PLAY.cmd) — 새 등반과 등반 계속.
+- [모바일 빌드](BUILD_MOBILE.cmd) — PC에서 Android 테스트 빌드 생성.
+- [HTML UI 목업](OPEN_UI_PROTOTYPE.cmd) — 로컬 브라우저용 화면 시안.
+- [준비된 PC 테스트 상황](docs/qa/reports/ember_pursuit_2026-11-13/README.md#pc-플레이-확인) — 상점·보스·화염 연계는 `qa_runtime/playtest_20261113`에서 실행.
+- [이전 시안·비교 실행](tools/launchers/previews/) · [아트 도구 실행](tools/launchers/art/). 예전 기록이 루트의 CMD 이름을 가리키면 같은 이름의 파일을 이 폴더에서 찾을 수 있습니다.
+
+## 이전 플레이 확인 기록
+
 **최신 — 발열 간격·탄환 카드 통일:** [PLAY.cmd](PLAY.cmd)를 새로 실행하면 발사 카드 아래에 예상 결과, 그 아래 발열과 탄환 선택이 이어집니다. 손패에는 공통 도트 금속 테두리·탄약 홈·비용 띠가 적용됐습니다. 카드/전체 높이는 유지. [화면·검증](docs/qa/reports/combat_card_finish_2026-10-18.md).
 
 **최신 — 급탄 레일·발열 계기:** [PLAY.cmd](PLAY.cmd)에서 약실 홈/순서와 금속 발열 계기, 실제·예상·냉각 표현, 공통 조작 키를 확인할 수 있습니다. 수치와 플레이 규칙은 그대로입니다. [전후 화면·검증](docs/qa/reports/combat_instruments_2026-10-18.md).

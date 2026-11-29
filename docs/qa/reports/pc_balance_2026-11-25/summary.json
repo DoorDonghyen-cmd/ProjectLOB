@@ -1,0 +1,957 @@
+{
+  "date": "2026-11-25",
+  "branch": "prototype/core-redesign",
+  "commit": "0d7aff982c0819d054a7fd1a1265ef1e80258e45",
+  "status": "isolated composed preview; production adoption and human preference pending",
+  "checks": 502,
+  "failures": [],
+  "stderr_bytes": 0,
+  "cases": [
+    {
+      "battle_percent": 58.8888888888889,
+      "capture": "opening_current_1920x1080.png",
+      "case": "opening_current",
+      "console_height": 308.0,
+      "console_percent": 28.5185185185185,
+      "enemies": [
+        {
+          "foot": "(510.0, 248.0)",
+          "height": 216.0,
+          "index": 0
+        },
+        {
+          "foot": "(575.0, 248.0)",
+          "height": 216.0,
+          "index": 1
+        },
+        {
+          "foot": "(639.0, 248.0)",
+          "height": 216.0,
+          "index": 2
+        },
+        {
+          "foot": "(704.0, 248.0)",
+          "height": 216.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 191.271140939597,
+      "hero_percent": 17.7102908277405,
+      "hp_row": true,
+      "profile": "original",
+      "window": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "battle_percent": 62.962962962963,
+      "capture": "opening_candidate_1920x1080.png",
+      "case": "opening_candidate",
+      "console_height": 264.0,
+      "console_percent": 24.4444444444444,
+      "enemies": [
+        {
+          "foot": "(510.0, 270.0)",
+          "height": 176.0,
+          "index": 0
+        },
+        {
+          "foot": "(575.0, 270.0)",
+          "height": 176.0,
+          "index": 1
+        },
+        {
+          "foot": "(639.0, 270.0)",
+          "height": 176.0,
+          "index": 2
+        },
+        {
+          "foot": "(704.0, 270.0)",
+          "height": 176.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 155.407802013423,
+      "hero_percent": 14.3896112975391,
+      "hp_row": false,
+      "profile": "compact",
+      "window": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "battle_percent": 58.8888888888889,
+      "capture": "noble_current_1920x1080.png",
+      "case": "noble_current",
+      "console_height": 308.0,
+      "console_percent": 28.5185185185185,
+      "enemies": [
+        {
+          "foot": "(672.0, 248.0)",
+          "height": 284.0,
+          "index": 0
+        },
+        {
+          "foot": "(558.0, 248.0)",
+          "height": 200.0,
+          "index": 1
+        },
+        {
+          "foot": "(607.0, 248.0)",
+          "height": 216.0,
+          "index": 2
+        },
+        {
+          "foot": "(722.0, 248.0)",
+          "height": 216.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 191.271140939597,
+      "hero_percent": 17.7102908277405,
+      "hp_row": true,
+      "profile": "original",
+      "window": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "battle_percent": 62.962962962963,
+      "capture": "noble_candidate_1920x1080.png",
+      "case": "noble_candidate",
+      "console_height": 264.0,
+      "console_percent": 24.4444444444444,
+      "enemies": [
+        {
+          "foot": "(672.0, 270.0)",
+          "height": 230.0,
+          "index": 0
+        },
+        {
+          "foot": "(558.0, 270.0)",
+          "height": 162.0,
+          "index": 1
+        },
+        {
+          "foot": "(607.0, 270.0)",
+          "height": 176.0,
+          "index": 2
+        },
+        {
+          "foot": "(722.0, 270.0)",
+          "height": 176.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 155.407802013423,
+      "hero_percent": 14.3896112975391,
+      "hp_row": true,
+      "profile": "compact",
+      "window": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "battle_percent": 58.8888888888889,
+      "capture": "final_current_1920x1080.png",
+      "case": "final_current",
+      "console_height": 308.0,
+      "console_percent": 28.5185185185185,
+      "enemies": [
+        {
+          "foot": "(719.0, 248.0)",
+          "height": 296.0,
+          "index": 0
+        },
+        {
+          "foot": "(672.0, 248.0)",
+          "height": 224.0,
+          "index": 1
+        },
+        {
+          "foot": "(704.0, 248.0)",
+          "height": 232.0,
+          "index": 2
+        },
+        {
+          "foot": "(724.0, 248.0)",
+          "height": 264.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 191.271140939597,
+      "hero_percent": 17.7102908277405,
+      "hp_row": true,
+      "profile": "original",
+      "window": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "battle_percent": 62.962962962963,
+      "capture": "final_candidate_1920x1080.png",
+      "case": "final_candidate",
+      "console_height": 264.0,
+      "console_percent": 24.4444444444444,
+      "enemies": [
+        {
+          "foot": "(719.0, 270.0)",
+          "height": 240.0,
+          "index": 0
+        },
+        {
+          "foot": "(672.0, 270.0)",
+          "height": 182.0,
+          "index": 1
+        },
+        {
+          "foot": "(704.0, 270.0)",
+          "height": 188.0,
+          "index": 2
+        },
+        {
+          "foot": "(724.0, 270.0)",
+          "height": 214.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 155.407802013423,
+      "hero_percent": 14.3896112975391,
+      "hp_row": true,
+      "profile": "compact",
+      "window": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "battle_percent": 72.25,
+      "capture": "opening_current_1280x800.png",
+      "case": "opening_current",
+      "console_height": 154.0,
+      "console_percent": 19.25,
+      "enemies": [
+        {
+          "foot": "(710.0, 508.0)",
+          "height": 108.0,
+          "index": 0
+        },
+        {
+          "foot": "(815.0, 508.0)",
+          "height": 108.0,
+          "index": 1
+        },
+        {
+          "foot": "(919.0, 508.0)",
+          "height": 108.0,
+          "index": 2
+        },
+        {
+          "foot": "(1024.0, 508.0)",
+          "height": 108.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 95.6355704697987,
+      "hero_percent": 11.9544463087248,
+      "hp_row": false,
+      "profile": "original",
+      "window": [
+        1280,
+        800
+      ]
+    },
+    {
+      "battle_percent": 72.25,
+      "capture": "opening_candidate_1280x800.png",
+      "case": "opening_candidate",
+      "console_height": 154.0,
+      "console_percent": 19.25,
+      "enemies": [
+        {
+          "foot": "(710.0, 508.0)",
+          "height": 132.0,
+          "index": 0
+        },
+        {
+          "foot": "(815.0, 508.0)",
+          "height": 132.0,
+          "index": 1
+        },
+        {
+          "foot": "(919.0, 508.0)",
+          "height": 132.0,
+          "index": 2
+        },
+        {
+          "foot": "(1024.0, 508.0)",
+          "height": 132.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 116.555851510067,
+      "hero_percent": 14.5694814387584,
+      "hp_row": false,
+      "profile": "normal",
+      "window": [
+        1280,
+        800
+      ]
+    },
+    {
+      "battle_percent": 72.25,
+      "capture": "noble_current_1280x800.png",
+      "case": "noble_current",
+      "console_height": 154.0,
+      "console_percent": 19.25,
+      "enemies": [
+        {
+          "foot": "(972.0, 508.0)",
+          "height": 142.0,
+          "index": 0
+        },
+        {
+          "foot": "(788.0, 508.0)",
+          "height": 100.0,
+          "index": 1
+        },
+        {
+          "foot": "(867.0, 508.0)",
+          "height": 108.0,
+          "index": 2
+        },
+        {
+          "foot": "(1042.0, 508.0)",
+          "height": 108.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 95.6355704697987,
+      "hero_percent": 11.9544463087248,
+      "hp_row": false,
+      "profile": "original",
+      "window": [
+        1280,
+        800
+      ]
+    },
+    {
+      "battle_percent": 72.25,
+      "capture": "noble_candidate_1280x800.png",
+      "case": "noble_candidate",
+      "console_height": 154.0,
+      "console_percent": 19.25,
+      "enemies": [
+        {
+          "foot": "(972.0, 508.0)",
+          "height": 173.0,
+          "index": 0
+        },
+        {
+          "foot": "(788.0, 508.0)",
+          "height": 122.0,
+          "index": 1
+        },
+        {
+          "foot": "(867.0, 508.0)",
+          "height": 132.0,
+          "index": 2
+        },
+        {
+          "foot": "(1042.0, 508.0)",
+          "height": 132.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 116.555851510067,
+      "hero_percent": 14.5694814387584,
+      "hp_row": false,
+      "profile": "normal",
+      "window": [
+        1280,
+        800
+      ]
+    },
+    {
+      "battle_percent": 72.25,
+      "capture": "final_current_1280x800.png",
+      "case": "final_current",
+      "console_height": 154.0,
+      "console_percent": 19.25,
+      "enemies": [
+        {
+          "foot": "(1039.0, 508.0)",
+          "height": 148.0,
+          "index": 0
+        },
+        {
+          "foot": "(972.0, 508.0)",
+          "height": 112.0,
+          "index": 1
+        },
+        {
+          "foot": "(1024.0, 508.0)",
+          "height": 116.0,
+          "index": 2
+        },
+        {
+          "foot": "(1044.0, 508.0)",
+          "height": 132.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 95.6355704697987,
+      "hero_percent": 11.9544463087248,
+      "hp_row": false,
+      "profile": "original",
+      "window": [
+        1280,
+        800
+      ]
+    },
+    {
+      "battle_percent": 72.25,
+      "capture": "final_candidate_1280x800.png",
+      "case": "final_candidate",
+      "console_height": 154.0,
+      "console_percent": 19.25,
+      "enemies": [
+        {
+          "foot": "(1039.0, 508.0)",
+          "height": 180.0,
+          "index": 0
+        },
+        {
+          "foot": "(972.0, 508.0)",
+          "height": 137.0,
+          "index": 1
+        },
+        {
+          "foot": "(1024.0, 508.0)",
+          "height": 141.0,
+          "index": 2
+        },
+        {
+          "foot": "(1044.0, 508.0)",
+          "height": 161.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 116.555851510067,
+      "hero_percent": 14.5694814387584,
+      "hp_row": false,
+      "profile": "normal",
+      "window": [
+        1280,
+        800
+      ]
+    },
+    {
+      "battle_percent": 69.1666666666667,
+      "capture": "opening_current_2560x1440.png",
+      "case": "opening_current",
+      "console_height": 308.0,
+      "console_percent": 21.3888888888889,
+      "enemies": [
+        {
+          "foot": "(710.0, 428.0)",
+          "height": 216.0,
+          "index": 0
+        },
+        {
+          "foot": "(815.0, 428.0)",
+          "height": 216.0,
+          "index": 1
+        },
+        {
+          "foot": "(919.0, 428.0)",
+          "height": 216.0,
+          "index": 2
+        },
+        {
+          "foot": "(1024.0, 428.0)",
+          "height": 216.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 191.271140939597,
+      "hero_percent": 13.2827181208054,
+      "hp_row": false,
+      "profile": "original",
+      "window": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "battle_percent": 69.1666666666667,
+      "capture": "opening_candidate_2560x1440.png",
+      "case": "opening_candidate",
+      "console_height": 308.0,
+      "console_percent": 21.3888888888889,
+      "enemies": [
+        {
+          "foot": "(710.0, 428.0)",
+          "height": 236.0,
+          "index": 0
+        },
+        {
+          "foot": "(815.0, 428.0)",
+          "height": 236.0,
+          "index": 1
+        },
+        {
+          "foot": "(919.0, 428.0)",
+          "height": 236.0,
+          "index": 2
+        },
+        {
+          "foot": "(1024.0, 428.0)",
+          "height": 236.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 209.202810402685,
+      "hero_percent": 14.5279729446309,
+      "hp_row": false,
+      "profile": "normal",
+      "window": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "battle_percent": 69.1666666666667,
+      "capture": "noble_current_2560x1440.png",
+      "case": "noble_current",
+      "console_height": 308.0,
+      "console_percent": 21.3888888888889,
+      "enemies": [
+        {
+          "foot": "(972.0, 428.0)",
+          "height": 284.0,
+          "index": 0
+        },
+        {
+          "foot": "(788.0, 428.0)",
+          "height": 200.0,
+          "index": 1
+        },
+        {
+          "foot": "(867.0, 428.0)",
+          "height": 216.0,
+          "index": 2
+        },
+        {
+          "foot": "(1042.0, 428.0)",
+          "height": 216.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 191.271140939597,
+      "hero_percent": 13.2827181208054,
+      "hp_row": false,
+      "profile": "original",
+      "window": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "battle_percent": 69.1666666666667,
+      "capture": "noble_candidate_2560x1440.png",
+      "case": "noble_candidate",
+      "console_height": 308.0,
+      "console_percent": 21.3888888888889,
+      "enemies": [
+        {
+          "foot": "(972.0, 428.0)",
+          "height": 310.0,
+          "index": 0
+        },
+        {
+          "foot": "(788.0, 428.0)",
+          "height": 218.0,
+          "index": 1
+        },
+        {
+          "foot": "(867.0, 428.0)",
+          "height": 236.0,
+          "index": 2
+        },
+        {
+          "foot": "(1042.0, 428.0)",
+          "height": 236.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 209.202810402685,
+      "hero_percent": 14.5279729446309,
+      "hp_row": false,
+      "profile": "normal",
+      "window": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "battle_percent": 69.1666666666667,
+      "capture": "final_current_2560x1440.png",
+      "case": "final_current",
+      "console_height": 308.0,
+      "console_percent": 21.3888888888889,
+      "enemies": [
+        {
+          "foot": "(1039.0, 428.0)",
+          "height": 296.0,
+          "index": 0
+        },
+        {
+          "foot": "(972.0, 428.0)",
+          "height": 224.0,
+          "index": 1
+        },
+        {
+          "foot": "(1024.0, 428.0)",
+          "height": 232.0,
+          "index": 2
+        },
+        {
+          "foot": "(1044.0, 428.0)",
+          "height": 264.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 191.271140939597,
+      "hero_percent": 13.2827181208054,
+      "hp_row": false,
+      "profile": "original",
+      "window": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "battle_percent": 69.1666666666667,
+      "capture": "final_candidate_2560x1440.png",
+      "case": "final_candidate",
+      "console_height": 308.0,
+      "console_percent": 21.3888888888889,
+      "enemies": [
+        {
+          "foot": "(1039.0, 428.0)",
+          "height": 324.0,
+          "index": 0
+        },
+        {
+          "foot": "(972.0, 428.0)",
+          "height": 246.0,
+          "index": 1
+        },
+        {
+          "foot": "(1024.0, 428.0)",
+          "height": 254.0,
+          "index": 2
+        },
+        {
+          "foot": "(1044.0, 428.0)",
+          "height": 288.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 209.202810402685,
+      "hero_percent": 14.5279729446309,
+      "hp_row": false,
+      "profile": "normal",
+      "window": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "battle_percent": 62.962962962963,
+      "capture": "extra_region_1_candidate_1920x1080.png",
+      "case": "extra_region_1_candidate",
+      "console_height": 264.0,
+      "console_percent": 24.4444444444444,
+      "enemies": [
+        {
+          "foot": "(607.0, 270.0)",
+          "height": 240.0,
+          "index": 0
+        },
+        {
+          "foot": "(558.0, 270.0)",
+          "height": 118.0,
+          "index": 1
+        },
+        {
+          "foot": "(591.0, 270.0)",
+          "height": 182.0,
+          "index": 2
+        },
+        {
+          "foot": "(722.0, 270.0)",
+          "height": 182.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 155.407802013423,
+      "hero_percent": 14.3896112975391,
+      "hp_row": true,
+      "profile": "compact",
+      "window": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "battle_percent": 62.962962962963,
+      "capture": "extra_region_2_candidate_1920x1080.png",
+      "case": "extra_region_2_candidate",
+      "console_height": 264.0,
+      "console_percent": 24.4444444444444,
+      "enemies": [
+        {
+          "foot": "(655.0, 270.0)",
+          "height": 222.0,
+          "index": 0
+        },
+        {
+          "foot": "(591.0, 270.0)",
+          "height": 118.0,
+          "index": 1
+        },
+        {
+          "foot": "(639.0, 270.0)",
+          "height": 144.0,
+          "index": 2
+        },
+        {
+          "foot": "(672.0, 270.0)",
+          "height": 100.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 155.407802013423,
+      "hero_percent": 14.3896112975391,
+      "hp_row": true,
+      "profile": "compact",
+      "window": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "battle_percent": 62.962962962963,
+      "capture": "extra_region_5_candidate_1920x1080.png",
+      "case": "extra_region_5_candidate",
+      "console_height": 264.0,
+      "console_percent": 24.4444444444444,
+      "enemies": [
+        {
+          "foot": "(639.0, 270.0)",
+          "height": 242.0,
+          "index": 0
+        },
+        {
+          "foot": "(591.0, 270.0)",
+          "height": 176.0,
+          "index": 1
+        },
+        {
+          "foot": "(655.0, 270.0)",
+          "height": 166.0,
+          "index": 2
+        },
+        {
+          "foot": "(704.0, 270.0)",
+          "height": 176.0,
+          "index": 3
+        }
+      ],
+      "fire_font": 32,
+      "hero_height": 155.407802013423,
+      "hero_percent": 14.3896112975391,
+      "hp_row": true,
+      "profile": "compact",
+      "window": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "artifacts": [
+    "opening_current_1920x1080.png",
+    "opening_candidate_1920x1080.png",
+    "noble_current_1920x1080.png",
+    "noble_candidate_1920x1080.png",
+    "final_current_1920x1080.png",
+    "final_candidate_1920x1080.png",
+    "opening_current_1280x800.png",
+    "opening_candidate_1280x800.png",
+    "noble_current_1280x800.png",
+    "noble_candidate_1280x800.png",
+    "final_current_1280x800.png",
+    "final_candidate_1280x800.png",
+    "opening_current_2560x1440.png",
+    "opening_candidate_2560x1440.png",
+    "noble_current_2560x1440.png",
+    "noble_candidate_2560x1440.png",
+    "final_current_2560x1440.png",
+    "final_candidate_2560x1440.png",
+    "extra_region_1_candidate_1920x1080.png",
+    "extra_region_2_candidate_1920x1080.png",
+    "extra_region_5_candidate_1920x1080.png",
+    "candidate_native_flight.png",
+    "candidate_native_hit.png"
+  ],
+  "source_hashes": [
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/central.gd",
+      "sha256": "1a3e8adbacdbb1799a59c87ba75c078acc64b734ccbdc862c827cdfddc0e4373"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/foundry.gd",
+      "sha256": "68848395115850c8efe8972d30bedd267c3e8173261cdf76dcc65dece7d5e793"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/garden.gd",
+      "sha256": "f502b92c3ca174020c745a58e47282a7a49229d3d262fe5082fc13e7b56d4677"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/hud_compact.tscn",
+      "sha256": "4d4bbf726c00131b68263c34700b4ebe0a856ff165bc68f14a98292d4fbf408d"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/hud.gd",
+      "sha256": "8b948102eb479e4fe9efefa220362b42fe86310df5f51c92097928c0d3a429bf"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/hud.tscn",
+      "sha256": "5fe0e55141876cad123e499d7c13b159a601f4520f4ecafc634ce867b2d5f038"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/noble.gd",
+      "sha256": "a0c371ca3f0c254b1d59c94e61239d5859469eace12e494a04336b1747a5b731"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/patrol.gd",
+      "sha256": "50a4780d6383ecbe1aa0530277a48a2a73fe1141378d8472da4f59227aa54997"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/preview.gd",
+      "sha256": "f0045d2a2c79abb70a35831a6ef6d47107c1ac6818194a74f09766ef26325c43"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/preview.tscn",
+      "sha256": "4420e0e6d9f476872d6b5ffc7f3f9220bebca4e70626f43175198ebe35b55bcd"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/review_hud.gd",
+      "sha256": "d2bc32187820869440b5f80698382bea754d3e9713f262757f0ad02f56e6fdf5"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/review_hud.tscn",
+      "sha256": "b6da3b835eff990cb45535e2601046f0de579d05329441792e0ec1f7b75b532d"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/sizing.gd",
+      "sha256": "c3c94b743147d4ebec2af03c6b2fdac336012b6b162053d53b120d61a11b5fe0"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/pc_balance/slum.gd",
+      "sha256": "66c06c3c3d389ee5e87170d3175f21370b5caea0f94874b275868d43f7286174"
+    },
+    {
+      "path": "새-게임-프로젝트/tests/pc_balance_ui.gd",
+      "sha256": "94edc6ec3bef786449acf80df431142e28873dbbd6b0bf97b1ff524eed865a67"
+    },
+    {
+      "path": "tools/run_pc_balance.ps1",
+      "sha256": "cd4af19ce3b71341bb80f1a613142331d90c3b9d0355907bd39c730b322dd7e6"
+    },
+    {
+      "path": "tools/play_pc_balance.ps1",
+      "sha256": "7b5dedbe612df0b8470efeb5680cd226b4531e97138034c580a53b737f69fe02"
+    },
+    {
+      "path": "tools/build_pc_balance_scene.py",
+      "sha256": "03700d4f902086065603c4747c3dfe0c436f3d56cfe05eb71c1949e97bf43d18"
+    },
+    {
+      "path": "tools/launchers/previews/PLAY_PC_BALANCE.cmd",
+      "sha256": "77c22e3d325fbacdfdc37c50a29f32212559b4af006de49322064dfae8206182"
+    }
+  ],
+  "production_sources": [
+    {
+      "path": "새-게임-프로젝트/redesign/ui_readability.gd",
+      "before": "9b53d6cc889f6b2097482d91927f3038df1ed431358f648bb30194f1985b56b5",
+      "after": "9b53d6cc889f6b2097482d91927f3038df1ed431358f648bb30194f1985b56b5",
+      "unchanged": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/hud/combat_hud_presenter.gd",
+      "before": "f8d62dba00d360756491f83a36f9e073e02bbe09fc65849e074572c8a45731b4",
+      "after": "f8d62dba00d360756491f83a36f9e073e02bbe09fc65849e074572c8a45731b4",
+      "unchanged": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/hud/combat_hud.tscn",
+      "before": "0249cd13494ececfe9a6524f6765cdb35f83803dda768b2b419fee0a16218275",
+      "after": "0249cd13494ececfe9a6524f6765cdb35f83803dda768b2b419fee0a16218275",
+      "unchanged": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/campaign_hud/combat.gd",
+      "before": "a3caa21bb4c0e4edd4329c09bc8b7792357d626e5f607bb735b67b24661d52c2",
+      "after": "a3caa21bb4c0e4edd4329c09bc8b7792357d626e5f607bb735b67b24661d52c2",
+      "unchanged": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/campaign_hud/line_readout.gd",
+      "before": "6ff973e1e2a2f580f3d3aa246b9e213239ac8ea32410bb41e4463fdc88ff24b9",
+      "after": "6ff973e1e2a2f580f3d3aa246b9e213239ac8ea32410bb41e4463fdc88ff24b9",
+      "unchanged": true
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/samples/hud/prototype_battle_view.gd",
+      "before": "a1af78b3b35814848558bbf4f762c9acddaa87c78d7336207982150ae9f6b340",
+      "after": "a1af78b3b35814848558bbf4f762c9acddaa87c78d7336207982150ae9f6b340",
+      "unchanged": true
+    }
+  ],
+  "pending": [
+    "human size preference and tension",
+    "other weapons/outfits complete animation set",
+    "OS DPI and ultrawide/Deck",
+    "production integration"
+  ],
+  "mcp": "project metadata verified Godot 4.7; native isolated CLI used for rendering"
+}

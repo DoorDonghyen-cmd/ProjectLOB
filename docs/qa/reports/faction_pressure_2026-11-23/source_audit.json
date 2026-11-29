@@ -1,0 +1,90 @@
+{
+  "runtime_files": 462,
+  "changed": [
+    {
+      "path": "redesign/battle_view.gd",
+      "baseline": "ea7838d8a66dd05f78fcfdfb2b64a91935bed3c3e3fe86b51f7f82064b4b344d",
+      "current": "c65679c14088d927e22933b792d5d9e1a756c9bd20f4fd2e64ec0e094150da5c",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/central_battle_view.gd",
+      "baseline": "5e4bf702845012d8cc42d7b1ecaff68be8e13117ddcd37cfb3171e32ab26455b",
+      "current": "7bef740df85a3ad5bab93542f6512ff537274e0264be61ed2cfa7dd1a766850d",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/central_guard.gd",
+      "baseline": "ef7cfa02be8235da111b84285a4e950c55fc47daf80903ff43c789173d8872b3",
+      "current": "24c1f2ef8e75f43c7bd12e27af883765f7449185a2ee5b608b0d68b7a40db2e4",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/enemy_status_icons.gd",
+      "baseline": "892abdc4d4a24e818976b6299bbb55cbc25566140ea77beb9bed0a13ff6b35f6",
+      "current": "d04a46ad07073022fe7b3d8ef9f8c6b132002a894a3455ea72eeac80dbefe17c",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/enemy_threat.gd",
+      "baseline": "778b889fbdaf7dbc90e81dca381b9163385f1ca982163faaa74dccf37321e45a",
+      "current": "ad4732c01fa9c44a927509466d4963209bf7569481fe56293338f0620734a0d1",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/faction_combat.gd",
+      "baseline": "3e1de2b8b215f50f7417015755f68cf1aa20db2c7c7818b8979887222f7109ea",
+      "current": "b0b6732ee3d82defc26df640ffe45f333090f4eb28f49b2225f5787d3b734d9d",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/model.gd",
+      "baseline": "b2e04a2299e63a63c773b32dbdbd862471928e794f9cc932f3dabfc5798b91f3",
+      "current": "285e72a055d6fd4d6d33fb14852eb5a9a06fe28892a52f029d488084cd309907",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/noble_house.gd",
+      "baseline": "a4b74d0013451b8e19719f131d4cdcacf041e1004f20b717fd07cce98ab4b0c2",
+      "current": "22387be1cb1a7ec27cafc6c3e7d3d08c6ca5de3f52ab46dbc6f78139c8cd0014",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/part_grades_v3.gd",
+      "baseline": "170c6018fd8abb227f92e9eb8a1966f85a4c8e8e34de6f199b294146d80886eb",
+      "current": "d4537ee299244fb7de4221dd603b3d3449d683161e5b13516ad7a9598daa5cfc",
+      "owner": "concurrent comment only"
+    },
+    {
+      "path": "redesign/campaign_hud/combat.gd",
+      "baseline": "9131f99fcbdf7bc3541abe4df12de57ac1ebe93ec2f6a17a93b6fc3d1bf205e0",
+      "current": "ec9a100d0a8c120f28c5295362f063e373fe1bf703f5c74e3dd2194135d46bb2",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/campaign_hud/line_readout.gd",
+      "baseline": "f80c255b788a21c7817fb23ba66bab3e3a754442a42d2b801725d50725977fed",
+      "current": "1303962e3eee131f6c2a5095b62f0652ebbbadef654563e50bc37bdcea83afd6",
+      "owner": "this change"
+    },
+    {
+      "path": "redesign/campaign_hud/patrol_view.gd",
+      "baseline": "3e02c623e1abbc0fe1588a463d1323cec99bc07300f680aaa317f42912b447b3",
+      "current": "ce29d110d578e399744d582a5910cf6605b4452d839fa312cda03961145c81da",
+      "owner": "this change"
+    }
+  ],
+  "frozen_mismatches": [],
+  "post_matrix_changes": [
+    "redesign/battle_view.gd",
+    "redesign/central_guard.gd",
+    "redesign/enemy_threat.gd",
+    "redesign/model.gd",
+    "redesign/campaign_hud/combat.gd",
+    "redesign/campaign_hud/line_readout.gd"
+  ],
+  "post_matrix_explanation": "UI clock/dedup/intent wording, secondary opening-timer event/display sync, and rejecting forged rally saves. No legal combat math, HP, movement, clocks, inputs, loadout, supply or prices changed after the matrix/continuations.",
+  "current_earned_case_count": 36,
+  "controlled_opponents": 8,
+  "historical_case_count": 5
+}

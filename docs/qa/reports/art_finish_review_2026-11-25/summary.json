@@ -1,0 +1,995 @@
+{
+  "date": "2026-11-25",
+  "review": "current production art finish and UI/UX diagnostic",
+  "branch": "prototype/core-redesign",
+  "commit": "0d7aff982c0819d054a7fd1a1265ef1e80258e45",
+  "working_tree": "pre-existing extensive changes preserved; commit alone does not reproduce current tree",
+  "engine": "Godot 4.7 stable / gl_compatibility",
+  "captures": 64,
+  "sizes": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1280,
+      800
+    ]
+  ],
+  "capture_preparation_checks": 30,
+  "failures": [],
+  "stderr_bytes": 0,
+  "production_source_baselines": [
+    {
+      "path": "새-게임-프로젝트/redesign/screen.gd",
+      "before": "ff6d1f32554eec6bdf72555ab0e8becfc50dc71d8fe1341d6ea580bdd2638364",
+      "after": "ff6d1f32554eec6bdf72555ab0e8becfc50dc71d8fe1341d6ea580bdd2638364"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/battle_view.gd",
+      "before": "0999610c818139715f3dba823bdd423cdee70b7cb3bc8342075ffa715b5f1735",
+      "after": "0999610c818139715f3dba823bdd423cdee70b7cb3bc8342075ffa715b5f1735"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/campaign_ui.gd",
+      "before": "0f32f1e6ac67db92c2d647f328a0eb28d47bcbe5ca38fcf1044996eeadc75db7",
+      "after": "0f32f1e6ac67db92c2d647f328a0eb28d47bcbe5ca38fcf1044996eeadc75db7"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/ui_readability.gd",
+      "before": "9b53d6cc889f6b2097482d91927f3038df1ed431358f648bb30194f1985b56b5",
+      "after": "9b53d6cc889f6b2097482d91927f3038df1ed431358f648bb30194f1985b56b5"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/equipment_actor.gd",
+      "before": "37e95c75c2ed3afbf8a663cfa5bc062735df465282b0fba4346178f5909fa9aa",
+      "after": "37e95c75c2ed3afbf8a663cfa5bc062735df465282b0fba4346178f5909fa9aa"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/workbench/forge.gd",
+      "before": "562391efc98f7d82ba5e73bc9d6d2adf60312428febe09b8f7d390a17c8a58fc",
+      "after": "562391efc98f7d82ba5e73bc9d6d2adf60312428febe09b8f7d390a17c8a58fc"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/build/workshop.gd",
+      "before": "fcb5a20df56a3008e14adaeaea1a58abc0ec64c3580df7322c16fc7fa4c2f05b",
+      "after": "fcb5a20df56a3008e14adaeaea1a58abc0ec64c3580df7322c16fc7fa4c2f05b"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/results/screen.gd",
+      "before": "14baf0b002189cf6b1c8b0c1cd8ef1a78f71968ce818bf5be03a98d3b55ef06e",
+      "after": "14baf0b002189cf6b1c8b0c1cd8ef1a78f71968ce818bf5be03a98d3b55ef06e"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/story/scene_view.gd",
+      "before": "e721c42f39d615ed4f35e95eb7ae29f26b5bc87f657ad18cb207e3764316a551",
+      "after": "e721c42f39d615ed4f35e95eb7ae29f26b5bc87f657ad18cb207e3764316a551"
+    },
+    {
+      "path": "새-게임-프로젝트/redesign/campaign_hud/combat.gd",
+      "before": "a3caa21bb4c0e4edd4329c09bc8b7792357d626e5f607bb735b67b24661d52c2",
+      "after": "a3caa21bb4c0e4edd4329c09bc8b7792357d626e5f607bb735b67b24661d52c2"
+    }
+  ],
+  "screens": [
+    {
+      "context": "current production title; isolated profile",
+      "logical": "(960.0, 540.0)",
+      "name": "title_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "title",
+      "label": "타이틀",
+      "file": "title_1920x1080.png",
+      "sha256": "e51885fb9ddf5ff7b7b1430836844b568279b999aa10cbb9ed58b8e30ba84d04"
+    },
+    {
+      "context": "current production title; isolated profile",
+      "logical": "(960.0, 540.0)",
+      "name": "settings_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "settings",
+      "label": "설정",
+      "file": "settings_1920x1080.png",
+      "sha256": "ad5dda17c310352c91146715d36bf8f6b3c716118ee3f626f89006477ab9d74d"
+    },
+    {
+      "context": "current production title; isolated profile",
+      "logical": "(960.0, 540.0)",
+      "name": "preparation_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "preparation",
+      "label": "출발 장비",
+      "file": "preparation_1920x1080.png",
+      "sha256": "4cd26b799fddf5e5130958c53fa8011433a393ec08bb4a3db3883d07e0d4b14a"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(960.0, 540.0)",
+      "name": "map_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "map",
+      "label": "지도",
+      "file": "map_1920x1080.png",
+      "sha256": "ecbde9089bb4a052f5837540eef519bb92f92bcef8b4aec25cd12e8701c529c5"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(960.0, 540.0)",
+      "name": "map_selected_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "map_selected",
+      "label": "지도 선택",
+      "file": "map_selected_1920x1080.png",
+      "sha256": "9b30532f30f794419c6626dd5341384fda1b5f39424cde9e35b1ad0e748fca59"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(960.0, 540.0)",
+      "name": "build_empty_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "build_empty",
+      "label": "빈 파츠 창",
+      "file": "build_empty_1920x1080.png",
+      "sha256": "6ffc1a779450e81b707b831b2cfa19009e1ea71d46346667c29e98c165e62cf9"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(960.0, 540.0)",
+      "name": "combat_opening_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "combat_opening",
+      "label": "실제 첫 교전",
+      "file": "combat_opening_1920x1080.png",
+      "sha256": "1af219727b9865bedffeed1d8f6ef9bb492f0739f85a20b6ebfd0446cf958b0b"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(960.0, 540.0)",
+      "name": "combat_parts_detail_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "combat_parts_detail",
+      "label": "전투 파츠 상세",
+      "file": "combat_parts_detail_1920x1080.png",
+      "sha256": "10cd515fc774078cf6860a987ba3c7070933ef694206b4b012339191d491db34"
+    },
+    {
+      "context": "real opening automatically solved solely to inspect result/reward UI; not human play",
+      "logical": "(960.0, 540.0)",
+      "name": "first_result_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "first_result",
+      "label": "실제 첫 승리 정산",
+      "file": "first_result_1920x1080.png",
+      "sha256": "23cb4c467da370a115851750af20f219ab7d9df4062e85dd0ad9be627caeaad0"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(960.0, 540.0)",
+      "name": "shop_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "shop",
+      "label": "상점",
+      "file": "shop_1920x1080.png",
+      "sha256": "65305c5b8ba384ae7e4d4b777c4dc9d9cabd63d12563e12f86fafb7637071ce0"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(960.0, 540.0)",
+      "name": "shop_selected_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "shop_selected",
+      "label": "상점 선택",
+      "file": "shop_selected_1920x1080.png",
+      "sha256": "18efc144328724a7e80eb8605f85c69d486a578d0956a67a0f7ec00deb060c8a"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(960.0, 540.0)",
+      "name": "shop_purchased_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "shop_purchased",
+      "label": "구매 후",
+      "file": "shop_purchased_1920x1080.png",
+      "sha256": "43e60095383e578a18f3d5799587f3445efbafde738e971f53254c866b91bb42"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(960.0, 540.0)",
+      "name": "build_owned_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "build_owned",
+      "label": "보유 파츠",
+      "file": "build_owned_1920x1080.png",
+      "sha256": "ac3f956eb1453ab45f1fa633f4d118b2a5c23cc40a46eb21bdd249fdd9cc6993"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(960.0, 540.0)",
+      "name": "build_comparison_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "build_comparison",
+      "label": "장착 미리보기",
+      "file": "build_comparison_1920x1080.png",
+      "sha256": "b94078c2ed5375e71d31a2bdbf1216bfc3feb9eac0c813496a49ee2b2040e790"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(960.0, 540.0)",
+      "name": "build_equipped_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "build_equipped",
+      "label": "장착 후",
+      "file": "build_equipped_1920x1080.png",
+      "sha256": "2731d86b53bf4d2f5893005545a1b1b4a44b2755ef6588e388bb762c7cd9cdbd"
+    },
+    {
+      "context": "actual earned final-entry inventory; controlled map phase solely to inspect editable build UI",
+      "logical": "(960.0, 540.0)",
+      "name": "build_earned_full_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "build_earned_full",
+      "label": "실제 획득 5개 장착 상태",
+      "file": "build_earned_full_1920x1080.png",
+      "sha256": "2741e6e99dd08a27f11a223e5750faa3ed1b552835ae0b2bb45999fa18ddc487"
+    },
+    {
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "logical": "(960.0, 540.0)",
+      "name": "forge_ammo_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "forge_ammo",
+      "label": "현행 공방",
+      "file": "forge_ammo_1920x1080.png",
+      "sha256": "b423a9e66bd9b9bbbbeca2731e158a41fa077910a13c8c8c923128e0c025017d"
+    },
+    {
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "logical": "(960.0, 540.0)",
+      "name": "forge_selected_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "forge_selected",
+      "label": "공방 강화 선택",
+      "file": "forge_selected_1920x1080.png",
+      "sha256": "b423a9e66bd9b9bbbbeca2731e158a41fa077910a13c8c8c923128e0c025017d"
+    },
+    {
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "logical": "(960.0, 540.0)",
+      "name": "forge_upgraded_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "forge_upgraded",
+      "label": "실제 강화 후",
+      "file": "forge_upgraded_1920x1080.png",
+      "sha256": "879f7b042e31d9cdd65391f46c500046be7a93676ca69b87856e3406b49240df"
+    },
+    {
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "logical": "(960.0, 540.0)",
+      "name": "forge_parts_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "forge_parts",
+      "label": "공방 파츠 탭",
+      "file": "forge_parts_1920x1080.png",
+      "sha256": "093eeb314d282190b87fe860e8a21d31ef53cbbeac553a05853678ed95873cf9"
+    },
+    {
+      "context": "controlled current event route; no result granted",
+      "logical": "(960.0, 540.0)",
+      "name": "event_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "event",
+      "label": "조우",
+      "file": "event_1920x1080.png",
+      "sha256": "64437f2ee1b1d57d70bd7be4df7aedcae7e07c6cb4356615e282c13349ff8e9b"
+    },
+    {
+      "context": "controlled boss-complete gate staging, not an earned gate or balance test",
+      "logical": "(960.0, 540.0)",
+      "name": "gate_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "gate",
+      "label": "관문",
+      "file": "gate_1920x1080.png",
+      "sha256": "0267808623830c2b54922b08c910a081eaa5b9ca3c4e8710d5b7e0bd06a35cf3"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(960.0, 540.0)",
+      "name": "boss_region_0_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "boss_region_0",
+      "label": "1구역 인간형",
+      "file": "boss_region_0_1920x1080.png",
+      "sha256": "0596b40942ab27bb0870dfe09820f6f8b534a438fd3f93b3ef67e708e48fc19f"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(960.0, 540.0)",
+      "name": "boss_region_1_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "boss_region_1",
+      "label": "2구역 주조장",
+      "file": "boss_region_1_1920x1080.png",
+      "sha256": "36f91f3643903e006344d7c68bc32eb6474ebb618483b07184b4ee5155033b5a"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(960.0, 540.0)",
+      "name": "boss_region_2_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "boss_region_2",
+      "label": "4구역 정원",
+      "file": "boss_region_2_1920x1080.png",
+      "sha256": "64e714a917944561da474bc905f9ccb86ffa0533956f3ed84129cc9fc2429aa3"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(960.0, 540.0)",
+      "name": "boss_region_3_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "boss_region_3",
+      "label": "5구역 귀족",
+      "file": "boss_region_3_1920x1080.png",
+      "sha256": "277d01f088de35e8a51cbf0ee79787d780ee56ddfb2ebca7b5b5b07451eb7ca9"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(960.0, 540.0)",
+      "name": "boss_region_4_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "boss_region_4",
+      "label": "6구역 최종",
+      "file": "boss_region_4_1920x1080.png",
+      "sha256": "ccda704bb0e4df9cdcdc9f72c715fa1114b3953b5a83437f3639e81811158153"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(960.0, 540.0)",
+      "name": "boss_region_5_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "boss_region_5",
+      "label": "3구역 기계 순찰",
+      "file": "boss_region_5_1920x1080.png",
+      "sha256": "4660b602e833188f361d6ab7a678c879f4261be117a46d9816016ceff1d33888"
+    },
+    {
+      "context": "controlled current won/restoration phase for art inspection, not earned completion",
+      "logical": "(960.0, 540.0)",
+      "name": "restoration_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "restoration",
+      "label": "통제 복구 상태",
+      "file": "restoration_1920x1080.png",
+      "sha256": "027e431577eb686ec848d59f45b670a52ad0105d9abde1b4c132d26cdaf037f4"
+    },
+    {
+      "context": "controlled current won/restoration phase for art inspection, not earned completion",
+      "logical": "(960.0, 540.0)",
+      "name": "homecoming_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "homecoming",
+      "label": "통제 귀환 상태",
+      "file": "homecoming_1920x1080.png",
+      "sha256": "e25d8759002d8a685057de48aa3267179577b459023dccce7bca2a6a30081f05"
+    },
+    {
+      "context": "controlled current won/restoration phase for art inspection, not earned completion",
+      "logical": "(960.0, 540.0)",
+      "name": "results_win_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "results_win",
+      "label": "통제 승리 결과",
+      "file": "results_win_1920x1080.png",
+      "sha256": "73de4272f50717dfd1346737b59527a50133c0213bb78a3fcd778f05bafbe22b"
+    },
+    {
+      "context": "controlled current won/restoration phase for art inspection, not earned completion",
+      "logical": "(960.0, 540.0)",
+      "name": "results_loss_1920x1080",
+      "scale": 2.0,
+      "window": [
+        1920,
+        1080
+      ],
+      "key": "results_loss",
+      "label": "통제 실패 결과",
+      "file": "results_loss_1920x1080.png",
+      "sha256": "b19efcd44d07f0675941749dce2f2ca2770e0a765c84f4f7ec470ffe176eddf2"
+    },
+    {
+      "context": "current production title; isolated profile",
+      "logical": "(1280.0, 800.0)",
+      "name": "title_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "title",
+      "label": "타이틀",
+      "file": "title_1280x800.png",
+      "sha256": "1f9adbdef21a4ad7363bba153aa8c8dba91ec5cd0e2734a8c59726ef77d86dcc"
+    },
+    {
+      "context": "current production title; isolated profile",
+      "logical": "(1280.0, 800.0)",
+      "name": "settings_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "settings",
+      "label": "설정",
+      "file": "settings_1280x800.png",
+      "sha256": "c21ef3b823afe11ca23f2fab4fdcff90d198979b2299997211b967c04a3b6ca5"
+    },
+    {
+      "context": "current production title; isolated profile",
+      "logical": "(1280.0, 800.0)",
+      "name": "preparation_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "preparation",
+      "label": "출발 장비",
+      "file": "preparation_1280x800.png",
+      "sha256": "89b933a9eb16f4c0093c809a93f7719bdbd251cf356efad2f5d849ef0a1d2c95"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(1280.0, 800.0)",
+      "name": "map_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "map",
+      "label": "지도",
+      "file": "map_1280x800.png",
+      "sha256": "5b54615a8a2ce86e870c4ae869357f270a7943ac623400c096019d29696143fb"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(1280.0, 800.0)",
+      "name": "map_selected_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "map_selected",
+      "label": "지도 선택",
+      "file": "map_selected_1280x800.png",
+      "sha256": "0514cd7acd2b233aa1e16a0bb329e0403ee4e8fc25a310be2ba89a542b1b8a43"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(1280.0, 800.0)",
+      "name": "build_empty_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "build_empty",
+      "label": "빈 파츠 창",
+      "file": "build_empty_1280x800.png",
+      "sha256": "65b51e2938c41e7a2bdbbb62500f14d7c4c92cd484f3f2c4c03a61205309b23c"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(1280.0, 800.0)",
+      "name": "combat_opening_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "combat_opening",
+      "label": "실제 첫 교전",
+      "file": "combat_opening_1280x800.png",
+      "sha256": "2ebb8485d9a0f1d15dd118149f2aaa6b36278cea27f1f4242ab6566a2414b6e3"
+    },
+    {
+      "context": "real current fresh-run map; departure skipped, no battle simulated",
+      "logical": "(1280.0, 800.0)",
+      "name": "combat_parts_detail_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "combat_parts_detail",
+      "label": "전투 파츠 상세",
+      "file": "combat_parts_detail_1280x800.png",
+      "sha256": "165ef3ee9f80540c86a6c5c820b8529dd253982d46c827944cde283358503f5c"
+    },
+    {
+      "context": "real opening automatically solved solely to inspect result/reward UI; not human play",
+      "logical": "(1280.0, 800.0)",
+      "name": "first_result_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "first_result",
+      "label": "실제 첫 승리 정산",
+      "file": "first_result_1280x800.png",
+      "sha256": "452ed4485f28d409ce6bb6a0224024acd53729c148f631f49eeb3fd44a9fbe82"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "shop_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "shop",
+      "label": "상점",
+      "file": "shop_1280x800.png",
+      "sha256": "4faaf071a276e51aa89f5b9d297dfff5edeae9252d69130c321277f7d93f7122"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "shop_selected_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "shop_selected",
+      "label": "상점 선택",
+      "file": "shop_selected_1280x800.png",
+      "sha256": "90c942ade96a4c93d1fc9a279a9094a67950a58e0e3ae91ce9186ee4756222c2"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "shop_purchased_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "shop_purchased",
+      "label": "구매 후",
+      "file": "shop_purchased_1280x800.png",
+      "sha256": "11225d41a9c1bf8695fac3f8e330b1d54efc8f917004fd9ce17a01c67717d32f"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "build_owned_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "build_owned",
+      "label": "보유 파츠",
+      "file": "build_owned_1280x800.png",
+      "sha256": "3f2406b2f06f9f1068d34e59967f6acf6a516b7df689101f85341d563a632df9"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "build_comparison_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "build_comparison",
+      "label": "장착 미리보기",
+      "file": "build_comparison_1280x800.png",
+      "sha256": "ccaa14e04cc64e9071112013d0ecbc40d3add7388e48dcd5b456258a6e71ff19"
+    },
+    {
+      "context": "controlled shop route/120Cr and one owned part; actual current screen and commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "build_equipped_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "build_equipped",
+      "label": "장착 후",
+      "file": "build_equipped_1280x800.png",
+      "sha256": "3fbd0efde9efc16b10c103866a1ebb382ea9e64da25d608cad26248f640b7ece"
+    },
+    {
+      "context": "actual earned final-entry inventory; controlled map phase solely to inspect editable build UI",
+      "logical": "(1280.0, 800.0)",
+      "name": "build_earned_full_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "build_earned_full",
+      "label": "실제 획득 5개 장착 상태",
+      "file": "build_earned_full_1280x800.png",
+      "sha256": "4c0d07c05cabf58064d4571e1127944cde3bd723042526579536460e3d55fa90"
+    },
+    {
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "forge_ammo_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "forge_ammo",
+      "label": "현행 공방",
+      "file": "forge_ammo_1280x800.png",
+      "sha256": "a01bdedb9a6a118e66ca3cbd5dd7ef999c546319aaa67384fa80f7961fede492"
+    },
+    {
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "forge_selected_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "forge_selected",
+      "label": "공방 강화 선택",
+      "file": "forge_selected_1280x800.png",
+      "sha256": "24f12834323d9f55d483f67fba21d6f17736c61b24d10f0454e6f747ea36ad58"
+    },
+    {
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "forge_upgraded_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "forge_upgraded",
+      "label": "실제 강화 후",
+      "file": "forge_upgraded_1280x800.png",
+      "sha256": "3e41586e1abd153c7b486a3b2c301f4cf03ed8b9abac9b551168a4dc13753571"
+    },
+    {
+      "context": "controlled current live ammo-growth forge; real purchase commands",
+      "logical": "(1280.0, 800.0)",
+      "name": "forge_parts_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "forge_parts",
+      "label": "공방 파츠 탭",
+      "file": "forge_parts_1280x800.png",
+      "sha256": "a3f846bb61d67b917fd1c1d0f2feee8ef21fc52b5d2f18456e2653c23938e133"
+    },
+    {
+      "context": "controlled current event route; no result granted",
+      "logical": "(1280.0, 800.0)",
+      "name": "event_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "event",
+      "label": "조우",
+      "file": "event_1280x800.png",
+      "sha256": "777cbcc6392dd0f7c3e383a52df46d36dc6a213046639fd37d23bb47df00beb1"
+    },
+    {
+      "context": "controlled boss-complete gate staging, not an earned gate or balance test",
+      "logical": "(1280.0, 800.0)",
+      "name": "gate_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "gate",
+      "label": "관문",
+      "file": "gate_1280x800.png",
+      "sha256": "a8e742bad1fdea888fbd9b6e657b029c271d1a0bab94c6a9642f2666c88bfe74"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(1280.0, 800.0)",
+      "name": "boss_region_0_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "boss_region_0",
+      "label": "1구역 인간형",
+      "file": "boss_region_0_1280x800.png",
+      "sha256": "b009c2515d402f28744868db3586631dec08ed168567e9068d874c20a7187945"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(1280.0, 800.0)",
+      "name": "boss_region_1_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "boss_region_1",
+      "label": "2구역 주조장",
+      "file": "boss_region_1_1280x800.png",
+      "sha256": "71d334bd6363c5418b058816980b12cbbbdbb983630d2bf91e755ac306507e57"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(1280.0, 800.0)",
+      "name": "boss_region_2_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "boss_region_2",
+      "label": "4구역 정원",
+      "file": "boss_region_2_1280x800.png",
+      "sha256": "148b6d47d13af59e82cc3cfeae7c773066ed29bc74d14923f30762aa524c47b4"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(1280.0, 800.0)",
+      "name": "boss_region_3_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "boss_region_3",
+      "label": "5구역 귀족",
+      "file": "boss_region_3_1280x800.png",
+      "sha256": "8dcb91a074754a1361ea2d71c8cf6cf5b398e500fadb3dfb0a1310a2c423d347"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(1280.0, 800.0)",
+      "name": "boss_region_4_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "boss_region_4",
+      "label": "6구역 최종",
+      "file": "boss_region_4_1280x800.png",
+      "sha256": "ed1cd86acfe5540158edb1089d96b3bd091be063ae97e4969211775078512ea4"
+    },
+    {
+      "context": "controlled regional boss roster; current production renderer, not earned battle",
+      "logical": "(1280.0, 800.0)",
+      "name": "boss_region_5_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "boss_region_5",
+      "label": "3구역 기계 순찰",
+      "file": "boss_region_5_1280x800.png",
+      "sha256": "e78b30ec23bd63fdbb5935b012afae2f1867dc896d82031597a34f2fe3f4a384"
+    },
+    {
+      "context": "controlled current won/restoration phase for art inspection, not earned completion",
+      "logical": "(1280.0, 800.0)",
+      "name": "restoration_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "restoration",
+      "label": "통제 복구 상태",
+      "file": "restoration_1280x800.png",
+      "sha256": "f72ab9bd63ae07d3b09266bdc8f81089ce93a81f52e0935df6c58283a620bf02"
+    },
+    {
+      "context": "controlled current won/restoration phase for art inspection, not earned completion",
+      "logical": "(1280.0, 800.0)",
+      "name": "homecoming_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "homecoming",
+      "label": "통제 귀환 상태",
+      "file": "homecoming_1280x800.png",
+      "sha256": "8ccdf5ae50c2b9022f817690941cdee2e68d7afb9410eb6df77b5ccf791be283"
+    },
+    {
+      "context": "controlled current won/restoration phase for art inspection, not earned completion",
+      "logical": "(1280.0, 800.0)",
+      "name": "results_win_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "results_win",
+      "label": "통제 승리 결과",
+      "file": "results_win_1280x800.png",
+      "sha256": "3ff9213424e5961f57c53ed55dfc921b30ec6a9b634cbbea2fd7ed7b8dac7f7a"
+    },
+    {
+      "context": "controlled current won/restoration phase for art inspection, not earned completion",
+      "logical": "(1280.0, 800.0)",
+      "name": "results_loss_1280x800",
+      "scale": 1.0,
+      "window": [
+        1280,
+        800
+      ],
+      "key": "results_loss",
+      "label": "통제 실패 결과",
+      "file": "results_loss_1280x800.png",
+      "sha256": "5eda638ff518a30aa6cd3704ac00bba1f5ff441769243182e6fbf40078aa8bac"
+    }
+  ],
+  "helper_sources": [
+    {
+      "path": "tools/run_art_finish_review.ps1",
+      "sha256": "c3e6df0adceb1b1c0676b989af9708eabc3e60c13d380dfb0f59a7a563b35689"
+    },
+    {
+      "path": "tools/create_art_finish_review_report.py",
+      "sha256": "efa338cda9e502220087d0fdbb9e490a5af1b1fa7fd1b3fb01745fa8ac555208"
+    },
+    {
+      "path": "새-게임-프로젝트/tests/art_finish_review.gd",
+      "sha256": "fdb9b64802ec515fefae71a8a1139a02bacdd8086d860f46601f9d8c32d3c309"
+    }
+  ],
+  "boundaries": [
+    "Production presentation review only: no art, gameplay, UI layout or save-format changes.",
+    "Separate magazine-pressure and PC-ratio prototypes remain pending human home testing.",
+    "Fresh real opening and automatic first-win solve; places and endings include controlled QA fixtures.",
+    "Full build uses earned inventory with controlled map phase; not a new natural-route completion.",
+    "Code-informed author diagnostic, not independent black-box or first-time human testing.",
+    "Zero endpoint statistics in controlled fixtures do not prove a statistics defect.",
+    "Tutorial, all weapon/outfit animations, real pad/Deck, OS DPI, ultrawide, contrast and audio not newly verified."
+  ]
+}

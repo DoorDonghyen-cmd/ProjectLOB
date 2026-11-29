@@ -40,7 +40,7 @@ func run() -> void:
 	check(authored.get_node("Tabs").get_child_count() == 4, "four operations are serialized")
 	check(not authored.has_node("Tabs/Tab2") and not authored.has_node("Options/TuneModes"), "old permanent tune controls are removed")
 	check(authored.get_node("Tabs/Tab1").text == "탄환 강화", "single growth entry is authored")
-	check(authored.get_node("UpgradeLayer/Upgrade/Center/Panel/Body/Review/Rows/Comparison/After/Content/Count").text == "고급 · 1발", "formal overlay is editor visible before binding")
+	check(authored.get_node("UpgradeLayer/Upgrade/Center/Panel/Body/Review/Rows/Comparison/After/Content/Count").text == "성장 1/2 · 1발", "formal overlay shows current single-round growth before binding")
 	authored.free()
 	for extent in [Vector2i(1280,800), Vector2i(1008,630), Vector2i(844,390), Vector2i(2340,1080), Vector2i(2160,1032)]:
 		var c = modern_place()
@@ -52,7 +52,7 @@ func run() -> void:
 		await tap("Apply")
 		var d = dialog()
 		check(d.visible and not d.body.has_node("Methods"), "one comparison has no method selector")
-		check(d.body.get_node("Actions/Confirm").theme == preload("res://redesign/ui/dark_primary.tres"), "workshop confirmation uses the shared action theme")
+		check(d.body.get_node("Actions/Confirm").theme == null and d.body.get_node("Actions/Confirm").theme_type_variation == &"PrimaryButton", "workshop confirmation uses the workshop brass use key")
 		check(d.proposal.valid and d.proposal.target == Model.Content.compressed_id(id), "exact owned pair has actual upgraded result")
 		check(d.body.get_node("Review/Rows/Comparison/Stats/Cell02").text == "→ " + str(Model.Content.damage(d.proposal.target,c.model.s) * Model.Content.hit_count(d.proposal.target,c.model.s)), "result direct damage uses actual weapon")
 		check(d.body.get_node("Review/Rows/Comparison/Stats/Cell01").text == str(2 * Model.Content.damage(id,c.model.s) * Model.Content.hit_count(id,c.model.s)), "input damage compares both rounds")

@@ -151,7 +151,8 @@ func play_run(c) -> bool:
 				if acquisition_policy=="refit" and c.node().get("workshop",false):
 					var candidate:=choose_ammo(c,c.workshop_ammo_options())
 					var sources:Array=c.replaceable_basics()
-					if not candidate.is_empty() and not sources.is_empty() and c.can_acquire_ammo(candidate,sources[0]):
+					# 2026-11-15: workshop work can cost credits on the N대 ladder (ascension.gd, 0 otherwise).
+					if not candidate.is_empty() and not sources.is_empty() and c.can_acquire_ammo(candidate,sources[0]) and int(c.s.credits)>=c.workshop_charge():
 						if not command(c,{"action":"resolve","id":"refit","ammo":candidate,"replace":sources[0]}):return false
 					elif not command(c,{"action":"resolve","id":"skip"}):return false
 					if not command(c,{"action":"leave"}):return false

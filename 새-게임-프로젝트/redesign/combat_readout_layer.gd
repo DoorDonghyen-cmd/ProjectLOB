@@ -4,16 +4,23 @@ var board: Control
 
 func _draw() -> void:
 	if not is_instance_valid(board): return
+	# World pass (follows the impact shake), then the reading pass (does not).
 	draw_set_transform_matrix(board.finish_camera())
 	board._draw_surface_overlay(self)
+	board._draw_hit_sparks(self)
+	board._draw_finish_breaks(self)
 	board._draw_projectiles(self)
 	board._draw_crowding(self)
+	for index in board._alive_indices():
+		board._draw_enemy_marker(index, self)
+	draw_set_transform_matrix(board.readout_camera())
 	board._draw_wreckage_readouts(self)
 	for index in board._alive_indices():
 		board._draw_enemy_plaque(index, self)
-		board._draw_enemy_marker(index, self)
 	board._draw_damage_readouts(self)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
+	board._draw_readout_parts(self)
+	board._draw_part_streaks(self)
 	_draw_proximity_warning()
 
 func proximity_notice_rect() -> Rect2:
@@ -39,7 +46,7 @@ func _draw_proximity_warning() -> void:
 	if not immediate: return
 	var rect := proximity_notice_rect()
 	if not rect.has_area(): return
-	var text := "다음 적 행동 · 압력탄 위험" if board.proximity_warning.kind == "projectile" else "다음 적 행동 · 접촉 위험"
+	var text := "다음 적 행동 · 피격 위험" if board.proximity_warning.kind == "projectile" else "다음 적 행동 · 접촉 위험"
 	draw_rect(rect, Color("251a19"))
 	draw_rect(rect, Color("985348"), false, 1.0)
 	draw_rect(Rect2(rect.position + Vector2(1, 1), Vector2(2, rect.size.y - 2)), color)

@@ -1,6 +1,15 @@
 extends RefCounted
 ## Current tower narrative; discovery IDs and acquisition remain save-compatible.
 const OBJECTIVE := "정상 제어실에서 우리 동네의 공급 차단을 해제한다."
+const GATE_CLUES := [
+	"등록 거주 인원 0\n난방 분기 차단",
+	"상층 냉각관 출고 승인\n주거 난방 코일 반출 반려",
+	"폭주 직후 격리문 개방\n온실에서 급수 요청",
+	"등록 6명\n현장 급수 11명분",
+	"",
+	"등록 거주 인원 0\n순찰 임무 종료 불가",
+]
+const FINAL_GATE_ORDER := "중앙 명령\n기존 공급 목록 유지"
 const DEPARTURE := [
 	{
 		"title": "우리 동네의 열이 끊겼다.",
@@ -15,7 +24,7 @@ const DEPARTURE := [
 	{
 		"title": "고칠 곳은 저 위에 있다.",
 		"text": "원격 정정은 응답이 없다. 명령을 지울 수동제어실은 탑 꼭대기다.\n정비소 동료: “임시 난방은 내가 맡을게. 돌아오면 같이 밥 먹자.”",
-		"action": "중앙 제어실로 · 등반 시작"
+		"action": "중앙 제어실로 · 원정 시작"
 	}
 ]
 const SHOPS := [
@@ -48,6 +57,12 @@ const SHOPS := [
 		"person": "관측대의 전직 관리인",
 		"greeting": "“지도보다 불빛이 많지? 거기 사람이 사는 거야.”",
 		"story": "창가에는 오래된 공급 지도와 손으로 고친 주소표가 나란히 놓여 있다.\n“복구 버튼만 누르면 옛 차단 목록도 살아나. 정상에서 명령을 지우고 현장 제어를 열어 줘. 밸브를 돌릴 사람들은 아래에 남아 있어.”"
+	},
+	{
+		"place":"통제구 보급 단말기",
+		"person":"주거 통제구 정비 기록",
+		"greeting":"거주 인원 0 · 경비 전력 정상",
+		"story":"창문에는 빨래가 걸려 있다. 단말기는 이 구역을 비어 있다고 표시한다.\n순찰 기록: 퇴거 확인 미수신. 중앙 폐쇄 명령 유지."
 	}
 ]
 const ENTRIES := [
@@ -133,5 +148,15 @@ const ENTRIES := [
 	}
 ]
 
+const PATROL_ENTRIES := [
+	{"title":"빈집의 빨래","text":"‘점검 중에는 문을 두드려 주세요.’ 창틀에 적힌 말 아래로 아직 젖은 천이 걸려 있다."},
+	{"title":"순찰 경로표","text":"귀가 시간마다 순찰을 추가한다. 거주 인원란은 모든 행이 0이다."},
+	{"title":"부서진 호출장치","text":"주민 신고선은 끊겼다. 경비기를 부르는 선에는 새 전지가 꽂혀 있다."},
+	{"title":"종료되지 않은 임무","text":"‘퇴거 확인 미수신. 폐쇄 유지.’ 당직 교대 기록 없이 경비기만 같은 명령을 반복한다."}
+]
 static func entry(id: int) -> Dictionary:
+	if id > 20: return PATROL_ENTRIES[clampi(id-21,0,PATROL_ENTRIES.size()-1)]
 	return ENTRIES[clampi(id - 1, 0, ENTRIES.size() - 1)]
+
+static func record_count() -> int:
+	return ENTRIES.size()+PATROL_ENTRIES.size()

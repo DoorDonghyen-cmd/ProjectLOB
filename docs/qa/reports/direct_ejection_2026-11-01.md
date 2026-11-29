@@ -47,7 +47,7 @@ Godot 4.7 Compatibility 렌더러, PC에서 실제 화면과 터치·마우스·
 
 - 공통 TSCN에 문맥 상세 버튼을 두고 기존 전체 카드 영역을 선택에 사용했다. 공통 presenter와 두 HUD 연결 스크립트에서 입력을 연결했다.
 - 기존 `eject_magazine_rounds`와 저장·예측을 재사용했다. 전투 규칙, 2발 한도, 소모 방식, 시간 비용, 모델·난수·저장 형식은 바꾸지 않았다.
-- [전투 여정 실행](../../../OPEN_COMBAT_UI_STUDY.cmd), [총기 비교 실행](../../../OPEN_MAGAZINE_COMPARISON.cmd).
+- [전투 여정 실행](../../../tools/launchers/previews/OPEN_COMBAT_UI_STUDY.cmd), [총기 비교 실행](../../../tools/launchers/previews/OPEN_MAGAZINE_COMPARISON.cmd).
 - 재검사: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_direct_ejection.ps1 -Mode direct` (`ui`, `flow`도 지원).
 - [집중 결과](direct_ejection_2026-11-01_assets/direct.json), [HUD 결과](direct_ejection_2026-11-01_assets/ui.json), [연속 여정 결과](direct_ejection_2026-11-01_assets/flow.json).
 

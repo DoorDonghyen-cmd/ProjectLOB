@@ -115,7 +115,7 @@ func _run() -> void:
 	check(guard.s.enemies[0].distance==64 and guard.s.enemies[1].distance==40,"central advance occurs after second action")
 	check(guard.s.enemies[0].barrier==1 and guard.s.enemies[1].barrier==1 and guard.s.enemies[2].barrier==0,"shield command adds one to source and closest ally")
 	check(guard.s.reinforcements==waiting and guard.s.enemies[0].command_left==2,"reserves excluded and period reset")
-	check(Guard.detail(guard.s.enemies[0]).contains("2행동마다") and Guard.intent(guard.s.enemies[0]).contains("2턴"),"commander telegraph matches period")
+	check(Guard.detail(guard.s.enemies[0]).contains("2행동마다") and Guard.intent(guard.s.enemies[0]).contains("2행동"),"commander telegraph matches period")
 	# Exact random forecasts must not reuse revision 1 armor outcomes.
 	for kind in ["elite","boss"]:
 		var preview=preload("res://redesign/foundry_preview.gd").campaign("single",kind,true,2)

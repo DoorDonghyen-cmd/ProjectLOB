@@ -1,0 +1,151 @@
+{
+  "date": "2026-11-25",
+  "scope": "Noble relock and central command presentation only",
+  "before": {
+    "checks": 85,
+    "failures": []
+  },
+  "after": {
+    "checks": 423,
+    "failures": [],
+    "cases": [
+      {
+        "frames": 21,
+        "label": "noble_relock_1920x1080_normal",
+        "phase": "ready",
+        "species": "cupronickel_marquis"
+      },
+      {
+        "frames": 27,
+        "label": "central_advance_1920x1080_normal",
+        "phase": "ready",
+        "species": "tower_ruler"
+      },
+      {
+        "frames": 20,
+        "label": "central_shield_1920x1080_normal",
+        "phase": "ready",
+        "species": "tower_ruler"
+      },
+      {
+        "frames": 0,
+        "label": "noble_relock_1280x800_fast",
+        "phase": "ready",
+        "species": "cupronickel_marquis"
+      },
+      {
+        "frames": 0,
+        "label": "central_advance_1280x800_fast",
+        "phase": "ready",
+        "species": "tower_ruler"
+      },
+      {
+        "frames": 0,
+        "label": "central_shield_1280x800_fast",
+        "phase": "ready",
+        "species": "tower_ruler"
+      },
+      {
+        "frames": 0,
+        "label": "noble_open_1280x800_fast",
+        "phase": "ready",
+        "species": "cupronickel_marquis"
+      },
+      {
+        "frames": 0,
+        "label": "noble_blocked_1280x800_fast",
+        "phase": "ready",
+        "species": "cupronickel_marquis"
+      },
+      {
+        "frames": 0,
+        "label": "central_blocked_1280x800_fast",
+        "phase": "ready",
+        "species": "tower_ruler"
+      },
+      {
+        "frames": 0,
+        "label": "central_fizzle_1280x800_fast",
+        "phase": "ready",
+        "species": "tower_ruler"
+      },
+      {
+        "frames": 0,
+        "label": "central_empty_1280x800_fast",
+        "phase": "ready",
+        "species": "tower_ruler"
+      },
+      {
+        "frames": 0,
+        "label": "noble_elite_1280x800_fast",
+        "phase": "ready",
+        "species": "chief_servant"
+      },
+      {
+        "frames": 0,
+        "label": "central_elite_1280x800_fast",
+        "phase": "ready",
+        "species": "guard_captain"
+      },
+      {
+        "frames": 0,
+        "label": "noble_relock_1280x800_instant",
+        "phase": "ready",
+        "species": "cupronickel_marquis"
+      },
+      {
+        "frames": 0,
+        "label": "noble_relock_1280x800_skip",
+        "phase": "ready",
+        "species": "cupronickel_marquis"
+      },
+      {
+        "frames": 0,
+        "label": "central_advance_1280x800_instant",
+        "phase": "ready",
+        "species": "tower_ruler"
+      },
+      {
+        "frames": 0,
+        "label": "central_advance_1280x800_skip",
+        "phase": "ready",
+        "species": "tower_ruler"
+      }
+    ]
+  },
+  "runtime_sources": {
+    "enemy_command_device.gd": "f1b341552e644af199cb91d12075fcd431e2bdfbba5003cbf99c8e12b29383dd",
+    "noble_battle_view.gd": "98a5d39f3e0a8d0e4e741703666a8f7235fab3515129631eb340e44dec44553e",
+    "central_battle_view.gd": "7667b1447a07b994f148d78270781c5c51592b255cb90b19aaf0cb994e00d428"
+  },
+  "unchanged_rules": [
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\model.gd",
+      "sha256": "A483BA0C09BD39FE3EDD10FD3F62A3F0F9DD00CFB0D199D3C0EB82FFEA1CAE13"
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\noble_house.gd",
+      "sha256": "22387BE1CB1A7EC27CAFC6C3E7D3D08C6CA5DE3F52AB46DBC6F78139C8CD0014"
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\central_guard.gd",
+      "sha256": "9581F04E0ACD795A837B4FF5DE9CDFC3F52B0A1B151B8A20F5B7D49CE46F7521"
+    }
+  ],
+  "regressions": {
+    "hud": {
+      "checks": 11564,
+      "failures": 0
+    },
+    "overlap": {
+      "checks": 320,
+      "failures": 0
+    }
+  },
+  "limits": [
+    "Existing source art and procedural contacts/poses; no new hand-gesture frames",
+    "Human recognition and individual audio unverified",
+    "Sustained performance and Deck/mobile unmeasured",
+    "Clock/heat fixtures are not campaign acquisition or balance evidence"
+  ]
+}

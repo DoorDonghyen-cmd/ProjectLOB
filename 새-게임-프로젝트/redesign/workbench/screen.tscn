@@ -18,7 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-custom_minimum_size = Vector2(0, 540)
+custom_minimum_size = Vector2(0, 390)
 size_flags_horizontal = 3
 theme = ExtResource("theme")
 texture_filter = 1
@@ -87,7 +87,7 @@ mouse_filter = 2
 [node name="Budget" type="Label" parent="Header"]
 layout_mode = 2
 theme_type_variation = &"Caption"
-text = "무료 정비 1회 · 70 Cr"
+text = "강화 15 Cr · 보유 70 Cr"
 
 [node name="Exit" type="Button" parent="Header"]
 layout_mode = 2
@@ -170,7 +170,7 @@ text = "탄환 강화"
 [node name="Name" type="Label" parent="Inspector/Inset/BodyScroll/Content"]
 layout_mode = 2
 theme_type_variation = &"Caption"
-text = "기본탄"
+text = "일반탄"
 autowrap_mode = 3
 
 [node name="Stats" type="GridContainer" parent="Inspector/Inset/BodyScroll/Content"]
@@ -187,7 +187,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
 autowrap_mode = 3
-text = "2발 → 1발"
+text = "1발 강화"
 
 [node name="Key1" type="Label" parent="Inspector/Inset/BodyScroll/Content/Stats"]
 layout_mode = 2
@@ -199,7 +199,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
 autowrap_mode = 3
-text = "3 → 6"
+text = "3 → 5"
 
 [node name="Key2" type="Label" parent="Inspector/Inset/BodyScroll/Content/Stats"]
 layout_mode = 2
@@ -211,7 +211,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
 autowrap_mode = 3
-text = "1 → 2"
+text = "1 → 1"
 
 [node name="Key3" type="Label" parent="Inspector/Inset/BodyScroll/Content/Stats"]
 layout_mode = 2
@@ -223,7 +223,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
 autowrap_mode = 3
-text = "20 → 19발"
+text = "20 → 20발"
 
 [node name="Detail" type="Label" parent="Inspector/Inset/BodyScroll/Content"]
 layout_mode = 2
@@ -248,7 +248,7 @@ text = "선택 취소"
 layout_mode = 2
 custom_minimum_size = Vector2(120,44)
 theme_type_variation = &"PrimaryButton"
-text = "강화 상세"
+text = "강화하기"
 
 [node name="Inventory" type="PanelContainer" parent="."]
 layout_mode = 1

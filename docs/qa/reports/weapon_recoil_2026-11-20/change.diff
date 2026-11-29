@@ -1,0 +1,14 @@
+--- before/line_readout.gd
++++ after/line_readout.gd
+@@ -22,7 +22,10 @@
+ 	if not is_instance_valid(view.weapon_viewport):return
+ 	view.Pixel.shadow(view,foot+Vector2(0,1),21*view.actor_factor())
+ 	var factor: float=view.character_scale()*view.WeaponActor.BODY_SCALE
+-	view.draw_texture_rect(view.weapon_viewport.get_texture(),Rect2((foot-view.WeaponActor.FOOT*factor).round(),(Vector2(view.weapon_viewport.size)*factor).round()),false)
++	# This HUD overrides RiskBattleView._draw_player, so it must retain that
++	# view's recoil translation. The muzzle already uses the same displacement.
++	var draw_foot: Vector2=foot+view._recoil()
++	view.draw_texture_rect(view.weapon_viewport.get_texture(),Rect2((draw_foot-view.WeaponActor.FOOT*factor).round(),(Vector2(view.weapon_viewport.size)*factor).round()),false)
+ 
+ func named(index: int)->bool:
+ 	return str(view.enemies[index].get("rank","")) in ["elite","boss"]

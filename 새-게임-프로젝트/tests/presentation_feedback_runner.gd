@@ -86,8 +86,11 @@ func _run() -> void:
 		check(oracle.fire(), "oracle fires")
 		await tap("fire")
 		check(screen.model.s == oracle.s, "sound and transition preserve model/RNG")
-		for cue in ["fire", "fire_power", "hit", "overheat", "reload", "ready"]:
+		# 2026-11-17: each gun has its own voice (fire_single …); a kill replaces the hit sound.
+		check(recorded.any(func(cue): return cue == "fire" or cue.begins_with("fire_") and cue != "fire_power"), "actual combat emits a gun voice")
+		for cue in ["fire_power", "overheat", "reload", "ready"]:
 			check(recorded.has(cue), "actual combat emits " + cue)
+		check(recorded.has("hit") or recorded.has("kill"), "actual combat emits hit or kill")
 		check(recorded.count("overheat") == 1 and recorded.count("reload") == 1, "forced reload cues not doubled")
 		check(not screen.busy, "combat input restored")
 		fit()

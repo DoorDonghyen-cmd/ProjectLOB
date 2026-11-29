@@ -7,7 +7,7 @@ func configure(screen: Control, presenter) -> void:
 	var campaign = host.campaign
 	var ammo = presenter.Ammo
 	var place := $ServiceLocation
-	place.configure("정비 공방", "무료 작업 1회", str(campaign.s.get("outfit", "work")))
+	place.configure("정비 공방", "작업 1회 · %d Cr" % campaign.workshop_charge() if campaign.workshop_charge() > 0 else "무료 작업 1회", str(campaign.s.get("outfit", "work")))
 	place.use_decision_layout(float(host.preferences.data.get("text_scale", 1.0)))
 	# This screen uses named typography roles rather than the legacy size rounding.
 	for path in ["Copy/PlaceTitle", "Copy/PlaceHint"]:

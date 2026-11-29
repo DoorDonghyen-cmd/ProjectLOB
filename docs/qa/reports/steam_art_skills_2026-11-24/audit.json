@@ -1,0 +1,262 @@
+{
+  "date": "2026-11-24",
+  "installed_skills": [
+    {
+      "skill": "audio-design",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    },
+    {
+      "skill": "godot-audio",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    },
+    {
+      "skill": "godot-export",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    },
+    {
+      "skill": "steam-publish",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    },
+    {
+      "skill": "ui-craft",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    },
+    {
+      "skill": "fx-craft",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    },
+    {
+      "skill": "generate2dsprite",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    },
+    {
+      "skill": "video2dsprite",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    },
+    {
+      "skill": "generate2dmedia",
+      "upstream_code_unchanged": true,
+      "adapter_inverse_exact": true,
+      "mirror_exact": true
+    }
+  ],
+  "game_file_count": 3162,
+  "game_runtime_and_assets_unchanged": true,
+  "runtime_changes": [],
+  "metadata_final": {
+    "checked": [
+      "audio-design",
+      "godot-audio",
+      "godot-export",
+      "steam-publish",
+      "ui-craft",
+      "fx-craft",
+      "generate2dsprite",
+      "video2dsprite",
+      "generate2dmedia"
+    ],
+    "failures": []
+  },
+  "offline_checks": 16,
+  "scope": "Skills, documentation and offline synthetic fixture only. No game art/rules replaced, no paid generation, no Steam upload.",
+  "doctor_limits": [
+    {
+      "id": "python.path",
+      "status": "WARN"
+    },
+    {
+      "id": "deps.scipy",
+      "status": "WARN"
+    },
+    {
+      "id": "deps.resvg-py",
+      "status": "MISSING"
+    },
+    {
+      "id": "skills.present",
+      "status": "WARN"
+    },
+    {
+      "id": "ffmpeg",
+      "status": "MISSING"
+    },
+    {
+      "id": "media.api.openai",
+      "status": "MISSING"
+    },
+    {
+      "id": "media.api.gemini",
+      "status": "MISSING"
+    },
+    {
+      "id": "media.api.xai",
+      "status": "MISSING"
+    },
+    {
+      "id": "media.api.byteplus",
+      "status": "MISSING"
+    },
+    {
+      "id": "media.api.fal",
+      "status": "MISSING"
+    },
+    {
+      "id": "cli.grok",
+      "status": "MISSING"
+    },
+    {
+      "id": "route.codex-cli:image_gen",
+      "status": "UNKNOWN"
+    }
+  ],
+  "checked_local_links": [
+    {
+      "source": "docs/direction/skill-integration.md",
+      "target": "current.md"
+    },
+    {
+      "source": "docs/direction/skill-integration.md",
+      "target": "steam-art-quality.md"
+    },
+    {
+      "source": "docs/direction/skill-integration.md",
+      "target": "../../tools/art_tooling.lock.json"
+    },
+    {
+      "source": "docs/direction/skill-integration.md",
+      "target": "../history/research/steam-art-skills-2026-11-24.md"
+    },
+    {
+      "source": "docs/direction/steam-art-quality.md",
+      "target": "release-roadmap-2027-02.md"
+    },
+    {
+      "source": "docs/direction/steam-art-quality.md",
+      "target": "skill-integration.md"
+    },
+    {
+      "source": "docs/direction/steam-art-quality.md",
+      "target": "pixel-production.md"
+    },
+    {
+      "source": "docs/direction/steam-art-quality.md",
+      "target": "equipment-art-pipeline.md"
+    },
+    {
+      "source": "docs/direction/steam-art-quality.md",
+      "target": "../qa/reports/steam_quality_2026-11-24/README.md"
+    },
+    {
+      "source": "docs/direction/release-roadmap-2027-02.md",
+      "target": "current.md"
+    },
+    {
+      "source": "docs/direction/release-roadmap-2027-02.md",
+      "target": "steam-art-quality.md"
+    },
+    {
+      "source": "docs/direction/release-roadmap-2027-02.md",
+      "target": "skill-integration.md"
+    },
+    {
+      "source": "docs/direction/release-roadmap-2027-02.md",
+      "target": "../history/plans/release-roadmap-before-art-skills-2026-11-24.md"
+    },
+    {
+      "source": "docs/direction/release-roadmap-2027-02.md",
+      "target": "../qa/reports/steam_quality_2026-11-24/README.md"
+    },
+    {
+      "source": "docs/history/research/steam-art-skills-2026-11-24.md",
+      "target": "../../direction/skill-integration.md"
+    },
+    {
+      "source": "docs/history/research/steam-art-skills-2026-11-24.md",
+      "target": "../../direction/steam-art-quality.md"
+    },
+    {
+      "source": "docs/history/research/steam-art-skills-2026-11-24.md",
+      "target": "../../../tools/art_tooling.lock.json"
+    },
+    {
+      "source": "docs/history/research/steam-art-skills-2026-11-24.md",
+      "target": "../../qa/reports/steam_art_skills_2026-11-24/README.md"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "../steam_quality_2026-11-24/README.md"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "screens/existing_contact_20261124.png"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "screens/existing_pc_comparison_20261124.png"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "screens/existing_workbench_20261121.png"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "../../../../tools/art_tooling.lock.json"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "../../../history/research/steam-art-skills-2026-11-24.md"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "../../../direction/steam-art-quality.md"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "../../../direction/skill-integration.md"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "../../../direction/release-roadmap-2027-02.md"
+    },
+    {
+      "source": "docs/qa/reports/steam_art_skills_2026-11-24/README.md",
+      "target": "audit.json"
+    }
+  ],
+  "existing_visual_evidence": [
+    {
+      "source": "qa_runtime/steam_quality_20261124/feel_1920_x2/contact.png",
+      "sha256": "a8b781546b11f740e2d4e6bf68b6cbb0dea4806864de7b3289e603661381c3b0",
+      "copy": "existing_contact_20261124.png",
+      "new_capture_this_task": false
+    },
+    {
+      "source": "qa_runtime/steam_quality_20261124/cmp_064_combat_r6_boss.png",
+      "sha256": "54cf5e26bd6284dac49f655fcb325b94f2ece702ec702d59be4a3ad8b5730d8f",
+      "copy": "existing_pc_comparison_20261124.png",
+      "new_capture_this_task": false
+    },
+    {
+      "source": "docs/qa/reports/parts_weapon_style_2026-11-21/workbench_after_1280x800.png",
+      "sha256": "f8c7e7d32b5bc96ac526fc06f8139f7f9360304decafda895b8ec7e27cff34c9",
+      "copy": "existing_workbench_20261121.png",
+      "new_capture_this_task": false
+    }
+  ]
+}

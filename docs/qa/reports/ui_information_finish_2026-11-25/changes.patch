@@ -1,0 +1,270 @@
+--- before/새-게임-프로젝트/redesign/workbench/forge.gd
++++ after/새-게임-프로젝트/redesign/workbench/forge.gd
+@@ -52,6 +52,7 @@
+ var detail: Label
+ var result_line: Label
+ var reason: Label
++var cost_breakdown: Label
+ var confirm: Button
+ var menu_layer: PanelContainer
+ var pieces_panel: PanelContainer
+@@ -241,6 +242,11 @@
+ 	reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ 	reason.add_theme_color_override("font_color", ALERT)
+ 	right_column.add_child(reason)
++	cost_breakdown = Label.new()
++	cost_breakdown.name = "CostBreakdown"
++	cost_breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	cost_breakdown.add_theme_color_override("font_color", MUTED)
++	right_column.add_child(cost_breakdown)
+ 	confirm = Button.new()
+ 	confirm.name = "Apply"
+ 	confirm.custom_minimum_size = Vector2(0, 56)
+@@ -355,7 +361,7 @@
+ 	box.add_child(_card_label(str(Comparison.power(id, campaign.model.s)), MUTED, true))
+ 	var level := Ammo.Growth.level(id, Ammo.AMMO)
+ 	var limit := Ammo.Growth.limit(id, Ammo.AMMO)
+-	var state := "성장 " + "●".repeat(level) + "○".repeat(maxi(0, limit - level))
++	var state := "성장 %d/%d" % [level, limit]
+ 	if limit <= 0: state = "성장 없음"
+ 	if growable and campaign.workshop_open(): state += " · %d Cr" % campaign.ammo_growth_price(id)
+ 	box.add_child(_card_label(state, GOLD if growable else MUTED, true))
+@@ -419,11 +425,11 @@
+ 		var n: int = campaign.model.s.deck.size()
+ 		if result.valid:
+ 			result.rows = Upgrade.comparison(id, result.target, campaign.model.s, n, n)
+-			result.detail = Readability.description(result.target, campaign.model.s)
++			result.detail = Readability.description(result.target, campaign.model.s, false)
+ 		else:
+ 			var stat: Dictionary = Ammo.growth_stat(id, campaign.model.s)
+ 			result.rows = [[stat.label, str(stat.value), ""], ["성장 단계", "%d/%d" % [Ammo.Growth.level(id, Ammo.AMMO), Ammo.Growth.limit(id, Ammo.AMMO)], ""]]
+-			result.detail = Readability.description(id, campaign.model.s)
++			result.detail = Readability.description(id, campaign.model.s, false)
+ 	else:
+ 		result.price = campaign.workshop_part_price(id)
+ 		var stars := Ammo.PartsV3.stars(campaign.model.s, id)
+@@ -455,7 +461,7 @@
+ 		(card as Button).set_pressed_no_signal(str(card.get_meta("piece", "")) == selected())
+ 	var id := selected()
+ 	var plan := proposal()
+-	piece_kind.text = ("파츠 개조" if tab == "parts" else "탄환 강화") + (" · " + Ammo.part_grade_name(id, campaign.model.s) if tab == "parts" and not id.is_empty() else "")
++	piece_kind.text = ("파츠 개조" if tab == "parts" else "탄환 강화 · 1발") + (" · " + Ammo.part_grade_name(id, campaign.model.s) if tab == "parts" and not id.is_empty() else "")
+ 	piece_name.text = str(Ammo.PARTS.get(id, {}).get("name", "")) if tab == "parts" else str(Ammo.AMMO.get(id, {}).get("name", ""))
+ 	for child in rows.get_children():
+ 		rows.remove_child(child)
+@@ -474,6 +480,10 @@
+ 	reason.text = str(plan.reason)
+ 	if not host.save_error.is_empty(): reason.text = host.save_error
+ 	reason.visible = not reason.text.is_empty()
++	cost_breakdown.visible = not finished and bool(plan.valid) and int(plan.price) > 0
++	var work_fee: int = campaign.workshop_work_price()
++	var item_fee: int = maxi(0, int(plan.price) - work_fee)
++	cost_breakdown.text = "%s %d Cr · 작업비 %s" % ["개조" if tab == "parts" else "강화", item_fee, "무료" if work_fee == 0 else "%d Cr" % work_fee]
+ 	var affordable: bool = int(campaign.s.credits) >= int(plan.price)
+ 	if finished:
+ 		confirm.text = "지도로 나가기"
+@@ -559,14 +569,16 @@
+ 	var works: int = campaign.workshop_works()
+ 	var font_size := 16
+ 	for i in range(CampaignRules.WORKSHOP_WORKS):
+-		var rect := Rect2(Vector2(i * 76.0, 4.0), Vector2(70.0, 32.0))
++		var rect := Rect2(Vector2(i * 76.0, 0.0), Vector2(70.0, 40.0))
+ 		var used := i < works
+ 		var next: bool = i == works and campaign.workshop_open()
+ 		header_slots.draw_rect(rect, Color(0.16, 0.13, 0.09, 0.95) if used else Color(0.06, 0.05, 0.04, 0.9))
+ 		header_slots.draw_rect(rect, GOLD if next else (Color(0.55, 0.47, 0.33) if used else Color(0.3, 0.27, 0.22)), false, 2.0)
+-		var price: String = "무료" if i == 0 else "%d Cr" % campaign.charge(int(CampaignRules.EXTRA_WORK_PRICES[i - 1]))
++		var fee: int = campaign.workshop_charge() if i == 0 else campaign.charge(int(CampaignRules.EXTRA_WORK_PRICES[i - 1]))
++		var price: String = "무료" if fee == 0 else "%d Cr" % fee
+ 		var text := "완료" if used else price
+-		header_slots.draw_string(FONT, rect.position + Vector2(0, 22), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, GOLD if next else (IVORY if used else MUTED))
++		header_slots.draw_string(FONT, rect.position + Vector2(0, 16), "작업비", HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, MUTED)
++		header_slots.draw_string(FONT, rect.position + Vector2(0, 34), text, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, font_size, GOLD if next else (IVORY if used else MUTED))
+ 
+ func draw_bench() -> void:
+ 	var area := Rect2(Vector2.ZERO, bench.size)
+--- before/새-게임-프로젝트/redesign/readability.gd
++++ after/새-게임-프로젝트/redesign/readability.gd
+@@ -13,7 +13,7 @@
+ ## round's own effect. Heat and slots are on the card and in each screen's own number row, and
+ ## the consecutive-fire heat rule is in 게임 규칙 and on the heat gauge, so neither is repeated
+ ## under every round.
+-static func description(id: String, state: Dictionary) -> String:
++static func description(id: String, state: Dictionary, include_identity: bool = true) -> String:
+ 	var head := Content.grade_detail(id, state)
+ 	if not Content.profile_detail(id).is_empty(): head += " · " + Content.profile_detail(id)
+ 	var body := _description(id, state)
+@@ -21,7 +21,7 @@
+ 		body = body.replace("\n" + Content.compression_cost_text(id, state), "")
+ 		if Content.anchor(id) == "first": body += "\n탄창 맨 앞에 장전됩니다."
+ 		elif Content.anchor(id) == "last": body += "\n탄창 맨 뒤에 장전됩니다."
+-	var text := head + "\n" + body
++	var text := head + "\n" + body if include_identity else body
+ 	# Tag build runs: the round's tags and what the equipped tag parts do to it, first.
+ 	var Tags = preload("res://redesign/tag_build.gd")
+ 	if Tags.enabled(state): text = Tags.round_summary(state, id, Content.active_parts(state)) + "\n\n" + text
+--- before/새-게임-프로젝트/redesign/build/part_slot.gd
++++ after/새-게임-프로젝트/redesign/build/part_slot.gd
+@@ -11,7 +11,7 @@
+ 		if Engine.is_editor_hint() and is_node_ready(): display(sample_part, value)
+ 
+ var caption_text := ""
+-## Steam quality (2026-11-24): ★ and the card value under the name, so the rack reads as a build.
++## The rack shows names and ★; full effects belong to the selected inspector/tooltip.
+ var detail_text := ""
+ 
+ func _ready() -> void:
+@@ -35,23 +35,13 @@
+ 	var split := caption_text.rfind(" ")
+ 	var two := split > 0 and size.x > 0 and font.get_string_size(caption_text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x > width
+ 	label.text = caption_text.substr(0, split) + "\n" + caption_text.substr(split + 1) if two else caption_text
+-	var detail := get_node_or_null("Detail") as Label
+-	if detail == null and not detail_text.is_empty():
+-		detail = Label.new()
+-		detail.name = "Detail"
+-		detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-		detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+-		detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+-		detail.theme_type_variation = &"Caption"
+-		detail.add_theme_color_override("font_color", Color("e9c27f"))
+-		detail.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+-		detail.offset_left = 4.0; detail.offset_right = -4.0; detail.offset_top = -20.0; detail.offset_bottom = -2.0
+-		add_child(detail)
++	var detail := $Detail as Label
+ 	var extra := 0.0
+ 	if detail != null:
+ 		detail.text = detail_text
+ 		detail.visible = not detail_text.is_empty()
+ 		if detail.visible: extra = 18.0
+-	label.offset_top = (-40.0 if two else -22.0) - extra
++	var line_height := ceilf(font.get_height(label.get_theme_font_size("font_size")))
++	label.offset_top = -3.0 - extra - line_height * (2.0 if two else 1.0)
+ 	label.offset_bottom = -3.0 - extra
+-	$Glyph.offset_bottom = (-38.0 if two else -18.0) - extra
++	$Glyph.offset_bottom = label.offset_top - 3.0
+--- before/새-게임-프로젝트/redesign/build/part_slot.tscn
++++ after/새-게임-프로젝트/redesign/build/part_slot.tscn
+@@ -43,3 +43,19 @@
+ text_overrun_behavior = 3
+ horizontal_alignment = 1
+ text = "선두 격발기"
++
++[node name="Detail" type="Label" parent="."]
++layout_mode = 1
++anchor_top = 1.0
++anchor_right = 1.0
++anchor_bottom = 1.0
++offset_left = 4.0
++offset_right = -4.0
++offset_top = -20.0
++offset_bottom = -2.0
++mouse_filter = 2
++theme_type_variation = &"Caption"
++theme_override_colors/font_color = Color(0.9137, 0.7608, 0.498, 1)
++text_overrun_behavior = 3
++horizontal_alignment = 1
++visible = false
+--- before/새-게임-프로젝트/redesign/build/part_mount_view.gd
++++ after/새-게임-프로젝트/redesign/build/part_mount_view.gd
+@@ -50,8 +50,13 @@
+ 		if Data.PartsV3.enabled(campaign.model.s) and Data.PartsV3.has_star(id):
+ 			var stars := Data.PartsV3.stars(campaign.model.s, id)
+ 			var limit := Data.PartsV3.star_limit(campaign.model.s, id)
+-			detail = "★".repeat(stars) + "☆".repeat(maxi(0, limit - stars)) + ("  " + detail if not detail.is_empty() else "")
+-	slot.display(id, "빈 슬롯" if id.is_empty() else part_name(id), detail)
++			# Historical opening-build variants also carry their ★ in the public name.
++			stars = maxi(stars, int(part_name(id).get_slice(" ★", 1)))
++			detail = "★".repeat(stars) + "☆".repeat(maxi(0, limit - stars))
++	var title := "빈 슬롯" if id.is_empty() else part_name(id).get_slice(" ★", 0)
++	slot.display(id, title, detail)
++	# The rack keeps the full name and ★; the selected inspector carries the full effect.
++	slot.tooltip_text = "빈 슬롯" if id.is_empty() else "%s\n%s" % [part_name(id), str(Data.part_spec(id, campaign.model.s).get("text", ""))]
+ 	GradeStyle.attach(slot, Data.part_grade(id, campaign.model.s) if not id.is_empty() and Data.PartsV3.enabled(campaign.model.s) else -1)
+ 
+ const GradeStyle = preload("res://redesign/ui/part_grade_style.gd")
+@@ -209,7 +214,7 @@
+ 	# screen once a long 해제 시 잃음 text filled the details. The details already name the part.
+ 	var pair := find_child("Pair", true, false) as Control
+ 	if pair != null: pair.visible = not short
+-	# Taller slots carry ★ and the value line; the gun mat gives up the height.
++	# Preserve the existing rack height; names and ★ occupy separate lines.
+ 	for slot in %Slots.get_children():
+ 		slot.custom_minimum_size.y = (66 if short else 86) if compact else 96
+ 
+--- before/새-게임-프로젝트/redesign/results/screen.gd
++++ after/새-게임-프로젝트/redesign/results/screen.gd
+@@ -26,7 +26,7 @@
+ 	# also shrink the 32-size lines and icon wells and drop the "마지막 장비" caption.
+ 	var tiny := extent.y < 420.0
+ 	custom_minimum_size.y = maxf(360.0, extent.y)
+-	for path in ["Frame/Record/Stack/Outcome/Achievement", "Frame/Record/Stack/Body/Summary/Loadout", "Frame/Record/Stack/Body/Summary/Core/Copy/CoreName", "Frame/Record/Stack/Body/Summary/Round/Copy/RoundName", "Frame/Record/Stack/Body/Summary/Round/RoundDamage"]:
++	for path in ["Frame/Record/Stack/Outcome/Achievement", "Frame/Record/Stack/Body/Summary/Loadout", "Frame/Record/Stack/Body/Summary/Round/Copy/RoundName", "Frame/Record/Stack/Body/Summary/Round/RoundDamage"]:
+ 		var line := get_node_or_null(path) as Label
+ 		# 16, not 24, on very short screens: the pixel font keeps even strokes only on its 16px
+ 		# grid (font audit 2026-11-15).
+@@ -75,26 +75,26 @@
+ 	%Achievement.text = "전투 %d회 통과" % int(run.s.clears)
+ 	_present_ascension(run, won)
+ 	%Loadout.text = "%s  /  %s" % [str(Ammo.GUNS[run.s.gun].name), Ammo.outfit_name(state)]
+-	# Growth structure v2: the gun's built-in drive and what it grew to in this climb. Older
+-	# saves show the equipped core as before.
++	# The summary represents the whole loadout; ordinary/rare builds need no core.
++	# Retain an innate drive only on historical saves which actually have one.
+ 	var drive := str(Ammo.innate_engine(state))
+-	var core := drive
+-	if core.is_empty():
+-		for id in run.equipped_parts():
+-			if Ammo.is_core_part(str(id), state) or (Ammo.collectible_drives(state) and Ammo.DRIVE_PARTS.has(id)):
+-				core = str(id)
+-				break
+-	%CoreIcon.visible = not core.is_empty()
+-	%CoreIcon.part_id = core
++	var parts: Array = run.equipped_parts().duplicate()
++	if not drive.is_empty() and not parts.has(drive): parts.push_front(drive)
++	var names: PackedStringArray = []
++	var effects: PackedStringArray = []
++	for id in parts:
++		var spec: Dictionary = Ammo.part_spec(str(id), state)
++		var title := str(spec.name)
++		var stars := Ammo.PartsV3.stars(state, str(id))
++		if stars > 0 and not title.contains("★"): title += " ★%d" % stars
++		names.append(title)
++		effects.append("%s · %s" % [title, str(spec.get("value", ""))])
++	%CoreIcon.visible = not parts.is_empty()
++	%CoreIcon.part_id = str(parts[0]) if not parts.is_empty() else ""
+ 	%CoreIcon.queue_redraw()
+-	%CoreName.get_parent().get_node("CoreCaption").text = "내장 구동 · 이번 원정의 성장" if not drive.is_empty() else "장착 코어"
+-	%CoreName.text = "코어 미장착" if core.is_empty() else str(Ammo.part_spec(core, state).name)
+-	if Ammo.collectible_drives(state):
+-		%CoreName.get_parent().get_node("CoreCaption").text = "장착 구동핵"
+-		if core.is_empty(): %CoreName.text = "없음"
+-	if not drive.is_empty():
+-		var grown := str(preload("res://redesign/damage_engines.gd").value(state, drive))
+-		if not grown.is_empty(): %CoreName.text = "%s  ·  %s" % [str(Ammo.part_spec(drive, state).name), grown]
++	%CoreCaption.text = "장착 파츠 · %d개" % parts.size() if drive.is_empty() else "장착 파츠 · 내장 구동 포함"
++	%CoreName.text = " · ".join(names) if not names.is_empty() else "없음"
++	%CoreName.tooltip_text = "\n".join(effects)
+ 	var peak := recorded_peak(state)
+ 	var round_id := str(peak.get("id", ""))
+ 	%RoundIcon.visible = Ammo.AMMO.has(round_id)
+--- before/새-게임-프로젝트/redesign/results/screen.tscn
++++ after/새-게임-프로젝트/redesign/results/screen.tscn
+@@ -202,14 +202,14 @@
+ unique_name_in_owner = true
+ layout_mode = 2
+ theme_override_colors/font_color = Color(0.68, 0.62, 0.60, 1)
+-text = "장착 코어"
++text = "장착 파츠 · 3개"
+ 
+ [node name="CoreName" type="Label" parent="Frame/Record/Stack/Body/Summary/Core/Copy"]
+ unique_name_in_owner = true
+ layout_mode = 2
+-theme_override_font_sizes/font_size = 32
+-theme_override_colors/font_color = Color(0.93, 0.88, 0.84, 1)
+-text = "화상 증폭 코어"
++theme_override_font_sizes/font_size = 16
++theme_override_colors/font_color = Color(0.93, 0.88, 0.84, 1)
++text = "선두 격발기 · 후미 지지대 · 확장 방열판"
+ autowrap_mode = 3
+ 
+ [node name="Round" type="HBoxContainer" parent="Frame/Record/Stack/Body/Summary"]

@@ -56,7 +56,7 @@ func run() -> void:
 						var shelf := offer.get_parent().get_parent() as ScrollContainer
 						check(shelf.get_global_rect().encloses(offer.get_global_rect()), "part is visible before scrolling " + gun)
 					await tap("city_reward_" + part)
-					check(host.find_child("Confirm", true, false).text == "파츠 회수", "part uses the standard reward action " + gun)
+					check(host.find_child("Confirm", true, false).text == "파츠 받기", "part uses the standard reward action " + gun)
 					await capture("reward_" + gun + "_" + suffix)
 					await tap("Confirm")
 				else:

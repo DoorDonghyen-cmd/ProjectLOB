@@ -14,7 +14,7 @@ static func shot_effects(state: Dictionary, shot: Dictionary, conditional: Array
 		var label := ""
 		match part:
 			"overbore":
-				if unblocked and Content.is_heavy_attack(id): label = "중량 피해 +3"
+				if unblocked and Content.heavy_attack(id, state): label = "중량 피해 +3"
 			"lens":
 				if unblocked and int(spec.pen) > 0 and int(shot.math.armor_before) > int(shot.pen) - 2: label = "관통 +2"
 			"breaker":
@@ -68,7 +68,7 @@ static func readiness(prediction: Dictionary, part: String) -> String:
 	if PASSIVE.has(part): return "장착 중 · " + str(Content.PARTS[part].upside)
 	if prediction.get("pending", false): return "발동 예측 계산 중"
 	if prediction.get("random", false):
-		if part in ["reclaimer", "ember_core", "chain_sink", "indexer", "ordinary_chain", "compression_sink", "volley_drive", "thermal_drive", "siege_drive"]:
+		if part in ["reclaimer", "ember_core", "chain_sink", "indexer", "ordinary_chain", "compression_sink", "volley_drive", "thermal_drive", "siege_drive"] or Content.STARTER_PARTS.has(part):
 			var chances: PackedStringArray = []
 			for i in range(prediction.get("shots", []).size()):
 				var chance := float(prediction.shots[i].get("part_probabilities", {}).get(part, 0))

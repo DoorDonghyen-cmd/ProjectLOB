@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://redesign/samples/part_card_grade_colors_20261121/board.tscn" id="1"]
+
+[node name="EpicAmberStudy" instance=ExtResource("1")]
+palette_caption = "일반 회색 · 희귀 청색 · 에픽 호박색   /   카드에는 등급명 없이"
+
+[node name="Epic" parent="." index="2"]
+epic_amber = true

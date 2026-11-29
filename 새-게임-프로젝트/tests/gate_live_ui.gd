@@ -5,6 +5,7 @@ const Campaign = preload("res://redesign/campaign.gd")
 const Gates = preload("res://redesign/gate_upgrades.gd")
 const Actors = preload("res://redesign/service_actor_catalog.gd")
 const GateView = preload("res://redesign/samples/gate_review/preview.gd")
+const Story = preload("res://redesign/city_story.gd")
 var host
 var checks := 0
 var failures: Array = []
@@ -87,6 +88,34 @@ func saved():
 	check(copy.restore(), "autosave restores")
 	return copy
 
+func check_part_purchase(extent: Vector2i) -> void:
+	var run = earned_gate(1)
+	if not OS.get_environment("QA_FIRST_GATE_PART_SAVE").is_empty():
+		check(run.restore_state(JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("QA_FIRST_GATE_PART_SAVE")))), "actual first gate part state restores")
+	else:
+		run.s.opening_parts_version = 1; run.s.gate_part_bought = false
+		check(run.gate("skip"), "first gate service fixture")
+	root.size = extent
+	await mount(run)
+	var offer: String = run.gate_part_offer()
+	var credits: int = run.s.credits
+	var held: int = run.equipped_parts().size()
+	var button := find("Option_" + offer)
+	var apply := find("Apply") as Button
+	if not check(not offer.is_empty() and button != null and apply != null and not apply.disabled, "first gate opens on its affordable part"): return
+	check(root.get_visible_rect().encloses(button.get_global_rect()) and root.get_visible_rect().encloses(apply.get_global_rect()), "part and purchase button in viewport")
+	check(not find("DoorPlaque").get_global_rect().intersects(apply.get_global_rect()), "gate purchase stays clear of departure")
+	await capture("first_gate_part_%dx%d" % [extent.x, extent.y])
+	await tap("Apply")
+	var restored = saved()
+	check(run.s.credits == credits - 18 and run.equipped_parts().size() == held + 1 and run.is_equipped(offer), "part is bought and equipped with one touch")
+	check(restored.is_equipped(offer) and restored.s.credits == credits - 18 and restored.s.gate_part_bought and not restored.can_buy_gate_bag(), "receipt and one paid service restore")
+	await tap("GateExit")
+	var started := Time.get_ticks_msec()
+	while run.s.phase != "map" and Time.get_ticks_msec() - started < 5000: await process_frame
+	await settle()
+	check(run.s.region == 1 and run.is_equipped(offer) and saved().is_equipped(offer), "departure carries the purchased part into sector two")
+
 func run() -> void:
 	if not ProjectSettings.globalize_path("user://").replace("\\", "/").contains("/qa_runtime/"): quit(2); return
 	output = OS.get_environment("QA_OUTPUT_DIR"); Input.emulate_mouse_from_touch = true
@@ -101,6 +130,8 @@ func run() -> void:
 		check(find("GateUpgradeGrid") == null and find("CampaignShellHeader") == null, "old gate grid and shell header are gone")
 		check(gate != null and root.get_visible_rect().grow(1).encloses(gate.get_global_rect()), "gate scene fits the screen " + suffix)
 		check(gate != null and gate.get_node("%Region").text == c.region_info().name and gate.get_node("%Destination").text == c.region_info(int(c.s.region) + 1).name, "real region names")
+		var clue := find("GateStoryClue") as Label
+		check(clue != null and clue.is_visible_in_tree() and clue.text == Story.GATE_CLUES[int(c.s.region)] and find("DoorPlaque").get_global_rect().encloses(clue.get_global_rect()), "the mandatory clue fits below the destination " + suffix)
 		var options: Array = c.gate_options()
 		var upgrade: String = str(options.filter(func(id): return id != "production")[0])
 		for id in options: check(find("Option_" + str(id)) != null, "real gate option shown " + str(id))
@@ -111,6 +142,7 @@ func run() -> void:
 		check(c.model.s.gate_mods == mods_before and not c.gate_ready(), "highlight alone changes nothing")
 		await tap("Apply")
 		check(c.gate_ready() and find("GateScreen") == gate, "upgrade applied once and the scene stays")
+		check(clue != null and clue.is_visible_in_tree() and clue.text == Story.GATE_CLUES[int(c.s.region)], "the clue remains during service")
 		check(saved().gate_ready(), "upgrade is autosaved")
 		await capture("service_" + suffix)
 		# Utility menu: the old gate's parts/ammo access lives here now.
@@ -179,6 +211,9 @@ func run() -> void:
 	await tap("GateExit")
 	var wait_from := Time.get_ticks_msec()
 	while old.s.phase != "map" and Time.get_ticks_msec() - wait_from < 5000: await process_frame
+	await settle()
 	check(old.s.phase == "map" and int(old.s.region) == 1, "pre-economy run departs normally")
+	for extent in [Vector2i(1280, 800), Vector2i(844, 390)]:
+		await check_part_purchase(extent)
 	print("GATE LIVE UI checks=%d failures=%d" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)

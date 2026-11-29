@@ -236,11 +236,11 @@ func forecast_readout(logical: int) -> Dictionary:
 		note = compact_lines(forecast, logical)[2]
 		if shot.get("random", false): note = "%d~%d 피해" % [shot.damage_min, shot.damage_max]
 		if int(shot.get("burn_added",0)) > 0:
-			value = "화상 %d/턴" % int(shot.burn_tick)
-			note = "%d턴 · 보호막 무시" % int(shot.burn)
+			value = "화상 %d/행동" % int(shot.burn_tick)
+			note = "%d행동 · 보호막 무시" % int(shot.burn)
 		elif shot.get("random", false) and int(shot.get("burn_duration",0)) > 0 and float(shot.get("intercept_probability",0)) < 0.999999:
 			value = "무작위 화상"
-			note = "생존 시 %d/턴 · %d턴" % [int(shot.burn_tick),int(shot.burn_duration)]
+			note = "생존 시 %d/행동 · %d행동" % [int(shot.burn_tick),int(shot.burn_duration)]
 		color = Color("edc47a") if bool(shot.get("boosted", false)) else Color("c0d5ce")
 		if not shot.get("random", false) and not Content.is_attack(str(shot.id)):
 			var effect := preload("res://redesign/damage_readout.gd").entry(shot)
@@ -285,20 +285,24 @@ func _can_move(from: int, to: int) -> bool:
 static func compact_lines(prediction: Dictionary, index: int) -> PackedStringArray:
 	var shot: Dictionary = prediction.shots[index]
 	if shot.has("wreckage_hit"): return PackedStringArray(["잔해 −%d" % int(shot.wreckage_hit), "%d칸 남음" % int(shot.wreckage_left), "엄폐 차단"])
-	if float(shot.get("intercept_probability", 0)) >= 0.999999: return PackedStringArray(["확정 요격", "압력탄 제거", "증폭" if shot.get("boosted", false) else ""])
+	if float(shot.get("intercept_probability", 0)) >= 0.999999: return PackedStringArray(["확정 요격", "발사체 제거", "증폭" if shot.get("boosted", false) else ""])
+	var conditional := Forecast.conditional_note(shot)
 	if shot.get("random", false):
+		if not conditional.is_empty():
+			return PackedStringArray(["무작위", "%d~%d" % [shot.damage_min, shot.damage_max], conditional])
 		if int(shot.get("burn_duration", 0)) > 0:
-			return PackedStringArray(["무작위 · 화상 %d/턴" % int(shot.burn_tick), "생존 시 +%d턴" % int(shot.burn_duration), "보호막 무시"])
+			return PackedStringArray(["무작위 · 화상 %d/행동" % int(shot.burn_tick), "생존 시 +%d행동" % int(shot.burn_duration), "보호막 무시"])
 		return PackedStringArray(["무작위", "%d~%d" % [shot.damage_min, shot.damage_max], "증폭" if shot.get("boosted", false) else "분산"])
 	if int(shot.get("burn_added", 0)) > 0:
-		return PackedStringArray(["화상 %d/턴" % int(shot.burn_tick), "%d턴 지속" % int(shot.burn), "보호막 무시"])
+		var burn_note := conditional if not conditional.is_empty() else "보호막 무시"
+		return PackedStringArray(["화상 %d/행동" % int(shot.burn_tick), "%d행동 지속" % int(shot.burn), burn_note])
 	if Content.AMMO.has(str(shot.get("id", ""))) and not Content.is_attack(str(shot.id)):
 		var label := preload("res://redesign/damage_readout.gd").entry(shot)
 		return PackedStringArray([str(label.number), str(label.label), "강화 보존" if not shot.get("pending_boost", {}).is_empty() else ""])
 	var result := PackedStringArray(["피해 %d" % int(shot.damage), "처치" if int(shot.hp) == 0 else "HP%d" % int(shot.hp), ""])
 	if shot.get("intercept", false):
 		result[0] = "요격"
-		result[1] = "압력탄 제거"
+		result[1] = "발사체 제거"
 	var boosted: bool = int(shot.get("math", {}).get("boost", 0)) > 0 or int(shot.get("math", {}).get("factor", 1)) > 1
 	var secondary: Array = shot.get("secondary", [])
 	if not secondary.is_empty():
@@ -325,6 +329,7 @@ static func compact_lines(prediction: Dictionary, index: int) -> PackedStringArr
 		if int(shot.get(entry[0], 0)) > 0: result[2] = str(entry[1]) % int(shot[entry[0]])
 	if int(shot.get("thermal_bonus", 0)) > 0: result[2] = "고열+%d" % shot.thermal_bonus
 	if int(shot.get("vent_bonus", 0)) > 0: result[2] = "열→피해+%d" % shot.vent_bonus
+	if not conditional.is_empty(): result[2] = conditional
 	if shot.get("boost_hot_failed",false): result[2] = "잔열 부족"
 	elif int(shot.get("boost_heat_paid",0)) > 0: result[2] = "배율 ×%d · 열 +%d" % [int(shot.math.factor),int(shot.boost_heat_paid)]
 	if int(shot.get("gate_charge",0))>0: result[2] = "축열 첫 타격 +%d" % int(shot.gate_charge)

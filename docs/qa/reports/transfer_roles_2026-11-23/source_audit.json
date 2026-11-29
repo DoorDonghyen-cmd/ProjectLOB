@@ -1,0 +1,45 @@
+{
+  "runtime_count": 463,
+  "live_matches_integrated_snapshot": true,
+  "own_runtime_changes": [
+    {
+      "file": "redesign/damage_engines.gd",
+      "before": "b01525c9fcdb63ba0e92956bf281268938b86516f161f63b72a21a5e069d4ac3",
+      "after": "086bed021e0eb2d01163187fe30f08b8a50c40354fdc012de57a452d4adbc3ea",
+      "merge": "exact candidate"
+    },
+    {
+      "file": "redesign/model.gd",
+      "before": "ef53375c31db9ff5703029334fa8bd2df52ab2c9781891cf4c66a6eaf150a8e1",
+      "after": "16d36e8129d2badbb30113bb68373720d6b2a81b9a38cf11a9952baa25bee977",
+      "merge": "exact candidate"
+    },
+    {
+      "file": "redesign/live_campaign.gd",
+      "before": "7692ea4fd421c6108246cf3ba197ed5ef157f8f9fcb2c00d68fc430792293840",
+      "after": "eb5f60b30997a4054d71d1e8771cc4cff369279fc4a8b37772c0b55f60c885ec",
+      "merge": "exact candidate"
+    },
+    {
+      "file": "redesign/content.gd",
+      "before": "d3e23712e500b01e575af1f8e77ee22aba17892590d848ed87e5d5bf257f033d",
+      "after": "e6362d131170c80d3b6269bbaf6424cceb12ea7b76ea3e33da4a67778cb41e91",
+      "merge": "Insert own transfer paragraph only; preserve concurrent Epic text and burn cap."
+    },
+    {
+      "file": "redesign/combat_log.gd",
+      "before": "e9afc0c9f1de2a63b12e3aadb0496eb040c2b345174ae388883b878eee942408",
+      "after": "e80aede8319c4073ee12661261a94b8dcca745045739e47fc304e198413801e3",
+      "merge": "exact candidate"
+    }
+  ],
+  "concurrent_epic_changes_preserved": [
+    "redesign/build_guide.gd",
+    "redesign/campaign.gd",
+    "redesign/content.gd",
+    "redesign/part_grades_v3.gd",
+    "redesign/run_insight.gd"
+  ],
+  "ab_scope": "Topology matrix and rejected gates use the initial frozen snapshot. Integrated 8-route journey, 7-gun rules, actual UI and regressions include concurrent Epic work. No exclusive attribution of Epic outcomes.",
+  "post_matrix_changes": "Only compact part wording, log metadata and runtime default mask 5; no damage/target-selection delta from tested mask 5. Formatting corrected before integration. QA defaults later point to 0/5; per-run policy snapshots retained."
+}

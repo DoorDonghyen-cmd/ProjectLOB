@@ -2,7 +2,7 @@ extends RefCounted
 ## Asset lookup and framing shared by every gameplay screen.
 const ROOT := "res://assets/art/production_20261002/"
 const DEFAULT := "res://assets/art/director_20261002/transit_platform.png"
-const REGIONS := ["", "foundry", "maintenance", "administration", "summit"]
+const REGIONS := ["", "foundry", "maintenance", "administration", "summit", ""]
 static var cache: Dictionary = {}
 
 static func texture(id: String) -> Texture2D:
@@ -12,7 +12,7 @@ static func texture(id: String) -> Texture2D:
 	return cache[path] as Texture2D
 
 static func region_texture(region: int) -> Texture2D:
-	return texture(REGIONS[clampi(region, 0, 4)])
+	return texture(REGIONS[clampi(region, 0, 5)])
 
 static func cover(canvas: CanvasItem, art: Texture2D, bounds: Rect2, tint: Color = Color.WHITE) -> void:
 	var source := art.get_size()

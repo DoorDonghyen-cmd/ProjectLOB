@@ -102,8 +102,8 @@ func refresh_panel() -> void:
  node("JourneyCancel").visible=false
  if phase in ["reward","supply"]:
   var core: bool=journey.campaign.engine_reward()
-  node("JourneyTitle").text="코어로 전투 방식을 고르세요" if core else "기본탄 한 발을 개조하세요" if phase=="supply" else "다음 전투에 가져갈 탄"
-  node("JourneyBody").text="코어는 즉시 장착되고, 조건을 달성하며 승리하면 성장합니다." if core else "무료 정비 · 선택한 특수탄으로 기본탄 한 발을 교체합니다." if phase=="supply" else "하나를 골라 덱에 추가합니다. 다음 전투부터 다른 탄과 함께 섞입니다."
+  node("JourneyTitle").text="코어로 전투 방식을 고르세요" if core else "일반탄 한 발을 개조하세요" if phase=="supply" else "다음 전투에 가져갈 탄"
+  node("JourneyBody").text="코어는 즉시 장착되고, 조건을 달성하며 승리하면 성장합니다." if core else "무료 정비 · 선택한 특수탄으로 일반탄 한 발을 교체합니다." if phase=="supply" else "하나를 골라 덱에 추가합니다. 다음 전투부터 다른 탄과 함께 섞입니다."
   reward_ids=journey.options()
   for i in range(3):
    var has_item:=i<reward_ids.size()
@@ -119,7 +119,7 @@ func refresh_panel() -> void:
    node("RewardText%d"%i).text=CORE_SUMMARY.get(id,spec.text)
    node("RewardPick%d"%i).set_pressed_no_signal(id==selected_reward)
   node("JourneyConfirm").disabled=selected_reward.is_empty()
-  node("JourneyConfirm").text="선택을 확정하세요" if selected_reward.is_empty() else "코어 장착" if core else "기본탄 교체" if phase=="supply" else "덱에 추가"
+  node("JourneyConfirm").text="선택을 확정하세요" if selected_reward.is_empty() else "코어 장착" if core else "일반탄 교체" if phase=="supply" else "덱에 추가"
   node("JourneyCancel").visible=not core and not journey.campaign.first_ammo_reward()
   node("JourneyCancel").text="현재 덱 유지"
  elif phase=="map":

@@ -84,14 +84,14 @@ func shoot_all(width: int) -> void:
 	await fresh_screen()
 	var state: Dictionary = screen.model.s if screen.model != null else {}
 	board.show_place("승강장·주거 통로", "조우", load("res://assets/art/director_20261002/transit_platform.png"), "비공개 구획", "부품 신호가 잡힙니다. 얻는 것과 다음 전투의 비용을 함께 확인하세요.", "탄환을 크레딧으로 바꿀 수 있습니다", [
-		{"title": "기본탄 · 피해 1 · 열 +1", "detail": "1장 분해 · 덱 8장은 유지", "icon": "basic", "tag": "+16 Cr"},
-		{"title": "기본탄 · 피해 2 · 열 +2", "detail": "1장 분해 · 덱 8장은 유지", "icon": "basic", "tag": "+16 Cr", "selected": true},
-		{"title": "기본탄 · 피해 3 · 열 +3", "detail": "1장 분해 · 덱 8장은 유지", "icon": "basic", "tag": "+16 Cr"},
-	], state, "분해하고 받기", "그대로 통과", "기본탄(피해 2) 1장 → +16 Cr · 덱 20 → 19장 · 75 → 91 Cr")
+		{"title": "일반탄 · 피해 1 · 열 +1", "detail": "1장 분해 · 덱 8장은 유지", "icon": "basic", "tag": "+16 Cr"},
+		{"title": "일반탄 · 피해 2 · 열 +2", "detail": "1장 분해 · 덱 8장은 유지", "icon": "basic", "tag": "+16 Cr", "selected": true},
+		{"title": "일반탄 · 피해 3 · 열 +3", "detail": "1장 분해 · 덱 8장은 유지", "icon": "basic", "tag": "+16 Cr"},
+	], state, "분해하고 받기", "그대로 통과", "일반탄(피해 2) 1장 → +16 Cr · 덱 20 → 19장 · 75 → 91 Cr")
 	screen.visible = false
 	await capture("4_encounter_%d" % width)
 	board.show_place("승강장·주거 통로", "탄약고", load("res://assets/art/service_background_grouped_20261025/supply.png"), "밀수 창고", "가져갈 탄환을 고르세요. 한 장을 받을 수 있습니다.", "한 장을 고르세요", [
-		{"title": "기본탄", "detail": "피해 1 · 물리 탄환", "icon": "basic", "tag": "열 +1"},
+		{"title": "일반탄", "detail": "피해 1 · 물리 탄환", "icon": "basic", "tag": "열 +1"},
 		{"title": "기폭탄", "detail": "남은 화상을 피해로 바꿉니다", "icon": "detonate", "tag": "열 +3", "selected": true},
 	], state, "1장 확보", "그대로 통과", "기폭탄 1장 추가 · 덱 20 → 21장 · 휴대 21/30")
 	screen.visible = false

@@ -71,7 +71,7 @@ func begin_action()->void:
 
 func shot(result: Dictionary)->void:
  if not action_active:return
- sound.shot(result)
+ sound.shot(result,str(ui.model.s.get("gun","")))
  # One result is one spent cartridge, even when it hits multiple targets/times.
  if action_kind=="fire" and shots_shown<shown_stack.size():
   show_round(shots_shown,"")
@@ -82,7 +82,7 @@ func shot(result: Dictionary)->void:
 
 func impact(result: Dictionary)->void:
  if not action_active:return
- sound.impact(result)
+ sound.impact(result,bool(ui.board.get("finish_active")),ui.board.damage_popups.any(func(entry): return ui.board.amplifying(entry)))
  show_heat(int(result.get("heat_after",ui.board.heat_debt)))
 
 func heat_event(event: Dictionary)->void:
@@ -111,13 +111,15 @@ func show_round(index: int,id: String)->void:
  carrier.modulate=Color.WHITE if occupied else Color(0.4,0.4,0.4,1)
  for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:carrier.set_patch_margin(side,12 if occupied else 8)
  for prefix in ["Name","Value","Cost","Icon"]:ui.node(prefix+str(index)).visible=occupied
+ preload("res://redesign/special_round_face.gd").sync_mark(face,id)
+ load("res://redesign/samples/hud/combat_hud_presenter.gd").hide_value_tail(face)
  ui.node("Index%d"%index).hide()
  # Tag chips and the boosted number follow the shifting rounds too (2026-11-11).
  ui.node("Value%d"%index).add_theme_color_override("font_color",Color("f3cf73"))
  if ui.hud!=null:ui.hud.sync_tag_card(index,id)
  if not occupied:return
  ui.node("Name%d"%index).text=Content.AMMO[id].name
- ui.node("Value%d"%index).text=str(Content.primary_stat(id,ui.model.s).value).replace("−","-")
+ load("res://redesign/samples/hud/combat_hud_presenter.gd").show_value(ui.node("Value%d"%index),str(Content.primary_stat(id,ui.model.s).value).replace("−","-"))
  ui.node("Cost%d"%index).text="열 "+Content.heat_label(id,ui.model.s).replace("−","-")
  ui.node("Icon%d"%index).item_id=id
  if ui.hud!=null:ui.hud.sync_tag_card(index,id)
@@ -134,8 +136,8 @@ func empty_magazine()->void:
  magazine_tween=create_tween().set_parallel(true)
  for i in range(ui.slot_count):
   var face: Control=ui.node("Face%d"%i)
-  magazine_tween.tween_property(face,"modulate:a",0.0,0.12*ui.board.speed_scale)
-  magazine_tween.tween_property(face,"position:y",16.0,0.12*ui.board.speed_scale)
+  magazine_tween.tween_property(face,"modulate:a",0.0,0.08*ui.board.speed_scale)
+  magazine_tween.tween_property(face,"position:y",16.0,0.08*ui.board.speed_scale)
  magazine_tween.chain().tween_callback(clear_sockets)
 
 func clear_sockets()->void:
@@ -153,8 +155,8 @@ func seat_magazine()->void:
  for i in range(stack.size()):
   var face: Control=ui.node("Face%d"%i)
   face.modulate=Color("f3cf73");face.position.y=16
-  magazine_tween.tween_property(face,"position:y",8.0,0.16*ui.board.speed_scale)
-  magazine_tween.tween_property(face,"modulate",Color.WHITE,0.16*ui.board.speed_scale)
+  magazine_tween.tween_property(face,"position:y",8.0,0.10*ui.board.speed_scale)
+  magazine_tween.tween_property(face,"modulate",Color.WHITE,0.10*ui.board.speed_scale)
 
 func heat_pulse()->void:
  if heat_tween!=null and heat_tween.is_valid():heat_tween.kill()
@@ -164,17 +166,18 @@ func heat_pulse()->void:
  var cooling: bool=action_kind=="cool" or ui.board.cooling_cost>0
  group.modulate=Color("80e6e4") if cooling else Color("ff9b6a")
  heat_tween=create_tween()
- heat_tween.tween_property(group,"modulate",Color.WHITE,0.22*ui.board.speed_scale)
+ heat_tween.tween_property(group,"modulate",Color.WHITE,(0.14 if cooling else 0.22)*ui.board.speed_scale)
 
 func show_heat(heat: int)->void:
  var limit: int=Content.heat_limit(ui.model.s)
- ui.node("HeatLabel").text="%d / %d"%[heat,limit]
+ # Same wording as combat_hud_presenter.heat_readout (that script preloads this one).
+ ui.node("HeatLabel").text="과열 +%d"%maxi(1,heat-limit+1) if heat>=limit else ("과열 직전" if limit-1-heat<=0 else "과열까지 %d"%(limit-1-heat))
  ui.node("HeatBar").max_value=limit
  ui.node("HeatBar").value=heat
  ui.node("HeatPreview").max_value=limit
  ui.node("HeatPreview").value=heat
  ui.node("HeatCells").display(heat,limit,heat,heat>=limit)
- ui.node("HeatWarning").visible=heat>=limit
+ ui.node("HeatWarning").visible=false
  ui.node("HeatGroup").tooltip_text="발열 %d / %d"%[heat,limit]
 
 func sync_phase()->void:

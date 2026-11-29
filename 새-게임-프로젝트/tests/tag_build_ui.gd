@@ -1,5 +1,5 @@
 extends "res://tests/supply_live_ui.gd"
-## Tag-based rounds and parts prototype on screen (2026-11-10): the 등반 설정 scheme toggle
+## Tag-based rounds and parts prototype on screen (2026-11-10): the 원정 설정 scheme toggle
 ## starts a tag run, a tag part in the shop opens its details, and equipped tag parts show
 ## in the combat header with their own details. Shop/combat come from earned 2026-11-06 states.
 const Tags = preload("res://redesign/tag_build.gd")
@@ -32,7 +32,7 @@ func run() -> void:
 	for extent in [Vector2i(1280, 800), Vector2i(844, 390)]:
 		root.size = extent
 		var suffix := "%dx%d" % [extent.x, extent.y]
-		# 등반 설정: choose the tag scheme, then start a new run.
+		# 원정 설정: choose the tag scheme, then start a new run.
 		if is_instance_valid(host): host.free()
 		host = load("res://redesign/main.tscn").instantiate(); host.save_enabled = false
 		root.add_child(host); await settle()
@@ -41,18 +41,18 @@ func run() -> void:
 		host.preferences.data.dev_tools = false
 		host._open_preparation(false); await settle()
 		await tap("preparation_options")
-		check(find("part_scheme_current") == null and find("CityDifficulty") != null, "launch 등반 설정 has no scheme toggle " + suffix)
+		check(find("part_scheme_current") == null and find("CityDifficulty") != null, "launch 원정 설정 has no scheme toggle " + suffix)
 		await capture("options_launch_" + suffix)
 		await tap("DialogClose")
 		host.preferences.data.dev_tools = true
 		host._open_preparation(false); await settle()
 		await tap("preparation_options")
-		check(on_screen(find("part_scheme_current")) or find("part_scheme_current") != null, "scheme row in 등반 설정 " + suffix)
+		check(on_screen(find("part_scheme_current")) or find("part_scheme_current") != null, "scheme row in 원정 설정 " + suffix)
 		await tap("part_scheme_tags")
 		check(host.selected_tag_build, "태그 시험판 selected " + suffix)
 		await capture("options_tags_" + suffix)
 		await tap("DialogClose")
-		check(find("preparation_options").text.contains("태그"), "등반 설정 button marks the tag scheme " + suffix)
+		check(find("preparation_options").text.contains("태그"), "원정 설정 button marks the tag scheme " + suffix)
 		host._start(host.selected_weapon_id, false); await settle()
 		check(Tags.enabled(host.campaign.model.s), "new run from the tag scheme carries the tag flag " + suffix)
 		var copy = Campaign.new()
@@ -67,7 +67,7 @@ func run() -> void:
 			data.campaign.offers[2] = {"id": "tag_multi_add", "new": true, "price": 30, "sold": false, "type": "part"})
 		await mount(shop)
 		host.city_ui.shop_selection = 2; host.redraw(); await settle()
-		await tap("Details")
+		await tap_product()
 		var window := find("PartDetails")
 		check(on_screen(window) and window.get_meta("dialog").find_child("Title", true, false).text.contains("다회 가속기"), "shop part details for 다회 가속기 " + suffix)
 		var text := ""

@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-25",
+  "branch": "prototype/core-redesign",
+  "platform": "Windows / Godot 4.7 / RTX 4060 Ti",
+  "sizes": [
+    "1920x1080",
+    "1280x800"
+  ],
+  "scope": "Presentation only. Five named enemies in displayed regions 1, 2 and 4.",
+  "runtime_sources": {
+    "redesign/enemy_pattern_motion.gd": "91d6245df729c64e628e86aa1b135fd15feb98aab29e4f4f0926fb05a0f52064",
+    "redesign/boss_pressure_vent.gd": "10b7778b38bc0046585b3dfb13385b395e160da3474b67fae1b91ed1630fce5d",
+    "redesign/slum_battle_view.gd": "91df98adeecdcd472489262dc78a7391de655524de6a0c53b9e6a2aff6b8b092",
+    "redesign/foundry_battle_view.gd": "0dbcfa0e9e6a222ce63a0d6b7acabe278a0474b3cfa3f5cae789afd9ccc90ca3",
+    "redesign/garden_battle_view.gd": "e623ec1425d6661f183ad5b723d0c4ba33adfcbf36b1b366e72418096877c709",
+    "redesign/samples/risk_battle_view.gd": "8eb48644e1cdac51bed05b0e65dfbdd790ec05dc66ba855151bfea8b2f6c7593"
+  },
+  "rule_files": [
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\model.gd",
+      "sha256": "A483BA0C09BD39FE3EDD10FD3F62A3F0F9DD00CFB0D199D3C0EB82FFEA1CAE13",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\slum_chieftain.gd",
+      "sha256": "83AA8CDE0844DD3E1B348C5AD2A93A2C266C8FA75BE094E2AE505D16DEBBAAD9",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\foundry_workers.gd",
+      "sha256": "4CC27D871218CF32982F5C69596CEC9E4564D14E3D9F075AD24824A74405CAE7",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\ProjectLoB\\worktrees\\core-redesign\\새-게임-프로젝트\\redesign\\garden_hunters.gd",
+      "sha256": "9F35DCFD69DDBAC563C65D28E780F0BD61FF3A1407DE8BA412485CFAC45B25EA",
+      "unchanged": true
+    }
+  ],
+  "checks": {
+    "after": {
+      "checks": 972,
+      "failures": [],
+      "cases": 14
+    },
+    "edges": {
+      "checks": 247,
+      "failures": [],
+      "cases": 2
+    },
+    "modes": {
+      "checks": 290,
+      "failures": [],
+      "cases": 9
+    },
+    "roster": {
+      "checks": 90,
+      "failures": [],
+      "cases": 3
+    },
+    "hud": {
+      "checks": 11564,
+      "failures": 0
+    },
+    "overlap": {
+      "checks": 320,
+      "failures": 0
+    },
+    "reactions": {
+      "checks": 80,
+      "failures": 0
+    },
+    "reuse": {
+      "checks": 16,
+      "failures": []
+    }
+  },
+  "limitations": [
+    "No human play/recognition assessment",
+    "Silent sampled previews; audio and sustained performance unmeasured",
+    "Steam Deck/mobile and new transition sprite frames not verified",
+    "Regional art fixtures do not establish earning a campaign route"
+  ],
+  "capture_note": "Normal clips preceded the final exhaust sync/reuse cleanup. Curves and normal drawing unchanged; final cleanup verified separately with 16 assertions and public commands."
+}

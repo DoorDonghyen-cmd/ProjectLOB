@@ -40,7 +40,7 @@ unique_name_in_owner = true
 theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.92,0.89,0.80,1)
-text = "기본탄 한 장과 교체"
+text = "일반탄 한 장과 교체"
 autowrap_mode = 2
 
 [node name="DeckCount" type="Label" parent="Choices"]
@@ -65,7 +65,7 @@ theme_override_constants/separation = 8
 
 [node name="Preview" type="Button" parent="Choices/ReplaceScroll/ReplaceList"]
 custom_minimum_size = Vector2(0,62)
-text = "기본탄  피해 1 · 발열 +1  → 교체"
+text = "일반탄  피해 1 · 발열 +1  → 교체"
 
 [node name="Alternative" type="Label" parent="Choices"]
 unique_name_in_owner = true

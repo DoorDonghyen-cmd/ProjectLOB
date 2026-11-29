@@ -48,8 +48,37 @@ func setup(owner_screen: Control, title: String, small: bool) -> VBoxContainer:
 		button.add_theme_font_size_override("font_size", host._font_scaled(20))
 		button.pressed.connect(func(): host.feedback.play("click"))
 	%DialogContent.set_meta("dialog", self)
+	# Callers rename the content column (e.g. StartingDeckPreview), which breaks %DialogContent later.
+	shrink_frame = %Frame
+	shrink_scroll = %DialogScroll
+	shrink_content = %DialogContent
 	_fit()
+	_shrink_to_content.call_deferred()
 	return %DialogContent
+
+## Steam quality (2026-11-24): the window ends where its content ends. 시작 탄환 and 원정 설정
+## opened at 960×660 with most of it empty on a PC screen; long content still scrolls.
+var shrink_frame: Control
+var shrink_scroll: Control
+var shrink_content: Control
+
+func _shrink_to_content() -> void:
+	if is_instance_valid(shrink_frame): shrink_frame.modulate.a = 0.0
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_inside_tree() or is_queued_for_deletion(): return
+	var frame := shrink_frame
+	var scroll := shrink_scroll
+	var content := shrink_content
+	if not is_instance_valid(frame) or not is_instance_valid(scroll) or not is_instance_valid(content):
+		if is_instance_valid(frame): frame.modulate.a = 1.0
+		return
+	var preferred: Vector2 = get_meta("preferred_size", Vector2(660, 480) if compact else Vector2(960, 660))
+	var chrome: float = frame.size.y - scroll.size.y
+	var needed: float = chrome + content.get_combined_minimum_size().y + 4.0
+	set_meta("preferred_size", Vector2(preferred.x, clampf(needed, 220.0, preferred.y)))
+	_fit()
+	%Frame.modulate.a = 1.0
 
 func ask(accept_text: String, cancel_text: String, callback: Callable) -> void:
 	confirmation = true

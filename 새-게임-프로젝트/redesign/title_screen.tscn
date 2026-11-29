@@ -111,7 +111,7 @@ unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-text = "등반 계속  ›"
+text = "원정 계속  ›"
 theme = ExtResource("10")
 theme_override_font_sizes/font_size = 24
 [node name="new_run_setup" type="Button" parent="TitleHero"]
@@ -119,7 +119,7 @@ unique_name_in_owner = true
 visible = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-text = "새 등반  ›"
+text = "새 원정  ›"
 theme = ExtResource("10")
 theme_override_font_sizes/font_size = 24
 [node name="settings" type="Button" parent="TitleHero"]
@@ -135,7 +135,7 @@ unique_name_in_owner = true
 visible = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "처음이라면 · 조작 안내"
+text = "조작 안내"
 theme_override_font_sizes/font_size = 16
 [node name="SaveWarning" type="Label" parent="TitleHero"]
 unique_name_in_owner = true

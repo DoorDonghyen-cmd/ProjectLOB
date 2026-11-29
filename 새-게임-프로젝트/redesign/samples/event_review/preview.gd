@@ -225,7 +225,7 @@ func build() -> void:
 	header.add_child(credits_label)
 	pass_button = Button.new()
 	pass_button.name = "Pass"
-	pass_button.text = "관여하지 않고 지나간다"
+	pass_button.text = "지나가기"
 	pass_button.custom_minimum_size = Vector2(0, 44)
 	pass_button.pressed.connect(pass_by)
 	header.add_child(pass_button)
@@ -368,7 +368,7 @@ func refresh() -> void:
 	credits_label.text = "보유 %d Cr" % int(run.s.credits)
 	title_label.text = str(scene.title)
 	pass_button.visible = current.is_empty() or (current == "loot" and not swapping)
-	pass_button.text = "탄환을 남기고 계속" if current == "loot" else "관여하지 않고 지나간다"
+	pass_button.text = "탄환을 남기고 계속" if current == "loot" else "지나가기"
 	for child in choices_box.get_children():
 		choices_box.remove_child(child)
 		child.queue_free()
@@ -409,7 +409,7 @@ func refresh() -> void:
 					primary.text = "교체 확정"
 					primary.disabled = outgoing.is_empty()
 				else:
-					shelf_heading.text = "발견한 탄환 · 1장 선택"
+					shelf_heading.text = "발견한 탄 · 1발 선택"
 					var full: bool = not picked.is_empty() and not run.can_acquire_ammo(picked, "")
 					secondary.text = "교체해서 확보"
 					secondary.disabled = picked.is_empty()
@@ -427,6 +427,8 @@ func refresh() -> void:
 				result_detail.text = ""
 				primary.text = "지도로 계속"
 				primary.disabled = false
+	if primary.text in ["지도로 계속", "전장으로", "전투 준비"]: preload("res://redesign/ui/button_roles.gd").flow(primary)
+	else: preload("res://redesign/ui/button_roles.gd").use(primary)
 	arrange()
 
 ## One choice: label and cost on the first line, the clue below. Unaffordable choices
@@ -462,11 +464,18 @@ func choice_button(option: Dictionary) -> Button:
 	var hint := Label.new()
 	hint.theme_type_variation = &"Caption"
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hint.text = str(option.hint)
+	# 2026-11-26 (art finish review §3): the clue is the encounter's flavour; it wraps at spaces to
+	# two lines instead of ending in "…", and the button grows to hold it.
+	hint.text = preload("res://redesign/ui_readability.gd").keep_words(str(option.hint))
 	hint.visible = not compact()
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.max_lines_visible = 2
 	hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	hint.add_theme_color_override("font_color", MUTED)
 	lines.add_child(hint)
+	var base_height := button.custom_minimum_size.y
+	lines.minimum_size_changed.connect(func():
+		button.custom_minimum_size.y = maxf(base_height, ceilf(lines.get_combined_minimum_size().y) + 12.0))
 	button.tooltip_text = str(option.hint)
 	return button
 
@@ -491,7 +500,7 @@ func rebuild_offers() -> void:
 		item.get_node("Content/Icon").item_id = id
 		item.get_node("Content/Name").text = Ammo.AMMO[id].name
 		var owned: int = run.model.s.deck.count(id)
-		item.get_node("Content/Count").text = "%s · %s" % [Comparison.power(str(id), run.model.s), ("보유 %d" % owned) if owned > 0 else "새 탄"]
+		item.get_node("Content/Count").text = "%s · %s" % [Comparison.power(str(id), run.model.s), ("보유 ×%d" % owned) if owned > 0 else "새 탄"]
 		item.get_node("Content/Count").text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		item.set_pressed_no_signal(str(id) == picked)
 		item.pressed.connect(pick.bind(str(id)))
@@ -530,10 +539,10 @@ func loot_detail() -> String:
 	var count: int = run.model.s.deck.size()
 	var limit: int = run.model.deck_limit()
 	if swapping:
-		if outgoing.is_empty(): return "아래에서 내보낼 탄을 고르세요. 휴대 %d / %d발 유지" % [count, limit]
+		if outgoing.is_empty(): return "교체할 탄 선택 · 보유 %d / %d발" % [count, limit]
 		return "%s %d → %d장 · %s 받음 · 휴대 %d / %d발 유지" % [Ammo.AMMO[outgoing].name, run.model.s.deck.count(outgoing), run.model.s.deck.count(outgoing) - 1, Ammo.AMMO[picked].name, count, limit]
-	if picked.is_empty(): return "아래에서 가져갈 탄을 고르세요. 휴대 %d / %d발" % [count, limit]
-	if not run.can_acquire_ammo(picked, ""): return "가방이 가득 찼습니다. 휴대 %d / %d발" % [count, limit]
+	if picked.is_empty(): return "받을 탄 선택 · 보유 %d / %d발" % [count, limit]
+	if not run.can_acquire_ammo(picked, ""): return "탄약 가방 가득 참 · %d / %d발" % [count, limit]
 	return "%s %s · 휴대 %d → %d / %d발" % [Ammo.AMMO[picked].name, Comparison.power(picked, run.model.s), count, count + 1, limit]
 
 func choose(id: String) -> void:

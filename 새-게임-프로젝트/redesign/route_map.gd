@@ -1,13 +1,19 @@
 extends RefCounted
 ## Version 2: deterministic, non-crossing branching graphs. Version 1 lives in campaign_content.
-const VERSION := 4
+const VERSION := 6
+const World = preload("res://redesign/world_regions.gd")
 const LENGTHS := [8, 9, 9, 9, 10]
 static var _density_cache: Dictionary={}
 
 static func generate(region: int, seed_value: int, version: int = VERSION) -> Array:
-	var key:="%d/%d"%[region,seed_value]
+	if version >= 6: return _place_roles(_generate_graph(region, seed_value, 6), region, 6)
+	if version == 5: return _place_roles(generate(region, seed_value, 4), region, 5)
+	return _generate_graph(region, seed_value, version)
+
+static func _generate_graph(region: int, seed_value: int, version: int) -> Array:
+	var key:="%d/%d/%d"%[region,seed_value,version]
 	if version>=4 and _density_cache.has(key):return _density_cache[key].duplicate(true)
-	var rooms := generate_v2(region, seed_value)
+	var rooms := generate_v2(region, seed_value, version)
 	if version == 2: return rooms
 	for room in rooms:
 		room.map_version = 3
@@ -35,17 +41,34 @@ static func generate(region: int, seed_value: int, version: int = VERSION) -> Ar
 		_link(path[0], path[1])
 		path[0].shortcuts.append(path[1].id)
 	if version >= 4:
-		_ensure_density(rooms)
+		_ensure_density(rooms, version)
 		for room in rooms:room.map_version=4
 		if _density_cache.size()>=32:_density_cache.erase(_density_cache.keys()[0])
 		_density_cache[key]=rooms.duplicate(true)
 	return rooms
 
+## Version 5 (2026-11-19, docs/direction/place-roles.md): every route passes one 정비 공방 per
+## region — the whole floor before the boss is workshops (its supply and encounters go). The
+## service floor's workshop becomes a 탄약고, so the region keeps its supply count. Same ids
+## and corridors as version 4; older saves keep their maps.
+static func _place_roles(rooms: Array, region: int, version: int = 5) -> Array:
+	var before_boss: int = (World.LENGTHS[region] if version >= 6 else LENGTHS[region]) - 1
+	var service := -1
+	for room in rooms:
+		if str(room.kind) == "shop": service = int(room.floor)
+	for room in rooms:
+		room.map_version = version
+		if int(room.floor) == before_boss:
+			room.kind = "supply"; room.workshop = true; room.elite = false; room.event = ""; room.name = "정비 공방"; room.route = "stairs"
+		elif int(room.floor) == service and room.get("workshop", false):
+			room.workshop = false; room.name = "탄약고"
+	return rooms
+
 # Frozen algorithm: existing v2 saves must regenerate their original graph.
-static func generate_v2(region: int, seed_value: int) -> Array:
+static func generate_v2(region: int, seed_value: int, version: int = 2) -> Array:
 	var random := RandomNumberGenerator.new()
 	random.seed = seed_value + (region + 1) * 739391
-	var floors: int = LENGTHS[region]
+	var floors: int = World.LENGTHS[region] if version >= 6 else LENGTHS[region]
 	var result: Array = []
 	var rows: Array = []
 	var service_floor := random.randi_range(4, 5)
@@ -116,7 +139,7 @@ static func _shuffle(values: Array, random: RandomNumberGenerator) -> void:
 
 # Repair only optional event rooms on deficient paths. Facilities, every edge,
 # the one-room shortcut and the frozen v2/v3 graphs retain their identities.
-static func _density_violation(rooms: Array, shortcuts: bool)->Array:
+static func _density_violation(rooms: Array, shortcuts: bool, version: int = 4)->Array:
 	var states: Dictionary={}
 	for room in rooms:
 		var cost:=1 if room.kind=="combat" else 0
@@ -131,14 +154,25 @@ static func _density_violation(rooms: Array, shortcuts: bool)->Array:
 		if int(value.rest)>=3:return value.rest_path
 		states[room.id]=value
 	var final: Dictionary=states[rooms.back().id]
-	return final.path if int(final.min)<(3 if shortcuts else 4) else []
+	return final.path if int(final.min)<(3 if shortcuts or version>=6 else 4) else []
 
-static func _ensure_density(rooms: Array)->void:
+static func _ensure_density(rooms: Array, version: int = 4)->void:
 	for unused in range(rooms.size()):
-		var path:=_density_violation(rooms,false)
-		if path.is_empty():path=_density_violation(rooms,true)
+		var path:=_density_violation(rooms,false,version)
+		if path.is_empty():path=_density_violation(rooms,true,version)
 		if path.is_empty():return
-		var candidates: Array=path.filter(func(room):return room.kind=="event" and not room.get("workshop",false) and int(room.floor)<LENGTHS[int(room.region)]-1)
+		var candidates: Array=path.filter(func(room):return room.kind=="event" and not room.get("workshop",false) and int(room.floor)<(World.LENGTHS[int(room.region)] if version>=6 else LENGTHS[int(room.region)])-1)
+		if candidates.is_empty() and version>=6:
+			# A seven-floor district may have no disposable encounter left. Remove
+			# its optional skip instead of deleting the shop or pre-gate workshop.
+			var removed := false
+			for room in path:
+				for target in room.get("shortcuts",[]).duplicate():
+					if path.any(func(n):return int(n.id)==int(target)):
+						room.next.erase(target)
+						room.shortcuts.erase(target)
+						removed = true
+			if removed: continue
 		assert(not candidates.is_empty(),"A route must retain enough optional rooms for density repair")
 		if candidates.is_empty():return
 		var room: Dictionary=candidates[candidates.size()/2]

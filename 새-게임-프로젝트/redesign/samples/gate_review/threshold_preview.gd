@@ -1,11 +1,14 @@
 extends "res://redesign/samples/gate_review/preview.gd"
 
+const Story = preload("res://redesign/city_story.gd")
 const ALARM := Color("ffad50")
 const SIGNAL := "차단문 개방 신호"
 
 var lamp_response: Tween
 
 func _ready() -> void:
+	# The door's 출발 moves the run on: the title's dark iron face (ui/button_roles.gd).
+	preload("res://redesign/ui/button_roles.gd").flow(%GateExit)
 	%Replay.pressed.connect(load_gate)
 	%Gate.resized.connect(place_gate_signs)
 	super._ready()
@@ -23,6 +26,10 @@ func refresh() -> void:
 	%Replay.visible = departed
 	%DoorDestination.text = %Destination.text
 	%DoorStatus.text = SIGNAL if traveling else %GateState.text
+	var region := int(run.s.region)
+	var clue: String = Story.GATE_CLUES[region] if region in range(Story.GATE_CLUES.size()) else ""
+	%GateStoryClue.text = clue
+	%GateStoryClue.visible = not clue.is_empty() and not traveling and not departed
 	%DoorLamp.color = ALARM if traveling else Color("eac17c") if run.gate_ready() else Color("a3734c")
 	%AlarmLeft.visible = traveling
 	%AlarmRight.visible = traveling

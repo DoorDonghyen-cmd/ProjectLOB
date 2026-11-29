@@ -2,7 +2,7 @@
 
 2026-10-31 · Godot 4.7 stable · Windows / RTX 4060 Ti / Compatibility renderer.
 
-[현재 규칙·판단](../../direction/combat-magazine-loop.md) · [실행](../../../OPEN_COMBAT_UI_STUDY.cmd)
+[현재 규칙·판단](../../direction/combat-magazine-loop.md) · [실행](../../../tools/launchers/previews/OPEN_COMBAT_UI_STUDY.cmd)
 
 ## 범위
 

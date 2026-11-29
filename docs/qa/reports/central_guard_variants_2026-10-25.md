@@ -17,7 +17,7 @@ A ‘태엽형’은 청회색 외장, 상아색 얼굴과 드러난 태엽 키�
 
 ## 비교 화면과 적용 범위
 
-[PLAY_CENTRAL_GUARDS.cmd](../../../PLAY_CENTRAL_GUARDS.cmd) 또는 게임 메인 → 개발 → **몬스터 시안 · 중앙 친위대**. 기본 선택은 B안이다.
+[PLAY_CENTRAL_GUARDS.cmd](../../../tools/launchers/previews/PLAY_CENTRAL_GUARDS.cmd) 또는 게임 메인 → 개발 → **몬스터 시안 · 중앙 친위대**. 기본 선택은 B안이다.
 
 - A/B 개별 선택에서 확대와 전투 크기를 전환하고 중앙 3배경을 확인한다.
 - ‘A/B 함께 보기’는 같은 높이·확대율로 두 줄에 4종씩 배치한다. 이 모드는 외형 비교이며 8기 전투를 표현하지 않는다.

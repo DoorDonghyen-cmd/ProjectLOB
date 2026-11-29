@@ -1,8 +1,14 @@
 extends RefCounted
-## A trial room arms a mold worker with -1. Its original enemy index and
+## An eligible mold worker starts at -1. Its original enemy index and
 ## distance are retained after death. Zero means the wreck cannot spawn again.
 const SPECIES := "mold_worker"
 const STACKS := 2
+const CHANCE_PERCENT := 35
+
+static func arm(formation: Array, random: RandomNumberGenerator) -> void:
+	for enemy in formation:
+		if enemy.get("species", "") == SPECIES and random.randi_range(1, 100) <= CHANCE_PERCENT:
+			enemy.wreckage = -1
 
 static func spawn(enemies: Array) -> Dictionary:
 	var spawned := {}
@@ -42,4 +48,9 @@ static func valid(enemies: Array, reserves: Array) -> bool:
 		if not is_finite(float(stacks)) or floorf(float(stacks)) != float(stacks) or stacks < -1 or stacks > STACKS: return false
 		if (int(enemy.hp) > 0) != (stacks == -1): return false
 		if stacks > 0: active += 1
-	return active <= 1 and not reserves.any(func(enemy): return enemy.has("wreckage"))
+	if active > 1: return false
+	for enemy in reserves:
+		if not enemy.has("wreckage"): continue
+		var stacks: Variant = enemy.wreckage
+		if enemy.get("species", "") != SPECIES or not (stacks is int or stacks is float) or stacks != -1: return false
+	return true

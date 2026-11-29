@@ -40,9 +40,13 @@ func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
 	if button_pressed: draw_style_box(MapMaterial.SELECTION, rect)
 	elif state == "reach":
-		for p in [Vector2.ZERO, Vector2(size.x,0), size, Vector2(0,size.y)]:
-			var dx: float = 1 if p.x == 0 else -1
-			var dy: float = 1 if p.y == 0 else -1
+		# Steam quality (2026-11-25): the next places breathe (brackets widen 0–4 px) so the choice
+		# reads at a glance on a large screen; still under 즉시 (feedback_scale 0).
+		var spread := 0.0 if feedback_scale <= 0 or Engine.is_editor_hint() else roundf(2.0 + 2.0 * sin(Time.get_ticks_msec() / 320.0))
+		var frame := rect.grow(spread)
+		for p in [frame.position, Vector2(frame.end.x, frame.position.y), frame.end, Vector2(frame.position.x, frame.end.y)]:
+			var dx: float = 1 if p.x == frame.position.x else -1
+			var dy: float = 1 if p.y == frame.position.y else -1
 			draw_line(p + Vector2(dx,dy), p + Vector2(dx*10,dy), MapMaterial.OPEN, 2, false)
 			draw_line(p + Vector2(dx,dy), p + Vector2(dx,dy*10), MapMaterial.OPEN, 2, false)
 	if state == "current":
@@ -55,3 +59,6 @@ func _draw() -> void:
 func _ready() -> void:
 	focus_entered.connect(queue_redraw)
 	focus_exited.connect(queue_redraw)
+
+func _process(_delta: float) -> void:
+	if state == "reach" and not button_pressed and feedback_scale > 0: queue_redraw()

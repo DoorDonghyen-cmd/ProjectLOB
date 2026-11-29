@@ -33,7 +33,9 @@ func first_combat(gun: String, parts: Array, tuned := true):
 func run() -> void:
 	if not ProjectSettings.globalize_path("user://").replace("\\", "/").contains("/qa_runtime/"): quit(2); return
 	# Forced cooling vs swap cost.
-	# 후미 점화기 lost its swap penalty in step 3 (checked below); 열폭주 노심 keeps it.
+	# 후미 점화기 lost its swap penalty in step 3 (checked below); 열폭주 노심 keeps it — except on 파츠 등급 v3
+	# runs with the 에픽 보강 (2026-11-23, epic_relief), checked after these with the switch back on.
+	preload("res://redesign/part_grades_v3.gd").epic_relief = false
 	for entry in [["heavy", "inferno", 1]]:
 		var plain = first_combat(entry[0], [])
 		var with_part = first_combat(entry[0], [entry[1]])
@@ -46,6 +48,8 @@ func run() -> void:
 		var old_plain = first_combat(entry[0], [], false)
 		var old_part = first_combat(entry[0], [entry[1]], false)
 		check(old_part.model.forced_cooling_cost() == old_plain.model.forced_cooling_cost() + int(entry[2]), "older saves: %s changes forced cooling as before" % entry[1])
+	preload("res://redesign/part_grades_v3.gd").epic_relief = true
+	check(first_combat("heavy", ["inferno"]).model.reload_cost() == first_combat("heavy", []).model.reload_cost(), "에픽 보강: 열폭주 노심 adds no swap cost on a v3 run")
 	# 잔열 노심 and 연타 공명기.
 	var base_limit: int = Content.heat_limit(first_combat("burst", []).model.s)
 	check(Content.heat_limit(first_combat("burst", ["ember_core"]).model.s) == base_limit - 1, "잔열 노심 heat limit −1")

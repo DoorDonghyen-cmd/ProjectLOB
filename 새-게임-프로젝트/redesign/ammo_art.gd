@@ -2,6 +2,25 @@ extends RefCounted
 ## Shared industrial cartridge family. Originals are preserved; atlas UVs select only the authored sprites.
 const Content = preload("res://redesign/content.gd")
 const Visual = preload("res://redesign/ammo_visual.gd")
+const ROOT := "res://assets/art/ammo_parts_style_20261122/"
+## QA can compare the preserved old family against the new artwork on one model.
+static var revised := true
+static var textures: Dictionary = {}
+
+static func texture(id: String, small: bool = false) -> Texture2D:
+	# 탄환 v3 장약 borrow a related round's art (content.gd "art").
+	var source := str(Content.AMMO[id].get("art", Content.source_id(id))) if Content.AMMO.has(id) else Content.source_id(id)
+	var key := source + ("_small" if small else "_card")
+	if not textures.has(key):
+		var path := ROOT + key + ".png"
+		textures[key] = load(path) if ResourceLoader.exists(path) else null
+	return textures[key] as Texture2D
+
+static func fitted_rect(rect: Rect2, extent: Vector2) -> Rect2:
+	var fit := minf(rect.size.x / extent.x, rect.size.y / extent.y)
+	var scale := floorf(fit) if fit >= 1.0 else 0.5 if fit >= 0.5 else fit
+	var size := (extent * scale).floor()
+	return Rect2((rect.get_center() - size * 0.5).round(), size)
 const Sheet = preload("res://assets/art/ammo_quiet_20261031/rounds.png")
 const SpecialSheet = preload("res://assets/art/ammo_quiet_20261031/rounds.png")
 const SpecialRegions := {
@@ -33,6 +52,14 @@ const Regions := {
 }
 
 static func draw(c: CanvasItem, id: String, rect: Rect2, alpha: float = 1.0) -> void:
+	if revised:
+		var art := texture(id, rect.size.x < 28 or rect.size.y < 56)
+		if art != null:
+			c.draw_texture_rect(art, fitted_rect(rect, art.get_size()), false, Color(1,1,1,alpha))
+			# Brass inspection marks distinguish paid copies without a larger card or label.
+			for tier in range(Content.Growth.level(id, Content.AMMO)):
+				c.draw_rect(Rect2((rect.end - Vector2(3, 3 + tier * 4)).floor(), Vector2(2,2)), Color(0.72,0.61,0.38,alpha))
+			return
 	var source := Content.source_id(id)
 	if not Regions.has(source) and not SpecialRegions.has(source) and not LegacyRegions.has(source):
 		preload("res://redesign/pixel_art.gd").round_icon(c,rect.get_center(),source,Visual.COLORS.get(id,Visual.COLORS.basic),minf(rect.size.x/30.0,rect.size.y/86.0),Content.is_compressed(id),Content.is_temporary(id))

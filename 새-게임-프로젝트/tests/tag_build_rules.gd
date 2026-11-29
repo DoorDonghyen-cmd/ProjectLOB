@@ -45,7 +45,7 @@ func run() -> void:
 	check(Tags.tags(s, "bore").has("화염") and Tags.tags(s, "bore").has("단타"), "소이: 화염·단타")
 	check(Tags.tags(s, "precise").has("다회") and Tags.tags(s, "arc").has("전기") and Tags.tags(s, "chase").has("마무리"), "연타 다회, 전격 전기, 추격 마무리")
 	check(Tags.tags(s, "charge").has("준비") and not Tags.tags(s, "charge").has("단타"), "지원탄은 형태 태그 없음")
-	check(Tags.tags(s, "basic_p2").is_empty(), "기본탄은 태그 없음")
+	check(Tags.tags(s, "basic_p2").is_empty(), "일반탄은 태그 없음")
 	# Card chips and round details (2026-11-11).
 	var shown: Array = []
 	for id in Content.AMMO:
@@ -59,7 +59,7 @@ func run() -> void:
 	var summary := Tags.round_summary(fire_state, "bore", fire_state.equipped_parts)
 	check(summary.contains("태그 · 화염 · 단타") and summary.contains("화염 점화기 +2") and summary.contains("(복제)") and summary.contains("조건부 · 처형 회로 ×2(체력 절반 이하)"), "round details: tags, applied parts, copy and conditions")
 	check(Tags.round_summary(fire_state, "pierce", fire_state.equipped_parts).contains("적용") == false, "철갑 details: 화염 parts not applied")
-	check(Tags.round_summary(fire_state, "basic_p2", fire_state.equipped_parts).begins_with("태그 없음"), "기본탄 details say no tags")
+	check(Tags.round_summary(fire_state, "basic_p2", fire_state.equipped_parts).begins_with("태그 없음"), "일반탄 details say no tags")
 	check(Tags.read_tags(fire_state, fire_state.equipped_parts) == ["화염"], "chips light 화염 for 화염 점화기")
 	check(preload("res://redesign/readability.gd").description("bore", fire_state).begins_with("태그 · 화염"), "shared round text starts with the tags in tag runs")
 	check(not preload("res://redesign/readability.gd").description("bore", dummy([], false).s).contains("태그 ·"), "normal runs show no tags")

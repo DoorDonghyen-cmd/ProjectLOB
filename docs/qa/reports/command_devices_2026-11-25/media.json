@@ -1,0 +1,83 @@
+[
+  {
+    "case": "noble_relock",
+    "crop": [
+      960,
+      260,
+      1810,
+      660
+    ],
+    "frames": 21,
+    "samples": [
+      {
+        "phase": "lock",
+        "before": 6,
+        "after": 5
+      },
+      {
+        "phase": "lock_hold",
+        "before": 11,
+        "after": 10
+      },
+      {
+        "phase": "lock_settle",
+        "before": 14,
+        "after": 13
+      }
+    ]
+  },
+  {
+    "case": "central_advance",
+    "crop": [
+      960,
+      260,
+      1810,
+      660
+    ],
+    "frames": 27,
+    "samples": [
+      {
+        "phase": "command_prepare",
+        "before": 4,
+        "after": 4
+      },
+      {
+        "phase": "command_release",
+        "before": 12,
+        "after": 12
+      },
+      {
+        "phase": "command_recover",
+        "before": 21,
+        "after": 20
+      }
+    ]
+  },
+  {
+    "case": "central_shield",
+    "crop": [
+      960,
+      260,
+      1810,
+      660
+    ],
+    "frames": 20,
+    "samples": [
+      {
+        "phase": "command_prepare",
+        "before": 5,
+        "after": 5
+      },
+      {
+        "phase": "command_release",
+        "before": 9,
+        "after": 10
+      },
+      {
+        "phase": "command_recover",
+        "before": 13,
+        "after": 14
+      }
+    ]
+  }
+]

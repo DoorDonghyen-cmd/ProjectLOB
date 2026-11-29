@@ -2,6 +2,14 @@ extends RefCounted
 ## Escaped residential organisms now inhabit the garden's containment/water channels.
 const Residential = preload("res://redesign/residential_roster.gd")
 const Challenges = preload("res://redesign/residential_challenges.gd")
+const PRESSURE := "pressure_toad"
+const PATROL_REARM_ACTIONS := 9
+
+static func tune_patrol_pressure(node: Dictionary, formation: Array) -> void:
+	if node.kind != "combat" or node.get("elite", false): return
+	for enemy in formation:
+		if enemy.get("species") == PRESSURE:
+			enemy.ranged_rearm = PATROL_REARM_ACTIONS
 
 static func rows(node: Dictionary, random: RandomNumberGenerator, fallback: Array) -> Array:
 	if int(node.region) != 2: return fallback

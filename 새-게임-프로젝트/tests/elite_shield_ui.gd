@@ -51,7 +51,7 @@ func exercise_campaign(extent: Vector2i) -> void:
 	check(header.end.y <= plaque.position.y and absf(header.get_center().x - plaque.get_center().x) < plaque.size.x * 0.5, "countdown stays above the elite HP card in the full formation")
 	await capture("campaign_guard_%d" % extent.x)
 	await tap("Cool")
-	check(board.enemies[0].barrier == 0 and board.enemies[0].exposure_left == 3, "real HUD replays the timed opening")
+	check(board.enemies[0].barrier == 0 and board.enemies[0].exposure_left == 5, "real HUD replays the longer timed opening")
 	await capture("campaign_open_%d" % extent.x)
 	hud_bounds()
 

@@ -1,0 +1,126 @@
+[
+  {
+    "name": "chief",
+    "source": "edges",
+    "samples": [
+      {
+        "stage": "brace",
+        "after": 42,
+        "before": 17,
+        "progress": 0.620183333333331
+      },
+      {
+        "stage": "travel",
+        "after": 45,
+        "before": 43,
+        "progress": 0.456903174603176
+      },
+      {
+        "stage": "settle",
+        "after": 48,
+        "before": 46,
+        "progress": 0.178571428571429
+      }
+    ],
+    "frames": 16,
+    "crop": [
+      1120,
+      280,
+      1850,
+      662
+    ]
+  },
+  {
+    "name": "overseer",
+    "source": "after",
+    "samples": [
+      {
+        "stage": "brace",
+        "after": 76,
+        "before": 70,
+        "progress": 0.503835
+      },
+      {
+        "stage": "travel",
+        "after": 80,
+        "before": 84,
+        "progress": 0.509708333333333
+      },
+      {
+        "stage": "settle",
+        "after": 83,
+        "before": 87,
+        "progress": 0.268025514403276
+      }
+    ],
+    "frames": 19,
+    "crop": [
+      1120,
+      280,
+      1850,
+      662
+    ]
+  },
+  {
+    "name": "foldrunner",
+    "source": "after",
+    "samples": [
+      {
+        "stage": "brace",
+        "after": 83,
+        "before": 44,
+        "progress": 0.40925000000001
+      },
+      {
+        "stage": "travel",
+        "after": 88,
+        "before": 89,
+        "progress": 0.485078362573099
+      },
+      {
+        "stage": "settle",
+        "after": 92,
+        "before": 92,
+        "progress": 0.430358333333333
+      }
+    ],
+    "frames": 17,
+    "crop": [
+      1120,
+      280,
+      1850,
+      662
+    ]
+  },
+  {
+    "name": "watermother",
+    "source": "after",
+    "samples": [
+      {
+        "stage": "brace",
+        "after": 43,
+        "before": 0,
+        "progress": 0.528538095238095
+      },
+      {
+        "stage": "travel",
+        "after": 47,
+        "before": 47,
+        "progress": 0.53215873015873
+      },
+      {
+        "stage": "settle",
+        "after": 98,
+        "before": 99,
+        "progress": 0.125
+      }
+    ],
+    "frames": 17,
+    "crop": [
+      1120,
+      280,
+      1850,
+      662
+    ]
+  }
+]

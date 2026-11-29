@@ -5,6 +5,8 @@ extends RefCounted
 const Ammo = preload("res://redesign/content.gd")
 const Visual = preload("res://redesign/ammo_visual.gd")
 const FONT = preload("res://redesign/combat_pixel_font.tres")
+const Art = preload("res://redesign/ammo_art.gd")
+const Printed = preload("res://redesign/ui/part_card_skin.gd")
 const INK := Color("202f32")
 const PAPER := Color("c6c5ac")
 const LIGHT := Color("ebe4cc")
@@ -53,13 +55,16 @@ static func draw(c: Control) -> void:
 	var selected: bool=c.selected_visual or (button!=null and not disabled and (button.is_hovered() or button.has_focus()))
 	var y:=2.0 if button!=null and button.is_pressed() and not disabled else 0.0
 	var ink:=Color("ded5bb") if not disabled else Color("8b9690")
-	var muted:=Color("9ca7a3")
+	var muted:=Color("c8c3b4") if Art.revised else Color("9ca7a3")
 	var accent: Color=Visual.COLORS[id].lerp(Color("b5b7a3"),0.45)
-	c.draw_rect(Rect2(0,4+y,w,h-4-y),Color("080e12"))
-	c.draw_rect(Rect2(0,y,w,h-5),Color("253337") if selected else Color("1a272c"))
-	c.draw_rect(Rect2(0,y,w,2),Color("c5d3bd") if selected else Color("526260"))
-	if selected:
-		for x in [0.0,w-2]: c.draw_rect(Rect2(x,y,2,h-5),Color("a6baa7"))
+	if Art.revised:
+		Printed.draw(c,Rect2(0,y,w,h-5),0,selected,disabled)
+	else:
+		c.draw_rect(Rect2(0,4+y,w,h-4-y),Color("080e12"))
+		c.draw_rect(Rect2(0,y,w,h-5),Color("253337") if selected else Color("1a272c"))
+		c.draw_rect(Rect2(0,y,w,2),Color("c5d3bd") if selected else Color("526260"))
+		if selected:
+			for x in [0.0,w-2]: c.draw_rect(Rect2(x,y,2,h-5),Color("a6baa7"))
 	Visual.grade_mark(c,Vector2(10,1+y),id)
 	text(c,str(Ammo.AMMO[id].name),Vector2(12,25+y),w-25-(45 if c.count>1 else 0),23 if c.showcase_ui else 20,ink)
 	if c.count>1: text(c,"×%d"%c.count,Vector2(w-48,25+y),38,18,muted,true)
@@ -80,6 +85,7 @@ static func draw(c: Control) -> void:
 		if str(Ammo.AMMO[id].effect)=="burn": text(c,"직접 피해 %d"%Ammo.damage(id,s),Vector2(left,114+y),w-left-12,17,accent)
 		elif pen>0: text(c,"관통 %d"%pen,Vector2(left,114+y),w-left-12,17,accent)
 	var thermal:=Color("96bac4") if Ammo.heat_delta(id,s)<0 or str(Ammo.AMMO[id].effect)=="vent" else Color("d29b78")
+	if Art.revised and Ammo.heat_delta(id,s)>=0 and str(Ammo.AMMO[id].effect)!="vent": thermal=Color("e4b68e")
 	var footer_y:=h-32.0 if h>=164 else h-14.0
 	Visual.heat_icon(c,Vector2(20,footer_y-5+y),0.7,thermal)
 	text(c,Ammo.heat_label(id,s),Vector2(31,footer_y+y),40,17,thermal)

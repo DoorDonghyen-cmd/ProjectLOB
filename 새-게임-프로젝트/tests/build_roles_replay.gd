@@ -15,7 +15,7 @@ func _run()->void:
 			var c=Campaign.new();c.start(run_gun,run_seed,0,"balanced",4,"carrier",true)
 			c.s.combat_roles_version=rule_version;c.model.s.combat_roles_version=rule_version
 			# Historical records predate both acquisition support and specialist inheritance.
-			for key in ["economy_version","intro_part_bought","gate_bag_used","gate_ammo_used"]:c.s.erase(key)
+			for key in ["economy_version","intro_part_bought","gate_bag_used","gate_ammo_used","opening_parts_version","gate_part_bought","shopless_wins"]:c.s.erase(key)
 			c.s.erase("specialist_core_version");c.model.s.erase("specialist_core_version")
 			commands=[];metrics={};var fights:=0
 			for step in endpoint.commands:

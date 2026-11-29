@@ -32,8 +32,10 @@ static func snapshot(state: Dictionary, include_proximity: bool) -> Dictionary:
 				"charge":
 					if event.released: text = "독려"; tone = "action"
 				"central_command":
-					if event.released: text = "전진 지시" if event.order == "advance" else "차폐"; tone = "action"
-				"foundry_state", "garden_state":
+					if event.released: text = "재집결" if event.get("tactic","")=="rally" else "전진 지시" if event.order == "advance" else "차폐"; tone = "action"
+				"support_command":
+					if event.released: text = "전열 지원"; tone = "action"
+				"foundry_state", "garden_state", "garden_pursuit":
 					if movement > int(enemy.speed): text = "돌진"; tone = "action"
 				"noble_state":
 					if event.action == "timed_open": text = "차폐 개방"; tone = "action"
@@ -48,7 +50,7 @@ static func snapshot(state: Dictionary, include_proximity: bool) -> Dictionary:
 		elif text == "대기" and str(enemy.kind) == "spitter":
 			text = "조준" if enemy.get("ranged_phase", "") == "prepare" else "탄 비행" if enemy.get("ranged_phase", "") == "waiting" else "회복"
 		intents[i] = {"text": "다음 " + text, "tone": tone, "step": movement,
-			"detail": "다음 행동 · %s%s" % [text, " %dm" % movement if movement > 0 and not text.contains("접촉") else ""]}
+			"detail": "다음 행동 · %s%s" % [text, " %dm" % movement if movement > 0 and not text.contains("접촉") and text not in ["재집결","전열 지원"] else ""]}
 	if not include_proximity: return result
 	var actions := 1
 	if copy.s.phase in ["plan", "ready"]:

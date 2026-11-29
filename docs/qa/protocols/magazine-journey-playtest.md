@@ -4,7 +4,7 @@
 
 ## 실행 조건
 
-- PC 시작: 저장소의 `OPEN_COMBAT_UI_STUDY.cmd`. `OPEN_MAGAZINE_COMPARISON.cmd`는 독립 비교이므로 연속 성장 검증과 구분한다.
+- PC 시작: 저장소의 `tools/launchers/previews/OPEN_COMBAT_UI_STUDY.cmd`. `tools/launchers/previews/OPEN_MAGAZINE_COMPARISON.cmd`는 독립 비교이므로 연속 성장 검증과 구분한다.
 - 빌드/관련 파일 상태, 실행 모드, 기기, 화면 크기, 총기, 새 출발/이어하기를 적는다. 기본 경로·순서는 현행 설계를 사용하며 다른 조건으로 바꾸면 함께 적는다.
 - 제작자 QA는 분리된 저장 경로에서 한다. 플레이어 저장의 초기화·삭제를 요구하지 않는다. 다른 무기나 같은 조건 재도전은 자연 플레이 기록 뒤 필요한 질문에만 사용한다.
 - 진행 중 정답·빼내기 사용·특정 보상을 유도하지 않는다. 조작 안내가 필요했다면 내용과 시점을 기록해 첫 이해도와 구분한다.

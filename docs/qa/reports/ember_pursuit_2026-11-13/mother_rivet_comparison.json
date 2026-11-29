@@ -1,0 +1,273 @@
+{
+  "candidate_count": 0,
+  "rows": {
+    "block_near_call": {},
+    "early_damage": {
+      "block": 0,
+      "boss_hp": 0,
+      "call": 0,
+      "nearest": 26,
+      "path": [
+        {
+          "action": "fire",
+          "rounds": 2
+        },
+        {
+          "action": "fire",
+          "rounds": 2
+        },
+        {
+          "action": "fire",
+          "rounds": 1
+        }
+      ],
+      "phase": "reward",
+      "proc": 0,
+      "remaining": 21,
+      "shots": 5,
+      "trace": [
+        [
+          1.0,
+          {
+            "action": "fire",
+            "rounds": 2
+          },
+          42.0,
+          30,
+          2.0,
+          0,
+          [
+            [
+              "arc",
+              1,
+              5,
+              0
+            ],
+            [
+              "pierce",
+              0,
+              12,
+              0
+            ]
+          ]
+        ],
+        [
+          2.0,
+          {
+            "action": "fire",
+            "rounds": 2
+          },
+          30,
+          0,
+          2.0,
+          0,
+          [
+            [
+              "arc",
+              0,
+              16,
+              0
+            ],
+            [
+              "bore",
+              0,
+              14,
+              0
+            ]
+          ]
+        ],
+        [
+          4.0,
+          {
+            "action": "fire",
+            "rounds": 1
+          },
+          0,
+          0,
+          2.0,
+          0,
+          [
+            [
+              "bore_c",
+              5,
+              5,
+              0
+            ]
+          ]
+        ]
+      ],
+      "turns": 4
+    },
+    "escort_first": {
+      "block": 0,
+      "boss_hp": 0,
+      "call": 3,
+      "nearest": 22,
+      "path": [
+        {
+          "action": "fire",
+          "rounds": 1
+        },
+        {
+          "action": "cool"
+        },
+        {
+          "action": "fire",
+          "rounds": 2
+        },
+        {
+          "action": "fire",
+          "rounds": 1
+        },
+        {
+          "action": "cool"
+        },
+        {
+          "action": "fire",
+          "rounds": 2
+        },
+        {
+          "action": "fire",
+          "rounds": 1
+        }
+      ],
+      "phase": "reward",
+      "proc": 0,
+      "remaining": 19,
+      "shots": 7,
+      "trace": [
+        [
+          1.0,
+          {
+            "action": "fire",
+            "rounds": 1
+          },
+          42.0,
+          42.0,
+          2.0,
+          0,
+          [
+            [
+              "arc",
+              1,
+              5,
+              0
+            ]
+          ]
+        ],
+        [
+          2.0,
+          {
+            "action": "cool"
+          },
+          42.0,
+          42.0,
+          1.0,
+          0,
+          []
+        ],
+        [
+          3.0,
+          {
+            "action": "fire",
+            "rounds": 2
+          },
+          42.0,
+          14,
+          0.0,
+          0,
+          [
+            [
+              "pierce",
+              0,
+              12,
+              0
+            ],
+            [
+              "arc",
+              0,
+              16,
+              0
+            ]
+          ]
+        ],
+        [
+          4.0,
+          {
+            "action": "fire",
+            "rounds": 1
+          },
+          14,
+          0,
+          0.0,
+          0,
+          [
+            [
+              "bore",
+              0,
+              14,
+              0
+            ]
+          ]
+        ],
+        [
+          5.0,
+          {
+            "action": "cool"
+          },
+          0,
+          0,
+          0.0,
+          0,
+          []
+        ],
+        [
+          10.0,
+          {
+            "action": "fire",
+            "rounds": 2
+          },
+          0,
+          0,
+          0.0,
+          0,
+          [
+            [
+              "bore_c",
+              10001,
+              1,
+              0
+            ],
+            [
+              "bore_c",
+              3,
+              2,
+              0
+            ]
+          ]
+        ],
+        [
+          11.0,
+          {
+            "action": "fire",
+            "rounds": 1
+          },
+          0,
+          0,
+          0.0,
+          0,
+          [
+            [
+              "pierce",
+              10002,
+              1,
+              0
+            ]
+          ]
+        ]
+      ],
+      "turns": 11
+    },
+    "sample_block": {}
+  }
+}

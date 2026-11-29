@@ -89,6 +89,22 @@ func reload_alert()->void:
  preview.busy=false;preview.refresh();await settle()
  await tap("Reload")
  check(not preview.model.s.magazine.is_empty() and not preview.node("ReloadLight").visible,"Real replacement fills magazine and extinguishes alert")
+ # 2026-11-14 button rule: cooling lights teal only while the planned volley overheats.
+ var cool_art: NinePatchRect=preview.node("CoolArt")
+ preview.model.s.heat=0;preview.refresh();await settle()
+ check(cool_art.self_modulate==Color.WHITE,"Cool key stays unlit when the volley stays under the limit")
+ preview.model.s.heat=preload("res://redesign/content.gd").heat_limit(preview.model.s);preview.refresh();await settle()
+ check(preview.node("FireCost").text.contains("과열") and cool_art.self_modulate.g>1.3 and cool_art.self_modulate.r<1.0,"Predicted overheat lights the cool key teal")
+ await capture("cool_lamp_overheat")
+ preview.model.s.magazine[0]="basic_p2"
+ preview.model.s.projectile_serial=1
+ preview.model.s.projectiles=[{"uid":1,"source":0,"kind":"pressure","name":"압력탄","hp":1,"max_hp":1,"def":0,"speed":6,"distance":6,"burn":0}]
+ preview.refresh();await settle()
+ check(preview.node("FireCost").text=="요격 · 과열" and preview.node("CoolCost").text=="피격 위험","An intercept with overheat is readable when cooling would be fatal")
+ check(cool_art.self_modulate==Color.WHITE,"Fatal cooling does not light the recommendation lamp")
+ preview.model.s.projectiles=[]
+ preview.model.s.heat=0;preview.refresh();await settle()
+ check(cool_art.self_modulate==Color.WHITE,"Cool lamp goes out once the volley is safe again")
  preview.model.s.phase="reward";preview.refresh();await settle()
  check(not preview.node("ReloadLight").visible,"Resolved combat has no reload prompt")
  preview.queue_free();await settle()

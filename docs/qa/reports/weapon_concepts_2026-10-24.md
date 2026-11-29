@@ -35,7 +35,7 @@ v2는 세 총열의 시각 구분은 됐으나 사용자가 닭발 같은 형태
 
 빗장(기존 보행자)·래칫(기존 쇄도) 두 원화와 아트 비교 전용 Godot 장면을 제작했다. 이름5개는 디렉터 제안이다. 본편 무기 이름/이미지/전투 규칙/저장키는 변경하지 않았다.
 
-- 실행: [WEAPON_CONCEPTS.cmd](../../../WEAPON_CONCEPTS.cmd)
+- 실행: [WEAPON_CONCEPTS.cmd](../../../tools/launchers/previews/WEAPON_CONCEPTS.cmd)
 - 장면: `res://redesign/weapon_concept_preview.tscn`
 - 합성: `weapon_concept_actor.gd`가 기존 몸체/손/반동/재장전 구현을 상속하고 새 이미지 좌표만 등록한다. 기존 `weapon_actor.gd`는 수정하지 않았다.
 - 도구: 내장 image_gen2호출. 생성 PNG를 수정 없이 보관했고 알파0~254/255와 해시를 측정했다. 생성된 흐린 알파 가장자리는 기존0.5 cutout 셰이더에서 제외한다.

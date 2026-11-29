@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-19",
+  "copies": [
+    {
+      "id": "wall",
+      "sha256_matches_source": true
+    },
+    {
+      "id": "runner",
+      "sha256_matches_source": true
+    },
+    {
+      "id": "evader",
+      "sha256_matches_source": true
+    },
+    {
+      "id": "caster",
+      "sha256_matches_source": true
+    },
+    {
+      "id": "absorber",
+      "sha256_matches_source": true
+    },
+    {
+      "id": "stance",
+      "sha256_matches_source": true
+    }
+  ],
+  "gallery_targets_exist": true,
+  "previews": {
+    "overview.png": {
+      "size": [
+        1200,
+        860
+      ],
+      "sha256": "61d7be9531beada7751e8105ae281e484c3ab832fb40f1b11837716d6bc7aee4",
+      "visually_reviewed": true
+    },
+    "main_four.png": {
+      "size": [
+        900,
+        860
+      ],
+      "sha256": "a27e5fb4eba5104966ed6c8d99cc9461e2999858ffe48d2f1cfbb181fff438f0",
+      "visually_reviewed": true
+    }
+  },
+  "gameplay_tests": "Not run; collection only, runtime code and source art unchanged."
+}

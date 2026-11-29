@@ -6,10 +6,22 @@ const Roles=preload("res://redesign/combat_roles.gd")
 const MAX_LEVEL := 2
 const Growth = preload("res://redesign/core_growth.gd")
 const GrowthV2 = preload("res://redesign/growth_structure.gd")
-const NAMES := {"thermal":"축열 변환기", "chain":"연쇄 격발기", "production":"전용 탄약 생산권", "growth":"코어 성장 확장", "cadence":"급탄 기구 확장", "efficiency":"저발열 약실", "conduction":"전이 회로 확장", "mastery":"탄종 숙련", "mastery_support":"보조 숙련", "drive":"구동 강화"}
+const NAMES := {"thermal":"축열 변환기", "chain":"연쇄 격발기", "production":"전용 탄약 생산권", "growth":"코어 성장 확장", "cadence":"급탄 기구 확장", "efficiency":"저발열 약실", "conduction":"전이 회로 확장", "mastery":"탄종 숙련", "mastery_basic":"일반탄 숙련", "mastery_support":"보조 숙련", "drive":"구동 강화"}
 
 static func level(state: Dictionary, id: String) -> int:
+	if Ammo.AmmoV3.is_mastery_option(id): return Ammo.AmmoV3.mastery_now(state, id)
 	return int(state.get("gate_mods", {}).get(id, 0))
+
+## A gate option's card title (탄환 v3 계열 숙련 included).
+static func name_of(id: String, state: Dictionary) -> String:
+	if Ammo.AmmoV3.is_mastery_option(id): return Ammo.AmmoV3.mastery_name(state, id, Ammo.AMMO)
+	return str(NAMES.get(id, id))
+
+## The short line under a gate card's title.
+static func tagline(id: String, state: Dictionary) -> String:
+	if Ammo.AmmoV3.is_mastery_option(id):
+		return "%s 카드 전부 · 갈래를 정하면 다시 골라 강화" % str(Ammo.AMMO.get(Ammo.AmmoV3.parse_option(state, id)[0], {}).get("name", ""))
+	return str({"thermal":"냉각한 열을 첫 발의 피해로", "chain":"처치할수록 남은 탄이 강하게", "production":"선택한 특수탄을 덱의 주력으로", "cadence":"한 번에 더 많은 탄을 선택", "efficiency":"같은 열로 더 오래 사격", "conduction":"처치 전이의 대상 수를 확장", "drive":"장착한 구동을 키움", "mastery":"주력 계열을 키움", "mastery_support":"지원 계열을 키움", "mastery_basic":"일반탄을 키움"}.get(id, ""))
 
 static func charge_limit(state: Dictionary) -> int:
 	return [0, 6, 10][clampi(level(state,"thermal"),0,MAX_LEVEL)]
@@ -47,26 +59,33 @@ static func options(state: Dictionary, late_growth: bool = false) -> Array:
 		if id=="conduction" and Roles.builds(state) and not Ammo.active_parts(state).any(func(part):return part in ["volley_drive","siege_drive"]):continue
 		if level(state,id)<MAX_LEVEL: result.append(id)
 	if can_grow_drive(state): result.append("drive")
-	if GrowthV2.can_master(state): result.append("mastery")
-	if GrowthV2.can_master_support(state): result.append("mastery_support")
-	if basics(state.deck).size()>=3 and not specimens(state.deck).is_empty(): result.append("production")
+	# 탄환 v3: the family branches (ammo_v3.gd 계열 숙련) replace 탄종 숙련 / 보조 숙련.
+	if Ammo.AmmoV3.enabled(state): result.append_array(Ammo.AmmoV3.mastery_options(state, Ammo.AMMO))
+	else:
+		if GrowthV2.can_master(state): result.append("mastery")
+		if GrowthV2.can_master_support(state): result.append("mastery_support")
+	# 파츠 등급 v3: the gate sets direction only; 생산권 overlaps the 공방 탄종 교체.
+	if basics(state.deck).size()>=3 and not specimens(state.deck).is_empty() and not Ammo.PartsV3.enabled(state): result.append("production")
 	if late_growth and not GrowthV2.enabled(state) and Growth.enabled(state) and level(state,"growth")<Growth.MAX_UPGRADES and (not Roles.builds(state) or Ammo.active_parts(state).any(func(part):return part in ["volley_drive","siege_drive","thermal_drive"])): result.append("growth")
 	return result
 
 ## v2 drive growth (gate choice).
 static func can_grow_drive(state: Dictionary) -> bool:
-	var drive := Ammo.innate_engine(state)
-	return GrowthV2.enabled(state) and not drive.is_empty() and int(state.get("engine", {}).get("levels", {}).get(drive, 0)) < Growth.V2_LIMIT
+	var drive := Ammo.tunable_drive(state)
+	var cap := Ammo.PartsV3.drive_limit() if Ammo.PartsV3.enabled(state) else Growth.V2_LIMIT
+	return GrowthV2.enabled(state) and not drive.is_empty() and int(state.get("engine", {}).get("levels", {}).get(drive, 0)) < cap
 
 static func grow_drive(state: Dictionary) -> bool:
 	if not can_grow_drive(state): return false
-	var drive := Ammo.innate_engine(state)
+	var drive := Ammo.tunable_drive(state)
 	if not state.has("engine"): return false
+	# 파츠 등급 v3: the gate's 구동 강화 is one drive ★ (part_grades_v3.gd).
+	if Ammo.PartsV3.enabled(state): return Ammo.PartsV3.apply_star(state, drive)
 	state.engine.levels[drive] = mini(Growth.V2_LIMIT, int(state.engine.levels.get(drive, 0)) + Growth.V2_STEP)
 	return true
 
 static func drive_name(state: Dictionary) -> String:
-	return {"siege_drive": "돌파 구동", "volley_drive": "연쇄 구동", "thermal_drive": "열압 구동"}.get(Ammo.innate_engine(state), "내장 구동")
+	return {"siege_drive": "돌파 구동", "volley_drive": "연쇄 구동", "thermal_drive": "열압 구동"}.get(Ammo.tunable_drive(state), "구동")
 
 static func can_produce(state: Dictionary, specimen: String, sources: Array) -> bool:
 	if sources.size()!=3 or not specimens(state.deck).has(specimen): return false
@@ -77,12 +96,20 @@ static func can_produce(state: Dictionary, specimen: String, sources: Array) -> 
 	return true
 
 static func summary(id: String, state: Dictionary, next: bool = false) -> String:
+	if Ammo.AmmoV3.is_mastery_option(id):
+		var now := Ammo.AmmoV3.mastery_now(state, id)
+		if next: return "Lv%d → Lv%d" % [now, now + 1] if now > 0 else "새 갈래 · Lv1"
+		return "Lv%d" % now
 	var copy := state.duplicate(false)
 	copy.gate_mods = state.get("gate_mods",{}).duplicate()
 	if next and id!="production": copy.gate_mods[id] = mini(Growth.MAX_UPGRADES if id=="growth" else MAX_LEVEL,level(state,id)+1)
 	match id:
 		"drive":
-			var drive_level := int(state.get("engine", {}).get("levels", {}).get(Ammo.innate_engine(state), 0))
+			var drive_level := int(state.get("engine", {}).get("levels", {}).get(Ammo.tunable_drive(state), 0))
+			# 파츠 등급 v3: the drive grows by ★ (one per 구동 강화).
+			if Ammo.PartsV3.enabled(state):
+				var star: int = drive_level / Ammo.PartsV3.DRIVE_STAR_LEVELS
+				return "%s ★%d → ★%d · %s" % [drive_name(state), star, star + 1, Ammo.PartsV3.star_text(state, Ammo.tunable_drive(state)).get_slice(" · ", 1)] if next else "%s ★%d" % [drive_name(state), star]
 			return "%s Lv%d → Lv%d" % [drive_name(state), drive_level, mini(Growth.V2_LIMIT, drive_level + Growth.V2_STEP)] if next else "%s Lv%d" % [drive_name(state), drive_level]
 		"mastery_support":
 			var level := GrowthV2.mastery(state, GrowthV2.support_family(state))
@@ -90,44 +117,51 @@ static func summary(id: String, state: Dictionary, next: bool = false) -> String
 		"mastery":
 			var now := GrowthV2.mastery(state, GrowthV2.mastery_family(state))
 			return "%s 숙련 Lv%d → Lv%d" % [GrowthV2.family_name(state), now, now + 1] if next else "%s 숙련 Lv%d" % [GrowthV2.family_name(state), now]
+		"mastery_basic": return "일반탄 피해 +%d" % (1 if next else GrowthV2.mastery(state, "basic"))
 		"cadence": return "한 번에 쏠 발수 +%d"%level(copy,id)
-		"efficiency": return "탄 기본 열 −%d"%level(copy,id)
+		"efficiency": return "탄마다 기본 열 −%d"%level(copy,id) if level(copy,id)>0 else "탄마다 기본 열 그대로"
 		"conduction": return "처치 뒤 피해를 넘기는 대상 %d기"%(1+level(copy,id))
 		"growth": return "성장 상한 %d → %d" % [Growth.limit(state),Growth.limit(copy)] if next else "성장 상한 %d단계" % Growth.limit(state)
 		"thermal": return "첫 타격 +%d까지" % charge_limit(copy)
-		"chain": return "처치 연쇄 ×%.2f까지" % (chain_limit(copy)/100.0)
-	return "기본탄 3장 → 특수탄 3장"
+		"chain": return "처치마다 피해 배율 최대 ×%.2f" % (chain_limit(copy)/100.0) if chain_limit(copy)>100 else "처치 배율 없음"
+	return "일반탄 3장 → 특수탄 3장"
 
-static func description(id: String) -> String:
+static func description(id: String, state: Dictionary = {}) -> String:
+	if Ammo.AmmoV3.is_mastery_option(id): return Ammo.AmmoV3.mastery_line(state, id) + "\n같은 계열의 모든 카드(앞으로 얻을 카드 포함)에 적용됩니다."
 	match id:
-		"drive": return "내장 구동을 4단계 키웁니다. 승리로는 8단계까지만 자라고, 그 위는 관문과 상점에서만 오릅니다."
+		"drive": return "표시된 구동을 4단계 키웁니다. 승리로는 8단계까지만 자라고, 그 위는 관문과 상점에서만 오릅니다."
 		"mastery_support": return "가장 많이 가진 지원탄 계열의 효과가 단계마다 커집니다. 증폭 +1, 잔열 증폭 +2, 파쇄 장갑 −1, 냉각 열 −1, 불씨 화상 이동 +1."
 		"mastery": return "주력 계열 공격탄의 타격당 피해 +1(한 번만 맞히는 탄은 +2). 나중에 얻는 같은 계열 탄에도 적용됩니다."
+		"mastery_basic": return "덱에 보유한 일반탄의 첫 타격 피해가 +1 증가합니다."
 		"cadence": return "한 번에 쏠 수 있는 발수가 1발 늘어납니다."
 		"efficiency": return "모든 탄의 기본 열 −1(최소 1). 이어 쏠 때 붙는 추가 열은 그대로입니다."
 		"conduction": return "연쇄·돌파 구동이 처치 뒤 피해를 넘기는 대상이 1기 늘어납니다."
 		"growth": return "성장 코어의 상한을 2단계 높입니다. 이후 전투에서 기존 성장 조건을 달성하고 승리하면 추가로 성장합니다."
 		"thermal": return "일반 재장전으로 식힌 열을 다음 공격탄의 첫 타격 피해로 전환합니다."
 		"chain": return "한 탄창 안에서 탄으로 적을 처치할 때마다 이후 공격의 피해 배율 +0.25."
-	return "보유한 일반 특수탄을 견본으로 골라 기본탄 3장을 동일한 탄으로 교체합니다."
+	return "보유한 일반 특수탄을 견본으로 골라 일반탄 3장을 동일한 탄으로 교체합니다."
 
-static func caution(id: String) -> String:
+static func caution(id: String, state: Dictionary = {}) -> String:
+	if Ammo.AmmoV3.is_mastery_option(id): return "처음 고르면 이 갈래로 정해집니다 · 최대 %d단계" % Ammo.AmmoV3.MASTERY_LIMIT if Ammo.AmmoV3.mastery_now(state, id) == 0 else "최대 %d단계" % Ammo.AmmoV3.MASTERY_LIMIT
 	match id:
 		"drive": return "최대 12단계"
 		"mastery_support": return "지원탄 계열 하나에만 적용 · 최대 4단계"
 		"mastery": return "주력 계열에만 적용 · 최대 4단계"
+		"mastery_basic": return "보유한 일반탄에 적용 · 이번 원정에 유지"
 		"cadence": return "최대 2회"
 		"efficiency": return "최대 2회"
 		"conduction": return "연쇄·돌파 구동에만 적용"
 		"growth": return "즉시 피해 증가 없음 · 다른 관문 개조 대신 선택 · 코어를 바꿔도 상한 유지"
 		"thermal": return "강제 냉각 제외 · 중첩 없음 · 장갑·보호막 적용"
-		"chain": return "탄창을 교체하면 처음부터 · 화상·전이 처치는 세지 않음"
-	return "탄약 수는 그대로 · 바꿀 기본탄은 직접 고릅니다"
+		"chain": return "같은 탄창에서 처치할 때마다 배율 +0.25 · 교체하면 처음부터 · 화상·전이 처치는 제외"
+	return "탄약 수는 그대로 · 바꿀 일반탄은 직접 고릅니다"
 
 static func active_summary(state: Dictionary) -> String:
 	var lines: PackedStringArray = []
 	for id in ["thermal","chain","growth","cadence","efficiency","conduction"]:
 		if level(state,id)>0: lines.append(NAMES[id]+" · "+summary(id,state))
+	var mastery := Ammo.AmmoV3.mastery_summary(state, Ammo.AMMO) if Ammo.AmmoV3.enabled(state) else ""
+	if not mastery.is_empty(): lines.append("숙련 " + mastery)
 	return " / ".join(lines)
 
 static func valid(state: Dictionary) -> bool:

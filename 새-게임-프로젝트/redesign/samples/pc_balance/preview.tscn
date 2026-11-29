@@ -1,0 +1,22 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://redesign/samples/pc_balance/preview.gd" id="script"]
+[ext_resource type="Theme" path="res://redesign/ui/dark_primary.tres" id="theme"]
+[node name="PCBalancePreview" type="Control"]
+layout_mode=3
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+grow_horizontal=2
+grow_vertical=2
+script=ExtResource("script")
+[node name="ReviewNote" type="CenterContainer" parent="."]
+layout_mode=1
+anchor_right=1.0
+anchor_bottom=1.0
+mouse_filter=2
+[node name="Panel" type="PanelContainer" parent="ReviewNote"]
+theme=ExtResource("theme")
+[node name="Text" type="Label" parent="ReviewNote/Panel"]
+text="PC 전투 비율 비교\nF1 현재 · F2 균형안\nF3 전투 변경 · F4 다시 시작"
+theme_override_font_sizes/font_size=32
+horizontal_alignment=1

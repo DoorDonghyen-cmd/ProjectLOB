@@ -2,6 +2,7 @@
 extends Node2D
 ## Body-family poses + registered weapon layers. No gameplay timing or RNG.
 const OutfitArt = preload("res://redesign/outfit_art.gd")
+const ServiceMotion = preload("res://redesign/weapon_service_motion.gd")
 var outfit_id := "work"
 const CELL := Vector2(512, 512)
 const FOOT := Vector2(240, 480)
@@ -39,6 +40,7 @@ var gun_id := "single"
 var pose_id := "idle"
 var recoil_amount := 0.0
 var reload_amount := 0.0
+var service_progress := -1.0
 var heat_amount := 0.0
 var combat_pose := false:
 	set(value):
@@ -63,6 +65,7 @@ var use_outfit_grid := true
 var weapon_pixel_step := 6.0
 var weapon_layer_viewport: SubViewport
 var weapon_layer: Node2D
+var weapon_heat_material: ShaderMaterial
 
 func _ready() -> void:
 	if material is ShaderMaterial:
@@ -77,13 +80,20 @@ func _ready() -> void:
 	weapon_layer = preload("res://redesign/weapon_pixel_layer.gd").new()
 	weapon_layer.actor = self
 	weapon_layer.pixel_step = weapon_pixel_step
-	weapon_layer.material = material
+	weapon_heat_material=ShaderMaterial.new()
+	weapon_heat_material.shader=preload("res://redesign/weapon_metal_heat.gdshader")
+	weapon_layer.material=weapon_heat_material
 	weapon_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	weapon_layer_viewport.add_child(weapon_layer)
 	_refresh_weapon_layer()
 
 func _refresh_weapon_layer() -> void:
 	if not is_instance_valid(weapon_layer): return
+	var profile:Dictionary=WEAPONS[gun_id]
+	var image_size:Vector2=profile.image.get_size()
+	var heated:Rect2=profile.heat
+	weapon_heat_material.set_shader_parameter("heat_region",Vector4(heated.position.x/image_size.x,heated.position.y/image_size.y,heated.size.x/image_size.x,heated.size.y/image_size.y))
+	weapon_heat_material.set_shader_parameter("heat_strength",heat_amount)
 	weapon_layer_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE if coarse_weapons else SubViewport.UPDATE_DISABLED
 	weapon_layer.queue_redraw()
 	# Both levels of the composed texture change together, then retain pixels
@@ -139,14 +149,16 @@ static func opening(progress: float) -> float:
 func configure(gun: String, action: String, recoil: float = 0.0, reload_phase: float = -1.0, heat: float = 0.0) -> bool:
 	var next_gun := gun if WEAPONS.has(gun) else "single"
 	var next_recoil := snappedf(clampf(recoil, 0.0, 1.0), 0.025)
-	var next_reload := 1.0 if action == "cooling" else (opening(reload_phase) if reload_phase >= 0.0 else (1.0 if action == "reload_open" else 0.35))
+	var next_progress := snappedf(reload_phase,0.025) if action in ["reload_open","reload_seat"] and reload_phase>=0.0 else -1.0
+	var next_reload := 0.0 if action == "cooling" else (ServiceMotion.opening(next_gun,reload_phase) if reload_phase>=0.0 else (1.0 if action == "reload_open" else 0.35))
 	next_reload = snappedf(next_reload, 0.025)
 	var next_heat := snappedf(clampf(heat, 0.0, 1.0), 0.025)
-	if gun_id == next_gun and pose_id == action and recoil_amount == next_recoil and reload_amount == next_reload and heat_amount == next_heat: return false
+	if gun_id == next_gun and pose_id == action and recoil_amount == next_recoil and reload_amount == next_reload and heat_amount == next_heat and service_progress == next_progress: return false
 	gun_id = next_gun
 	pose_id = action
 	recoil_amount = next_recoil
 	reload_amount = next_reload
+	service_progress = next_progress
 	heat_amount = next_heat
 	_refresh_weapon_layer()
 	queue_redraw()
@@ -224,17 +236,18 @@ func registered_transform() -> Transform2D:
 	var kick := deg_to_rad(float(KICK_ANGLE.get(gun_id, -5.0)) * recoil_amount)
 	var level_shot := combat_pose and frame.has("support") and pose_id in ["aim", "recoil"]
 	var held_angle := angle + kick
+	if combat_pose and pose_id in ["reload_open","reload_seat"]: held_angle+=ServiceMotion.tilt(gun_id,service_progress)
 	var body_scale: float = frame.scale
 	var hand_position: Vector2 = FOOT + (frame.grip - frame.foot) * body_scale
 	var anchor: Vector2 = weapon.grip
-	if frame.has("support") and (weapon_size_multiplier != 1.0 or level_shot):
+	if level_shot:
 		anchor = anchor.lerp(weapon.support, 0.5)
-		if level_shot:
-			# Match the midpoint of the actual hands, including narrower outfits.
-			hand_position += (frame.support - frame.grip) * body_scale * 0.5
-			held_angle = angle * 0.25 + kick * 0.4
-		else:
-			hand_position += (anchor - weapon.grip).rotated(held_angle) * factor
+		# Only the level firing hold uses the midpoint of the measured hands.
+		hand_position += (frame.support - frame.grip) * body_scale * 0.5
+		held_angle = angle * 0.25 + kick * 0.4
+	# In a lowered/venting hold, the forward hand can slide along the fore-end.
+	# Scale around the actual rear wrist instead of an unscaled midpoint that
+	# moves the grip away from the hand when the combat weapon is enlarged.
 	var result := Transform2D(held_angle, Vector2.ONE * factor * weapon_size_multiplier, 0.0, hand_position)
 	result.origin -= result.basis_xform(anchor)
 	return result
@@ -301,7 +314,7 @@ func draw_weapon_layers(painter: CanvasItem, pixel_step: float = 1.0) -> void:
 	var weapon: Dictionary = WEAPONS[gun_id]
 	var raster := Transform2D(0.0, Vector2.ONE / pixel_step, 0.0, Vector2.ZERO)
 	painter.draw_set_transform_matrix(raster * registered_transform())
-	if pose_id in ["reload_open", "reload_seat", "cooling"]:
+	if pose_id in ["reload_open", "reload_seat"]:
 		_draw_open_weapon(painter, weapon, reload_amount, raster)
 	else:
 		_draw_weapon_region(painter, weapon.image, Rect2(Vector2.ZERO, weapon.image.get_size()))
@@ -314,18 +327,12 @@ func _draw_open_weapon(painter: CanvasItem, weapon: Dictionary, progress: float,
 	var pieces := [Rect2(0,0,extent.x,cut.position.y), Rect2(0,cut.end.y,extent.x,extent.y-cut.end.y), Rect2(0,cut.position.y,cut.position.x,cut.size.y), Rect2(cut.end.x,cut.position.y,extent.x-cut.end.x,cut.size.y)]
 	for region: Rect2 in pieces:
 		_draw_weapon_region(painter, image, region)
-	if gun_id == "amplifier" or weapon.has("hinge"):
-		# Break-action barrel pivots around the breech instead of floating away.
-		var hinge: Vector2 = weapon.get("hinge",Vector2(cut.position.x, cut.end.y))
-		var rotation := Transform2D(deg_to_rad(36.0 * progress), hinge)
-		rotation.origin -= rotation.basis_xform(hinge)
-		painter.draw_set_transform_matrix(raster * registered_transform() * rotation)
-		_draw_weapon_region(painter, image, cut)
-	else:
-		_draw_weapon_region(painter, image, cut, weapon.release * progress)
+	painter.draw_set_transform_matrix(raster * registered_transform() * ServiceMotion.part_transform(gun_id,weapon,progress))
+	_draw_weapon_region(painter,image,cut)
 
 func _draw_weapon_region(painter: CanvasItem, image: Texture2D, region: Rect2, offset: Vector2 = Vector2.ZERO) -> void:
 	painter.draw_texture_rect_region(image, Rect2(region.position + offset, region.size), region)
+	if painter == weapon_layer: return
 	if heat_amount <= 0.0: return
 	var metal := region.intersection(WEAPONS[gun_id].heat)
 	if not metal.has_area(): return
@@ -342,3 +349,8 @@ func set_outfit(id: String) -> bool:
 
 func registered_muzzle(foot: Vector2, scale_value: float) -> Vector2:
 	return (foot + (registered_transform() * WEAPONS[gun_id].muzzle - FOOT) * BODY_SCALE * scale_value).round()
+
+func registered_vent(foot: Vector2, scale_value: float) -> Vector2:
+	var metal: Rect2=WEAPONS[gun_id].heat
+	var port:=Vector2(metal.position.x+metal.size.x*0.18,metal.position.y)
+	return (foot+(registered_transform()*port-FOOT)*BODY_SCALE*scale_value).round()

@@ -1,0 +1,380 @@
+{
+  "checks": 80,
+  "choices": [
+    {
+      "before_money": 56,
+      "branch": "keep",
+      "deck_after": [
+        "bore",
+        "arc",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "pierce_p1",
+        "pierce_p1",
+        "precise_p1",
+        "precise_p1",
+        "bore_starter",
+        "bore_starter",
+        "arc_starter",
+        "arc_starter",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "precise_c"
+      ],
+      "deck_before": [
+        "bore",
+        "arc",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "pierce_p1",
+        "pierce_p1",
+        "precise_p1",
+        "precise_p1",
+        "bore_starter",
+        "bore_starter",
+        "arc_starter",
+        "arc_starter",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "precise_c"
+      ],
+      "money_before_fight": 56,
+      "outcome": {
+        "actions": [
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "reload"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "reload"
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "fire",
+            "rounds": 2
+          },
+          {
+            "kind": "reload"
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          }
+        ],
+        "cools": 5,
+        "phase": "reward",
+        "recycles": 0,
+        "reloads": 3,
+        "shots": 21,
+        "turns": 21
+      },
+      "paid": 0,
+      "selected": ""
+    },
+    {
+      "before_money": 56,
+      "branch": "ammo",
+      "deck_after": [
+        "bore",
+        "arc",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "pierce_p1_g1",
+        "pierce_p1",
+        "precise_p1",
+        "precise_p1",
+        "bore_starter",
+        "bore_starter",
+        "arc_starter",
+        "arc_starter",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "precise_c"
+      ],
+      "deck_before": [
+        "bore",
+        "arc",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "pierce_p1",
+        "pierce_p1",
+        "precise_p1",
+        "precise_p1",
+        "bore_starter",
+        "bore_starter",
+        "arc_starter",
+        "arc_starter",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "precise_c"
+      ],
+      "money_before_fight": 41,
+      "outcome": {
+        "actions": [
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "reload"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "reload"
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "fire",
+            "rounds": 2
+          },
+          {
+            "kind": "reload"
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          }
+        ],
+        "cools": 5,
+        "phase": "reward",
+        "recycles": 0,
+        "reloads": 3,
+        "shots": 21,
+        "turns": 21
+      },
+      "paid": 15,
+      "selected": "pierce_p1"
+    },
+    {
+      "before_money": 56,
+      "branch": "part",
+      "deck_after": [
+        "bore",
+        "arc",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "pierce_p1",
+        "pierce_p1",
+        "precise_p1",
+        "precise_p1",
+        "bore_starter",
+        "bore_starter",
+        "arc_starter",
+        "arc_starter",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "precise_c"
+      ],
+      "deck_before": [
+        "bore",
+        "arc",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "pierce_p1",
+        "pierce_p1",
+        "precise_p1",
+        "precise_p1",
+        "bore_starter",
+        "bore_starter",
+        "arc_starter",
+        "arc_starter",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p2",
+        "basic_p3",
+        "basic_p3",
+        "precise_c"
+      ],
+      "money_before_fight": 56,
+      "outcome": {
+        "actions": [
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "reload"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "reload"
+          },
+          {
+            "kind": "fire",
+            "rounds": 3
+          },
+          {
+            "kind": "cool"
+          },
+          {
+            "kind": "fire",
+            "rounds": 1
+          },
+          {
+            "kind": "fire",
+            "rounds": 2
+          }
+        ],
+        "cools": 4,
+        "phase": "reward",
+        "recycles": 0,
+        "reloads": 2,
+        "shots": 18,
+        "turns": 17
+      },
+      "paid": 0,
+      "selected": "siege_drive"
+    }
+  ],
+  "failures": [],
+  "policy": "existing public next-volley survival; fixed encounter shuffle 171122; no future draw search; not human win rate",
+  "prefix": [],
+  "source": "tests/fixtures/faction_patrol_shop.json"
+}

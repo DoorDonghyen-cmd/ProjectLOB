@@ -28,7 +28,7 @@ func _run() -> void:
 	if not ProjectSettings.globalize_path("user://").replace("\\","/").contains("/qa_runtime/incendiary/"):
 		quit(1); return
 	for id in ["bore","bore_c","bore_f","thermal","thermal_c","thermal_f"]:
-		check(Ammo.AMMO[id].name == "소이탄" and Ammo.AMMO[id].effect == "burn", "one incendiary identity " + id)
+		check(Ammo.AMMO[id].name == "소이" and Ammo.AMMO[id].effect == "burn", "one incendiary identity " + id)
 		check(Readability.description(id,{"gun":"single"}).contains("보호막·장갑 무시"), "live shield rule " + id)
 	check(not Ammo.TACTICAL_AMMO.has("thermal") and not Ammo.COMPRESSIONS.has("thermal"), "retired family not newly acquired")
 	for gun in Ammo.GUNS:
@@ -41,7 +41,7 @@ func _run() -> void:
 			check(shot.damage == 0 and shot.blocked_hits == 1 and shot.burn == 3, "shield blocks impact but not burn " + gun)
 			check(m.s.enemies[0].hp == 40-tick and m.s.enemies[0].barrier == 1 and m.s.enemies[0].burn == 2, "burn ignores both armor and remaining shield")
 			check(m.s.heat == initial_heat+4 and m.s.turns == 1, "heat paid without threshold condition")
-			check(Readout.entry(shot).number == "화상" and Readout.entry(shot).label.contains("3턴"), "blocked application visibly succeeds")
+			check(Readout.entry(shot).number == "화상" and Readout.entry(shot).label.contains("3행동"), "blocked application visibly succeeds")
 			check(m.reload_magazine(), "legal reload with burn")
 			var ticks := mini(2,m.base_reload_cost())
 			check(m.s.enemies[0].hp == 40-tick*(1+ticks) and m.s.enemies[0].burn == 2-ticks, "reload ticks once per enemy turn")
@@ -159,7 +159,7 @@ func _run() -> void:
 	check(random.load_round("bore"),"plan scatter incendiary")
 	var random_forecast:=Forecast.analyze(random.s,true)
 	var lines:=preload("res://redesign/magazine_view.gd").compact_lines(random_forecast,0)
-	check(lines[0].contains("무작위") and lines[0].contains("2/턴") and lines[1].contains("4턴"),"random card names conditional burn and respects duration part")
+	check(lines[0].contains("무작위") and lines[0].contains("2/행동") and lines[1].contains("4행동"),"random card names conditional burn and respects duration part")
 	var file=FileAccess.open(OS.get_environment("QA_OUTPUT_DIR").path_join("rules.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify({"checks":checks,"failures":failures,"weapons":evidence},"  "));file.close()
 	print("INCENDIARY RULES COMPLETE checks=%d failures=%d" % [checks,failures])

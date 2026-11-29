@@ -19,7 +19,7 @@ func run() -> void:
 	var c = Campaign.new()
 	c.start("single", 17, 0, "balanced", CampaignContent.RouteMap.VERSION, "carrier", true)
 	var state: Dictionary = c.model.s
-	lines.append("== 탄환 (새 등반, 리벳) ==")
+	lines.append("== 탄환 (새 원정, 리벳) ==")
 	var seen: Array = []
 	for id in Content.AMMO:
 		var spec: Dictionary = Content.AMMO[id]
@@ -31,7 +31,7 @@ func run() -> void:
 		lines.append("[%s] %s · %s %s · 열 %s" % [id, spec.name, stat.label, stat.value, Content.heat_label(str(id), state)])
 		lines.append("    " + Readability.description(str(id), state).replace("\n", "\n    "))
 	lines.append("")
-	lines.append("== 파츠 (새 등반 제시 대상) ==")
+	lines.append("== 파츠 (새 원정 제시 대상) ==")
 	# The same filters as campaign_content.gd::offers, per gun.
 	var offered: Dictionary = {}
 	for gun in Content.GUNS:
@@ -56,8 +56,10 @@ func run() -> void:
 	lines.append("")
 	lines.append("== 총기 ==")
 	for id in Content.GUNS:
-		var gun: Dictionary = Content.GUNS[id]
+		# New runs read the tuned values (gun_balance_v3.gd, 2026-11-22).
+		var gun: Dictionary = Content.weapon_spec({"gun": id, "parts_version": Content.PartsV3.VERSION})
 		lines.append("[%s] %s · %s · %s" % [id, gun.name, gun.role, gun.identity])
+		lines.append("    " + str(gun.text))
 	lines.append("")
 	lines.append("== 복장 ==")
 	for id in Content.OUTFITS:

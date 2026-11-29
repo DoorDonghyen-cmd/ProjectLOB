@@ -20,5 +20,9 @@ static func surface(kind: String="panel",state: String="normal")->StyleBoxTextur
  var key: String=face+("_hover" if state=="hover" else "")+".tres"
  if not cache.has(key):cache[key]=load(ROOT+key)
  return cache[key]
+## Combat HUD drawing (font audit 2026-11-15): only whole multiples of the 16px grid.
+static func hud_step(value: int)->int:
+ return 16 if value<24 else 32 if value<40 else 48
+
 static func font_step(value: int)->int:
  return 12 if value<14 else 16 if value<22 else 24 if value<28 else 32

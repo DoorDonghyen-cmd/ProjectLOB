@@ -19,6 +19,8 @@ const PartChoice=preload("res://redesign/part_choice.gd")
 const PartInspection = preload("res://redesign/part_inspector.tscn")
 const ShopWorkbench = preload("res://redesign/shop_workbench.tscn")
 const ShopScreen = preload("res://redesign/shop_screen.tscn")
+const CommonWindows = preload("res://redesign/common/windows.gd")
+const FieldTools = preload("res://redesign/field_tools.gd")
 const TerminalShopScreen = preload("res://redesign/shop_terminal_live.tscn")
 const DeckLoadout = preload("res://redesign/deck_loadout.tscn")
 const GateScreen = preload("res://redesign/samples/gate_review/threshold_preview.tscn")
@@ -37,6 +39,7 @@ const ServicePlaces := {
 const SceneBanner = preload("res://redesign/scene_banner.gd")
 const ResultsScreen = preload("res://redesign/results/screen.tscn")
 const RewardScreen = preload("res://redesign/rewards/campaign_screen.tscn")
+const CreditSummary = preload("res://redesign/rewards/credit_summary.tscn")
 const StoryUI = preload("res://redesign/story_ui.gd")
 var ui
 var campaign
@@ -74,9 +77,15 @@ func render(screen) -> void:
 		map_screen()
 		return
 	if state.phase == "reward" and campaign.modern_places():
-		var screen_view := RewardScreen.instantiate()
-		screen_view.configure(ui)
+		var payout: Dictionary = campaign.combat_credit_receipt()
+		var summary := bool(payout.get("summary_only", false))
+		var screen_view := CreditSummary.instantiate() if summary else RewardScreen.instantiate()
+		# Fill the safe area; 844x390 no longer scrolls the page (rewards/screen.gd fit_height).
+		screen_view.custom_minimum_size.y = maxf(360.0, ui.ReadableUI.available(ui).size.y)
+		if summary: screen_view.configure(ui, payout)
+		else: screen_view.configure(ui)
 		ui.body.add_child(screen_view)
+		tool_reward_window.call_deferred()
 		return
 	if state.phase == "supply" and campaign.modern_places() and campaign.node().get("workshop", false):
 		modern_workshop()
@@ -96,9 +105,39 @@ func render(screen) -> void:
 	match str(state.phase):
 		"map": map_screen()
 		"shop": shop()
-		"reward": reward()
+		"reward":
+			reward()
+			tool_reward_window.call_deferred()
 		"supply", "event", "bypass": service()
 		"gate": gate()
+
+## 정비 도구 won at an elite or boss (docs/direction/field-tools.md, 2026-11-17): a free slot shows the
+## acquisition; full slots ask which tool to give up. Once per place.
+func tool_reward_window() -> void:
+	if campaign == null or not FieldTools.enabled(campaign.s) or not str(campaign.s.phase) in ["reward", "event"]: return
+	var key := "%s/%s" % [campaign.s.seed, campaign.s.node]
+	if str(ui.get_meta("tool_reward_seen", "")) == key: return
+	var won := ""
+	for i in range(campaign.s.log.size() - 1, -1, -1):
+		var entry: Dictionary = campaign.s.log[i]
+		if str(entry.action) == "enter": break
+		if str(entry.action) == "tool" and int(entry.detail.get("node", -1)) == int(campaign.s.node):
+			won = str(entry.detail.id)
+			break
+	if won.is_empty(): return
+	ui.set_meta("tool_reward_seen", key)
+	var offer := str(campaign.s.get("tool_offer", ""))
+	if offer.is_empty():
+		ui._run_notice("ToolAcquiredNotice", "정비 도구 획득 · %s" % FieldTools.name_of(won))
+		return
+	var column := CommonWindows.open(ui, "정비 도구 · " + FieldTools.name_of(offer), "도구 칸이 가득 찼습니다", Vector2(640, 400))
+	var dialog: Control = column.get_meta("dialog")
+	dialog.name = "ToolOfferWindow"
+	CommonWindows.text(column, FieldTools.text_of(offer))
+	for slot in range(campaign.s.tools.size()):
+		var held := str(campaign.s.tools[slot])
+		ui._button(column, "%s 버리고 받기" % FieldTools.name_of(held), "ToolSwap%d" % slot, func(): dialog.close(); action("tool_take", slot))
+	ui._button(column, "두고 가기", "ToolLeave", func(): dialog.close(); action("tool_leave"))
 
 func action(name: String, value: Variant = "", extra: String = "", replacement: String = "") -> void:
 	ui._campaign_action(name, value, extra, replacement)
@@ -149,8 +188,8 @@ func _run_shell(state: Dictionary) -> void:
 	_shell_metric(stats, "● %d Cr" % int(state.credits), ui.ACCENT)
 	if not campaign.magazine_enabled(): _shell_metric(stats, "◆ %d/%d" % [state.compressor_charges, campaign.MAX_COMPRESSOR_CHARGES], Color("5cdddc"))
 	_shell_metric(stats, "⌁ %s · %d칸" % [Ammo.GUNS[state.gun].name, ui.model.capacity()], ui.INK)
-	_shell_metric(stats, "▤ %d/%d" % [ui.model.s.deck.size(), ui.model.deck_limit()], ui.INK)
-	_shell_metric(stats, "▲ 난도 %d%s" % [state.difficulty, " · 거리−2m" if int(state.pressure) > 0 else ""], ui.DANGER if int(state.pressure) > 0 else ui.MUTED)
+	_shell_metric(stats, "▤ %d/%d" % [ui.model.carried(), ui.model.deck_limit()], ui.INK)
+	_shell_metric(stats, "▲ %s%s" % [preload("res://redesign/ascension.gd").label(int(state.difficulty)) if preload("res://redesign/ascension.gd").enabled(state) else "난도 %d" % int(state.difficulty), " · 거리−2m" if int(state.pressure) > 0 else ""], ui.DANGER if int(state.pressure) > 0 else ui.MUTED)
 
 func _shell_metric(parent: Node, text: String, color: Color) -> void:
 	var label: Label = ui._label(parent, text, 16, color)
@@ -215,10 +254,18 @@ func part_card(parent: Node, id: String, compact: bool = false, equipped: bool =
 
 ## Part details (2026-11-08): common window, opened from the build workshop, rewards and
 ## the shop terminal. Same content as before.
-func part_details(id: String) -> void:
+func part_details(id: String, shop_summary: bool = false) -> void:
 	var panel: VBoxContainer = ui.CommonWindows.open(ui, str(Ammo.PARTS[id].name), Ammo.part_grade_summary(id, ui.model.s), Vector2(780, 600))
 	panel.name = "PartDetails"
-	panel.get_meta("dialog").get_node("%Subtitle").add_theme_color_override("font_color", Ammo.part_grade_color(id))
+	panel.get_meta("dialog").get_node("%Subtitle").add_theme_color_override("font_color", Ammo.part_grade_color(id, ui.model.s))
+	if shop_summary:
+		var state: Dictionary = ui.model.s
+		ui.CommonWindows.text(panel, PartChoice.effect(id, state))
+		var cost := str(Ammo.part_spec(id, state).get("downside", ""))
+		if not cost.is_empty(): ui.CommonWindows.text(panel, cost)
+		var fit := PartChoice.fit(id, state)
+		if not fit.is_empty(): ui.CommonWindows.text(panel, fit)
+		return
 	# The part's pixel icon (as on the mount) beside its effect, instead of the old teal card.
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 16)
@@ -302,21 +349,27 @@ func inspect_node(id: int) -> void:
 	for candidate in campaign.current_nodes():
 		if int(candidate.id) == id: item = candidate
 	if item.is_empty(): return
-	var panel = ui._workspace(str(item.name), "")
+	var panel = ui._workspace_card(str(item.name), "")
 	ui._label(panel, Data.hint(item), 22)
-	if campaign.is_shortcut(id): ui._label(panel, "일반 전투 한 곳을 건너뜁니다. 그 전투의 보상과 구동 성장은 얻지 않습니다.", 18, ui.MUTED)
+	if campaign.is_shortcut(id): ui._label(panel, "일반전 1곳 건너뜀 · 보상·구동 성장 없음", 18, ui.MUTED)
+	elif not item.get("elite", false) and campaign.choices().any(func(room): return int(room.id) == id):
+		var part: String = campaign.opening_part_at(item)
+		if not part.is_empty(): ui._label(panel, "승리 보상 후보 · " + str(Ammo.PARTS[part].name), 19, ui.ACCENT)
 	# Launch pass (2026-11-12): only the route that costs something is named.
 	if item.route != "stairs": ui._label(panel, "\ud658\uae30\uad6c \u00b7 \ub2e4\uc74c \uc804\ud22c\uc5d0\uc11c \uc801\uc774 2m \uac00\uae4c\uc774 \uc2dc\uc791", 18, ui.ACCENT)
 	if item.route == "duct" and item.kind in ["combat", "boss"]: ui._label(panel, "크레딧 보상 +%dCr" % Data.ROUTE_REWARD_BONUS, 19, ui.ACCENT)
 	if item.kind in ["combat", "boss"]:
-		var pack := Data.encounter_pack(item, int(campaign.s.seed), str(campaign.s.gun), int(campaign.s.difficulty), 2 if item.route == "duct" or (campaign.choices().any(func(n): return int(n.id) == id) and int(campaign.s.pressure) > 0) else 0, int(campaign.s.get("roster_version", 1)), int(campaign.s.get("combat_revision",0)))
-		var all_enemies: Array = pack.active + pack.reserve
+		var pressure := 2 if item.route == "duct" else int(campaign.s.pressure) if campaign.choices().any(func(n): return int(n.id) == id) else 0
+		var pack: Dictionary = campaign.preview_encounter_formation(item, pressure)
+		var shown_active: Array=[]
+		for index in range(pack.active.size()): shown_active.append(campaign.Model.Factions.view_enemy(pack.active,index))
+		var all_enemies: Array = shown_active + pack.reserve
 		ui._label(panel, Insight.threat_line(all_enemies), 18)
 		var count_label: Label = ui._label(panel, "\uc804\uc5f4 %d  \u00b7  \uc99d\uc6d0 %d  \u00b7  \ucd1d %d" % [pack.active.size(), pack.reserve.size(), pack.total], 20, ui.ACCENT)
 		count_label.name = "FormationCount"
 		var front: HBoxContainer = ui._row(panel)
 		for enemy_index in range(pack.active.size()):
-			var enemy: Dictionary = pack.active[enemy_index]
+			var enemy: Dictionary = shown_active[enemy_index]
 			var chip: VBoxContainer = ui._panel(front)
 			chip.get_parent().custom_minimum_size.x = 128
 			ui._label(chip, "%s  %s" % [String.chr(65 + enemy_index), enemy.name], 16)
@@ -337,9 +390,9 @@ func reward() -> void:
 	var package_choice: bool = focus and first_ammo
 	var boss_loot: bool = campaign.boss_loot()
 	var opening: bool = int(campaign.s.get("discovery_version",0)) >= 3 and campaign.engine_reward()
-	_phase_intro("◆", "주력 탄 선택 · 2/2" if package_choice else "첫 특수탄 선택 · 2/2" if first_ammo else ("성장 코어 선택 · 1/2" if opening else str(campaign.node().name) + " 통과"), "키울 주력 탄과 함께 쓸 지원 탄을 고르세요." if package_choice else "원하는 한 장을 골라 기본탄과 교체하거나 추가하세요." if first_ammo else ("코어를 고른 다음 첫 특수탄을 선택합니다." if opening else ("이번 등반의 화력 성장 방식을 고르세요." if campaign.engine_reward() else "전투 결과를 하나의 다음 선택으로 바꾸세요.")), Color("f3cf73"))
+	_phase_intro("◆", "주력 탄 선택 · 2/2" if package_choice else "첫 특수탄 선택 · 2/2" if first_ammo else ("성장 코어 선택 · 1/2" if opening else str(campaign.node().name) + " 통과"), "키울 주력 탄과 함께 쓸 지원 탄을 고르세요." if package_choice else "원하는 한 장을 골라 일반탄과 교체하거나 추가하세요." if first_ammo else ("코어를 고른 다음 첫 특수탄을 선택합니다." if opening else ("구동핵 선택" if campaign.engine_reward() else "보상 선택")), Color("f3cf73"))
 	if package_choice:
-		ui._label(ui.body, "주력 2장 + 지원 1장 · 위력이 낮은 기본탄 3장과 교체 · 총 탄약 유지", 18, ui.ACCENT)
+		ui._label(ui.body, "주력 2장 + 지원 1장 · " + ("보유 특수탄 3장과 교체 · 탄띠 유지" if campaign.special_capacity() > 0 else "위력이 낮은 일반탄 3장과 교체 · 총 탄약 유지"), 18, ui.ACCENT)
 	var reward_frame := VBoxContainer.new()
 	reward_frame.name = "RewardFrame"
 	reward_frame.add_theme_constant_override("separation",14)
@@ -350,10 +403,10 @@ func reward() -> void:
 		reward_frame.add_child(loot_header)
 		var receipt: Label = ui._label(loot_header,"보스 전리품 · +%d Cr 수령 완료" % campaign.boss_credits(),24,ui.ACCENT)
 		receipt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var continue_button: Button = ui._button(loot_header,"탄환 없이 관문 개조로" if int(campaign.s.region)<4 else "정상으로 이동","city_reward_skip",action.bind("reward","skip"))
+		var continue_button: Button = ui._button(loot_header,"탄환 없이 관문 개조로" if int(campaign.s.region)!=4 else "정상으로 이동","city_reward_skip",action.bind("reward","skip"))
 		continue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		continue_button.custom_minimum_size.x = 260
-		ui._label(reward_frame,"고급탄 포함 · 탄환 하나를 선택한 뒤 관문 개조로 이동합니다." if int(campaign.s.region)<4 else "마지막 전리품 · 선택 후 정상으로 이동합니다.",18,ui.MUTED)
+		ui._label(reward_frame,"고급탄 포함 · 탄환 하나를 선택한 뒤 관문 개조로 이동합니다." if int(campaign.s.region)!=4 else "마지막 전리품 · 선택 후 정상으로 이동합니다.",18,ui.MUTED)
 	if campaign.s.get("encounter", {}).get("stage", "") == "cleared":
 		ui._label(reward_frame, str(campaign.s.message) + " · 별도 보상 수령 완료", 20, ui.ACCENT)
 	if not first_ammo: ui._encounter_debrief(reward_frame, campaign.encounter_report_state(),boss_loot)
@@ -370,20 +423,22 @@ func reward() -> void:
 		var package_panel: VBoxContainer = FocusOffer.instantiate() if package_choice else null
 		var take: Button = package_panel.get_node("Offer") if package_choice else AmmoOffer.instantiate()
 		take.name = "city_reward_" + id
-		take.disabled = (campaign.Model.FocusBuild.replace_opening(ui.model.s.deck,id).is_empty() if package_choice else not can_take_ammo(id)) or ui.busy
+		take.disabled = (campaign.deck_with_opening_package(id).is_empty() if package_choice else not can_take_ammo(id)) or ui.busy
 		take.custom_minimum_size = OFFER_CARD_SIZE
 		take.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		take.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		var face: Control = take.get_node("CardInfo")
 		var ownership := "새 탄종" if Insight.family_count(ui.model.s,Ammo.source_id(id))==0 else "동일 성능 %d장 보유" % ui.model.s.deck.count(id)
-		if focus: ownership = "주력 탄 2장" if package_choice else campaign.Model.FocusBuild.offer_label(ui.model.s,id)
-		face.setup(id,2 if package_choice else 1,ui.model.s,take.disabled,false,ownership)
+		var quantity: int = campaign.opening_ammo_package(id).count(id) if package_choice else 1
+		if focus: ownership = "주력 탄 %d장" % quantity if package_choice else campaign.Model.FocusBuild.offer_label(ui.model.s,id)
+		face.setup(id,quantity,ui.model.s,take.disabled,false,ownership)
 		take.pressed.connect(func(): ui.feedback.play("click"))
 		if package_choice:
-			take.tooltip_text = campaign.Model.FocusBuild.package_text(id) + " · 기본탄 3장 교체"
+			var package_text: String = campaign.opening_ammo_package_text(id)
+			take.tooltip_text = package_text + " · " + campaign.package_trade_text(3)
 			take.pressed.connect(action.bind("reward",id))
 			row.add_child(package_panel)
-			package_panel.get_node("Package").text = campaign.Model.FocusBuild.package_text(id)
+			package_panel.get_node("Package").text = package_text
 		else:
 			take.pressed.connect(acquire_ammo.bind(id,"reward",id))
 			row.add_child(take)
@@ -416,7 +471,7 @@ func reward() -> void:
 		ui._label(panel, ("성장 코어 · 1개 선택\n" if campaign.engine_reward() else "정예 보상 · 파츠 1개\n") + ("빈 슬롯에 자동 장착" if campaign.can_equip_reward(id) else "획득 후 보관함에서 교체"), 17, ui.MUTED)
 		ui._primary_button(ui._button(panel, "파츠 가져가기", "city_reward_" + id, action.bind("reward", id)), Color("f3cf73"))
 	if campaign.engine_reward() or first_ammo:
-		ui._label(reward_frame,"한 묶음 선택 · 다음 전투부터 사용" if package_choice else "한 장 선택 · 다음 전투부터 사용" if first_ammo else "한 개 선택 · 이번 등반에 유지 · 코어는 동시에 하나만 장착",16,ui.MUTED)
+		ui._label(reward_frame,"한 묶음 선택 · 다음 전투부터 사용" if package_choice else "한 장 선택 · 다음 전투부터 사용" if first_ammo else "한 개 선택 · 이번 원정에 유지 · 코어는 동시에 하나만 장착",16,ui.MUTED)
 		var alternatives := HBoxContainer.new()
 		alternatives.alignment = BoxContainer.ALIGNMENT_END
 		reward_frame.add_child(alternatives)
@@ -468,7 +523,7 @@ func acquire_ammo(id: String, command: String, value: Variant, extra: String = "
 	var count: int = ui.model.s.deck.size()
 	var refit: bool = command == "resolve" and value == "refit"
 	var owned_replacement: bool = ui.model.Reserve.inventory_enabled(ui.model.s)
-	layout.get_node("%ReplaceHeading").text = "보유 탄환 한 장과 교체" if owned_replacement else "기본탄 한 장과 교체"
+	layout.get_node("%ReplaceHeading").text = "보유 탄환 한 장과 교체" if owned_replacement else "일반탄 한 장과 교체"
 	layout.get_node("%DeckCount").text = "덱 %d장 유지 · 내보낼 탄을 선택하세요" % count
 	var finite: bool = ui.model.Reserve.enabled(ui.model.s)
 	if finite:
@@ -497,7 +552,7 @@ func acquire_ammo(id: String, command: String, value: Variant, extra: String = "
 			dialog.close()
 			_acquire_and_notice(command,value,extra,id,source)
 		)
-		button.tooltip_text="%s 한 장을 %s으로 교체합니다. 총 %d장은 유지되며 내보낸 탄은 돌아오지 않습니다."%[Ammo.AMMO[source].name,Ammo.AMMO[id].name,count]
+		button.tooltip_text="%s 한 장을 %s 교체합니다. 총 %d장은 유지되며 내보낸 탄은 돌아오지 않습니다."%[Ammo.AMMO[source].name,Ammo.josa(str(Ammo.AMMO[id].name),"로","으로"),count]
 
 	if offered==0: ui._label(choices,"교체할 다른 탄환이 없습니다.",17,ui.MUTED)
 	ui._button(layout.get_node("%AddHost"),"탄약 추가 · %d → %d장" % [count,count+1] if count<ui.model.deck_limit() else "탄약 가득함 · %d/%d장" % [count,ui.model.deck_limit()],"ammo_acquire_add",func():
@@ -652,7 +707,7 @@ func _legacy_shop_layout() -> void:
 		price.text = "구매 완료" if offer.sold else "%d Cr"%int(offer.price)
 		price.add_theme_color_override("font_color",ui.MUTED if offer.sold else Color("f3cf73"))
 		var status: Label = tile.get_node("%Status")
-		status.text = ("동일 성능 %d장 보유"%ui.model.s.deck.count(id)) if offer.type=="ammo" else Ammo.part_grade_name(id)+(" · 코어" if Ammo.is_core_part(id) else " · 파츠")
+		status.text = ("같은 탄 %d장 보유"%ui.model.s.deck.count(id)) if offer.type=="ammo" else Ammo.part_grade_name(id, ui.model.s)+(" · 코어" if Ammo.is_core_part(id, ui.model.s) else " · 파츠")
 		status.add_theme_color_override("font_color",ui.MUTED)
 
 	(workbench.get_node("%OfferComparePanel") as Control).show()
@@ -813,13 +868,13 @@ func _part_stat_changes(before: Dictionary, after: Dictionary) -> PackedStringAr
 	var projection=ui.model.get_script().new()
 	projection.s=after
 	var changes: PackedStringArray=[]
-	if Ammo.replacement_cooling(before)!=Ammo.replacement_cooling(after): changes.append("재장전 냉각  %d → %d"%[Ammo.replacement_cooling(before),Ammo.replacement_cooling(after)])
+	if Ammo.replacement_cooling(before)!=Ammo.replacement_cooling(after): changes.append("교체 냉각  %d → %d"%[Ammo.replacement_cooling(before),Ammo.replacement_cooling(after)])
 	if Ammo.hand_capacity(before)!=Ammo.hand_capacity(after): changes.append("선택 패  %d → %d장"%[Ammo.hand_capacity(before),Ammo.hand_capacity(after)])
 	if Ammo.heat_limit(before)!=Ammo.heat_limit(after): changes.append("열 한계  %d → %d"%[Ammo.heat_limit(before),Ammo.heat_limit(after)])
 	if Ammo.hot_threshold(before)!=Ammo.hot_threshold(after) and (Ammo.uses_hot_effect(before) or Ammo.uses_hot_effect(after)):
 		changes.append("고열 조건  %d → %d"%[Ammo.hot_threshold(before),Ammo.hot_threshold(after)])
 	if Ammo.capacity(before)!=Ammo.capacity(after): changes.append("탄창  %d → %d칸"%[Ammo.capacity(before),Ammo.capacity(after)])
-	if ui.model.reload_cost()!=projection.reload_cost(): changes.append("재장전  %d → %d턴"%[ui.model.reload_cost(),projection.reload_cost()])
+	if ui.model.reload_cost()!=projection.reload_cost(): changes.append("탄창 교체  적 %d → %d행동"%[ui.model.reload_cost(),projection.reload_cost()])
 	return changes
 
 func _style_shop_workbench(workbench: Control) -> void:
@@ -880,7 +935,7 @@ func equipment(parent: Node, hosts: Dictionary = {}) -> void:
 func service() -> void:
 	if campaign.modern_places():
 		if campaign.s.phase == "event": encounter_service()
-		elif campaign.node().get("workshop", false) and not campaign.s.resolved: modern_workshop()
+		elif campaign.node().get("workshop", false) and campaign.workshop_open(): modern_workshop()
 		else: modern_supply()
 		return
 	if campaign.node().get("workshop", false) and not campaign.s.resolved:
@@ -931,7 +986,7 @@ func workshop() -> void:
 	var row = ui._row(ui.body)
 	var press = ui._panel(row)
 	ui._label(press, "탄환 압축", 26)
-	ui._label(press, "일반탄 2장 → 고급탄 1장\n효과와 장전 제약 확인", 18, ui.MUTED)
+	ui._label(press, "같은 탄 2장 → 강화탄(+) 1장\n효과와 장전 제약 확인", 18, ui.MUTED)
 	ui._button(press, "압축할 탄 선택", "city_workshop_press", workshop_choices.bind("compress"), campaign.compressible_ids().is_empty())
 	ui._label(press, "압축 가능한 탄 %d종" % campaign.compressible_ids().size(), 17, ui.MUTED)
 	var trim = ui._panel(row)
@@ -952,7 +1007,7 @@ func workshop() -> void:
 	ui._button(ui.body, "정비 없이 계속", "city_service_skip", action.bind("resolve", "skip"))
 
 func workshop_choices(operation: String) -> void:
-	var panel = ui._workspace("압축할 탄 선택" if operation == "compress" else "제거할 탄 선택", "선택하면 이번 정비를 사용합니다. 닫으면 아직 사용하지 않습니다.")
+	var panel = ui._workspace("압축할 탄 선택" if operation == "compress" else "제거할 탄 선택", "선택 시 작업 1회 사용 · 닫으면 취소")
 	panel = _collection_workspace(panel, 870)
 	if not campaign.modern_places():
 		_service_place(panel, "workshop", "탄환 압축" if operation == "compress" else "덱 정리", "결과를 보고 확정하세요.\n닫으면 정비가 남습니다.")
@@ -998,8 +1053,8 @@ func gate() -> void:
 	if campaign.modern_gates():
 		preload("res://redesign/gate_reward_ui.gd").render(self)
 		return
-	_phase_intro("▲", "구역 관문 통과", "다음 구역까지 유지할 성장 하나를 선택하세요.", Color("f3cf73"))
-	ui._label(ui.body, Data.info(int(campaign.s.region) + 1).name + " / " + Data.info(int(campaign.s.region) + 1).brief, 21, ui.MUTED)
+	_phase_intro("▲", "구역 관문 통과", "관문 보상 1개 선택", Color("f3cf73"))
+	ui._label(ui.body, campaign.region_info(campaign.next_region_id()).name + " / " + campaign.region_info(campaign.next_region_id()).brief, 21, ui.MUTED)
 	var row := GridContainer.new()
 	row.name = "GateUpgradeGrid"
 	row.columns = 2
@@ -1020,7 +1075,7 @@ func gate() -> void:
 func tune_choices() -> void:
 	var panel = ui._workspace("탄환 개조", "보유한 한 장만 영구 변경 · 카드당 한 번 · 압축은 별도 작업")
 	panel = _collection_workspace(panel, 870)
-	ui._label(panel, "무료 작업 1회 · 확정해야 공방 기회를 사용합니다." if campaign.modern_places() else "이번 방문 1회 · %dCr · 보유 %dCr" % [campaign.TUNE_PRICE,campaign.s.credits], 20, ui.ACCENT)
+	ui._label(panel, ("작업 1회 · %d Cr · 확정해야 공방 기회를 사용합니다." % campaign.workshop_charge() if campaign.workshop_charge() > 0 else "무료 작업 1회 · 확정해야 공방 기회를 사용합니다.") if campaign.modern_places() else "이번 방문 1회 · %dCr · 보유 %dCr" % [campaign.TUNE_PRICE,campaign.s.credits], 20, ui.ACCENT)
 	var grid := GridContainer.new()
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	grid.columns = 3
@@ -1037,7 +1092,7 @@ func tune_choices() -> void:
 		ammo_card(cell,id)
 		_choice_note(cell, Ammo.profile_detail(id) + " · 보유 %d장" % ui.model.s.deck.count(id),17)
 		ui._button(cell,"이 중 1장 개조", "city_tune_select_"+str(index),tune_preview.bind(index))
-	if seen.is_empty(): ui._label(panel,"개조할 수 있는 기본탄·철갑탄·연타탄이 없습니다.",20,ui.MUTED)
+	if seen.is_empty(): ui._label(panel,"개조할 수 있는 일반탄·관통·연타탄이 없습니다.",20,ui.MUTED)
 
 func tune_preview(index: int) -> void:
 	if index < 0 or index >= ui.model.s.deck.size(): return
@@ -1069,7 +1124,7 @@ func tune_preview(index: int) -> void:
 
 func compression_dialog(context: String = "gate") -> void:
 	var panel = ui._workspace("일반 2장 → 고급 1장", "탄종·위력·개조가 같은 2장만 압축 · 최소 8장 유지 · 고급탄 재압축 불가")
-	_service_place(panel, "workshop", "탄환 압축소", "일반탄 2장 → 고급탄 1장\n효과와 장전 제약 확인")
+	_service_place(panel, "workshop", "탄환 압축소", "같은 탄 2장 → 강화탄(+) 1장\n효과와 장전 제약 확인")
 	if context == "shop": ui._label(panel, "이번 방문 1회 · %dCr · 보유 %dCr" % [campaign.COMPRESSION_PRICE, campaign.s.credits], 20, ui.ACCENT)
 	if campaign.compressible_ids().is_empty(): ui._label(panel, "탄종·위력·개조가 같은 2장과 압축 후 덱 8장 이상이 필요합니다.", 20, ui.MUTED)
 	var grid := GridContainer.new()
@@ -1092,7 +1147,7 @@ func compression_dialog(context: String = "gate") -> void:
 		ui._label(cell, effect_view.effect_text(), 20, ui.ACCENT)
 		effect_view.free()
 		ui._label(cell, preload("res://redesign/ammo_comparison.gd").changes(source_id,result_id,ui.model.s)+"\n"+preload("res://redesign/ammo_comparison.gd").costs(source_id,result_id,ui.model.s), 17, ui.MUTED)
-		if not Ammo.anchor(result_id).is_empty(): ui._label(cell, "첫 발 고정 · 마지막에 장전" if Ammo.anchor(result_id) == "first" else "마지막 발 고정 · 먼저 장전", 17, ui.DANGER)
+		if not Ammo.anchor(result_id).is_empty(): ui._label(cell, "탄창 맨 앞에 장전" if Ammo.anchor(result_id) == "first" else "탄창 맨 뒤에 장전", 17, ui.DANGER)
 		ui._button(cell, "영구 압축 확정", "city_compress_" + source_id, func():
 			if context == "shop": action("shop_compress", source_id)
 			else: action("gate", "compress", source_id)
@@ -1111,6 +1166,7 @@ func ending() -> void:
 	view.fit_available(ui.ReadableUI.available(ui).size)
 	view.set_details(results_details_open)
 	view.details_changed.connect(func(open: bool): results_details_open = open)
+	view.combat_log_requested.connect(ui._export_combat_log)
 	view.archive_requested.connect(archive)
 	view.new_run_requested.connect(_new_challenge)
 
@@ -1141,7 +1197,7 @@ func _inspect_part(view: Control, id: String) -> void:
 	var data: Dictionary=Ammo.part_spec(id,ui.model.s)
 	var active: bool=campaign.is_equipped(id)
 	var status: Label=detail.get_node("Status")
-	status.text=Ammo.part_grade_name(id)+" · "+("장착 중" if active else ("코어 · 1개만 장착" if Ammo.is_core_part(id) else "보관 파츠"))
+	status.text=Ammo.part_grade_name(id, ui.model.s)+" · "+("장착 중" if active else ("코어 · 1개만 장착" if Ammo.is_core_part(id, ui.model.s) else "보관 파츠"))
 	status.add_theme_color_override("font_color",ui.MUTED)
 	detail.get_node("Identity").setup(id,ui.model.s,active,true)
 	var effects: Label=detail.get_node("PartEffectChanges")
@@ -1209,7 +1265,7 @@ func _inspect_part(view: Control, id: String) -> void:
 		if not removed_id.is_empty():
 			var removed: Dictionary=Ammo.part_spec(removed_id,ui.model.s)
 			lines.append("잃음  "+PartChoice.effect(removed_id,before))
-			if not str(removed.downside).is_empty(): costs.append("해제  "+str(removed.downside))
+			if not str(removed.downside).is_empty(): costs.append("대가 사라짐  "+str(removed.downside))
 		var fit:=PartChoice.fit(id,after)
 		if not fit.is_empty():lines.append(fit)
 		effects.text="\n".join(lines)
@@ -1218,7 +1274,7 @@ func _inspect_part(view: Control, id: String) -> void:
 		var changes:=_part_stat_changes(before,after)
 		changes.append_array(PartChoice.deltas(before,after))
 		var projection=ui.model.get_script().new();projection.s=after
-		delta.text="\n".join(changes) if not changes.is_empty() else "탄창 %d칸 · 재장전 %d턴 유지"%[Ammo.capacity(after),projection.reload_cost()]
+		delta.text="\n".join(changes) if not changes.is_empty() else "탄창 %d칸 · 탄창 교체 적 %d행동 그대로"%[Ammo.capacity(after),projection.reload_cost()]
 		var command:="replace_part" if not outgoing.is_empty() else "equip"
 		apply.text="장착 해제" if active else ("교체 장착" if not outgoing.is_empty() else "장착")
 		apply.pressed.connect(_apply_part_change.bind(command,outgoing if not outgoing.is_empty() else id,id))
@@ -1238,6 +1294,15 @@ func _inspect_part(view: Control, id: String) -> void:
 func _confirm_part_dismantle(id: String, confirm: Callable = Callable()) -> void:
 	var apply := confirm if confirm.is_valid() else _apply_part_change.bind("dismantle", id, id)
 	ui._confirmation("파츠 분해", "%s을 분해해 10Cr를 받습니다.\n분해한 파츠는 보관함에서 사라집니다." % Ammo.PARTS[id].name, "PartDismantleConfirmation", "분해 · +10Cr", "보관", apply)
+
+func confirm_part_sale(id: String, confirm: Callable) -> void:
+	var price: int = campaign.PART_SALE_PRICE
+	var text := "%s · +%d Cr" % [Ammo.PARTS[id].name, price]
+	if campaign.is_equipped(id): text += "\n판매 시 장착 해제"
+	var state: Dictionary = campaign.model.s
+	if state.get("part_growth", {}).has(id) or state.get("tag_growth", {}).has(id) or campaign.Model.Engines.level(state, id) > 0 or campaign.Model.PartTuning.shop_upgraded(state, id):
+		text += "\n성장·개조 기록 소멸"
+	ui._confirmation("파츠 판매", text, "PartSaleConfirmation", "판매 +%d Cr" % price, "취소", confirm)
 
 func _apply_part_change(command: String, value: String, selected: String) -> void:
 	selected_part_id = selected
@@ -1289,15 +1354,24 @@ func modern_event() -> void:
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	view.configure(ui, self)
 	ui.body.add_child(view)
+	tool_reward_window.call_deferred()
 
 func modern_workshop() -> void:
+	# Steam first (2026-11-24): current runs (파츠 등급 v3 + 탄환 성장) use the rebuilt 공방;
+	# older saves keep the workbench with its other works.
+	if Ammo.PartsV3.enabled(campaign.model.s) and Ammo.Growth.enabled(campaign.model.s):
+		var forge := preload("res://redesign/workbench/forge.gd").new()
+		forge.configure(ui, self)
+		ui.body.add_child(forge)
+		return
 	var view := preload("res://redesign/workbench/screen.tscn").instantiate()
-	view.custom_minimum_size.y = maxf(540, ui.ReadableUI.available(ui).size.y)
+	# Short screens fit without page scroll (workbench/screen.gd fit_height).
+	view.custom_minimum_size.y = ui.ReadableUI.available(ui).size.y
 	ui.body.add_child(view)
 	view.configure(ui, self)
 
 func workshop_refit() -> void:
-	var panel = ui._workspace("탄종 교체", "후보를 고른 뒤 내보낼 탄 한 장을 선택합니다. 확정하면 이번 무료 정비를 사용합니다.")
+	var panel = ui._workspace("탄종 교체", "받을 탄 → 교체할 탄 선택. 확정 시 무료 작업 1회 사용.")
 	panel = _collection_workspace(panel, 870)
 	var grid := _service_ammo_grid(panel)
 	for id in campaign.workshop_ammo_options():
@@ -1358,7 +1432,7 @@ func encounter_service() -> void:
 			hint.custom_minimum_size.y = ui._scaled(56)
 			var caption: String = option.label + (" · %dCr" % int(option.cost) if int(option.cost) > 0 else "")
 			_place_action(cell, caption, "city_encounter_" + str(option.id), action.bind("resolve", "encounter", str(option.id)), int(campaign.s.credits) < int(option.cost), 260)
-		_footer_button(_place_footer(), "관여하지 않고 지나간다", "city_service_skip", action.bind("resolve", "skip"))
+		_footer_button(_place_footer(), "지나가기", "city_service_skip", action.bind("resolve", "skip"))
 
 func _service_ammo_grid(parent: Node) -> GridContainer:
 	var grid := GridContainer.new()

@@ -38,15 +38,17 @@ static func enabled(state: Dictionary) -> bool:
 static func vitality(state: Dictionary) -> bool:
 	return int(state.get("magazine_build_version", 0)) >= VITALITY_VERSION
 
-## Scale every enemy of the encounter (active and reinforcements) once, at entry.
-static func strengthen(state: Dictionary, rank: String) -> void:
+## Scale HP and starting distance once at entry, including reinforcements.
+## Encounters can keep escort HP while still giving the formation its approach time.
+static func strengthen(state: Dictionary, rank: String, strengthen_escort_hp: bool = true) -> void:
 	if not vitality(state): return
 	var factor: float = float(HP_SCALE.get(rank, HP_SCALE.normal))
 	for group in [state.get("enemies", []), state.get("reinforcements", [])]:
 		for enemy in group:
-			var hp_factor: float = hp_scale(enemy, factor)
-			enemy.max_hp = ceili(int(enemy.max_hp) * hp_factor)
-			enemy.hp = mini(int(enemy.max_hp), ceili(int(enemy.hp) * hp_factor))
+			if strengthen_escort_hp or str(enemy.get("rank", "")) == rank:
+				var hp_factor: float = hp_scale(enemy, factor)
+				enemy.max_hp = ceili(int(enemy.max_hp) * hp_factor)
+				enemy.hp = mini(int(enemy.max_hp), ceili(int(enemy.hp) * hp_factor))
 			if int(enemy.get("speed", 0)) > 0:
 				enemy.distance = ceili(int(enemy.distance) * (1.0 + (factor - 1.0) * DISTANCE_SHARE))
 
@@ -59,6 +61,15 @@ static func hp_scale(enemy: Dictionary, factor: float) -> float:
 ## 14-card deck and leaned on emergency resupply (v2 check: 12 / 9+ / 9 uses, and
 ## Splinter's final boss became unwinnable). They start with 6 more basics.
 const PULSE_GUN_EXTRA := {"burst": [["basic_p2", 4], ["basic_p3", 2]], "scatter": [["basic_p2", 4], ["basic_p3", 2]], "heavy": [["basic_p2", 4], ["basic_p3", 2]], "rewinder":[["basic_p2",4],["basic_p3",2]], "deadbolt":[["basic_p2",4],["basic_p3",2]]}
+const MIXED_START_VERSION := 1
+const MIXED_START_DECK := ["basic_p2", "basic_p2", "basic_p2", "basic_p2", "basic_p3", "basic_p3",
+	"pierce_p1", "pierce_p1", "precise_p1", "precise_p1", "bore_starter", "bore_starter", "arc_starter", "arc_starter"]
+
+static func mixed_start_deck(gun: String) -> Array:
+	var result := MIXED_START_DECK.duplicate()
+	for row in PULSE_GUN_EXTRA.get(gun, []):
+		for unused in range(int(row[1])): result.append(row[0])
+	return result
 
 static func start_deck(gun: String = "") -> Array:
 	var result: Array = []
@@ -102,14 +113,14 @@ static func has_ordinary_tactical(state: Dictionary) -> bool:
 ## v2 (special-first loading) needs four kinds: three kinds held in 88-100% of opening
 ## magazines on real climb decks (2026-11-10 probe), four in 0-76% (close to the old rate).
 static func triad_kinds(state: Dictionary) -> int:
-	return TRIAD_KINDS + (1 if int(state.get("growth_structure_version", 0)) == 1 else 0)
+	return TRIAD_KINDS + (1 if int(state.get("growth_structure_version", 0)) > 0 else 0)
 
 static func triad_bonus(state: Dictionary, id: String) -> int:
 	return TRIAD_BONUS if is_special(id) and Content.is_attack(id) and special_kinds(state) >= triad_kinds(state) else 0
 
 ## Compression stabiliser: any ordinary tactical round in the magazine -> compressed rounds heat -2.
 static func compression_ready(state: Dictionary, id: String) -> bool:
-	return Content.is_compressed(id) and has_ordinary_tactical(state)
+	return Content.is_upgraded(id) and has_ordinary_tactical(state)
 
 ## Afterburner: a boost round in the magazine is enough; it no longer has to sit
 ## directly before the last single-hit attack.

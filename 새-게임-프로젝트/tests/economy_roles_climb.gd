@@ -42,7 +42,7 @@ func _run()->void:
 	preferred_core={"single":"siege_drive","burst":"volley_drive","heavy":"thermal_drive"}[run_gun]
 	var c=Campaign.new();c.start(run_gun,run_seed,0,"balanced",4,outfit_id,true)
 	if economy_version==0:
-		for key in ["economy_version","intro_part_bought","gate_bag_used","gate_ammo_used"]:c.s.erase(key)
+		for key in ["economy_version","intro_part_bought","gate_bag_used","gate_ammo_used","opening_parts_version","gate_part_bought","shopless_wins"]:c.s.erase(key)
 	roundtrip(c)
 	var won: bool=await play_run(c)
 	endpoints.append({"gun":run_gun,"seed":run_seed,"outfit":outfit_id,"economy_version":economy_version,"copy_policy":copy_policy,"role_version":3,"build":build_kind,"won":won,"region":int(c.s.region)+1,"phase":c.s.phase,"deck":c.model.s.deck,"parts":c.s.equipped_parts,"gate_mods":c.model.s.gate_mods,"credits":c.s.credits,"bag_upgrades":c.s.bag_upgrades,"commands":commands.duplicate(true)})

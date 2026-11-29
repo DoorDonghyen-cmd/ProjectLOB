@@ -50,6 +50,16 @@
 
 ## 로컬 경로
 
+### 플레이테스트 전투 로그
+
+1. 전투 중 **메뉴 → 전투 로그 저장**을 누른다. 원정 성공·실패 화면에서도 **전투 로그 저장**을 사용할 수 있다.
+2. Android 파일 저장 창에서 **다운로드** 폴더를 선택하고 `orvask-combat-날짜.json` 파일을 저장한다.
+3. 갤럭시의 **내 파일 → 다운로드**에서 JSON을 찾고 공유하거나 피드백에 첨부한다.
+
+파일에는 현재 원정의 기존 전투 기록과 새 전투의 입장 당시 HP·장갑·차폐·탄환·파츠가 들어간다. 저장창을 닫아도 전투는 계속할 수 있으며, 파일을 썼다는 표시가 나온 뒤 다시 저장할 수 있다. [Godot의 Android 파일 선택 및 저장 방식](https://docs.godotengine.org/en/latest/classes/class_displayserver.html#class-displayserver-method-file-dialog-show)
+
+### 빌드 산출물
+
 전체 ZIP이100MiB를 넘고 브라우저 업로드를 사용할 수 없다면, 화질/플레이 자료를 임의로 줄이지 않고 검증된 ZIP을 각각 한도 미만의 `.zip.001`, `.zip.002` 바이트 조각으로 전달할 수 있다. 재결합 SHA-256/ZIP CRC와 PC 합치기 파일을 검증하고 설치 안내를 함께 제공한다. 각 원격 파일의 메타데이터와 내려받은 해시를 확인한 뒤 `multipart_delivery_request.json` / `upload_receipt.json` / `latest.json`에 `delivery_mode: split-zip` 및 실제 ID/URL/크기/해시를 기록한다. 단일 ZIP이 원격에 존재하는 것처럼 표현하지 않는다. 검증된2026-11-06 전달이 예시이며 기본 `package` 명령의 크기 제한은 유지한다.
 
 - `builds/mobile/releases/<build-id>/`: APK·ZIP·로그·검증·업로드 영수증

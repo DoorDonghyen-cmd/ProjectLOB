@@ -76,6 +76,6 @@ func _run() -> void:
 		fire(m,["pierce_p3","bore"])
 		check(m.s.reloads==1 and m.s.phase=="plan","overheat imposes forced cooling")
 	var icon=preload("res://redesign/enemy_status_icons.gd").entries(Data._enemy(["caster",8,0,1,30]))
-	check(icon[0].text.contains("2m") and icon[0].value=="3턴","support clock gives concrete effect and remaining time")
+	check(icon[0].text.contains("2m") and icon[0].value=="3행동","support clock gives concrete effect and remaining time")
 	print("FOUNDRY RULES COMPLETE checks=%d failures=%d"%[checks,failures])
 	quit(0 if failures==0 else 1)

@@ -1,0 +1,251 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://redesign/samples/pc_balance/hud.tscn" id="base"]
+[node name="PCBalanceCompactHUD" instance=ExtResource("base")]
+
+[node name="MagazineHeader" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows"]
+custom_minimum_size = Vector2(0,32)
+
+[node name="SelectedDetail" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/MagazineHeader/CountGroup"]
+custom_minimum_size = Vector2(84,32)
+
+[node name="EjectToggle" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/MagazineHeader/CountGroup"]
+custom_minimum_size = Vector2(104,32)
+
+[node name="CancelSelection" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/MagazineHeader/CountGroup"]
+custom_minimum_size = Vector2(64,32)
+
+[node name="MagazineHousing" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow"]
+custom_minimum_size = Vector2(0,94)
+size_flags_vertical = 8
+
+[node name="Actions" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow"]
+theme_override_constants/separation = 4
+
+[node name="Cool" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/Actions/SupportActions"]
+custom_minimum_size = Vector2(0,40)
+
+[node name="CoolName" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/Actions/SupportActions/Cool"]
+offset_top = 2.0
+offset_bottom = 20.0
+
+[node name="CoolCost" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/Actions/SupportActions/Cool"]
+offset_top = 20.0
+offset_bottom = 38.0
+
+[node name="Reload" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/Actions/SupportActions"]
+custom_minimum_size = Vector2(0,40)
+
+[node name="ReloadName" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/Actions/SupportActions/Reload"]
+offset_top = 2.0
+offset_bottom = 20.0
+
+[node name="ReloadCost" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/Actions/SupportActions/Reload"]
+offset_top = 20.0
+offset_bottom = 38.0
+
+[node name="Round0" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index0" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round0/Face0"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name0" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round0/Face0"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon0" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round0/Face0"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value0" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round0/Face0"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost0" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round0/Face0"]
+offset_top = 64.0
+offset_bottom = 82.0
+
+[node name="Round1" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index1" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round1/Face1"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name1" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round1/Face1"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon1" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round1/Face1"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value1" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round1/Face1"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost1" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round1/Face1"]
+offset_top = 64.0
+offset_bottom = 82.0
+
+[node name="Round2" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index2" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round2/Face2"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name2" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round2/Face2"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon2" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round2/Face2"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value2" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round2/Face2"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost2" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round2/Face2"]
+offset_top = 64.0
+offset_bottom = 82.0
+
+[node name="Round3" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index3" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round3/Face3"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name3" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round3/Face3"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon3" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round3/Face3"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value3" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round3/Face3"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost3" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round3/Face3"]
+offset_top = 64.0
+offset_bottom = 82.0
+
+[node name="Round4" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index4" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round4/Face4"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name4" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round4/Face4"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon4" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round4/Face4"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value4" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round4/Face4"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost4" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round4/Face4"]
+offset_top = 64.0
+offset_bottom = 82.0
+
+[node name="Round5" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index5" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round5/Face5"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name5" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round5/Face5"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon5" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round5/Face5"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value5" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round5/Face5"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost5" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round5/Face5"]
+offset_top = 64.0
+offset_bottom = 82.0
+
+[node name="Round6" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index6" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round6/Face6"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name6" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round6/Face6"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon6" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round6/Face6"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value6" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round6/Face6"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost6" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round6/Face6"]
+offset_top = 64.0
+offset_bottom = 82.0
+
+[node name="Round7" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index7" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round7/Face7"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name7" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round7/Face7"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon7" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round7/Face7"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value7" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round7/Face7"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost7" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round7/Face7"]
+offset_top = 64.0
+offset_bottom = 82.0
+
+[node name="Round8" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow"]
+custom_minimum_size = Vector2(76,94)
+
+[node name="Index8" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round8/Face8"]
+offset_top = 0.0
+offset_bottom = 16.0
+
+[node name="Name8" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round8/Face8"]
+offset_top = 16.0
+offset_bottom = 32.0
+
+[node name="Icon8" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round8/Face8"]
+offset_top = 32.0
+offset_bottom = 56.0
+
+[node name="Value8" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round8/Face8"]
+offset_top = 32.0
+offset_bottom = 64.0
+
+[node name="Cost8" parent="Safe/Screen/Console/ConsoleMargin/ConsoleRows/HandRow/MagazineHousing/RoundRow/Round8/Face8"]
+offset_top = 64.0
+offset_bottom = 82.0

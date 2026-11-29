@@ -8,6 +8,7 @@ const RECORD_TITLES := [
 	"열린 격리문",
 	"열한 개의 컵",
 	"공급 복구 전 확인",
+	"끝나지 않은 순찰",
 ]
 
 func _ready() -> void:
@@ -70,7 +71,7 @@ func load_example(index: int) -> void:
 
 func refresh_map() -> void:
 	var region_name := str(run.region_info().name)
-	var location := str(run.node().name)
+	var location := str(run.node().get("name", region_name))
 	%Region.text = region_name
 	%MapLocation.text = "현재 · " + location
 	%Graph.feedback_scale = 0.0
@@ -98,7 +99,7 @@ func refresh() -> void:
 	super.refresh()
 	if run == null:
 		return
-	%Title.text = str(run.node().name)
+	%Title.text = str(run.node().get("name", run.region_info().name))
 	%Station.text = str(run.region_info().name) + " · 물자 거래"
 	var region := int(run.s.region)
 	var copy: Dictionary = Story.SHOPS[region]

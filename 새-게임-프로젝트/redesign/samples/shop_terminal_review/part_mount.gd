@@ -5,6 +5,7 @@ signal parts_changed
 const Campaign = preload("res://redesign/campaign.gd")
 const Data = preload("res://redesign/content.gd")
 const PartChoice = preload("res://redesign/part_choice.gd")
+const Readable = preload("res://redesign/ui_readability.gd")
 
 var campaign: Campaign
 var selected_id := ""
@@ -20,6 +21,14 @@ func _feedback_transaction(event: Dictionary, effects) -> void:
 		var index := after.find(id)
 		if index >= 0 and index < %Slots.get_child_count():
 			effects.install_part(%Slots.get_child(index), installation_source(), id)
+		# 2026-11-16 presentation audit: a drive or core part also lights the gun and its stat line,
+		# so a rare install does not feel like any other slot change.
+		if Data.DRIVE_PARTS.has(id) or Data.is_core_part(id, campaign.model.s):
+			for key in ["%WeaponArt", "%GunStats"]:
+				if has_node(key): effects.pulse(get_node(key), "rare" if key == "%WeaponArt" else "complete")
+			# Its own chime (presentation feel F, 2026-11-17).
+			if effects.host != null and effects.host.get("feedback") != null and effects.host.feedback.has_method("play"):
+				effects.host.feedback.play("equip_rare")
 	for id in effects.added_ids(after, before):
 		if stored_buttons.has(id): effects.pulse(stored_buttons[id], "stored")
 	effects.pulse(%Result,"complete")
@@ -126,8 +135,8 @@ func refresh() -> void:
 		stored_buttons[id].set_pressed_no_signal(id == selected_id)
 
 	%SelectedGlyph.visible = not selected_id.is_empty()
-	%PartName.text = "선택한 파츠 없음" if selected_id.is_empty() else part_name(selected_id)
-	%PartStatus.text = "" if selected_id.is_empty() else ("장착 중" if active else "보관 중") + (" · 코어" if Data.is_core_part(selected_id) else "")
+	%PartName.text = "파츠 선택" if selected_id.is_empty() else part_name(selected_id)
+	%PartStatus.text = "" if selected_id.is_empty() else ("장착 중" if active else "보관 중") + (" · 코어" if Data.is_core_part(selected_id, campaign.model.s) else "")
 	%Instruction.text = ""
 	%Gain.text = ""
 	%Loss.text = ""
@@ -159,20 +168,21 @@ func describe_change(equipped: Array, active: bool, can_install: bool, valid: Ar
 		removed = outgoing
 		%Instruction.text = "교체 대상 · " + part_name(outgoing)
 	else:
-		%Instruction.text = "교체할 장착 슬롯을 고르세요." if not valid.is_empty() else "이 구성에는 장착할 수 없습니다."
+		%Instruction.text = "교체할 슬롯 선택" if not valid.is_empty() else "장착 불가"
 		%Gain.text = PartChoice.effect(selected_id, before)
 		return
 	after.equipped_parts = proposed
 	if not active:
-		%Gain.text = "얻음  " + PartChoice.effect(selected_id, after)
+		%Gain.text = "얻음\n" + Readable.keep_words(PartChoice.effect(selected_id, after))
 		var cost := str(Data.part_spec(selected_id, after).get("downside", ""))
 		if not cost.is_empty():
-			%Gain.text += "\n대가  " + cost
+			%Gain.text += "\n대가  " + Readable.keep_words(cost)
 	if not removed.is_empty():
-		%Loss.text = ("해제 시 잃음  " if active else "잃음  ") + PartChoice.effect(removed, before)
+		%Loss.text = ("해제 시 잃음\n" if active else "잃음\n") + Readable.keep_words(PartChoice.effect(removed, before))
 		var cost := str(Data.part_spec(removed, before).get("downside", ""))
 		if not cost.is_empty():
-			%Loss.text += "\n해제  " + cost
+			# 2026-11-16: "해제  탄창 −1칸" read as a loss of capacity; this cost goes away.
+			%Loss.text += "\n대가 사라짐  " + Readable.keep_words(cost)
 	var deltas := PartChoice.deltas(before, after)
 	if Data.capacity(before) != Data.capacity(after):
 		deltas.append("탄창  %d → %d칸" % [Data.capacity(before), Data.capacity(after)])

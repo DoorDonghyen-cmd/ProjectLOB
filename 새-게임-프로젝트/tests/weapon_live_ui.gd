@@ -37,6 +37,7 @@ func run() -> void:
 	RenderingServer.frame_post_draw.connect(record_motion)
 	if FileAccess.file_exists(Campaign.SAVE):DirAccess.remove_absolute(ProjectSettings.globalize_path(Campaign.SAVE))
 	host=load("res://redesign/main.tscn").instantiate();host.save_enabled=false;root.add_child(host);await settle()
+	host.preferences.data.dev_tools = true
 	for extent in [Vector2i(1280,800),Vector2i(1170,540),Vector2i(1008,454)]:
 		root.size=extent;host.preferences.data.text_scale=1.0;host._open_preparation(false);await settle()
 		var equipment: Control=host.find_child("EquipmentScreen",true,false)

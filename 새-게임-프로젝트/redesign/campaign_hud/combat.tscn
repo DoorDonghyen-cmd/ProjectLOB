@@ -60,4 +60,25 @@ axis_stretch_vertical = 1
 script = ExtResource("line_frame")
 kind = "slate"
 
+[node name="CombatLogExport" type="Button" parent="MenuLayer/MenuSurface/MenuLayerMargin/MenuScroll/MenuList" index="2"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "전투 로그 저장"
+mouse_default_cursor_shape = 2
+
+[node name="CombatLogFrame" type="NinePatchRect" parent="MenuLayer/MenuSurface/MenuLayerMargin/MenuScroll/MenuList/CombatLogExport"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+mouse_filter = 2
+show_behind_parent = true
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("line_frame")
+kind = "slate"
+
 [editable path="MenuLayer"]

@@ -18,7 +18,10 @@ static func enabled(state: Dictionary) -> bool:
 
 static func extra(state: Dictionary) -> int:
 	if not enabled(state): return 0
-	return extra_override if extra_override >= 0 else int(EXTRA_BY_GUN.get(str(state.get("gun", "")), EXTRA))
+	var base := extra_override if extra_override >= 0 else int(EXTRA_BY_GUN.get(str(state.get("gun", "")), EXTRA))
+	# 승천 17 (ascension.gd); 0 off the ladder.
+	var Ascension = preload("res://redesign/ascension.gd")
+	return base + Ascension.overheat_extra(Ascension.level_of(state))
 
 static func valid(state: Dictionary) -> bool:
 	var version = state.get("overheat_version", 0)

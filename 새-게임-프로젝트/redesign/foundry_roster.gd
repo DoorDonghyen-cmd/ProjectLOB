@@ -45,6 +45,6 @@ static func intent(enemy: Dictionary, escorts: int, show_distance: bool = true) 
 	var armor := "장갑 %d → %d" % [int(enemy.def),0 if bool(enemy.get("stance_closed",true)) else int(enemy.get("stance_def",4))]
 	if str(enemy.get("species","")) == ELITE: return armor + " · 적 행동마다 교대"
 	var command := "호위 없음"
-	if int(enemy.get("jammed",0)) > 0: command = "독려 정지 %d턴" % int(enemy.jammed)
-	elif escorts > 0: command = "%d턴 뒤 호위 +%dm" % [int(enemy.charge_max)-int(enemy.charge),int(enemy.charge_pull)] if show_distance else "%d턴 뒤 호위 접근" % (int(enemy.charge_max)-int(enemy.charge))
+	if int(enemy.get("jammed",0)) > 0: command = "독려 정지 %d행동" % int(enemy.jammed)
+	elif escorts > 0: command = "%d행동 뒤 호위 +%dm" % [int(enemy.charge_max)-int(enemy.charge),int(enemy.charge_pull)] if show_distance else "%d행동 뒤 호위 접근" % (int(enemy.charge_max)-int(enemy.charge))
 	return armor + " · " + command

@@ -1,0 +1,49 @@
+--- before/redesign/model.gd
++++ after/redesign/model.gd
+@@ -895,6 +895,7 @@
+ 	var weakness_bonus := Content.weakness_bonus(id, e)
+ 	var part_bonus := 0
+ 	var part_factor: Variant = 1
++	var ordinal_factor: Variant = 1
+ 	var part_combo: PackedStringArray = []
+ 	var part_effects: Array = []
+ 	var ordinary_bonus := (2 + PartTuning.star(s, "ordinary_chain")) * int(part_context.get("sequence_count",0)) if active_parts.has("ordinary_chain") and bool(part_context.get("last_attack",false)) and Content.is_attack(id) else 0
+@@ -927,14 +928,18 @@
+ 		part_effects.append({"id": "lens", "label": "관통탄 +%d" % PartTuning.lens_damage(s)})
+ 	if active_parts.has("opening") and bool(part_context.get("first", false)):
+ 		var opening_factor: Variant = PartTuning.opening_factor(s)
+-		if FocusBuild.enabled(s): part_factor *= opening_factor
++		if FocusBuild.enabled(s):
++			part_factor *= opening_factor
++			ordinal_factor *= opening_factor
+ 		else: part_bonus += 2 + PartTuning.star(s, "opening")
+ 		var label := ("첫 발 ×%s" % str(opening_factor)) if FocusBuild.enabled(s) else "선두 +%d" % (2 + PartTuning.star(s, "opening"))
+ 		if not minimal: part_combo.append(label)
+ 		if not minimal: part_effects.append({"id": "opening", "label": label})
+ 	if FocusBuild.enabled(s) and active_parts.has("third_striker") and int(part_context.get("fired_count", -1)) == 2:
+ 		const StrikerTrial = preload("res://redesign/samples/opening_build/third_striker_trial.gd")
+-		part_factor *= StrikerTrial.multiplier(s)
++		var striker_factor: Variant = StrikerTrial.multiplier(s)
++		part_factor *= striker_factor
++		ordinal_factor *= striker_factor
+ 		if not minimal:
+ 			var label := "3번째 " + StrikerTrial.multiplier_label(s)
+ 			part_combo.append(label)
+@@ -975,6 +980,7 @@
+ 		if not minimal: part_effects.append({"id": "triad", "label": "피해 +5"})
+ 	if not attack:
+ 		part_factor = 1
++		ordinal_factor = 1
+ 		weakness_bonus = 0
+ 		part_bonus = 0
+ 		ordinary_bonus = 0
+@@ -1242,6 +1248,9 @@
+ 	if chain_earned: combo.append("다음 공격 ×%.2f" % (Gates.chain_percent(s)/100.0))
+ 	if heat_percent<100 and attack:combo.append("고열 위력 %d%%"%heat_percent)
+ 	var math := {"base": int(profile.damage), "boost": dmg_buff, "weakness": weakness_bonus, "part_bonus": part_bonus, "thermal": thermal_bonus, "vent": vent_bonus, "subtotal": subtotal, "factor": factor, "raw": raw, "armor": armor, "per_hit": per_hit, "hits": hits, "hp_before": hp_before, "armor_before": int(e.def), "focus": focus_damage, "barrier_before": barrier_before, "blocked_hits": blocked_hits, "barrier_removed": barrier_removed, "delivered": delivered}
++	if GrowthV2.enabled(s):
++		math.mastery = mastery_bonus
++		if FocusBuild.enabled(s): math.ordinal_factor = ordinal_factor
+ 	var description := "%s → %s: %d피해" % [spec.name, e.name, damage]
+ 	if not combo.is_empty(): description += " · " + " / ".join(combo)
+ 	if e.hp == 0: description += " · 요격" if Ranged.is_projectile(index) else " · 처치"

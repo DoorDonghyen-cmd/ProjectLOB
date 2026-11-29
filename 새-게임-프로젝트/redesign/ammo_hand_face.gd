@@ -3,6 +3,7 @@ extends RefCounted
 const Content = preload("res://redesign/content.gd")
 const Visual = preload("res://redesign/ammo_visual.gd")
 const Art = preload("res://redesign/ammo_art.gd")
+const Printed = preload("res://redesign/ui/part_card_skin.gd")
 const Hardware = preload("res://redesign/instrument_skin.gd")
 const FONT = preload("res://redesign/combat_pixel_font.tres")
 
@@ -43,7 +44,7 @@ static func draw(c: Control) -> void:
 	var y:=2.0 if down else 0.0
 	var alpha:=0.72 if c.is_disabled and not held else 1.0
 	var ink:=Color("ded5bb",alpha)
-	var muted:=Color("9ca7a3",alpha)
+	var muted:=Color("c8c3b4" if Art.revised else "9ca7a3",alpha)
 	var accent: Color=Visual.COLORS[id].lerp(Color("b5b7a3"),0.45)
 	# Use the same stepped steel lip as the rail and thermal instrument.
 	# Quiet inset surfaces keep the large value distinct from the casing.
@@ -52,15 +53,18 @@ static func draw(c: Control) -> void:
 	if c.is_disabled and not held:
 		face=face.darkened(0.16)
 		edge=edge.darkened(0.22)
-	Hardware.plate(c,Rect2(0,y,w,h-2),face,edge)
-	c.draw_rect(Rect2(7,7+y,w-14,27),Color("3a4b46") if held or focus else Color("2e4140"))
-	c.draw_rect(Rect2(8,37+y,34,61),Color("17282e"))
-	c.draw_rect(Rect2(8,37+y,3,61),Color("102026"))
-	c.draw_rect(Rect2(11,96+y,31,2),Color("4b6059"))
-	c.draw_rect(Rect2(7,h-28+y,w-14,18),Color("17282e"))
-	if held or focus:
-		c.draw_rect(Rect2(0,9+y,3,18),edge)
-		c.draw_rect(Rect2(w-6,h-23+y,3,12),edge)
+	if Art.revised:
+		Printed.draw(c,Rect2(0,y,w,h-2),0,held or focus,c.is_disabled and not held)
+	else:
+		Hardware.plate(c,Rect2(0,y,w,h-2),face,edge)
+		c.draw_rect(Rect2(7,7+y,w-14,27),Color("3a4b46") if held or focus else Color("2e4140"))
+		c.draw_rect(Rect2(8,37+y,34,61),Color("17282e"))
+		c.draw_rect(Rect2(8,37+y,3,61),Color("102026"))
+		c.draw_rect(Rect2(11,96+y,31,2),Color("4b6059"))
+		c.draw_rect(Rect2(7,h-28+y,w-14,18),Color("17282e"))
+		if held or focus:
+			c.draw_rect(Rect2(0,9+y,3,18),edge)
+			c.draw_rect(Rect2(w-6,h-23+y,3,12),edge)
 	Visual.grade_mark(c,Vector2(9,1+y),id,alpha)
 	label(c,str(Content.AMMO[id].name),Vector2(9,24+y),w-(29 if held else 18),21,ink)
 	c.draw_rect(Rect2(9,30+y,22,2),accent)
@@ -69,6 +73,7 @@ static func draw(c: Control) -> void:
 	label(c,str(stat.label),Vector2(48,53+y),w-55,16,muted)
 	label(c,str(stat.value),Vector2(48,82+y),w-55,32,ink)
 	var thermal:=Color("96bac4",alpha) if Content.heat_delta(id,state)<0 or str(Content.AMMO[id].effect)=="vent" else Color("d29b78",alpha)
+	if Art.revised and Content.heat_delta(id,state)>=0 and str(Content.AMMO[id].effect)!="vent": thermal=Color("e4b68e",alpha)
 	Visual.heat_icon(c,Vector2(14,h-18+y),0.65,thermal)
 	var heat:=Content.heat_label(id,state)
 	var heat_width:=maxf(28,FONT.get_string_size(heat,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x)

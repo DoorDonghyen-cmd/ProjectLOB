@@ -31,8 +31,10 @@ func run() -> void:
 			bounds("SelectedWeaponPanel")
 			check((screen.find_child("Heat", true, false) as Label).text.ends_with(str(Content.GUNS[id].heat_limit)), "gun heat binding")
 			await touch("starting_deck")
-			var actual_run = Campaign.new()
-			actual_run.start(id,817263)
+			# 탄환 v3 (2026-11-28): a new run carries the hand-loading bag with the gun starters.
+			var actual_run = load("res://redesign/live_campaign.gd").new()
+			actual_run.start(id,817263,0,"balanced",preload("res://redesign/campaign_content.gd").RouteMap.VERSION,"work",true)
+			actual_run.enable_special_hand()
 			for ammo in ["basic_p1","basic_p2","basic_p3"]:
 				var caption := screen.find_child("StartingRound_" + str(ammo), true, false) as Label
 				check(caption != null and caption.text.ends_with("×%d" % actual_run.model.s.deck.count(ammo)), "deck matches actual gun")

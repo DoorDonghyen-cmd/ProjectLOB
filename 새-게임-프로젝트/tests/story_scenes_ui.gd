@@ -4,6 +4,7 @@ extends "res://tests/supply_live_ui.gd"
 ## won_single_17.json, restoration pending); confirmation uses the region-5 shop state.
 const CommonWindow = preload("res://redesign/common/window.gd")
 const SceneView = preload("res://redesign/story/scene_view.gd")
+const Story = preload("res://redesign/city_story.gd")
 
 func find(id: String) -> Control:
 	for child in host.get_children():
@@ -53,7 +54,7 @@ func run() -> void:
 		var view := find("StoryScreen")
 		check(view != null and view.get_script() == SceneView, "departure opens the story scene " + suffix)
 		check(on_screen(find("StoryPanel")) and on_screen(find("story_next")) and on_screen(find("story_skip")) and on_screen(find("menu")), "panel and actions on screen " + suffix)
-		check(find("StoryPlace").text.contains("1 / 3") and find("StoryTitle").text == "우리 동네의 열이 끊겼다.", "first beat " + suffix)
+		check(find("StoryPlace").text.contains("1 / 3") and find("StoryTitle").text.replace(char(0x2060), "") == "우리 동네의 열이 끊겼다.", "first beat " + suffix)
 		check(find("SupplyScene").get_global_rect().size.x > 300 and not find("SupplyScene").get_global_rect().intersects(find("StoryPanel").get_global_rect()), "diagram beside the panel " + suffix)
 		await capture("departure1_" + suffix)
 		await tap("story_next")
@@ -70,18 +71,29 @@ func run() -> void:
 		await mount(c)
 		await tap("story_skip")
 		check(not c.departure_pending() and find("PipeMapScreen") != null and not saved().departure_pending(), "skip goes to the map and saves")
+		check(on_screen(find("StoryObjective")) and find("StoryObjective").text == Story.OBJECTIVE, "the first map keeps the goal after skipping the introduction " + suffix)
 		# Ending: restoration then homecoming then results.
 		var won = earned("won_single_17.json")
 		check(won.restoration_pending(), "earned win waits for restoration")
 		await mount(won)
-		check(find("StoryTitle") != null and find("StoryTitle").text == "아직, 저 아래에 사람들이 산다." and on_screen(find("story_restore")), "restoration scene " + suffix)
+		check(find("StoryTitle") != null and find("StoryTitle").text.replace(char(0x2060), "") == "아직, 저 아래에 사람들이 산다." and on_screen(find("story_restore")), "restoration scene " + suffix)
 		await capture("restoration_" + suffix)
 		await tap("story_restore")
 		check(not won.restoration_pending() and not saved().restoration_pending(), "restoring supply saves")
-		check(find("StoryTitle") != null and find("StoryTitle").text == "돌아갈 곳에 불이 켜졌다." and find("SupplyScene").released, "homecoming scene " + suffix)
+		check(find("StoryTitle") != null and find("StoryTitle").text.replace(char(0x2060), "") == "돌아갈 곳에 불이 켜졌다." and find("SupplyScene").released, "homecoming scene " + suffix)
 		await capture("homecoming_" + suffix)
+		var completed_save := FileAccess.get_file_as_string(Campaign.SAVE)
+		await tap("menu")
+		var resume := find("resume") as Button
+		check(host.page == "menu" and on_screen(resume) and resume.text.begins_with("귀환 보기"), "title offers the saved homecoming " + suffix)
+		await tap("resume")
+		check(find("story_restore") == null and on_screen(find("story_results")), "resume returns to homecoming after restoration " + suffix)
 		await tap("story_results")
-		check(find("StoryScreen") == null and host.city_ui.shows_results(won), "results follow " + suffix)
+		check(find("StoryScreen") == null and host.city_ui.shows_results(host.campaign), "results follow resumed homecoming " + suffix)
+		await escape()
+		await tap("resume")
+		await tap("story_results")
+		check(host.city_ui.shows_results(host.campaign) and FileAccess.get_file_as_string(Campaign.SAVE) == completed_save, "revisiting results does not alter the save or pay awards twice " + suffix)
 	# Menu from the story returns to the title.
 	root.size = Vector2i(1280, 800)
 	await mount(fresh())

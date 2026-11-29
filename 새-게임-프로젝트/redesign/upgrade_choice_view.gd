@@ -36,7 +36,7 @@ func _draw() -> void:
 	match kind:
 		"bag":
 			value = "%d → %d장" % [int(data.before), int(data.after)]
-			caption = str(data.get("caption", "이번 등반 · 최대 10장"))
+			caption = str(data.get("caption", "이번 원정 · 최대 10장"))
 		"slot":
 			value = "%d → %d칸" % [int(data.get("before", 4)), int(data.get("after", 5))]
 			caption = "영구 용량 +1"

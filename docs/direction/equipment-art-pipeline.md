@@ -1,12 +1,20 @@
 # 복장·무기 제작 파이프라인
 
+**총기 서비스 후속(2026-11-24):** 본편 냉각은 탄창/약실·총열을 닫은 채 가열 금속의 배기구를 사용한다. 재장전만 부품 인출/경첩을 열고, 실제 서비스 진행률로 총기별 박자를 재생한다. 본편 서비스의 작은 움직임은 손목을 기준으로 최대2도이며 비전투/조준·반동 등록을 보존한다. 저해상도 총기 레이어의 가열은 동일 원본 픽셀에서 금속만 바꿔 알파 범위를 유지한다. [실제 전후·검사와 남은 연결 프레임](../qa/reports/weapon_service_2026-11-24/README.md)
+
+**전투 확대 접점 후속(2026-11-24):** 조준·사격은 승인된 두 손 중간 기준을 유지한다. 대기·냉각은 실측한 주 손목을 확대의 기준으로 사용해 손잡이가 밀리지 않게 했다. 총기 크기/각도·G 자산·장비 선택의 기본 배율은 유지한다. 후속 무기도 전투 확대를 적용한 실제 자세에서 확인한다. [294조합·실제 동작/저장·전후](../qa/reports/weapon_pose_continuity_2026-11-24/README.md)
+
+**Steam 품질·스킬 연결(2026-11-24):** [Steam 아트 품질](steam-art-quality.md)과 [스킬 경로](skill-integration.md)를 함께 적용한다. 새 동작에서 `generate2dsprite`/`video2dsprite`가 내보낸 SpriteFrames는 후보 자료다. 현재 몸/손/총 레이어 합성·발/총구 기준·반동 등록을 자동 교체하지 않는다. 같은 캐릭터의 고정 캔버스/체형/윤곽/팔레트, 공유 기준점·프레임 시간·접촉 시점·전환/종료를 실제 무기/복장 조합에서 확인한다. PC 정수 배율 변경 뒤의 결과를 과거 작은 캡처만으로 완료 처리하지 않는다. 필요한 상태/변형과 누락은 기존 자산 목록에 기록한다.
+
+**본편 HUD 반동 누락 수정(2026-11-20)** — 공유 line_readout이 RiskBattleView의 캐릭터 그리기를 대체하면서 몸체 반동 이동을 빠뜨렸다. 총구 좌표에는 같은 이동이 이미 적용돼 있어 실제 그림과 발사 위치도 어긋났다. 공용 HUD에서 기존 반동 이동을 복원했다. 양손 총기의 조준 접점·자세와 반동 각도, 총기 크기는 유지한다. 7총기·PC/작은 화면의 실제 몸체 픽셀 이동과 기본/빠르게/즉시의 공개 사격을 검사한다. [재현·전후·검증](../qa/reports/weapon_recoil_2026-11-20/README.md)
+
 **전투 양손 총기 조준(2026-11-11)** — 조준과 발사 때 총열을 전방에 가깝게 낮추고 반동 중에도 두 손의 조준 간격을 유지한다. 데드볼트 개머리판은 몸과 겹치는 부분을 소매·어깨 뒤에 그린다. [전후 화면과 실제 발사](../qa/reports/long_gun_pose_2026-11-11/README.md)
 
 **전투 총기 크기(2026-11-11)** — 등반과 입문 전투에서 총기 레이어를 15% 키웠다. 양손 자세는 두 파지점 사이에서, 한 손 자세는 주 손에서 확대한다. 총구 좌표도 같은 변환을 쓴다. [전후 화면과 검증](../qa/reports/combat_weapon_scale_2026-11-11/README.md)
 
 **신규2총기 현행(2026-11-06):** 데드볼트는 사용자가 선택한 현실적인 중절식 장총 방향, 리와인더는 사용자 긍정 이중 릴 카세트 외형을 본편에 연결했다. 동일 `weapon_art.gd`가 선택/전투·총구/손·경첩/인출을 등록하고 기존7복장 장총6자세를 재사용한다. [원화/프롬프트·84조합/실제 본편 검수](../qa/reports/weapon_live_2026-11-06/README.md). 최종 데드볼트 화면 미감과 Android 실기는 후속이다.
 
-**리벳 양손형 현행(2026-11-06):** 본편 `weapon_art.gd`의 `single`을 장총 파지·새 카빈 원화/접점으로 교체했다. 기존 몸체/무기 합성은 그대로 재사용한다. [새 원화/PixelOE8비교·7복장/실제 입력·저장·검사 한계](../qa/reports/rivet_art_2026-11-06/README.md). 일반 선택/전투와 `RIVET_ART_PREVIEW.cmd`에 연결되어 있으며 원화 채택의 사람 확인은 후속이다. 아래 새 원화 미적용/한손 유지 표기는 착수 전 이력이다.
+**리벳 양손형 현행(2026-11-06):** 본편 `weapon_art.gd`의 `single`을 장총 파지·새 카빈 원화/접점으로 교체했다. 기존 몸체/무기 합성은 그대로 재사용한다. [새 원화/PixelOE8비교·7복장/실제 입력·저장·검사 한계](../qa/reports/rivet_art_2026-11-06/README.md). 일반 선택/전투와 `tools/launchers/previews/RIVET_ART_PREVIEW.cmd`에 연결되어 있으며 원화 채택의 사람 확인은 후속이다. 아래 새 원화 미적용/한손 유지 표기는 착수 전 이력이다.
 
 **최신 스파이크 교정(2026-11-06):** 본편에서 스파이크 반동만 조준 몸체/손 접점을 유지하고 총구 반동을 남겼다. [7복장 전후/실제 입력·저장·다른 총기 회귀](../qa/reports/spike_arm_2026-11-06/README.md). PNG나 몸체 계열 전체를 바꾼 작업이 아니며 원제보 장면 최종 확인은 남는다. 아래10월24일 시안 단계의 본편 보존 표기는 이 제한된 수정의 금지 규칙이 아니다.
 
@@ -76,7 +84,7 @@
 
 ### 4. 미리보기와 본편 통합 구분
 
-- [OUTFIT_PREVIEW.cmd](../../OUTFIT_PREVIEW.cmd) 또는 메인 메뉴 → 개발자 테스트 → 복장 작업실에서 검토한다.
+- [OUTFIT_PREVIEW.cmd](../../tools/launchers/previews/OUTFIT_PREVIEW.cmd) 또는 메인 메뉴 → 개발자 테스트 → 복장 작업실에서 검토한다.
 - 새 시안/탭은 [outfit_preview.gd](../../새-게임-프로젝트/redesign/outfit_preview.gd)와 [outfit_preview.tscn](../../새-게임-프로젝트/redesign/outfit_preview.tscn)에 연결한다. 신규4종은 모두 동작 탭을 열 수 있다. 새 ID의 시안 목록·탭·테스트도 함께 확장한다. 이름만 추가하면 자동 등록되는 구조는 아니다.
 - 전투 합성·확대는 [outfit_preview_stage.gd](../../새-게임-프로젝트/redesign/outfit_preview_stage.gd), 의상 몸체는 본편과 같은 `outfit_art.gd` 카탈로그 및 `weapon_actor.gd.set_outfit()`으로 선택하고 실내는 공용 카탈로그의 프로필을 사용한다.
 - 본편 적용까지 요청받은 경우에만 `content.gd`의 OUTFITS, 장비 선택, 캠페인/모델의 복장 보존, 전투 몸체 선택, 실내 카탈로그를 연결하고 저장 호환을 확인한다. 미정 획득 방식을 임의로 완성하지 않는다.
@@ -84,7 +92,7 @@
 
 ## 무기 추가 또는 외형 교체
 
-2026-10-24 최신 사용자 요청으로 기존 파지를 유지한 외형·명칭 재검토를 시작했다. 이전10월14일 총기 표현 정지는 현 재검토를 막는 결정이 아니다. [새 명칭/형태와 두 시안 범위](weapon-design.md), `WEAPON_CONCEPTS.cmd`를 확인한다. 본편 `weapon_actor.gd`는 보존하고 `weapon_concept_actor.gd`의 상속·새 접점 등록으로 비교 중이며, 시안 채택을 본편 완료로 기록하지 않는다.
+2026-10-24 최신 사용자 요청으로 기존 파지를 유지한 외형·명칭 재검토를 시작했다. 이전10월14일 총기 표현 정지는 현 재검토를 막는 결정이 아니다. [새 명칭/형태와 두 시안 범위](weapon-design.md), `tools/launchers/previews/WEAPON_CONCEPTS.cmd`를 확인한다. 본편 `weapon_actor.gd`는 보존하고 `weapon_concept_actor.gd`의 상속·새 접점 등록으로 비교 중이며, 시안 채택을 본편 완료로 기록하지 않는다.
 
 ### 1. 형태와 모션 계열
 
@@ -125,7 +133,7 @@
 |---|---|---|
 | 복장 미리보기 | `powershell -NoProfile -File tools/run_outfit_preview_checks.ps1` | 시안/탭/5총기·6자세/발사·장전/실내 접지/닫기/본편 상태 불변 |
 | 장비 선택용 무기 | `powershell -NoProfile -File tools/run_equipment_checks.ps1` | 선택·그림·모바일 배치 |
-| 몸체·무기 합성/모션 | `powershell -NoProfile -File tools/run_unified_outfit_checks.ps1 -Suite integration`; 리벳은 `tools/run_rivet_art.ps1 -Mode poses`와 `-Mode ui` | 실제 본편 합성·반동/장전·냉각/입력·저장. 구형 `run_actor_motion_checks.ps1`은 신/구 모두53실패로 현행화 전까지 별도 이력 검사 |
+| 몸체·무기 합성/모션 | 현재 전투 등록은 `tools/run_weapon_pose_continuity.ps1 -Mode poses`, `-Mode registration`, `-Mode live -Size 1920x1080`와 `-Size 1280x800`; 기존 실내 통합은 `tools/run_unified_outfit_checks.ps1 -Suite integration` | 전투 확대/장비 기본 배율·G/손목/총구·반동/장전/냉각/공개 입력·저장. 구형 통합의 장비/전투 픽셀 동일·모든 자세의 뒤 그립 동일 기대는 현행 전투 확대/조준 기준과 구분한다. 구형 `run_actor_motion_checks.ps1`의53실패 이력은 별도 |
 | 총 표면 열기/합성 공유 변경 | `powershell -NoProfile -File tools/run_weapon_heat_checks.ps1` | 투명도 유지·금속 색 변화·냉각 복구·돌출 회귀 |
 | 본편 실내 복장 연결 | `powershell -NoProfile -File tools/run_service_location_checks.ps1` | 배경/배우 분리·접지·요청 복장/대체 구분 |
 | 전투 연출 연결 변경 | `powershell -NoProfile -File tools/run_combat_feedback_checks.ps1` | 실제 사건과 화면 반응의 정합성 |
@@ -159,4 +167,4 @@
 
 ## 현행 공통 무기 등록
 
-신규 무기의 원화·불투명 경계·손잡이/보조 손/총구·분리 부품/배출 방향·발열 면은 `redesign/weapon_art.gd`에 등록한다. 장비 진열과 전투가 이 표를 공유한다. `WEAPON_CONCEPTS.cmd`에서5종/6자세/복장과 원본·전투 밀도를 비교할 수 있다. 전체 복장 선택35쌍×6자세 보드는 `tests/art_actor_catalog_runner.gd`이며, 실제 반동·재장전 및 발열 회귀는 기존 검사 도구를 계속 사용한다. 리액터처럼 규칙을 바꾸는 경우 `tools/run_art_cohesion_checks.ps1 -Mode rules`와UI 검사를 함께 실행한다.
+신규 무기의 원화·불투명 경계·손잡이/보조 손/총구·분리 부품/배출 방향·발열 면은 `redesign/weapon_art.gd`에 등록한다. 장비 진열과 전투가 이 표를 공유한다. `tools/launchers/previews/WEAPON_CONCEPTS.cmd`와 기존 `tests/art_actor_catalog_runner.gd`는 제작 이력의 비교 경로다. 현재 전투 확대를 반영한 전체 조합은 등록된 총기/복장을 읽는 `tests/weapon_pose_continuity.gd`로 확인한다(11/24:49쌍×6자세). 실제 반동·재장전 및 발열 회귀는 위의 현재 도구와 기존 반동/표면 검사를 계속 사용한다. 리액터처럼 규칙을 바꾸는 경우 `tools/run_art_cohesion_checks.ps1 -Mode rules`와UI 검사를 함께 실행한다.

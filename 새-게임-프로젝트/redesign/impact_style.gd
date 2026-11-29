@@ -1,5 +1,6 @@
 extends RefCounted
 ## Read only the applied receipt, never inventory, preview totals or random rolls.
+const Conditional = preload("res://redesign/conditional_parts.gd")
 const COLORS := {"plain":Color("e6e8d4"),"add":Color("edc47a"),"multiply":Color("cbb0ee"),"thermal":Color("ed9167"),"volley":Color("9bcbd0"),"armor":Color("ced4c8"),"fire":Color("e99b73"),"muted":Color("a7bbc4")}
 
 static func resolve(result: Dictionary, kind: String="shot", launch_attack: bool=false) -> Dictionary:
@@ -25,6 +26,8 @@ static func resolve(result: Dictionary, kind: String="shot", launch_attack: bool
 	if int(result.get("overdrive_percent",math.get("overdrive_percent",100)))>100:channels+=1
 	if int(result.get("gate_percent",math.get("gate_percent",100)))>100:channels+=1
 	if int(math.get("tag_percent",100))>100:channels+=1
+	var conditional: Dictionary = math.get("conditional_parts", {})
+	channels += conditional.size()
 	if not launch_attack and (amount<=0 or result.get("intercept",false)):
 		family="muted"
 	elif kind!="shot":
@@ -37,6 +40,9 @@ static func resolve(result: Dictionary, kind: String="shot", launch_attack: bool
 		if part_factor>=3 or int(math.get("factor",1))>=3 or int(math.get("tag_percent",100))>=300:rank=2
 		if channels>=2 or part_factor>=6:rank=3
 		if int(result.get("overdrive_percent",100))>100 or (str(result.get("engine_id",""))=="thermal_drive" and int(result.get("engine_percent",100))>100):family="thermal"
+		if conditional.has(Conditional.PART): family = "fire"
+		elif conditional.has(Conditional.HEAT): family = "thermal"
+		elif conditional.has(Conditional.CONTROL): family = "volley"
 	elif int(result.get("hits",1))>1 or int(result.get("focus_damage",0))>0:
 		family="volley";operator="repeat";rank=1
 	elif added:

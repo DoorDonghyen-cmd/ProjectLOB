@@ -1,0 +1,5 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://redesign/campaign_hud/combat.tscn" id="base"]
+[ext_resource type="Script" path="res://redesign/samples/magazine_pressure/hud.gd" id="script"]
+[node name="MagazinePressureHUD" instance=ExtResource("base")]
+script=ExtResource("script")

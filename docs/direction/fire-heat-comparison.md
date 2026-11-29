@@ -6,7 +6,7 @@
 
 ## 실행과 결정 상태
 
-`OPEN_MAGAZINE_COMPARISON.cmd`에서 5총기 × 첫 교전·장갑 진지·첫 관문을 플레이한다. 시드731042의 현행 덱 빌딩 버전2로 실제 획득한 진입 상태15개를 사용한다. 조건 변경은 같은 전투 처음부터, 총기/전투 변경은 각 진입 상태부터 시작한다. 출처와 해시는 `redesign/samples/fire_heat/openings.json`에 있다.
+`tools/launchers/previews/OPEN_MAGAZINE_COMPARISON.cmd`에서 5총기 × 첫 교전·장갑 진지·첫 관문을 플레이한다. 시드731042의 현행 덱 빌딩 버전2로 실제 획득한 진입 상태15개를 사용한다. 조건 변경은 같은 전투 처음부터, 총기/전투 변경은 각 진입 상태부터 시작한다. 출처와 해시는 `redesign/samples/fire_heat/openings.json`에 있다.
 
 본편 `PLAY.cmd`의 새 등반/기존 저장에는 실험을 켜지 않는다. 비교 저장은 격리된 실행 폴더의 `fire_heat_comparison_v1.json`이며 본편이나 이전 비교 저장을 덮지 않는다. [기능·실제 화면·선택 비교](../qa/reports/fire_heat_comparison_2026-11-02.md).
 

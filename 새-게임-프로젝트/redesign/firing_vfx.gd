@@ -29,6 +29,7 @@ static func damage_part_used(result: Dictionary, sources: Array, innate_part: St
 		int(math.get("part_bonus", 0)) > 0
 		or int(math.get("tag_add", 0)) > 0
 		or int(math.get("tag_percent", 100)) > 100
+		or not math.get("conditional_parts", {}).is_empty()
 		or int(result.get("part_factor", math.get("part_factor", 1))) > 1
 		or (engine != innate_part and sources.has(engine))
 		or sources.has("duplex")

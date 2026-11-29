@@ -1,0 +1,153 @@
+--- pre-transfer/redesign/damage_engines.gd
++++ current/redesign/damage_engines.gd
+@@ -6,6 +6,22 @@
+ const IDS := Content.DRIVE_PARTS
+ const SIEGE_OVERFLOW_PERCENT := 75
+ const SIEGE_STAR_PERCENT := 30
++const TRANSFER_VERSION := 1
++# Production uses topology only. Bit 2 reproduces the rejected preparation gate in QA.
++static var transfer_variant_for_qa := 5
++
++static func transfer_enabled(state: Dictionary) -> bool:
++	return int(state.get("engine_transfer_version",0))==TRANSFER_VERSION
++
++static func transfer_valid(state: Dictionary) -> bool:
++	var version: Variant=state.get("engine_transfer_version",0)
++	if not (version is int or version is float) or not is_finite(version) or version!=int(version) or version<0 or version>TRANSFER_VERSION:return false
++	return version==0 or (Content.PartsV3.enabled(state) and int(state.get("weapon_magazine_version",0))==1 and int(state.get("focus_build_version",0))==1)
++
++static func permits_overflow(state: Dictionary, boosted: bool, projectile: bool) -> bool:
++	if not transfer_enabled(state):return true
++	if transfer_variant_for_qa & 1 and projectile:return false
++	return not (transfer_variant_for_qa & 2) or boosted
+ 
+ static func fresh() -> Dictionary:
+ 	return {"levels":{},"hits":0,"hot":false,"siege":false,"settled":false,"gains":[]}
+--- pre-transfer/redesign/model.gd
++++ current/redesign/model.gd
+@@ -1141,11 +1141,12 @@
+ 	var relay_hits := 0
+ 	var relay_damage := 0
+ 	if attack and int(e.hp)<=0:
+-		var remainder := Engines.siege_overflow(s, maxi(0, first_hit - hp_before)) if requested_hits == 1 and blocked_hits == 0 and active_parts.has("siege_drive") else 0
++		var carry_ready := Engines.permits_overflow(s,dmg_buff>0 or factor>1,Ranged.is_projectile(index))
++		var remainder := Engines.siege_overflow(s, maxi(0, first_hit - hp_before)) if requested_hits == 1 and blocked_hits == 0 and active_parts.has("siege_drive") and carry_ready else 0
+ 		var remaining_hits := requested_hits-hits if active_parts.has("volley_drive") else 0
+ 		# Target-dependent bonuses are recomputed; the prepared buff is paid only once.
+ 		var base_subtotal := subtotal-weakness_bonus-control_bonus-(PartTuning.igniter_bonus(s) if active_parts.has("igniter") and burn_before>0 else 0)-(PartTuning.execute_bonus(s) if active_parts.has("executioner") and PartTuning.executes(s, hp_before, int(e.get("max_hp", hp_before))) else 0)
+-		var relay := _engine_relay(id,remaining_hits,remainder,base_subtotal,factor * weapon_factor * (part_factor if FocusBuild.enabled(s) else 1),engine_percent,pen,active_parts,gate_percent,overdrive_percent)
++		var relay := _engine_relay(id,remaining_hits,remainder,base_subtotal,factor * weapon_factor * (part_factor if FocusBuild.enabled(s) else 1),engine_percent,pen,active_parts,gate_percent,overdrive_percent,int(e.distance))
+ 		secondary = relay.events
+ 		relay_hits = int(relay.hits)
+ 		relay_damage = int(relay.damage)
+@@ -1358,13 +1359,25 @@
+ # Follow-up direct impacts are bounded by remaining hits/targets. No recursive
+ # status, boost, heat or proc reactivation. Scatter's initial target stays random;
+ # continuation always uses the public nearest-target rule.
+-func _engine_relay(id: String, remaining: int, overflow: int, base: int, factor: float, percent: int, pen: int, parts: Array, gate_percent: int = 100, overdrive_percent: int = 100) -> Dictionary:
++func _overflow_target(impact_distance: int) -> int:
++	var selected := -1
++	var distance := 2147483647
++	for candidate in active_targets():
++		if Engines.transfer_variant_for_qa & 1 and Ranged.is_projectile(candidate):continue
++		var value := int(target_entity(candidate).distance)
++		# Same-depth formations remain hittable; never bounce toward the player.
++		if Engines.transfer_variant_for_qa & 4 and value<impact_distance:continue
++		if value<distance or (value==distance and Ranged.is_projectile(candidate)):
++			selected=candidate;distance=value
++	return selected
++
++func _engine_relay(id: String, remaining: int, overflow: int, base: int, factor: float, percent: int, pen: int, parts: Array, gate_percent: int = 100, overdrive_percent: int = 100, impact_distance: int = -1) -> Dictionary:
+ 	var events: Array = []
+ 	var total := 0
+ 	var connected := 0
+ 	var reached: Array=[]
+ 	while remaining>0 or overflow>0:
+-		var next := target_index()
++		var next := _overflow_target(impact_distance) if overflow>0 and Engines.transfer_enabled(s) else target_index()
+ 		if next<0: break
+ 		var wreck := Wreckage.blocker(s.enemies, next)
+ 		if wreck >= 0:
+@@ -1399,7 +1412,7 @@
+ 				other.hp -= extra
+ 				dealt += extra
+ 		total += dealt
+-		events.append({"kind":"overflow" if is_overflow else "relay","target":next,"damage":dealt,"hp":int(other.hp),"barrier":int(other.get("barrier",0)),"focus_hits":int(other.get("focus_hits",0)),"blocked_hits":1 if blocked else 0,"intercept":Ranged.is_projectile(next) and int(other.hp)<=0})
++		events.append({"kind":"overflow" if is_overflow else "relay","target":next,"impact_distance":impact_distance,"target_distance":int(other.distance),"damage":dealt,"hp":int(other.hp),"barrier":int(other.get("barrier",0)),"focus_hits":int(other.get("focus_hits",0)),"blocked_hits":1 if blocked else 0,"intercept":Ranged.is_projectile(next) and int(other.hp)<=0})
+ 		if Roles.builds(s) and not is_overflow and not blocked and Roles.control_bonus(s,parts,other)>0:events[-1].control_bonus=2
+ 		if Noble.shielded(other):
+ 			events[-1].exposure_left=int(other.exposure_left)
+@@ -1659,6 +1672,7 @@
+ func restore_state(source: Dictionary) -> bool:
+ 	if not Content.Growth.valid(source, Content.AMMO): return false
+ 	if not Content.Supply.valid(source): return false
++	if not Engines.transfer_valid(source): return false
+ 	var parsed: Dictionary = source.duplicate(true)
+ 	Ranged.normalize_legacy_burn(parsed)
+ 	if not FireHeatTrial.valid(parsed):return false
+--- pre-transfer/redesign/live_campaign.gd
++++ current/redesign/live_campaign.gd
+@@ -17,6 +17,7 @@
+ 	super.start(gun, seed_value, difficulty, loadout, map_version, outfit, magazine_mode)
+ 	_enable_ammo_growth()
+ 	_enable_ammo_supply()
++	_enable_engine_transfer()
+ 	credit_rewards = _supports_flow()
+ 	opening = Opening.FIRST_FIGHT
+ 	early_terminal_used = false
+@@ -77,6 +78,7 @@
+ 		model.s.draw_shuffle_version = Model.Reserve.SHUFFLE_VERSION
+ 		model.s.recycle_version = Model.Reserve.RECYCLE_VERSION
+ 	_enable_ammo_supply()
++	_enable_engine_transfer()
+ 	super._begin_combat(selected)
+ 
+ func _uses_patrol_identity(selected: Dictionary) -> bool:
+@@ -162,6 +164,10 @@
+ 		s.ammo_growth_version = Ammo.Growth.VERSION
+ 		model.s.ammo_growth_version = Ammo.Growth.VERSION
+ 
++func _enable_engine_transfer() -> void:
++	if int(s.get("map_version",0))>=6 and _supports_flow() and Ammo.PartsV3.enabled(model.s) and Model.Engines.transfer_variant_for_qa!=0:
++		model.s.engine_transfer_version=Model.Engines.TRANSFER_VERSION
++
+ func _enable_ammo_supply() -> void:
+ 	# Loading never changes a pending reward, rolled shop, owned round or clip.
+ 	# Old runs opt in on their next encounter; new runs opt in at departure.
+--- pre-transfer/redesign/content.gd
++++ current/redesign/content.gd
+@@ -230,6 +230,15 @@
+ 	if PartsV3.enabled(state) and PartsV3.CARD_VALUES.has(id) and Tuning.star(state, id) == 0:
+ 		spec = spec.duplicate()
+ 		spec.value = str(PartsV3.CARD_VALUES[id])
++	if id == "siege_drive" and int(state.get("engine_transfer_version",0)) == 1:
++		spec = spec.duplicate()
++		var engines = load("res://redesign/damage_engines.gd")
++		var direct := str(engines.value(state,id))
++		var reach := Roles.relay_limit(state,equipped_parts(state))
++		var cost := "탄창 −1칸" if PartsV3.siege_slot_cost(state) else "탄창 대가 없음(한 발씩 쏘는 총)"
++		spec.value = direct + " · 뒤쪽으로 전달"
++		spec.upside = direct + " · 남은 피해 75% 전달"
++		spec.text = direct + " · " + cost + ".\n넘친 피해 75%% → 같은 위치나 뒤쪽 적 최대 %d기.\n전달에도 장갑·차폐·잔해 적용. 소수점 올림.\n발사체 요격에서는 전달 없음. 전달로 요격하지 않습니다.\n성장: 공방·관문에서 ★2까지." % reach
+ 	if id == "third_striker" and preload("res://redesign/samples/opening_build/third_striker_trial.gd").upgraded(state):
+ 		spec = spec.duplicate()
+ 		spec.name += " ★2"
+--- pre-transfer/redesign/combat_log.gd
++++ current/redesign/combat_log.gd
+@@ -13,6 +13,7 @@
+ static func add_encounter_details(node: Dictionary, state: Dictionary) -> void:
+ 	var entry: Dictionary = state.history.back().detail
+ 	if state.has("ammo_supply_version"): entry.ammo_supply_version=int(state.ammo_supply_version)
++	if state.has("engine_transfer_version"): entry.engine_transfer_version=int(state.engine_transfer_version)
+ 	entry.merge({"region": preload("res://redesign/world_regions.gd").ordinal(int(node.region),int(node.get("map_version",1))) + 1, "floor": node.floor, "name": node.name,
+ 		"rank": "boss" if node.kind == "boss" else "elite" if node.get("elite", false) else "normal",
+ 		"deck": state.deck.duplicate(), "parts": state.equipped_parts.duplicate(),
+@@ -23,7 +24,7 @@
+ 	return JSON.stringify({"format": "orvask_combat_log", "version": FORMAT_VERSION,
+ 		"exported_utc": Time.get_datetime_string_from_system(true) + "Z",
+ 		"game_version": ProjectSettings.get_setting("application/config/version", ""),
+-		"rules": {"map": run.get("map_version",1), "region_id": run.region, "roster": run.get("roster_version", 0), "combat": state.get("combat_revision", 0), "recycle": state.get("recycle_version", 0), "ammo_supply": state.get("ammo_supply_version",0)},
++		"rules": {"map": run.get("map_version",1), "region_id": run.region, "roster": run.get("roster_version", 0), "combat": state.get("combat_revision", 0), "recycle": state.get("recycle_version", 0), "ammo_supply": state.get("ammo_supply_version",0), "engine_transfer": state.get("engine_transfer_version",0)},
+ 		"run": {"seed": run.seed, "difficulty": run.difficulty, "ascension": bool(run.get("ascension_version", 0)),
+ 			"weapon": run.gun, "outfit": state.outfit, "phase": run.phase,
+ 			"region": preload("res://redesign/world_regions.gd").ordinal(int(run.region),int(run.get("map_version",1))) + 1, "floor": run.floor, "node": run.node},

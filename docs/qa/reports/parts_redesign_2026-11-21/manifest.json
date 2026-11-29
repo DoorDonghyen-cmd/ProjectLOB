@@ -1,0 +1,2627 @@
+{
+  "status": "first production redesign; human taste and real phone pending",
+  "date": "2026-11-21",
+  "identities": 52,
+  "textures": 104,
+  "png_bytes": 161344,
+  "source": "art_source/parts/redesign_20261120",
+  "generator": "built-in imagegen",
+  "technical_export": "pinned PixelOE 1.0.1 legacy CPU; 48x32 card, 32x24 badge; binary alpha; connected silhouettes across atlas cells",
+  "source_bounds_space": "whole atlas",
+  "checks": {
+    "asset_rules": 471,
+    "native_comparison": 102,
+    "parts_grades_rules": 72,
+    "parts_grades_ui": 40,
+    "build_ui": 146,
+    "shop_ui": 428,
+    "part_strip_ui": 74,
+    "part_slots_ui": 117,
+    "production_reward_ui": 312,
+    "hud_ui": 11564
+  },
+  "pilot_source": "qa_runtime\\current_ui_checks\\20261121_001129\\part_design_pilot\\qa_runtime\\part_redesign_20261120\\pilot",
+  "build_source": "qa_runtime\\current_ui_checks\\20261121_001129\\part_grades_v3_ui\\qa_runtime\\part_grades_20261119\\ui",
+  "exports": [
+    {
+      "id": "lens",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/lens_card.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 0,
+      "source_bounds": [
+        34,
+        187,
+        496,
+        386
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        44,
+        19
+      ],
+      "colors": 32,
+      "sha256": "96f0869867f0cd9f959ef35a6363fde05f39fa5d0fc7905ad1839696c2f94083",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "lens",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/lens_badge.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 0,
+      "source_bounds": [
+        34,
+        187,
+        496,
+        386
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        13
+      ],
+      "colors": 24,
+      "sha256": "f9dc09504e4fb1288d2cba172d9695d31bc8d605bb9b6df9cabe6901f1d76057",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "magazine_tail",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/magazine_tail_card.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 1,
+      "source_bounds": [
+        567,
+        114,
+        970,
+        430
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        36,
+        28
+      ],
+      "colors": 32,
+      "sha256": "65db1f576bc1dce2386b5f7b2aa9ca47cfae623d67f736987c19d8745972933e",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "magazine_tail",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/magazine_tail_badge.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 1,
+      "source_bounds": [
+        567,
+        114,
+        970,
+        430
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        27,
+        21
+      ],
+      "colors": 24,
+      "sha256": "4899a9010dc9aeecc3240b239c3c3103bb5f3c9e5e3f70e994efb4f1ed88d5f2",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "third_striker",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/third_striker_card.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 2,
+      "source_bounds": [
+        1099,
+        99,
+        1448,
+        432
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        29,
+        28
+      ],
+      "colors": 32,
+      "sha256": "b59a1eef184f2bd750d172dcab939b2254108852f394188dda44033024477f1a",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "third_striker",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/third_striker_badge.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 2,
+      "source_bounds": [
+        1099,
+        99,
+        1448,
+        432
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        22,
+        21
+      ],
+      "colors": 24,
+      "sha256": "d8e3c62ffd2ffd16ade4a20300330389177ee1608085276156e79b60127dfb60",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "opening",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/opening_card.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 3,
+      "source_bounds": [
+        58,
+        589,
+        467,
+        923
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        34,
+        28
+      ],
+      "colors": 32,
+      "sha256": "0b162c29934050ab3e44ad0492ef8a36ec19f30ca07630586d6b3d8978d1a6cb",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "opening",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/opening_badge.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 3,
+      "source_bounds": [
+        58,
+        589,
+        467,
+        923
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        26,
+        21
+      ],
+      "colors": 24,
+      "sha256": "63ff623731805974100c19fcb0e44a336766826893b0cff390e4b4bdab81bd37",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "siege_drive",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/siege_drive_card.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 4,
+      "source_bounds": [
+        524,
+        578,
+        1019,
+        928
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        40,
+        28
+      ],
+      "colors": 32,
+      "sha256": "f6f6c3e96357c0440f3944e409a970e8ca8b39866d41e15eda388e6816cdd9fa",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "siege_drive",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/siege_drive_badge.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 4,
+      "source_bounds": [
+        524,
+        578,
+        1019,
+        928
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        21
+      ],
+      "colors": 24,
+      "sha256": "5ea9f484f2216bed87d4d31cff6cd6851356a4e48618b5ccbf7f181ad5b4d698",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "thermal_drive",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/thermal_drive_card.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 5,
+      "source_bounds": [
+        1092,
+        543,
+        1481,
+        939
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        28,
+        28
+      ],
+      "colors": 32,
+      "sha256": "f63ba3fab598776333113b4eb9b3241be7b9275f49d184d52f1e0b19f879510d",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "thermal_drive",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/thermal_drive_badge.png",
+      "source": "art_source/parts/redesign_20261120/concept_clean.png",
+      "source_sha256": "11410c7f58c64a852eaa9411e2cd1be3801c39fe0589d97d7cad5aa96ef93656",
+      "cell": 5,
+      "source_bounds": [
+        1092,
+        543,
+        1481,
+        939
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        21,
+        21
+      ],
+      "colors": 24,
+      "sha256": "a12631e85f1d359f4cb326cdc50fc45c8f3dac5a97c7c80fc83403231d45e963",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "support_link",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/support_link_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 0,
+      "source_bounds": [
+        43,
+        144,
+        488,
+        451
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        41,
+        28
+      ],
+      "colors": 32,
+      "sha256": "f7881e28431492bddb093ad8c79779c4ecfe798e3d774befc21ab8ac31449724",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "support_link",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/support_link_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 0,
+      "source_bounds": [
+        43,
+        144,
+        488,
+        451
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        21
+      ],
+      "colors": 24,
+      "sha256": "e5b1b3de9cefba3f7fa70bfc5b7c82e952c7d2ef9ea956a93747f6d5904e7d33",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "reload_vent",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/reload_vent_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 1,
+      "source_bounds": [
+        564,
+        91,
+        974,
+        465
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        31,
+        28
+      ],
+      "colors": 32,
+      "sha256": "b8665fdd3f5ae4007ad96c0f2a845f2e60461883b7c8814d3201659cd573e6c5",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "reload_vent",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/reload_vent_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 1,
+      "source_bounds": [
+        564,
+        91,
+        974,
+        465
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        23,
+        21
+      ],
+      "colors": 24,
+      "sha256": "2a1fcff5d1cee27d9ce7cdb501a17bf029fe0c14d586fe3f9b874f7d948b4bb1",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "volley_drive",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/volley_drive_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 2,
+      "source_bounds": [
+        1043,
+        95,
+        1501,
+        464
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        35,
+        28
+      ],
+      "colors": 32,
+      "sha256": "4ec07b8dee9f0792d0f2dab1f9832214eaf94e5718a7d975db03b1ebdf3b8500",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "volley_drive",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/volley_drive_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 2,
+      "source_bounds": [
+        1043,
+        95,
+        1501,
+        464
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        26,
+        21
+      ],
+      "colors": 24,
+      "sha256": "81409799402678701767f125a6c344a4cda55b13135ae9bb16b1a8a4cc11af93",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "ordinary_chain",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/ordinary_chain_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 3,
+      "source_bounds": [
+        43,
+        578,
+        479,
+        927
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        35,
+        28
+      ],
+      "colors": 32,
+      "sha256": "bb89e485cbcf4fc49f7001739196e5418b951a1cca4843ab9af16599005d687a",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "ordinary_chain",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/ordinary_chain_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 3,
+      "source_bounds": [
+        43,
+        578,
+        479,
+        927
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        26,
+        21
+      ],
+      "colors": 24,
+      "sha256": "ecdbffda5fb88279a63ebe7804d0f716ee2cc7689377d3e5b776d69fe4c803d0",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "compression_sink",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/compression_sink_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 4,
+      "source_bounds": [
+        547,
+        588,
+        961,
+        924
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        34,
+        28
+      ],
+      "colors": 32,
+      "sha256": "9b8e27cc4a045c4f7a85b2d1b6a514e9ea62257fefb24101d72ef91ff07bed10",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "compression_sink",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/compression_sink_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 4,
+      "source_bounds": [
+        547,
+        588,
+        961,
+        924
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        26,
+        21
+      ],
+      "colors": 24,
+      "sha256": "f636827a6b8bf729077c73cc315f620c304a94433118a5118b71d0bd8bcf236b",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "cooling_breech",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/cooling_breech_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 5,
+      "source_bounds": [
+        1043,
+        622,
+        1493,
+        903
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        44,
+        27
+      ],
+      "colors": 32,
+      "sha256": "793a4e90bb27f1d260893a4a64b90ec13e2a304c72a731684e7e8ae43a2b12f6",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "cooling_breech",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/cooling_breech_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_02.png",
+      "source_sha256": "8c3cd69ff407858acb62a8ce67c3772cbe71e065c1aeac42715b3b932097bfbf",
+      "cell": 5,
+      "source_bounds": [
+        1043,
+        622,
+        1493,
+        903
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        19
+      ],
+      "colors": 24,
+      "sha256": "8511768590e9bedc3a9961963a59fe444151e94fa598f16878f7c17f3bee7b36",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "chain_sink",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/chain_sink_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 0,
+      "source_bounds": [
+        31,
+        117,
+        483,
+        440
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        39,
+        28
+      ],
+      "colors": 32,
+      "sha256": "bdc5a75704cbbf0914268d223ba6d8296b076d9b1df61d45ef854615f6a72b96",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "chain_sink",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/chain_sink_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 0,
+      "source_bounds": [
+        31,
+        117,
+        483,
+        440
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        29,
+        21
+      ],
+      "colors": 24,
+      "sha256": "5198648bdc59331de9f3bca323ee286171c23130c0617158359df72841472a3c",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "indexer",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/indexer_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 1,
+      "source_bounds": [
+        564,
+        104,
+        941,
+        440
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        31,
+        28
+      ],
+      "colors": 32,
+      "sha256": "83342eb715c9fdc8fa1bbf518f53d81d9cb28e0966e377c53314872ab4af7d53",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "indexer",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/indexer_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 1,
+      "source_bounds": [
+        564,
+        104,
+        941,
+        440
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        24,
+        21
+      ],
+      "colors": 24,
+      "sha256": "5f5db44e6bec3a16e20265c389f7a0999b2e040a81798dfa10bbc07b9402d9d0",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "radiator",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/radiator_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 2,
+      "source_bounds": [
+        1038,
+        114,
+        1484,
+        437
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        39,
+        28
+      ],
+      "colors": 32,
+      "sha256": "7301578f0523ee184090b82a60f5c69a19fb48f3fdd2f03b9b05e4ba34ec4af3",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "radiator",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/radiator_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 2,
+      "source_bounds": [
+        1038,
+        114,
+        1484,
+        437
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        29,
+        21
+      ],
+      "colors": 24,
+      "sha256": "1a4404f71410f3f2fbe73ea495fd5cc495592350db1ec139981bb3c97bddf5a0",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "reclaimer",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/reclaimer_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 3,
+      "source_bounds": [
+        83,
+        597,
+        480,
+        952
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        31,
+        28
+      ],
+      "colors": 32,
+      "sha256": "ef1785846f51319a00eed81f757291bf07d43d382232c0743f40ae87bbc58bf0",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "reclaimer",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/reclaimer_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 3,
+      "source_bounds": [
+        83,
+        597,
+        480,
+        952
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        23,
+        21
+      ],
+      "colors": 24,
+      "sha256": "849bf9e86b612a1c5e72519ec45098735d43d7a522eb3a4fda431259a444de2c",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "ember_core",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/ember_core_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 4,
+      "source_bounds": [
+        570,
+        576,
+        953,
+        952
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        29,
+        28
+      ],
+      "colors": 32,
+      "sha256": "5829e8991a7236ebb38086ac66433a5936d360a4afc99eca45b5d9685056c2ef",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "ember_core",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/ember_core_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 4,
+      "source_bounds": [
+        570,
+        576,
+        953,
+        952
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        21,
+        21
+      ],
+      "colors": 24,
+      "sha256": "190d880fd8840e1ffb6ab18d0fec11649f3016a0e76818a88fbc13523879cf50",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "loader",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/loader_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 5,
+      "source_bounds": [
+        1053,
+        583,
+        1479,
+        950
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        33,
+        28
+      ],
+      "colors": 32,
+      "sha256": "e83ddb395b03e477e60708ca2f46f178799153d431c7e8ca552910d5e2aa89bc",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "loader",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/loader_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_03.png",
+      "source_sha256": "9e3079175abdd9e36c17e88a5b6bdac4f2c3e753fde534188ecf8e487b33e5b2",
+      "cell": 5,
+      "source_bounds": [
+        1053,
+        583,
+        1479,
+        950
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        24,
+        21
+      ],
+      "colors": 24,
+      "sha256": "1b2768aca91e9f470e078abcca6840c218d70aac214ddfeae46a178ce9a6c357",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "supply",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/supply_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 0,
+      "source_bounds": [
+        62,
+        120,
+        467,
+        476
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        32,
+        28
+      ],
+      "colors": 32,
+      "sha256": "626e44f3007d917231e7d1de9cdf66573ede183e99510b3691e8879c96ce53b2",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "supply",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/supply_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 0,
+      "source_bounds": [
+        62,
+        120,
+        467,
+        476
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        24,
+        21
+      ],
+      "colors": 24,
+      "sha256": "b5ce53bfa51f1fc74e39a10ca5e027c062d18d2086f28225aea83caaaca168f9",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "coil",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/coil_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 1,
+      "source_bounds": [
+        531,
+        132,
+        962,
+        461
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        37,
+        28
+      ],
+      "colors": 32,
+      "sha256": "d71653c6657e7486a14658bbda8b50fd7f0e5d75723038eb386617d90afdbc54",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "coil",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/coil_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 1,
+      "source_bounds": [
+        531,
+        132,
+        962,
+        461
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        28,
+        21
+      ],
+      "colors": 24,
+      "sha256": "f8a019cb9211d51adea280871740336673fca0e53b523d7d24a59ae011dd11d8",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "capacitor",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/capacitor_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 2,
+      "source_bounds": [
+        1061,
+        76,
+        1469,
+        477
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        28,
+        28
+      ],
+      "colors": 32,
+      "sha256": "3598fe553d9547950bf1bdc0ba0278e3828a857a67b36054051c81445f34a4d3",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "capacitor",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/capacitor_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 2,
+      "source_bounds": [
+        1061,
+        76,
+        1469,
+        477
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        21,
+        21
+      ],
+      "colors": 24,
+      "sha256": "6dd69b59bad5f49538a865446d3de37eddfede7855590bf8c30e6efa4f7be080",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "rammer",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/rammer_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 3,
+      "source_bounds": [
+        35,
+        611,
+        483,
+        934
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        39,
+        28
+      ],
+      "colors": 32,
+      "sha256": "711ef6e68bbdada49d8de53f21ab2e36c87b4b833499ece17c38bd351324e3ec",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "rammer",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/rammer_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 3,
+      "source_bounds": [
+        35,
+        611,
+        483,
+        934
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        29,
+        21
+      ],
+      "colors": 24,
+      "sha256": "2034011a5a46c1f050af00e9bd0d451a1d580ef3b137f2d53a437a1b6b27e4a5",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "sequencer",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/sequencer_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 4,
+      "source_bounds": [
+        513,
+        569,
+        939,
+        938
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        32,
+        28
+      ],
+      "colors": 32,
+      "sha256": "6824f8091442430e01cbea9c4d187963fb886816bc6c39dc28370a932e9cd4f1",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "sequencer",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/sequencer_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 4,
+      "source_bounds": [
+        513,
+        569,
+        939,
+        938
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        24,
+        21
+      ],
+      "colors": 24,
+      "sha256": "5be02b3ddcbd660b9b608698fdde16e12546e6662c21e23d4965601c186eb19e",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "duplex",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/duplex_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 5,
+      "source_bounds": [
+        1000,
+        586,
+        1500,
+        930
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        41,
+        28
+      ],
+      "colors": 32,
+      "sha256": "b706b8dee6c2d665ecbddfe37c20f12196a1aed48a5e32358b14772b2eb05604",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "duplex",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/duplex_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_04.png",
+      "source_sha256": "ad80f99ffbe93976baabfa5101beeacc5e8c24286d2f9ee02e3b0ba488292ea5",
+      "cell": 5,
+      "source_bounds": [
+        1000,
+        586,
+        1500,
+        930
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        21
+      ],
+      "colors": 24,
+      "sha256": "7681124d54fe3c03589e1ca4477d600591b898ad03f344db39abe92a6f9d9f49",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "igniter",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/igniter_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 0,
+      "source_bounds": [
+        68,
+        143,
+        478,
+        425
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        41,
+        28
+      ],
+      "colors": 32,
+      "sha256": "a120ee48b672ec5c87a199682d9cef8c3434fa20bc11dd1b7a6a7b10fcbe8533",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "igniter",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/igniter_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 0,
+      "source_bounds": [
+        68,
+        143,
+        478,
+        425
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        21
+      ],
+      "colors": 24,
+      "sha256": "ce63d3d80b84aa2979049849ed5c00633cc87b5414fe1b324d5f64bdad3bc856",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "breaker",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/breaker_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 1,
+      "source_bounds": [
+        532,
+        105,
+        975,
+        441
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        37,
+        28
+      ],
+      "colors": 32,
+      "sha256": "077afacf2ad1b2f210746089a0d744a47018977fac4cd2ff6f85a7d380cdcbbc",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "breaker",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/breaker_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 1,
+      "source_bounds": [
+        532,
+        105,
+        975,
+        441
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        28,
+        21
+      ],
+      "colors": 24,
+      "sha256": "3ad6c1be3625a878ff5f943af7cd826d23307e4755479d2449108f2ba7e0e406",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "executioner",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/executioner_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 2,
+      "source_bounds": [
+        1043,
+        151,
+        1503,
+        418
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        44,
+        26
+      ],
+      "colors": 32,
+      "sha256": "8dd2987349f7bb804d01a6e0a71f5523033d127523bc707791ae3e3f535bdd8b",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "executioner",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/executioner_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 2,
+      "source_bounds": [
+        1043,
+        151,
+        1503,
+        418
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        17
+      ],
+      "colors": 24,
+      "sha256": "9048ef82f98a41124e2167bc720c85ce549cbbe90b01ed5ba802ef282a5bba5f",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "reserve",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/reserve_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 3,
+      "source_bounds": [
+        48,
+        556,
+        465,
+        908
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        33,
+        28
+      ],
+      "colors": 32,
+      "sha256": "827310e1acd63124260f7b5ebfcb464d32c5915b3a9b6d9ace1d687d8f794693",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "reserve",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/reserve_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 3,
+      "source_bounds": [
+        48,
+        556,
+        465,
+        908
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        25,
+        21
+      ],
+      "colors": 24,
+      "sha256": "98cafb34fe9f369ff38e0a062e4be2cb5b9ed93d2243072870d1c0c5d20f3bd6",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "resonator",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/resonator_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 4,
+      "source_bounds": [
+        502,
+        570,
+        1014,
+        936
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        39,
+        28
+      ],
+      "colors": 32,
+      "sha256": "ceda74a72d4fb4e030baba9fc97b81d3de538ae6b2cc6123b79534dd8111647b",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "resonator",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/resonator_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 4,
+      "source_bounds": [
+        502,
+        570,
+        1014,
+        936
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        29,
+        21
+      ],
+      "colors": 24,
+      "sha256": "5bee1ed0018b00cd78b146f67dc6bcd322e45b42c92dba3b4f384b8da53dd5fd",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tally",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tally_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 5,
+      "source_bounds": [
+        1070,
+        528,
+        1500,
+        925
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        30,
+        28
+      ],
+      "colors": 32,
+      "sha256": "47e2eb47dc3e29e271d94df838ce1557ddc596c796bd057c1ea3aaf83c7aaeff",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tally",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tally_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_05.png",
+      "source_sha256": "9ec006f03c1e81b8bf0bae88ffebd9d7003814b13809b3954db8b0876747a4cd",
+      "cell": 5,
+      "source_bounds": [
+        1070,
+        528,
+        1500,
+        925
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        23,
+        21
+      ],
+      "colors": 24,
+      "sha256": "4b37644e0673aa47d05bd3d66e34c1e3285529bd4e8e45d2af5cf7a5db517d6c",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "afterburner",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/afterburner_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 0,
+      "source_bounds": [
+        43,
+        136,
+        496,
+        445
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        41,
+        28
+      ],
+      "colors": 32,
+      "sha256": "3a329480f29ecfe19263ae885c9e72f228f99f349bfd45fd690f2b75d42d8f3e",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "afterburner",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/afterburner_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 0,
+      "source_bounds": [
+        43,
+        136,
+        496,
+        445
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        20
+      ],
+      "colors": 24,
+      "sha256": "2c413c45348c5601c82609a9871dd40e77771e825fea2f3ce1e699b74c723ccd",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "field_press",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/field_press_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 1,
+      "source_bounds": [
+        561,
+        45,
+        936,
+        449
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        26,
+        28
+      ],
+      "colors": 32,
+      "sha256": "e435657c3ee004e8d24d8bcdc3bdf64d5ae6b0e75144108b168addf589380b6a",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "field_press",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/field_press_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 1,
+      "source_bounds": [
+        561,
+        45,
+        936,
+        449
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        19,
+        21
+      ],
+      "colors": 24,
+      "sha256": "8620204dd087c495e0f5a4c948796a5cc101f09ae22229d42573d05b68288ace",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "overbore",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/overbore_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 2,
+      "source_bounds": [
+        1039,
+        144,
+        1491,
+        448
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        42,
+        28
+      ],
+      "colors": 32,
+      "sha256": "9bcdd9cf5a29c6f6fc2a4dca859f9a5468d310893d3290b523539c17870d08a0",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "overbore",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/overbore_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 2,
+      "source_bounds": [
+        1039,
+        144,
+        1491,
+        448
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        20
+      ],
+      "colors": 24,
+      "sha256": "9ef1e5e6ed9f9cdbe42ffe6c6f53f3d410b6850eb493e671d6b9113069c5e1ef",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "inferno",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/inferno_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 3,
+      "source_bounds": [
+        21,
+        568,
+        467,
+        954
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        32,
+        28
+      ],
+      "colors": 32,
+      "sha256": "b8918a44de3fa2fb37f8c6638c5dceff61a2f3e102566e78a811d10add0f1464",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "inferno",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/inferno_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 3,
+      "source_bounds": [
+        21,
+        568,
+        467,
+        954
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        24,
+        21
+      ],
+      "colors": 24,
+      "sha256": "7c25792384e1b87253f344828fb786bbdb6e7e0fc649c657e5097704b5a4b09f",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "arc_splitter",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/arc_splitter_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 4,
+      "source_bounds": [
+        544,
+        536,
+        928,
+        954
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        26,
+        28
+      ],
+      "colors": 32,
+      "sha256": "7e8e4312fd4c5e6577ac293b2cf30199a74ca5212ca418c9d9a31bbcbfcb2c11",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "arc_splitter",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/arc_splitter_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 4,
+      "source_bounds": [
+        544,
+        536,
+        928,
+        954
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        19,
+        21
+      ],
+      "colors": 24,
+      "sha256": "608db959aef102f1c0e5278696c89ccdfaefc8d5273a972e8b7a816b7ba47786",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "momentum",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/momentum_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 5,
+      "source_bounds": [
+        960,
+        636,
+        1526,
+        922
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        44,
+        22
+      ],
+      "colors": 32,
+      "sha256": "ce9164a93f61688d336a8752261495160aed6d68df4b01815bc194d8c3bb615a",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "momentum",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/momentum_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_06.png",
+      "source_sha256": "3a882e554c645bf405ea3db7c4d534aacd62f7155a624bb6e070ccfe55d05eab",
+      "cell": 5,
+      "source_bounds": [
+        960,
+        636,
+        1526,
+        922
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        15
+      ],
+      "colors": 24,
+      "sha256": "4f45b169dd61267cea33973724324a45bd4940bff4b19628d9a81b3150d0307e",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "triad",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/triad_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 0,
+      "source_bounds": [
+        68,
+        88,
+        482,
+        461
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        31,
+        28
+      ],
+      "colors": 32,
+      "sha256": "f1507aedbf5d460c9ef7704c24d4490a499523cc9f27acc6fed9dc56aec2864c",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "triad",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/triad_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 0,
+      "source_bounds": [
+        68,
+        88,
+        482,
+        461
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        23,
+        21
+      ],
+      "colors": 24,
+      "sha256": "7969a99cfed3603dd4a16bfd65ae78a08a5e1649b23ef67e982140bc115f3a07",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_fire_add",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_fire_add_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 1,
+      "source_bounds": [
+        555,
+        116,
+        956,
+        475
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        31,
+        28
+      ],
+      "colors": 32,
+      "sha256": "855c5365bafacd5990720f605078ef49c92126bdae900e9935a2265d9a19a09f",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_fire_add",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_fire_add_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 1,
+      "source_bounds": [
+        555,
+        116,
+        956,
+        475
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        23,
+        21
+      ],
+      "colors": 24,
+      "sha256": "569a76a03a52e7715ca739372e3f95e0210efcfc473d0a9e26a496d34c40aed3",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_shock_add",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_shock_add_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 2,
+      "source_bounds": [
+        1093,
+        73,
+        1443,
+        477
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        24,
+        28
+      ],
+      "colors": 32,
+      "sha256": "b8ed750f39cac370fd804d2a8ae27c5d7be7e374bad14c46486fe6c1da9be0d9",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_shock_add",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_shock_add_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 2,
+      "source_bounds": [
+        1093,
+        73,
+        1443,
+        477
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        18,
+        21
+      ],
+      "colors": 24,
+      "sha256": "fe55f82c4a922e71297d0f581d388a4cec86406fa46bfe742bc9fd3e14dd3fb0",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_multi_add",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_multi_add_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 3,
+      "source_bounds": [
+        35,
+        558,
+        506,
+        971
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        32,
+        28
+      ],
+      "colors": 32,
+      "sha256": "c9b76f23adcc871ca8accc4221838930a751b4c1401c46e7e5e73e696e5411f0",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_multi_add",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_multi_add_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 3,
+      "source_bounds": [
+        35,
+        558,
+        506,
+        971
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        24,
+        21
+      ],
+      "colors": 24,
+      "sha256": "01390d1a9493979562b170be28015d7bd51cd978d0e13332f68ddae2fdc5b121",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_single_add",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_single_add_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 4,
+      "source_bounds": [
+        572,
+        584,
+        964,
+        959
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        29,
+        28
+      ],
+      "colors": 32,
+      "sha256": "da1a86236507acfbed1a52515cc544a80de55eaf39258263893a756d11bcf08c",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_single_add",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_single_add_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 4,
+      "source_bounds": [
+        572,
+        584,
+        964,
+        959
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        22,
+        21
+      ],
+      "colors": 24,
+      "sha256": "3ab8155459a1c20ace8ae443b97b81a51182e7705f4e9d1119542cac24c3a98c",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_finisher_add",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_finisher_add_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 5,
+      "source_bounds": [
+        1011,
+        605,
+        1501,
+        964
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        38,
+        28
+      ],
+      "colors": 32,
+      "sha256": "3cff777d1a9b31f8f40cec9c9e75549ec869a42d871e1efa2d76296652cc1991",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_finisher_add",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_finisher_add_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_07.png",
+      "source_sha256": "7ec3944a1ed7b9e6ead373414932412c99ad9ad7785a2a54eda6bf4e998d96b6",
+      "cell": 5,
+      "source_bounds": [
+        1011,
+        605,
+        1501,
+        964
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        29,
+        21
+      ],
+      "colors": 24,
+      "sha256": "ae2b8878cace9ac67832499c5e173827292adab1fd812e4b871a173d6f19f364",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_single_mult",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_single_mult_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 0,
+      "source_bounds": [
+        47,
+        137,
+        488,
+        441
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        41,
+        28
+      ],
+      "colors": 32,
+      "sha256": "900e0231adb87f14675d2abb9c2dd08076de35501a540f787741a9f41f98627b",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_single_mult",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_single_mult_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 0,
+      "source_bounds": [
+        47,
+        137,
+        488,
+        441
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        21
+      ],
+      "colors": 24,
+      "sha256": "69277805dd26bbcfe09e9f8b664a494f929c848fa56efded73cd21bf8fd5e15f",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_hot_mult",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_hot_mult_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 1,
+      "source_bounds": [
+        556,
+        87,
+        983,
+        444
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        33,
+        28
+      ],
+      "colors": 32,
+      "sha256": "aca0a5d4c8969d59662fc09ec15f4e33af374cce0996bf7359c4c69aca025c3a",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_hot_mult",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_hot_mult_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 1,
+      "source_bounds": [
+        556,
+        87,
+        983,
+        444
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        25,
+        21
+      ],
+      "colors": 24,
+      "sha256": "38c4e4d5108703a87c280cabdec15b78c0cb299cc3ed6c62c539521a5fd00bc9",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_low_mult",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_low_mult_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 2,
+      "source_bounds": [
+        1078,
+        97,
+        1463,
+        444
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        31,
+        28
+      ],
+      "colors": 32,
+      "sha256": "9834e9adda7a05a791349d271c330788755a30abf4817d048960095299a4b96a",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_low_mult",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_low_mult_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 2,
+      "source_bounds": [
+        1078,
+        97,
+        1463,
+        444
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        23,
+        21
+      ],
+      "colors": 24,
+      "sha256": "ba72be0ea29f0ddc078299ab7e1d00467f56465575d826df7b7db0ba9a9b1f96",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_control_mult",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_control_mult_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 3,
+      "source_bounds": [
+        41,
+        565,
+        488,
+        937
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        34,
+        28
+      ],
+      "colors": 32,
+      "sha256": "bbc1efc9dc06ef4a805df26c8b927e17e3044685cd212d1f842d1f54f9c17798",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_control_mult",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_control_mult_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 3,
+      "source_bounds": [
+        41,
+        565,
+        488,
+        937
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        25,
+        21
+      ],
+      "colors": 24,
+      "sha256": "8280d383bf2fc87a01d5b4ae267338731a82d32fc6c5911688257e3ede916d6f",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_fire_deck",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_fire_deck_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 4,
+      "source_bounds": [
+        508,
+        567,
+        1012,
+        938
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        38,
+        28
+      ],
+      "colors": 32,
+      "sha256": "2f99e94fe79372ade7a36361ad87cfd0004b7772a16f63e602eac8033413edb4",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_fire_deck",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_fire_deck_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 4,
+      "source_bounds": [
+        508,
+        567,
+        1012,
+        938
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        29,
+        21
+      ],
+      "colors": 24,
+      "sha256": "9c4a829231d06d075955317752305f55b856ce6cca71cea90edd6a21718eaf36",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_variety",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_variety_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 5,
+      "source_bounds": [
+        1040,
+        606,
+        1507,
+        927
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        41,
+        28
+      ],
+      "colors": 32,
+      "sha256": "f36f87f1451e0d9b85e141858a107e164975bfa7e08ccb15ff9668717e477181",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_variety",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_variety_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_08.png",
+      "source_sha256": "cd45779790a0bfd19794fa26398fa40ca08a671d36e7d1c4b6019905cdf67461",
+      "cell": 5,
+      "source_bounds": [
+        1040,
+        606,
+        1507,
+        927
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        30,
+        21
+      ],
+      "colors": 24,
+      "sha256": "1a5a8c968689283447337991a0c687d31f75da5e4c08199a9a51a80cfce57f24",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_fire_growth",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_fire_growth_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_09.png",
+      "source_sha256": "0ed3bbd18774cb1e58e4a30a12183085ee54dbd70a066bf48f651a1881be7fd6",
+      "cell": 0,
+      "source_bounds": [
+        57,
+        90,
+        477,
+        463
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        32,
+        28
+      ],
+      "colors": 32,
+      "sha256": "29578969faccc724a64db8404b32e5f24c123dc4348da65b8c1951035a97800a",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_fire_growth",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_fire_growth_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_09.png",
+      "source_sha256": "0ed3bbd18774cb1e58e4a30a12183085ee54dbd70a066bf48f651a1881be7fd6",
+      "cell": 0,
+      "source_bounds": [
+        57,
+        90,
+        477,
+        463
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        24,
+        21
+      ],
+      "colors": 24,
+      "sha256": "0c211f082b4c14802d4dca489d111c4fddbcbd8f5741ca2a113be68ee42e7b8f",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_fire_burn",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_fire_burn_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_09.png",
+      "source_sha256": "0ed3bbd18774cb1e58e4a30a12183085ee54dbd70a066bf48f651a1881be7fd6",
+      "cell": 1,
+      "source_bounds": [
+        546,
+        98,
+        998,
+        463
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        35,
+        28
+      ],
+      "colors": 32,
+      "sha256": "3d3bd5b97f71943b404df9b3d1f4456c67070dc80783cb02d4af5e32064bfb9e",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_fire_burn",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_fire_burn_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_09.png",
+      "source_sha256": "0ed3bbd18774cb1e58e4a30a12183085ee54dbd70a066bf48f651a1881be7fd6",
+      "cell": 1,
+      "source_bounds": [
+        546,
+        98,
+        998,
+        463
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        26,
+        21
+      ],
+      "colors": 24,
+      "sha256": "060af10102e265ec1f129b73354fca8ed52a9fa387482cce5248e8bcbac6281b",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_burning_mult",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_burning_mult_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_09.png",
+      "source_sha256": "0ed3bbd18774cb1e58e4a30a12183085ee54dbd70a066bf48f651a1881be7fd6",
+      "cell": 2,
+      "source_bounds": [
+        1067,
+        92,
+        1462,
+        463
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        30,
+        28
+      ],
+      "colors": 32,
+      "sha256": "3b6aa782b223cef42a28184b5ca696fd619a2c3c17e9e4679cd60b108c85be00",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_burning_mult",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_burning_mult_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_09.png",
+      "source_sha256": "0ed3bbd18774cb1e58e4a30a12183085ee54dbd70a066bf48f651a1881be7fd6",
+      "cell": 2,
+      "source_bounds": [
+        1067,
+        92,
+        1462,
+        463
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        22,
+        21
+      ],
+      "colors": 24,
+      "sha256": "e4bcb271c06bb4c334725fba38030347462949d8bac6380597bdae3b55f1b232",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_copy",
+      "kind": "card",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_copy_card.png",
+      "source": "art_source/parts/redesign_20261120/batch_09.png",
+      "source_sha256": "0ed3bbd18774cb1e58e4a30a12183085ee54dbd70a066bf48f651a1881be7fd6",
+      "cell": 3,
+      "source_bounds": [
+        50,
+        574,
+        472,
+        930
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "object_size": [
+        33,
+        28
+      ],
+      "colors": 32,
+      "sha256": "6565efe1289ebb6502188dd5c5fd09ada73d5ffdd8b36beb65c580de71f0b15c",
+      "alpha": "binary; threshold128 removes generated faint background"
+    },
+    {
+      "id": "tag_copy",
+      "kind": "badge",
+      "file": "새-게임-프로젝트/assets/art/parts_redesign_20261120/tag_copy_badge.png",
+      "source": "art_source/parts/redesign_20261120/batch_09.png",
+      "source_sha256": "0ed3bbd18774cb1e58e4a30a12183085ee54dbd70a066bf48f651a1881be7fd6",
+      "cell": 3,
+      "source_bounds": [
+        50,
+        574,
+        472,
+        930
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "object_size": [
+        25,
+        21
+      ],
+      "colors": 24,
+      "sha256": "d30c2b3442eff2d7349eab8cc3877f458c886b6843033a814fca951bf7e7042b",
+      "alpha": "binary; threshold128 removes generated faint background"
+    }
+  ]
+}

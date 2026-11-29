@@ -3,7 +3,12 @@
 [ext_resource type="Font" path="res://redesign/combat_pixel_font.tres" id="font"]
 [ext_resource type="Texture2D" path="res://assets/ui/line_theme_20261101/px_slate.png" id="button"]
 [ext_resource type="Texture2D" path="res://assets/ui/line_theme_20261101/px_disabled.png" id="disabled"]
-[ext_resource type="Texture2D" path="res://assets/ui/line_theme_20261101/px_fire.png" id="primary"]
+
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_normal.tres" id="steel_normal"]
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_hover.tres" id="steel_hover"]
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_pressed.tres" id="steel_pressed"]
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_disabled.tres" id="steel_disabled"]
+[ext_resource type="StyleBox" path="res://redesign/ui/primary_focus.tres" id="steel_focus"]
 
 [sub_resource type="StyleBoxTexture" id="action"]
 texture = ExtResource("button")
@@ -78,46 +83,8 @@ content_margin_right = 16.0
 content_margin_bottom = 12.0
 anti_aliasing = false
 
-[sub_resource type="StyleBoxTexture" id="primary"]
-texture = ExtResource("primary")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
 
-[sub_resource type="StyleBoxTexture" id="primary_hover"]
-texture = ExtResource("primary")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-modulate_color = Color(1.25, 1.25, 1.25, 1)
 
-[sub_resource type="StyleBoxTexture" id="primary_pressed"]
-texture = ExtResource("primary")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-modulate_color = Color(0.8, 0.8, 0.8, 1)
 
 [resource]
 default_font = ExtResource("font")
@@ -151,17 +118,22 @@ ActionButton/constants/min_width = 96
 ActionButton/constants/max_width = 216
 ActionButton/constants/touch_height = 44
 PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(0.894118, 0.866667, 0.792157, 1)
+PrimaryButton/colors/font_hover_color = Color(0.945098, 0.913725, 0.831373, 1)
+PrimaryButton/colors/font_pressed_color = Color(0.807843, 0.772549, 0.698039, 1)
+PrimaryButton/colors/font_hover_pressed_color = Color(0.807843, 0.772549, 0.698039, 1)
+PrimaryButton/colors/font_focus_color = Color(0.945098, 0.913725, 0.831373, 1)
+PrimaryButton/colors/font_disabled_color = Color(0.384314, 0.411765, 0.392157, 1)
+PrimaryButton/styles/normal = ExtResource("steel_normal")
+PrimaryButton/styles/hover = ExtResource("steel_hover")
+PrimaryButton/styles/pressed = ExtResource("steel_pressed")
+PrimaryButton/styles/hover_pressed = ExtResource("steel_pressed")
+PrimaryButton/styles/disabled = ExtResource("steel_disabled")
+PrimaryButton/styles/focus = ExtResource("steel_focus")
 PrimaryButton/font_sizes/font_size = 16
 PrimaryButton/constants/min_width = 96
 PrimaryButton/constants/max_width = 216
 PrimaryButton/constants/touch_height = 44
-PrimaryButton/colors/font_color = Color(0.109804, 0.035294, 0.011765, 1)
-PrimaryButton/colors/font_hover_color = Color(0.109804, 0.035294, 0.011765, 1)
-PrimaryButton/colors/font_pressed_color = Color(0.109804, 0.035294, 0.011765, 1)
-PrimaryButton/colors/font_focus_color = Color(0.109804, 0.035294, 0.011765, 1)
-PrimaryButton/styles/normal = SubResource("primary")
-PrimaryButton/styles/hover = SubResource("primary_hover")
-PrimaryButton/styles/pressed = SubResource("primary_pressed")
 IconButton/base_type = &"Button"
 IconButton/constants/min_width = 44
 IconButton/constants/max_width = 44

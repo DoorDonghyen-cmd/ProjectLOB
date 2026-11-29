@@ -25,6 +25,9 @@ func on_screen(control: Control) -> bool:
 func stored_prefs() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(Prefs.SAVE))
 
+func visible_copy() -> String:
+	return "\n".join(PackedStringArray(window().find_children("*", "Label", true, false).filter(func(item): return item.is_visible_in_tree()).map(func(item): return str(item.text)))).replace(char(0x2060), "")
+
 func escape() -> void:
 	var event := InputEventAction.new()
 	event.action = "ui_cancel"; event.pressed = true
@@ -73,6 +76,7 @@ func run() -> void:
 		await tap("first_guide" if find("first_guide").is_visible_in_tree() else "guide")
 		shell = window()
 		check(find("FirstGuide") != null and find("GuideStep3") != null and find("GuideFlow") != null, "guide shows three steps and the climb flow " + suffix)
+		check(visible_copy().contains("탑 정상") and not visible_copy().contains("다섯 구역"), "title guide does not hard-code an obsolete region count " + suffix)
 		check(shell != null and on_screen(shell.get_node("%Frame")), "guide frame on screen " + suffix)
 		check(shell != null and shell.get_node("%Frame").size.y < extent.y - 40 or extent.y < 500, "guide window shrinks to its content " + suffix)
 		await capture("guide_" + suffix)
@@ -81,6 +85,8 @@ func run() -> void:
 		# 게임 규칙
 		await tap("rules")
 		shell = window()
+		check(visible_copy().contains("다시 섞어 재장전") and not visible_copy().contains("비상 보급"), "title rules describe current recycling " + suffix)
+		check(visible_copy().contains("탄창 교체: 새 탄창 장전") and not visible_copy().contains("탄창 교체: 적"), "title help does not present the training placeholder's reload cost " + suffix)
 		check(find("RulesDialog") != null and find("RulesDialog").get_child_count() >= 10, "rules show the five headed rows " + suffix)
 		check(shell != null and on_screen(shell.get_node("%Frame")), "rules frame on screen " + suffix)
 		await capture("rules_" + suffix)
@@ -107,12 +113,25 @@ func run() -> void:
 	c.profile.lore = [1, 2, 3, 4, 6, 7, 10]
 	c.profile.cores = 45
 	await mount(c)
-	await tap("settings")
+	var saved_rules_state := JSON.stringify([c.s, c.model.s])
+	host._rules(); await settle()
+	var recycle: bool = preload("res://redesign/ammo_reserve.gd").recycling(c.model.s)
+	check(visible_copy().contains("다시 섞어 재장전") if recycle else visible_copy().contains("비상 보급"), "earned historical run keeps its own ammo rules")
+	check(visible_copy().contains("탄창 교체: 적 %d행동" % host.model.reload_cost()), "active-run help uses actual weapon/part reload cost")
+	await escape()
+	check(JSON.stringify([c.s, c.model.s]) == saved_rules_state, "rules are read-only for the existing save")
+	# 2026-11-14: the map header keeps 빌드 and 메뉴; 설정 and 기록실 open from 메뉴.
+	check(not find("settings").visible and not find("city_archive").visible, "map header keeps only 빌드 and 메뉴")
+	await tap("menu")
+	await tap("map_menu_settings")
 	check(window() != null and find("PipeMapScreen") != null, "map settings opens the common window over the map")
 	await escape()
 	check(window() == null and find("PipeMapScreen") != null, "Esc returns to the map")
-	await tap("city_archive")
-	check(find("WorkspaceOverlay") != null and find("city_lore_10") != null and find("city_lore_locked_5") != null, "found and missing records")
+	await tap("menu")
+	await tap("map_menu_archive")
+	check(find("WorkspaceOverlay") != null, "archive overlay open")
+	check(find("city_lore_10") != null, "found record 10 listed")
+	check(find("city_lore_locked_5") != null, "missing record 5 listed")
 	check(find("RecordTitle").text == str(Lore.entry(10).title), "reader opens on the latest found record")
 	await tap("city_lore_2")
 	check(find("StoryRecordText").text == str(Lore.entry(2).text) and find("RecordMeta").text.contains("1구역") and find("RecordMeta").text.contains("조우"), "tapping a record reads it with region and source")
@@ -134,7 +153,7 @@ func run() -> void:
 		await tap("settings")
 		check(window() != null and find("SettingsDialog") != null, "settings opens from the saved title %dx%d" % [extent.x, extent.y])
 		await escape()
-	# 등반 설정 (equipment): no preference row while hidden.
+	# 원정 설정 (equipment): no preference row while hidden.
 	root.size = Vector2i(1280, 800)
 	await mount_title()
 	host._open_preparation(false)

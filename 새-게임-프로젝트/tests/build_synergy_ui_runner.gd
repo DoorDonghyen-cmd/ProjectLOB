@@ -31,7 +31,7 @@ func _run() -> void:
 		await tap("fire")
 		check(screen.model.s.prepared == ["bore", "pierce"], "real shot earns public reservation")
 		var reservation = screen.find_child("ReservationStatus", true, false)
-		check(reservation != null and reservation.is_visible_in_tree() and reservation.text.contains("소이탄 / 철갑탄"), "earned reservation is visible with actual names")
+		check(reservation != null and reservation.is_visible_in_tree() and reservation.text.contains("소이 / 관통"), "earned reservation is visible with actual names")
 		check(Rect2(Vector2.ZERO, screen.get_viewport_rect().size).encloses(reservation.get_global_rect()), "reserved hand promise stays on screen")
 		check(screen.last_presentation.shown_enemies == screen.model.s.enemies, "new bullet and part presentation ends at model state")
 		await capture("reservation_earned_%d" % resolution.x)

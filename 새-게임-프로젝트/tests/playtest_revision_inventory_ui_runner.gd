@@ -70,7 +70,7 @@ func run() -> void:
 		var restored=Campaign.new()
 		check(restored.restore() and restored.model.s.deck==screen.model.s.deck and restored.s.inventory_version==1,"purchase autosave exact")
 		screen._ammo_bag();await settle()
-		check(screen.find_child("StateHint",true,false).text.contains("휴대 32/32장") and screen.find_child("StateHint",true,false).text.contains("비상 기본탄"),"bag separates capacity and emergency supply")
+		check(screen.find_child("StateHint",true,false).text.contains("휴대 32/32장") and screen.find_child("StateHint",true,false).text.contains("비상 일반탄"),"bag separates capacity and emergency supply")
 		await capture("bag_%dx%d"%[resolution.x,resolution.y]);await press("workspace_close")
 		await enter_workshop()
 		await capture("workshop_%dx%d"%[resolution.x,resolution.y])

@@ -5,6 +5,18 @@ const SHIELD=preload("res://assets/art/surface_fx_20261106/shield.png")
 const FIRE=preload("res://assets/art/surface_fx_20261106/fire.png")
 const FIRE_COLOR:=Color("e99b73")
 
+static func armor_contact(packet: Dictionary, kind: String = "shot") -> String:
+	if kind!="shot" or packet.has("wreckage_hit"): return ""
+	if int(packet.get("armor_removed",0))>0: return "shatter"
+	if int(packet.get("damage",0))<=0: return ""
+	var math: Dictionary=packet.get("math",{})
+	if int(math.get("armor_before",0))<=0: return ""
+	var hits := int(math.get("hits",packet.get("hits",1)))
+	if hits<=int(packet.get("blocked_hits",0)): return ""
+	if int(math.get("armor",0))<=0 and int(packet.get("pen",0))>0: return "pierce"
+	if int(math.get("armor_percent",0))>=40: return "resisted"
+	return "metal"
+
 static func resolve(packet: Dictionary, kind: String="shot") -> Dictionary:
 	var math:Dictionary=packet.get("math",{})
 	var damage:=int(packet.get("damage",0))
@@ -15,7 +27,7 @@ static func resolve(packet: Dictionary, kind: String="shot") -> Dictionary:
 	var transferred:=kind in ["burn_transfer","spread"] and int(packet.get("transferred",0))>0
 	var fire:=burn or transferred or int(packet.get("burn_added",0))>0
 	var hit:bool=(damage>0 or packet.has("wreckage_hit")) and not bool(packet.get("intercept",false))
-	return {"kind":kind,"contact":hit,"shield":shield,"broken":shield and int(packet.get("barrier",1))==0,"metal":metal,"chips":chips,"fire":fire,"burn":burn,"transfer":transferred,"ground":bool(packet.get("ground",false)),"intercept":bool(packet.get("intercept",false))}
+	return {"armor_contact":armor_contact(packet,kind),"kind":kind,"contact":hit,"shield":shield,"broken":shield and int(packet.get("barrier",1))==0,"metal":metal,"chips":chips,"fire":fire,"burn":burn,"transfer":transferred,"ground":bool(packet.get("ground",false)),"intercept":bool(packet.get("intercept",false))}
 
 static func frame(index: int, cell: Vector2, columns: int) -> Rect2:
 	return Rect2(Vector2(index%columns,index/columns)*cell,cell)
@@ -28,7 +40,7 @@ static func fire(canvas: CanvasItem, foot: Vector2, clock: float, scale_value: f
 	var index:=posmod(floori(clock*12),12)
 	canvas.draw_texture_rect_region(FIRE,Rect2((foot-Vector2(32,56)*scale_value).round(),(Vector2(64,64)*scale_value).round()),frame(index,Vector2(64,64),4),Color(1,1,1,alpha))
 
-static func draw(canvas: CanvasItem, point: Vector2, progress: float, info: Dictionary, reduced: bool, camera: Transform2D) -> void:
+static func draw(canvas: CanvasItem, point: Vector2, progress: float, info: Dictionary, reduced: bool, camera: Transform2D, material: String="body") -> void:
 	if info.is_empty() or progress>=1:return
 	var alpha:=1.0-clampf(progress,0,1)
 	if info.shield:
@@ -45,20 +57,48 @@ static func draw(canvas: CanvasItem, point: Vector2, progress: float, info: Dict
 				for side in [-1,1]:
 					var at:Vector2=(point+Vector2(4+progress*14,side*(9+progress*23))).snapped(Vector2(2,2))
 					canvas.draw_polyline(PackedVector2Array([at+Vector2(-5,-4),at+Vector2(1,-4),at+Vector2(5,3)]),Color("b2cfcd",alpha),2,false)
-	if info.contact and not info.burn and not reduced:
+	var metallic: bool=bool(info.metal) or material=="metal"
+	if info.contact and not info.burn and not reduced and not metallic:
+		body_contact(canvas,point,progress)
+	if info.contact and not info.burn and not reduced and metallic:
 		var scale_value:=0.62 if info.metal else 0.40
+		if info.get("armor_contact","")=="resisted": scale_value=0.34
 		var index:=mini(28,floori(progress*29))
 		canvas.draw_texture_rect_region(METAL,Rect2((point-Vector2(116,60)*scale_value).round(),(Vector2(152,100)*scale_value).round()),frame(index,Vector2(152,100),5),Color(1,1,1,0.95 if info.metal else 0.75))
-		if info.metal:
+		if metallic and info.get("armor_contact","")!="pierce":
 			# Ricochets escape the numeric glyph footprint, away from the surface.
 			for i in range(4):
 				var direction:=Vector2.from_angle(PI-0.7+i*0.46)
 				var start:Vector2=(point+direction*(14+progress*42)).snapped(Vector2(2,2))
 				canvas.draw_line(start,(start+direction*(3+7*alpha)).snapped(Vector2(2,2)),Color("d9c99f",alpha),2,false)
+		if info.get("armor_contact","")=="pierce":
+			# A forward puncture, not a plate breaking off. Parts retain their hue.
+			for side in [-1,1]:
+				var from: Vector2=(point+Vector2(3,side*3)).snapped(Vector2(2,2))
+				var to: Vector2=(point+Vector2(8+progress*24,side*(3+progress*6))).snapped(Vector2(2,2))
+				canvas.draw_line(from,to,Color("e0c89b",alpha),2,false)
+			canvas.draw_rect(Rect2((point+Vector2(-2,-2)).snapped(Vector2(2,2)),Vector2(4,4)),Color("f0dfb8",alpha))
 	if info.intercept and progress<0.5:
 		for side in [-1,1]:canvas.draw_rect(Rect2((point+Vector2(-progress*20,side*progress*14)).round(),Vector2(4,2)),Color("d6d4ba",alpha))
+	if info.chips and not reduced:
+		for piece in range(3):
+			var at: Vector2=(point+Vector2((piece-1)*(6+progress*15),-5+progress*progress*32)).snapped(Vector2(2,2))
+			canvas.draw_rect(Rect2(at,Vector2(4,2) if piece==1 else Vector2(2,4)),Color("a9b1ab",alpha))
 	if info.fire:
 		fire(canvas,point+Vector2(0,12),progress,0.9 if info.burn else 0.7,alpha,reduced)
+
+static func body_contact(canvas: CanvasItem, point: Vector2, progress: float) -> void:
+	# A short cloth/dust burst. Hard shells retain the existing sharp spark atlas.
+	var fade:=1.0-smoothstep(0.18,0.90,progress)
+	if fade<=0.0:return
+	if progress<0.16:
+		canvas.draw_rect(Rect2((point-Vector2(2,2)).snapped(Vector2(2,2)),Vector2(4,4)),Color("e5d5b8",1.0-progress/0.16))
+	for i in range(6):
+		var direction:=Vector2.from_angle(-2.9+float(i)*0.86)
+		var spread:=1.0-pow(1.0-clampf(progress,0.0,1.0),3.0)
+		var at: Vector2=(point+direction*(5.0+spread*(13.0+float(i%3)*4.0))+Vector2(0,progress*progress*13.0)).snapped(Vector2(2,2))
+		var color:=Color("a99780" if i%2==0 else "73695c",fade*0.82)
+		canvas.draw_rect(Rect2(at,Vector2(4,2) if i%2==0 else Vector2(2,4)),color)
 
 static func zone_layout(left: float, right: float, foot_y: float) -> Array:
 	var result:Array=[]

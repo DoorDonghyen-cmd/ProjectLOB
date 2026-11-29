@@ -100,6 +100,26 @@ func run() -> void:
 	# Baseline entry path, not a directly instantiated replacement screen.
 	await super.touch("new_run_setup")
 	check(screen.page=="loadout","title enters authored equipment")
+	root.size = Vector2i(844, 390)
+	await settle()
+	check(screen.selected_weapon_id == "single" and screen.selected_outfit_id == "work", "first preparation selects Rivet and worn workwear")
+	await touch("weapon_select_amplifier")
+	var lock := screen.find_child("UnlockCondition", true, false) as Label
+	check(lock != null and lock.text.contains("1구역 관문"), "touching a locked gun explains its goal")
+	check(screen.selected_weapon_id == "single" and not screen.find_child("weapon_select_amplifier", true, false).button_pressed, "locked gun keeps the active weapon")
+	await capture("equipment_weapon_unlock_condition")
+	await touch("DialogClose")
+	await touch("outfit_select_expedition")
+	lock = screen.find_child("UnlockCondition", true, false) as Label
+	check(lock != null and lock.text.contains("4회 더 완주") and screen.selected_outfit_id == "work", "locked outfit explains remaining clears")
+	await capture("equipment_outfit_unlock_condition")
+	await touch("DialogClose")
+	screen._start("amplifier", false)
+	check(screen.page == "loadout", "the normal launch refuses a locked weapon")
+	# Keep the all-pairs geometry and real launch checks in the existing developer mode.
+	screen.preferences.data.dev_tools = true
+	screen._open_preparation(false)
+	await settle()
 	for scale in ([] if OS.get_environment("QA_EQUIPMENT_LAUNCH_ONLY")=="1" else [0.9,1.0,1.1]):
 		screen.preferences.data.text_scale=scale
 		for extent in [Vector2i(1280,800),Vector2i(1280,591),Vector2i(1170,540),Vector2i(2340,1080),Vector2i(2340,960),Vector2i(1008,454),Vector2i(844,390)]:
@@ -163,6 +183,10 @@ func run() -> void:
 			if gun!="amplifier":check(visible.FireMode==screen.model.MagazineTrial.pulse(screen.model.s),"displayed base cadence equals actual new campaign "+gun+"/"+outfit)
 			var expected := Campaign.new()
 			expected.start(gun,817263,screen.selected_difficulty,screen.selected_loadout_id,screen.CampaignContent.RouteMap.VERSION,outfit,true)
+			# 2026-11-15: every new run climbs its gun's N대 ladder (ascension.gd); 기본 원정 = the old rules.
+			expected.begin_ascension()
+			# 2026-11-27: a new run from the title loads its specials by hand (special_hand.gd).
+			preload("res://redesign/live_campaign.gd").prepare_hand_bag(expected.model.s)
 			expected.normalize_for_save()
 			screen.campaign.normalize_for_save()
 			check(expected.s==screen.campaign.s and expected.model.serialized_state()==screen.model.serialized_state(),"launch retains campaign/model/RNG rules "+gun+"/"+outfit)
@@ -193,7 +217,10 @@ func run() -> void:
 	var capacity_rule: Label=screen.find_child("OutfitCapacityRule",true,false)
 	check(capacity_rule!=null and capacity_rule.text.contains("덱 ") and capacity_rule.text.contains("공방 확장"),"outfit minimum and expansion are available in details")
 	var seen: Array = []
-	for ammo in MagazineBuild.start_deck(screen.selected_weapon_id):
+	# 탄환 v3 (2026-11-28): the preview shows the hand-loading bag a new run prepares (gun starters).
+	var bag := {"deck": MagazineBuild.start_deck(screen.selected_weapon_id), "gun": screen.selected_weapon_id}
+	load("res://redesign/live_campaign.gd").prepare_hand_bag(bag, true)
+	for ammo in bag.deck:
 		if seen.has(ammo): continue
 		seen.append(ammo)
 		var caption := screen.find_child("StartingRound_"+str(ammo),true,false) as Label

@@ -25,9 +25,9 @@ func run() -> void:
 		await mount(shop)
 		host.city_ui.shop_selection = 2; host.redraw(); await settle()
 		var kind := find("Kind") as Label
-		check(kind != null and kind.text == "파츠 · 총열", "shop label 파츠 · 총열 " + suffix + " (" + (kind.text if kind != null else "none") + ")")
+		check(kind != null and kind.text == "일반 · 총열", "shop details keep grade and 총열 type " + suffix + " (" + (kind.text if kind != null else "none") + ")")
 		await capture("shop_type_" + suffix)
-		await tap("Details")
+		await tap_product()
 		var window := find("PartDetails")
 		var subtitle: Label = window.get_meta("dialog").get_node("%Subtitle") if window != null else null
 		check(subtitle != null and subtitle.text == "일반 · 총열", "details subtitle 일반 · 총열 " + suffix)
