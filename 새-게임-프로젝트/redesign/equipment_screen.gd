@@ -100,7 +100,7 @@ func _show_unlock(id: String, condition: String) -> void:
 
 func refresh() -> void:
 	# New runs use 파츠 등급 v3 and its tuned gun values (gun_balance_v3.gd); training keeps the authored ones.
-	var gun: Dictionary = Content.weapon_spec({"gun":host.selected_weapon_id,"weapon_version":1,"combat_revision":0 if host.preparation_training else Content.COMBAT_REVISION,"parts_version":0 if host.preparation_training else Content.PartsV3.VERSION})
+	var gun: Dictionary = Content.weapon_spec({"gun":host.selected_weapon_id,"weapon_version":1,"combat_revision":0 if host.preparation_training else Content.COMBAT_REVISION,"parts_version":0 if host.preparation_training else Content.PartsV3.VERSION,"ammo_v3":Content.AmmoV3.VERSION if _v3_preview() else 0})
 	var outfit_id: String = "work" if host.preparation_training else host.selected_outfit_id
 	var outfit: Dictionary = Content.OUTFITS[outfit_id]
 	%WeaponName.text = gun.name
@@ -118,7 +118,7 @@ func refresh() -> void:
 	%OutfitName.text = outfit.name
 	%OutfitSummary.text = "손패 %d장 · 교환 %d회" % [outfit.hand, outfit.exchange]
 	if not host.preparation_training:
-		%WeaponIdentity.text = preload("res://redesign/gun_balance_v3.gd").identity(host.selected_weapon_id, {"single":"공격탄 피해 +1","burst":"같은 적 3회 적중 시 +4","scatter":"탄마다 무작위 표적","heavy":"과열 뒤 1발 강행","amplifier":"단발 효과 2배 · 처치 연속","rewinder":"냉각하면 남은 탄 순서 반대 · 첫 발 ×3","deadbolt":"무작위 1발 ×3 · 그 탄은 못 빼냄"}[host.selected_weapon_id])
+		%WeaponIdentity.text = preload("res://redesign/gun_balance_v3.gd").identity(host.selected_weapon_id, {"single":"공격탄 피해 +1","burst":"같은 적 3회 적중 시 +4","scatter":"탄마다 무작위 표적","heavy":"과열 뒤 1발 강행","amplifier":"단발 효과 2배 · 처치 연속","rewinder":"냉각하면 남은 탄 순서 반대 · 첫 발 ×3","deadbolt":"무작위 1발 ×3 · 그 탄은 못 빼냄"}[host.selected_weapon_id], {"ammo_v3": Content.AmmoV3.VERSION if _v3_preview() else 0})
 		# 파츠 등급 v3: no bag expansion; the outfit sets the round limit.
 		%OutfitSummary.text = "탄약 %d~%d발 · 시작 %d발" % [Content.Roles.MINIMUM[outfit_id],Content.Roles.CARRY[outfit_id],preload("res://redesign/magazine_build.gd").start_deck(host.selected_weapon_id).size()]
 		%Reload.text = "교체  적 %d행동" % maxi(2,int(gun.reload))

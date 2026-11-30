@@ -245,7 +245,7 @@ func fire() -> bool:
 			carried = _v3_carry(id)
 			v3_target = int(carried.target)
 		var triad_ready: bool = recent_sources.size() >= 2 and recent_sources[-1] != recent_sources[-2] and source != recent_sources[-1] and source != recent_sources[-2]
-		var shot_context := {"v3_twin": int(carried.twin), "v3_twin_bonus": int(carried.twin_bonus), "v3_slow": int(carried.slow), "v3_jam": int(carried.jam), "v3_mark": int(carried.get("mark", 0)), "v3_extension": v3_extension, "weapon_factor":weapon_factor,"overdrive":overdrive_pending,"first": recent_sources.is_empty(), "last": s.magazine.is_empty(), "last_attack": not s.magazine.any(func(round_id): return Content.is_attack(str(round_id))), "triad": triad_ready, "previous_round": previous_round, "fired_count": recent_sources.size(), "sequence_count": Content.prior_kind_count(recent_sources, id), "recent_sources": recent_sources.duplicate(), "breech": breech and Content.is_attack(id), "after_swap": vent_primed}
+		var shot_context := {"volley_index": fired_in_action - 1, "v3_twin": int(carried.twin), "v3_twin_bonus": int(carried.twin_bonus), "v3_slow": int(carried.slow), "v3_jam": int(carried.jam), "v3_mark": int(carried.get("mark", 0)), "v3_extension": v3_extension, "weapon_factor":weapon_factor,"overdrive":overdrive_pending,"first": recent_sources.is_empty(), "last": s.magazine.is_empty(), "last_attack": not s.magazine.any(func(round_id): return Content.is_attack(str(round_id))), "triad": triad_ready, "previous_round": previous_round, "fired_count": recent_sources.size(), "sequence_count": Content.prior_kind_count(recent_sources, id), "recent_sources": recent_sources.duplicate(), "breech": breech and Content.is_attack(id), "after_swap": vent_primed}
 		var result := _shot(id, v3_target, shot_context)
 		if Content.is_attack(id): vent_primed = false
 		if breech and Content.is_attack(id): breech = false
@@ -879,6 +879,8 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 	var relay_ready := MagazineBuild.compression_ready(s, id) if MagazineBuild.enabled(s) else Content.compression_link(previous_round, id)
 	var relay_saved := mini(MagazineBuild.COMPRESSION_SAVE + PartTuning.star(s, "compression_sink"), Content.heat_cost(id)) if active_parts.has("compression_sink") and relay_ready else 0
 	var heat_added := maxi(0, Roles.base_heat(s,Content.round_heat(id, s, bool(part_context.get("v3_extension", false)))) - relay_saved)
+	# 발수 2배 실험 "volley" (probe only): after the first round of an action, each round heats 1.
+	if MagazineTrial.volley_trial(s) == "volley" and int(part_context.get("volley_index", 0)) > 0: heat_added = mini(heat_added, 1)
 	var heat_before := int(s.get("heat", 0))
 	var attack := Content.is_attack(id)
 	var applied := AttackBoosts.resolve(s.buff, heat_before, int(profile.hot_threshold)) if attack else {"dmg":0,"factor":1,"heat":0,"hot_failed":false}
@@ -1103,6 +1105,15 @@ func _shot(id: String, forced_target: int = -1, part_context: Dictionary = {}) -
 		if focus_level > 0 and (dmg_buff > 0 or factor > 1):
 			part_factor = part_factor * (1.0 + 0.25 * focus_level)
 			if not minimal: part_combo.append("집중 ×%s" % str(1.0 + 0.25 * focus_level))
+		# 계열 숙련 공통 (ammo_v3 9): +1 per hit per level for the family's 탄두 and the 장약 it carries.
+		var family_bonus := Content.AmmoV3.mastery_total(s, Content.AmmoV3.family(id, Content.AMMO))
+		if int(part_context.get("v3_twin", 0)) > 0: family_bonus += Content.AmmoV3.mastery_total(s, "twin")
+		if int(part_context.get("v3_slow", 0)) > 0: family_bonus += Content.AmmoV3.mastery_total(s, "brake")
+		if int(part_context.get("v3_jam", 0)) > 0: family_bonus += Content.AmmoV3.mastery_total(s, "jam")
+		if dmg_buff > 0: family_bonus += Content.AmmoV3.mastery_total(s, "charge")
+		if family_bonus > 0:
+			subtotal += family_bonus
+			if not minimal: part_combo.append("숙련 +%d" % family_bonus)
 	# 탄환 v3 약점 (2026-11-28): 관통 hits a target with no armor for 1 less, never below 1.
 	var bare_penalty := Content.AmmoV3.bare_penalty(id, Content.AMMO, Factions.armor(s, index)) if attack and Content.AmmoV3.traded(s) else 0
 	if bare_penalty > 0:

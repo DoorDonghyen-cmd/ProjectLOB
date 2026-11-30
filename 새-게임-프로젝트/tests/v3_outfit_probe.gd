@@ -73,7 +73,9 @@ func play(c) -> Dictionary:
 func _initialize() -> void:
 	var outfits := PackedStringArray(AmmoV3.OUTFIT_MAGAZINE.keys())
 	if not OS.get_environment("QA_OUTFITS").is_empty(): outfits = OS.get_environment("QA_OUTFITS").split(",")
-	for gun in ["single", "burst", "amplifier", "deadbolt"]:
+	var guns := PackedStringArray(["single", "burst", "amplifier", "deadbolt"])
+	if not OS.get_environment("QA_GUNS").is_empty(): guns = OS.get_environment("QA_GUNS").split(",")
+	for gun in guns:
 		for outfit in outfits:
 			for region in ([0, 2] if OS.get_environment("QA_REGIONS").is_empty() else Array(OS.get_environment("QA_REGIONS").split(",")).map(func(r): return int(r))):
 				for index in range(5):

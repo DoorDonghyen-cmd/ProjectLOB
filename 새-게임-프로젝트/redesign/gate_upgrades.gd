@@ -100,15 +100,12 @@ static func curate(state: Dictionary, options: Array) -> Array:
 	return result
 
 ## 복장별 탄창 (ammo_v3 8, 사용자 "관문에서 해야 할 게 너무 많게 느껴지기는 하네"): the gate asks one
-## question — the gun (급탄 기구, 저발열 약실 once it is done) or a 계열 숙련 (up to three cards, a
-## family's A/B together). 구동 ★ is the 공방's (it stars every equipped part); 일반탄 숙련 · 연쇄 격발기 ·
+## question — the gun or a 계열 숙련 (up to three cards, a family's A/B together). The gun side is
+## 급탄 기구 and 저발열 약실 side by side (2026-11-30, 사용자 "탄환 성장 시 발열을 주는 옵션을 준다면?":
+## tests/v3_gun_build_probe.gd, 리벳 3구역 급탄 2 + 저발열 1 won 16/20 against 7 with neither). 구동 ★ is the 공방's (it stars every equipped part); 일반탄 숙련 · 연쇄 격발기 ·
 ## 전이 회로 stay out unless nothing else is left.
 static func _gun_or_family(state: Dictionary, options: Array) -> Array:
-	var result: Array = []
-	for id in ["cadence", "efficiency"]:
-		if options.has(id):
-			result.append(id)
-			break
+	var result: Array = options.filter(func(id): return id in ["cadence", "efficiency"])
 	var families := {}
 	for id in options.filter(func(option): return Ammo.AmmoV3.is_mastery_option(str(option))):
 		var card := str(Ammo.AmmoV3.parse_option(state, str(id))[0])

@@ -113,6 +113,8 @@ func check_mastery(hs: Dictionary) -> void:
 		c.model.s.enemies[c.model.target_index()].def = 2
 		var shot := shot_of(fire_results(c, 2), "pierce")
 		check(str(shot.get("text", "")).contains("파괴 +2"), "관통 파괴: +2 on an armored target (%s)" % str(shot.get("text", "")))
+		# 숙련 공통 (ammo_v3 9): Lv1 adds +2 per hit to the family's 탄두 on top of the branch.
+		check(str(shot.get("text", "")).contains("숙련 +%d" % AmmoV3.MASTERY_DAMAGE_STEP) and AmmoV3.mastery_total({"ammo_v3": AmmoV3.MASTERY_DAMAGE_VERSION - 1, "v3_mastery": {"pierce": {"branch": "b", "level": 1}}}, "pierce") == 0, "숙련 공통: +2 per hit per level, from version 9 (%s)" % str(shot.get("text", "")))
 	c = mastered(["pierce"], "pierce", "a", 3)
 	if check(c != null, "꿰뚫기 plan loads"):
 		var shot := shot_of(fire_results(c, 2), "pierce")
@@ -302,11 +304,16 @@ func check_outfits(hs: Dictionary) -> void:
 	st.gate_mods = {}
 	var full: Array = Gates.options(st, true) + ["mastery_basic"]
 	var shown: Array = Gates.curate(st, full)
-	check(shown.size() <= 4 and shown[0] == "cadence" and not shown.any(func(id): return id in ["drive", "chain", "conduction", "mastery_basic", "magazine"]) and shown.slice(1).all(func(id): return AmmoV3.is_mastery_option(str(id))), "the gate asks 급탄 or a 계열 숙련 (%s)" % str(shown))
+	check(shown.size() <= 5 and shown.slice(0, 2) == ["cadence", "efficiency"] and not shown.any(func(id): return id in ["drive", "chain", "conduction", "mastery_basic", "magazine"]) and shown.slice(2).all(func(id): return AmmoV3.is_mastery_option(str(id))), "the gate asks the gun (급탄 · 저발열) or a 계열 숙련 (%s)" % str(shown))
 	var spike: Dictionary = st.duplicate(true)
 	spike.gun = "amplifier"
 	var spike_shown: Array = Gates.curate(spike, Gates.options(spike, true))
-	check(spike_shown[0] == "efficiency" and not spike_shown.has("cadence"), "스파이크 (no 급탄) is offered 저발열 약실 instead (%s)" % str(spike_shown))
+	var Guns = load("res://redesign/gun_balance_v3.gd")
+	var bolt := {"gun": "deadbolt", "weapon_version": 1, "combat_revision": Content.COMBAT_REVISION, "parts_version": Content.PartsV3.VERSION, "ammo_v3": AmmoV3.OUTFIT_VERSION}
+	var bolt_old: Dictionary = bolt.duplicate()
+	bolt_old.ammo_v3 = AmmoV3.OUTFIT_VERSION - 1
+	check(int(Content.weapon_spec(bolt).bonus) == 1 and int(Content.weapon_spec(bolt_old).bonus) == -1 and str(Content.weapon_spec(bolt).identity).contains("공격탄 +1"), "데드볼트 공격탄 +1 in v3 runs (−1 before)")
+	check(spike_shown[0] == "efficiency" and not spike_shown.has("cadence"), "스파이크 (no 급탄) is offered 저발열 약실 alone on the gun side (%s)" % str(spike_shown))
 
 func check_rules() -> void:
 	var v3 = Preview.build_fight("single", 0, 0)

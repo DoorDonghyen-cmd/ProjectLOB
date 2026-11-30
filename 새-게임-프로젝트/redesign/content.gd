@@ -1064,6 +1064,8 @@ static func heat_limit(state: Dictionary) -> int:
 	var limit := int(weapon_spec(state).heat_limit)
 	# 관문 탄창 확장 (ammo_v3 7): the extra slot comes with the heat to fire it.
 	limit += AmmoV3.GATE_MAGAZINE_HEAT * int(state.get("gate_mods", {}).get("magazine", 0)) + AmmoV3.outfit_heat(state)
+	# 발수 2배 실험 (probe only, magazine_trial.gd volley_trial).
+	limit += preload("res://redesign/magazine_trial.gd").volley_trial_heat(state)
 	for part in equipped_parts(state): limit += int(PARTS[part].get("heat_limit", 0)) + preload("res://redesign/part_tuning.gd").heat_limit_fix(state, part) + (Tuning.star(state, part) if part == "radiator" else 0)
 	# 승천 19 (ascension.gd); 0 off the ladder.
 	var Ascension = preload("res://redesign/ascension.gd")

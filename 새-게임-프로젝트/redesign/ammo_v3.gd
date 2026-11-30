@@ -7,10 +7,10 @@ extends RefCounted
 ## family of a round into its v3 card here, so the old 19 families never enter a v3 run. Runs
 ## without `ammo_v3` (older saves, the tag trial, the comparison's live mode) are untouched.
 ## No preload of content.gd: content.gd preloads this script; callers pass the ammo specs.
-## New runs: 8 = the outfit sets the magazine for the whole run (no in-run magazine growth; the gate
+## New runs: 9 = every 계열 숙련 level also adds +1 per hit (MASTERY_DAMAGE_VERSION); 8 = the outfit sets the magazine for the whole run (no in-run magazine growth; the gate
 ## grows the volley); 7 = the gate offers at most six cards and a 탄창 확장 mod; 6 = the magazine grows a slot with the 3구역's third special; 5 = seven 조우 scenes; 4 = 희귀 카드 at boss and elite rewards (기폭 · 추격 · 연발 · 표식); 3 = no 탄약고 (its map rooms are 조우, 사용자 2026-11-28 "탄약고 없애고 조우로 바꿔서
 ## 진행해 줘"); 2 = 강약점 (탄두 heat +1, 관통·전격 weak points); 1 = the first v3 numbers.
-const VERSION := 8
+const VERSION := 9
 const TRADE_VERSION := 2
 const NO_DEPOT_VERSION := 3
 const RARE_VERSION := 4
@@ -355,6 +355,12 @@ static func starting_deck(deck: Array, specs: Dictionary, gun: String = "") -> A
 ## (later ones too) gets it. Replaces the old 탄종 숙련 / 보조 숙련 gate options in v3 runs.
 ## state.v3_mastery = {family: {"branch": "a" | "b", "level": 1..3}}.
 const MASTERY_LIMIT := 3
+## 9 = 숙련 공통 피해 (2026-11-30, 관문 양쪽 비교 tests/v3_gun_build_probe.gd QA_SET=fair): at the same gate
+## picks the gun side (급탄 · 저발열) won 16/20 in the 3구역 and the best 숙련 10~12, because a branch only
+## touches the 2~3 specials of a magazine. Each mastery level now also adds +1 per hit to the family's
+## 탄두 and to the attack its 장약 ride on (증폭 counts when the boost lands), on top of the branch.
+const MASTERY_DAMAGE_VERSION := 9
+const MASTERY_DAMAGE_STEP := 2
 const MASTERY_FAMILIES := 2
 const MASTERY := {
 	"pierce": {"a": ["꿰뚫기", "맞힌 적 뒤 1명에게도 피해 (−2 / −1 / 그대로)"], "b": ["파괴", "장갑 있는 적에게 타격당 +2 / +3 / +4"]},
@@ -378,6 +384,11 @@ static func mastery_level(state: Dictionary, card: String, branch: String) -> in
 	return int(entry.get("level", 0)) if str(entry.get("branch", "")) == branch else 0
 
 ## The families a gate offers: most held first (pool order on ties), not yet at the limit.
+## The level a family holds in either branch (0 without mastery or before version 9).
+static func mastery_total(state: Dictionary, card: String) -> int:
+	if int(state.get("ammo_v3", 0)) < MASTERY_DAMAGE_VERSION: return 0
+	return MASTERY_DAMAGE_STEP * int(mastery_entry(state, card).get("level", 0))
+
 static func mastery_families(state: Dictionary, specs: Dictionary) -> Array:
 	var counts := {}
 	for id in state.get("deck", []):

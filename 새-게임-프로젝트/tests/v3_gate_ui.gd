@@ -236,7 +236,7 @@ func run() -> void:
 		# The family the pile holds most of (the boss reward's rare card may have swapped a 관통 out).
 		var family: String = AmmoV3.mastery_families(c.model.s, preload("res://redesign/content.gd").AMMO)[0]
 		check(options.has("v3m_%s_a" % family) and options.has("v3m_%s_b" % family) and not options.has("mastery"), "first gate offers the 계열 숙련 branches of %s (%s)" % [family, str(options)])
-		check(options.size() <= 4 and options[0] == "cadence" and not options.has("drive") and not options.has("magazine"), "관문 한 질문: 급탄 or a 계열 숙련, four cards at most (%s)" % str(options))
+		check(options.size() <= 5 and options.slice(0, 2) == ["cadence", "efficiency"] and not options.has("drive") and not options.has("magazine"), "관문 한 질문: the gun (급탄 · 저발열) or a 계열 숙련, five cards at most (%s)" % str(options))
 		await mount(c)
 		check(find("GateScreen") != null, "the production gate scene mounts")
 		var strip := find("OptionsScroll")

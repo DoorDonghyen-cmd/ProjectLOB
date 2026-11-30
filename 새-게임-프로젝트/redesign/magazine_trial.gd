@@ -43,7 +43,22 @@ static func weapons_enabled(state: Dictionary) -> bool:
 
 static func pulse(state: Dictionary) -> int:
 	var normal:=int(WEAPON_PULSES.get(state.get("gun", ""), PULSE)) if weapons_enabled(state) else PULSE
+	# 발수 2배 실험 (2026-11-29, probe only: tests/v3_volley_probe.gd sets state.volley_trial): the gun's
+	# volley doubles and each 급탄 step adds the base volley again (리벳 4 → 6 → 8).
+	if volley_trial(state) != "": return preload("res://redesign/fire_heat_trial.gd").cap(state, normal * (2 + preload("res://redesign/combat_roles.gd").pulse_bonus(state)))
 	return preload("res://redesign/fire_heat_trial.gd").cap(state,normal+preload("res://redesign/combat_roles.gd").pulse_bonus(state))
+
+## 발수 2배 실험 mode: "" (off, every real run), "heat" (heat limit +3 per round beyond today's volley),
+## "volley" (heat per shot: the first round of an action its own heat, every next round 1).
+static func volley_trial(state: Dictionary) -> String:
+	return str(state.get("volley_trial", ""))
+
+## The heat limit the "heat" mode adds: 3 per round the doubled volley has beyond today's.
+static func volley_trial_heat(state: Dictionary) -> int:
+	if volley_trial(state) != "heat" or not weapons_enabled(state): return 0
+	var base := int(WEAPON_PULSES.get(state.get("gun", ""), PULSE))
+	var level := preload("res://redesign/combat_roles.gd").pulse_bonus(state)
+	return 3 * maxi(0, base * (2 + level) - (base + level))
 
 # Ejection counts cards, not occupied slots; only a fresh whole magazine resets it.
 const EJECT_LIMIT := 2
