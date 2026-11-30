@@ -350,6 +350,9 @@ func refresh() -> void:
 				%Apply.text = "출발"
 				%Apply.disabled = traveling or not run.gate_ready()
 				var note := "관문 보상: 총기 개조 · 탄환 구매: 상점" if Ammo.PartsV3.enabled(run.model.s) else "추가 정비 없음 · 출발 가능"
+				# 아트 마감 점검 (2026-11-30): the departure compares regions, not a mod's before/after.
+				%BeforeLabel.text = "지금 구역"
+				%AfterLabel.text = "다음 구역"
 				show_values(%Region.text, %Destination.text, note)
 				return
 			%Condition.text = "유료 정비 %s   ·   보유 %d Cr" % ["완료" if service_used() else "1회", credits]

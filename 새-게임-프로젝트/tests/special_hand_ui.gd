@@ -308,6 +308,28 @@ func check_drag_and_layout() -> void:
 		var round0 := hud.node("Round0") as Control
 		check(tray != null and slot0 != null and round0 != null and screen_point(slot0).distance_to(screen_point(round0)) < 3.0, tag + " the slots sit on the console's own magazine row (%s / %s)" % [str(screen_point(slot0)) if slot0 != null else "-", str(screen_point(round0)) if round0 != null else "-"])
 		check(tray.get_global_rect().end.y <= slot0.get_global_rect().position.y + 1.0 and tray.get_global_rect().position.y >= 0.0, tag + " the hand tray sits just above the magazine row, on screen")
+		# 아트 마감 1번 (2026-11-30): the rack opens past the hero; its key legend sits under the feet.
+		var hero: Rect2 = panel.hero_rect()
+		var keys := host.find_child("HandKeys", true, false) as Control
+		# A v2 hand led by a three-slot grown card is wider than the room past the hero at 1920: there the
+		# rack keeps the magazine's left end (cards never overlap), only because it cannot fit.
+		var rack_box := Rect2(tray.position, tray.size)
+		var clear: bool = hero.size.x >= 4 and keys != null and not rack_box.intersects(hero) and not Rect2(keys.position, keys.size).intersects(hero) and not Rect2(keys.position, keys.size).intersects(rack_box)
+		var too_wide: bool = keys == null and hero.end.x + 8.0 + rack_box.size.x > panel._action_rect("Cool", 0).position.x - 4.0
+		check(clear or too_wide, tag + " the rack and its key plate leave the hero in sight, or the cards cannot fit past the hero (%s / %s)" % [str(hero), str(rack_box)])
+		if extent.x == 1280: check(clear, tag + " the five cards fit past the hero")
+		if keys != null:
+			var under: Array = []
+			for found in hud.find_children("*", "BaseButton", true, false):
+				var button := found as BaseButton
+				# The loading fades the console's own magazine line (COVERED): only what is still seen counts.
+				var alpha := 1.0
+				var up: Node = button
+				while up != null and up is CanvasItem:
+					alpha *= (up as CanvasItem).modulate.a
+					up = up.get_parent()
+				if alpha > 0.05 and button.is_visible_in_tree() and button.get_global_rect().intersects(keys.get_global_rect()): under.append("%s<%s" % [str(button.name), str(button.get_parent().name)])
+			check(under.is_empty(), tag + " the key plate covers no console button %s" % str(under))
 		var cards_inside := true
 		for i in range(dealt.size()):
 			var card := host.find_child("Hand_%d" % i, true, false) as Control
@@ -353,6 +375,8 @@ func check_drag_and_layout() -> void:
 		var waited := Time.get_ticks_msec()
 		while (hud.hand_filling or hud.hand_loading_open()) and Time.get_ticks_msec() - waited < 8000: await process_frame
 		check(not hud.hand_loading_open() and s3.magazine.size() == c3.model.capacity(), tag + " 장전 완료 loads the planned magazine")
+		var strip := hud.node("PartStrip") as CanvasItem
+		check(strip != null and strip.modulate.a > 0.99, tag + " the equipped-part row returns once the loading closes")
 
 ## 탄띠 view (ui/special_belt_view.gd): loops for the capacity, the incoming ghost, the outgoing mark,
 ## and the reward screen's two cases (room left, full belt) as captures.

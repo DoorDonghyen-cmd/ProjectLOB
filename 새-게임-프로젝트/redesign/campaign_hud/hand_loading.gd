@@ -156,6 +156,13 @@ func _rise() -> void:
 	var t := _tween(tray)
 	t.tween_property(tray, "position", rest, seconds(0.18)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(tray, "modulate:a", 1.0, seconds(0.12))
+	if keys_plate != null:
+		var keys_rest := keys_plate.position
+		keys_plate.position = keys_rest + Vector2(0, 24)
+		keys_plate.modulate.a = 0.0
+		var k := _tween(keys_plate)
+		k.tween_property(keys_plate, "position", keys_rest, seconds(0.18)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		k.tween_property(keys_plate, "modulate:a", 1.0, seconds(0.12))
 
 # --- layout -------------------------------------------------------------------------------------
 
@@ -217,8 +224,12 @@ func hand_rects() -> Array:
 	var widths: Array = hand.map(func(id): return unit_width(str(id)))
 	var total := 0.0
 	for w in widths: total += float(w) + 8.0
-	var room := tray.size.x - PAD * 2 + 8.0
-	var squeeze := minf(1.0, room / maxf(1.0, total))
+	# Overlap only as much as needed for the last card to end inside the rack.
+	var room := tray.size.x - PAD * 2
+	var squeeze := 1.0
+	if total - 8.0 > room and widths.size() > 1:
+		var last := float(widths.back())
+		squeeze = clampf((room - last) / maxf(1.0, total - last - 8.0), 0.0, 1.0)
 	var x := tray.position.x + PAD
 	var rects: Array = []
 	for w in widths:
@@ -240,7 +251,7 @@ func _legend_width() -> float:
 	return w
 
 func layout() -> void:
-	for node in [tray, info_plate] + slot_buttons:
+	for node in [tray, info_plate, keys_plate] + slot_buttons:
 		if node != null and is_instance_valid(node):
 			remove_child(node); node.queue_free()
 	for id in ["HandAuto", "HandClear", "HandDone"]:
@@ -262,8 +273,17 @@ func layout() -> void:
 	tray.name = "HandTray"
 	tray.size = Vector2(minf(wanted, maxf(240.0, right_edge - first.position.x + 6.0)), height).round()
 	tray.position = Vector2(first.position.x - 6.0, maxf(4.0, first.position.y - 4.0 - height)).round()
+	_place_tray(cards_width, right_edge)
 	add_child(tray)
 	move_child(tray, 0)
+	keys_plate = null
+	if keys_aside:
+		keys_plate = KeyPlate.new(self)
+		keys_plate.name = "HandKeys"
+		keys_plate.position = keys_box.position
+		keys_plate.size = keys_box.size
+		add_child(keys_plate)
+		move_child(keys_plate, 1)
 	for i in range(plan.size()):
 		var slot := Chamber.new(self, i)
 		slot.name = "Slot_%d" % i
@@ -282,6 +302,95 @@ func layout() -> void:
 	# 장전 완료 takes the fire key's place; the fire step (volley choice) comes after it.
 	_action_button("HandDone", "장전 완료", "Space", "fire", _action_rect("Fire", 2), done.bind(false))
 	_refresh_tooltips()
+	_shade_part_strip()
+
+## The equipped-part row under the stage shares the key plate's corner: it fades while the plate is
+## over it (as the rack covered it before 11-30) and returns with the console's lines on close. The
+## parts a chamber pays still show as chamber tags.
+func _shade_part_strip() -> void:
+	var strip: Control = (hud.node("PartStrip") as Control) if hud.has_method("node") else null
+	if strip == null: return
+	var hit := keys_plate != null and strip.is_visible_in_tree() and strip.get_global_rect().intersects(keys_plate.get_global_rect())
+	if hit and not covered.has("PartStrip"):
+		covered["PartStrip"] = strip.modulate
+		strip.modulate = Color(1, 1, 1, 0)
+	elif not hit and covered.has("PartStrip"):
+		strip.modulate = covered["PartStrip"]
+		covered.erase("PartStrip")
+
+## 장전 판 자리 (2026-11-30, 아트 마감 1번 '장전 판이 주인공을 가린다'): the rack opens just past
+## the hero, only as wide as its cards and title, and its key legend moves to a small plate under the
+## hero's feet, so the hero stays in the picture through every loading. Without a known hero, when
+## the plate would not fit below the feet, or when the cards would not fit between the hero and the
+## console keys (a v2 hand with a grown card at 1920), the rack keeps the magazine's left end with the
+## legend in its header — cards never overlap, a grown card's width is its rule.
+## `placement` draws the compared places for tests/hand_rack_placement_review.gd only: "left" (before
+## 11-30), "right" (docked against the console keys), "beside" (past the hero, legend in the header).
+static var placement := ""
+var keys_aside := false
+
+func _place_tray(cards_width: float, right_edge: float) -> void:
+	keys_aside = false
+	keys_box = Rect2()
+	var left := tray.position.x
+	var right := right_edge + 6.0
+	var hero := hero_rect()
+	match placement:
+		"left": pass
+		"right": tray.position.x = maxf(left, right - tray.size.x)
+		"beside":
+			if hero.size.x >= 4: tray.position.x = clampf(hero.end.x + 8.0, left, maxf(left, right - tray.size.x))
+		_:
+			var keys := Rect2(Vector2(left, tray.position.y + tray.size.y - _keys_size().y), _keys_size())
+			var width := minf(tray.size.x, maxf(cards_width, _header_width() + PAD * 2))
+			var from := maxf(hero.end.x + 8.0, keys.end.x + 6.0)
+			if hero.size.x >= 4 and keys.position.y >= hero.end.y + 2.0 and from + width <= right:
+				keys_aside = true
+				keys_box = keys
+				tray.size.x = width
+				tray.position.x = from
+	tray.position = tray.position.round()
+	tray.size = tray.size.round()
+
+## The hero's drawn box on the battle board down to the feet, in this panel's space (empty when the
+## board has no hero).
+func hero_rect() -> Rect2:
+	var board: Control = hud.get("board") as Control
+	if board == null or not is_instance_valid(board) or not board.has_method("player_feet"): return Rect2()
+	var foot: Vector2 = board.player_feet()
+	var local := Rect2(foot - Vector2(40, 140), Vector2(180, 140))
+	var viewport: SubViewport = board.get("weapon_viewport") as SubViewport
+	if viewport != null and is_instance_valid(viewport) and board.has_method("character_scale"):
+		var actor := preload("res://redesign/weapon_actor.gd")
+		var factor: float = float(board.character_scale()) * actor.BODY_SCALE
+		local = Rect2(foot - actor.FOOT * factor, Vector2(float(viewport.size.x), actor.FOOT.y) * factor)
+	# The actor's canvas leaves room for the muzzle flash: the hero ends a little past the muzzle.
+	if board.has_method("player_muzzle"):
+		var muzzle: Vector2 = board.player_muzzle()
+		local.size.x = clampf(muzzle.x + 12.0 - local.position.x, 24.0, local.size.x)
+	local.position += board.get_global_rect().position - get_global_rect().position
+	return local
+
+## The key legend's own plate (keys_aside): one row per key.
+const KEY_ROW := 24.0
+var keys_box := Rect2()
+var keys_plate: Control
+
+func _keys_size() -> Vector2:
+	var w := 0.0
+	for item in _legend(): w = maxf(w, keycap_width(str(item[0])) + 6 + FONT.get_string_size(str(item[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x)
+	return Vector2(w + PAD * 2 + 4, KEY_ROW * _legend().size() + PAD * 2 - 4).round()
+
+func draw_keys(c: Control) -> void:
+	var r := Rect2(Vector2.ZERO, c.size)
+	c.draw_rect(Rect2(r.position + Vector2(3, 4), r.size), SHADOW)
+	c.draw_style_box(HudSkin.box("panel"), r)
+	c.draw_rect(Rect2(6, 2, r.size.x - 12, 2), Color("6b7160", 0.8))
+	var y := PAD - 2
+	for item in _legend():
+		var x := PAD + 2 + keycap(c, Vector2(PAD + 2, y), str(item[0]), MUTED) + 6
+		text_in(c, str(item[1]), Rect2(x, y - 1, r.size.x - x - PAD, 20), 16, DIM)
+		y += KEY_ROW
 
 func _action_button(id: String, text: String, key: String, kind: String, rect: Rect2, callback: Callable) -> Button:
 	var b := ActionKey.new(self, key, kind)
@@ -651,7 +760,7 @@ func done(and_fire: bool) -> void:
 		finished.emit(and_fire)
 		return
 	var t := _tween(self)
-	for node in [tray] + hand_buttons:
+	for node in [tray, keys_plate] + hand_buttons:
 		if node == null: continue
 		t.tween_property(node, "position:y", (node as Control).position.y + 30.0, seconds(0.14)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 		t.tween_property(node, "modulate:a", 0.0, seconds(0.14))
@@ -830,7 +939,7 @@ func draw_rack(c: Control) -> void:
 		c.draw_rect(Rect2(body.position + Vector2(0, 8), Vector2(7, 2)), Color("8a7a4c") if i < placed else Color("434c3e"))
 	# Hint chips on the right: what the hands do here.
 	var legend_x := r.size.x - PAD - _legend_width() + 12
-	if legend_x > x + SpecialHand.inserts(s()) * 12 + 8:
+	if not keys_aside and legend_x > x + SpecialHand.inserts(s()) * 12 + 8:
 		for item in _legend():
 			legend_x += keycap(c, Vector2(legend_x, PAD - 2), str(item[0]), MUTED) + 4
 			var words := str(item[1])
@@ -955,6 +1064,13 @@ class Rack extends Control:
 			panel.redraw()
 		return data is Dictionary and str(data.get("kind", "")) == "slot"
 	func _drop_data(_at: Vector2, data: Variant) -> void: panel.return_card(int(data.slot))
+
+class KeyPlate extends Control:
+	var panel
+	func _init(owner) -> void:
+		panel = owner
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw() -> void: panel.draw_keys(self)
 
 class InfoPlate extends Control:
 	var panel

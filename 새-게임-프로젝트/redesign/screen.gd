@@ -2902,11 +2902,15 @@ func _run_notice(key: String, message: String) -> void:
 	notice.add_theme_color_override("font_color",Color("e9dfc4"))
 	notice.add_theme_stylebox_override("normal",_console_style("panel"))
 	add_child(notice)
-	notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	# 아트 마감 점검 (2026-11-30): on the reward screen the bottom row holds the menu button and the
+	# "특수탄 가득 · 교체" status the choice depends on, so the notice goes under the header there; other
+	# screens (the gate's empty floor) keep it at the bottom, clear of their titles.
+	var on_reward: bool = campaign != null and str(campaign.s.get("phase", "")) == "reward"
+	notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP if on_reward else Control.PRESET_CENTER_BOTTOM)
 	notice.offset_left = -minf(310,size.x*0.45)
 	notice.offset_right = minf(310,size.x*0.45)
-	notice.offset_top = -86
-	notice.offset_bottom = -26
+	notice.offset_top = 92 if on_reward else -86
+	notice.offset_bottom = 152 if on_reward else -26
 	var motion: float = preferences.motion_scale()
 	if str(preferences.data.motion) == "instant":
 		var notice_ref: WeakRef = weakref(notice)

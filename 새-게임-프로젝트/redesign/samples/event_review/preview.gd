@@ -379,17 +379,18 @@ func refresh() -> void:
 	primary.visible = not current.is_empty()
 	shelf.visible = current == "loot"
 	if current.is_empty():
-		prose_label.text = str(scene.text)
+		# 아트 마감 점검 (2026-11-30): break only at spaces ("반 / 쯤" split a word), as the clues do.
+		prose_label.text = preload("res://redesign/ui_readability.gd").keep_words(str(scene.text))
 		for option in scene.choices:
 			choices_box.add_child(choice_button(option))
 	else:
-		prose_label.text = str(run.s.message)
+		prose_label.text = preload("res://redesign/ui_readability.gd").keep_words(str(run.s.message))
 		match current:
 			"ambush":
 				result_tag.text = "매복 · 전투"
 				result_tag.add_theme_color_override("font_color", RED)
 				var bonus := int(Encounters.outcome(kind, str(run.s.encounter.choice), int(run.s.seed), int(run.s.node)).get("bonus", 0))
-				result_detail.text = "이 자리에서 바로 싸웁니다. 이기면 일반 보상과 현장 물자 +%d Cr." % bonus
+				result_detail.text = preload("res://redesign/ui_readability.gd").keep_words("이 자리에서 바로 싸웁니다. 이기면 일반 보상과 현장 물자 +%d Cr." % bonus)
 				primary.text = "전투 준비"
 				primary.disabled = false
 			"loot":
@@ -399,7 +400,7 @@ func refresh() -> void:
 				rebuild_stacks()
 				offers_scroll.visible = not swapping
 				stacks_scroll.visible = swapping
-				result_detail.text = loot_detail()
+				result_detail.text = preload("res://redesign/ui_readability.gd").keep_words(loot_detail())
 				secondary.visible = true
 				if swapping:
 					shelf_heading.text = "내보낼 탄 선택 · 받을 탄 %s" % Ammo.AMMO[picked].name

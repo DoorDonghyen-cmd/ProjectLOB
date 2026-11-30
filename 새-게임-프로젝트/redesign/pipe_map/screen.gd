@@ -33,6 +33,9 @@ func bind(screen, presenter) -> void:
 	memory_key = "%d:%d:%d" % [campaign.get_instance_id(),campaign.s.region,campaign.s.node]
 	node("RunLocation").text = str(campaign.region_info().name)
 	node("RunCredits").text = "%d Cr" % int(campaign.s.credits)
+	# 아트 마감 점검 (2026-11-30): the legend lists only the places this map has — v3 maps have no 탄약고.
+	var supply_legend := find_child("LegendSupply", true, false) as Control
+	if supply_legend != null: supply_legend.visible = campaign.current_nodes().any(func(room): return str(room.kind) == "supply" and not bool(room.get("workshop", false)))
 	var ladder: bool = Ascension.enabled(campaign.s)
 	var belt_cap: int = campaign.special_capacity() if campaign.has_method("special_capacity") else 0
 	var level := (Ascension.label(int(campaign.s.difficulty)) + " ›") if ladder else "난도 %d" % int(campaign.s.difficulty)
@@ -192,7 +195,7 @@ func legend_in_side() -> bool:
 	return node("MapLegend") != null and node("MapLegend").get_parent() == node("Spacer")
 
 func _legend_side_height() -> float:
-	var rows := ceili(node("MapLegend").get_child_count() / 2.0)
+	var rows := ceili(node("MapLegend").get_children().filter(func(child): return child is CanvasItem and child.visible).size() / 2.0)
 	return rows * LEGEND_SIDE_ICON + (rows - 1) * 4.0
 
 func _place_legend(compact: bool) -> void:
@@ -326,7 +329,12 @@ func _open_menu() -> void:
 
 func _open_key() -> void:
 	var body: VBoxContainer=host._workspace_card("지도 범례","")
-	body.add_child(preload("res://redesign/pipe_map/key.tscn").instantiate())
+	var key := preload("res://redesign/pipe_map/key.tscn").instantiate()
+	body.add_child(key)
+	# The legend window lists the same places as the map (no 탄약고 on v3 maps).
+	var supply_key := key.get_node_or_null("Kinds/supply") as Control
+	var supply_legend := find_child("LegendSupply", true, false) as Control
+	if supply_key != null and supply_legend != null: supply_key.visible = supply_legend.visible
 	MapMaterial.style_workspace(host.workspace_overlay)
 
 func _draw() -> void:
