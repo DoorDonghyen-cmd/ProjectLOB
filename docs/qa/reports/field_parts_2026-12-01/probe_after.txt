@@ -1,0 +1,159 @@
+PART single 731042 take r1 f2 combat lens
+PART single 731042 take r1 f4 combat elite third_striker
+PART single 731042 shop r1 f5 price=18 credits=39 buy reload_vent
+PART single 731042 shop r1 f5 price=30 credits=21 short overbore
+PART single 731042 take r1 f7 boss overbore
+PART single 731042 take r2 f1 combat tag_hot_mult
+PART single 731042 shop r2 f5 price=30 credits=67 buy tag_single_add
+PART single 731042 take r2 f7 boss siege_drive
+PART single 731042 take r6 f1 combat magazine_tail
+PART single 731042 take r6 f2 combat elite afterburner
+PART single 731042 take r6 f4 combat elite tag_burning_mult
+PART single 731042 shop r6 f5 price=30 credits=58 buy sequencer
+PART single 731042 take r3 f1 combat opening
+PART single 731042 shop r3 f5 price=30 credits=61 buy radiator
+PART single 731042 take r4 f1 combat support_link
+PART single 731042 take r5 f1 combat executioner
+PART single 731042 take r5 f4 combat elite igniter
+RUN single 731042 → won region=5 parts=16 specials=12 grown=3
+PART single 17 take r1 f2 combat lens
+PART single 17 take r1 f7 boss opening
+RUN single 17 → lost region=2 parts=2 specials=8 grown=1
+PART single 43 take r1 f2 combat lens
+PART single 43 take r1 f4 combat elite tag_hot_mult
+PART single 43 take r1 f7 boss opening
+PART single 43 take r2 f1 combat tag_burning_mult
+PART single 43 take r2 f4 combat elite rammer
+PART single 43 shop r2 f5 price=18 credits=73 buy third_striker
+PART single 43 take r2 f7 boss siege_drive
+PART single 43 take r6 f1 combat afterburner
+PART single 43 take r6 f3 combat elite cooling_breech
+PART single 43 take r6 f4 combat elite momentum
+PART single 43 take r3 f1 combat tag_single_add
+PART single 43 take r3 f2 combat elite igniter
+PART single 43 shop r3 f4 price=30 credits=112 buy coil
+PART single 43 take r4 f1 combat magazine_tail
+PART single 43 take r4 f4 combat elite reload_vent
+PART single 43 take r5 f1 combat sequencer
+PART single 43 shop r5 f5 price=30 credits=204 buy breaker
+RUN single 43 → won region=5 parts=17 specials=12 grown=3
+PART burst 731042 take r1 f2 combat lens
+PART burst 731042 take r1 f4 combat elite magazine_tail
+PART burst 731042 shop r1 f5 price=30 credits=39 buy capacitor
+PART burst 731042 shop r1 f5 price=30 credits=9 short ember_core
+PART burst 731042 take r1 f7 boss afterburner
+PART burst 731042 take r2 f1 combat tag_single_add
+PART burst 731042 shop r2 f5 price=18 credits=63 buy sequencer
+PART burst 731042 take r2 f7 boss volley_drive
+PART burst 731042 take r6 f1 combat reload_vent
+PART burst 731042 take r6 f2 combat elite third_striker
+PART burst 731042 take r6 f4 combat elite tag_burning_mult
+PART burst 731042 shop r6 f5 price=30 credits=76 buy opening
+PART burst 731042 take r3 f1 combat tag_hot_mult
+PART burst 731042 shop r3 f5 price=30 credits=69 buy radiator
+PART burst 731042 take r4 f1 combat support_link
+RUN burst 731042 → lost region=4 parts=14 specials=12 grown=2
+PART burst 17 take r1 f2 combat lens
+PART burst 17 take r1 f7 boss opening
+RUN burst 17 → lost region=2 parts=2 specials=8 grown=1
+PART burst 43 take r1 f2 combat lens
+PART burst 43 take r1 f4 combat elite tag_burning_mult
+PART burst 43 take r1 f7 boss afterburner
+PART burst 43 take r2 f1 combat tag_single_add
+PART burst 43 take r2 f4 combat elite momentum
+PART burst 43 shop r2 f5 price=18 credits=71 buy sequencer
+PART burst 43 take r2 f7 boss volley_drive
+PART burst 43 take r6 f1 combat tag_hot_mult
+PART burst 43 take r6 f3 combat elite third_striker
+PART burst 43 take r6 f4 combat elite loader
+PART burst 43 take r3 f1 combat support_link
+PART burst 43 take r3 f2 combat elite reload_vent
+PART burst 43 shop r3 f4 price=30 credits=110 buy coil
+PART burst 43 take r4 f1 combat opening
+PART burst 43 take r4 f4 combat elite magazine_tail
+RUN burst 43 → lost region=4 parts=15 specials=12 grown=4
+PART amplifier 731042 take r1 f2 combat rammer
+PART amplifier 731042 take r1 f4 combat elite tag_single_add
+PART amplifier 731042 shop r1 f5 price=18 credits=39 buy magazine_tail
+PART amplifier 731042 shop r1 f5 price=30 credits=21 short breaker
+PART amplifier 731042 take r1 f7 boss opening
+PART amplifier 731042 take r2 f1 combat coil
+PART amplifier 731042 shop r2 f5 price=30 credits=73 buy tag_hot_mult
+PART amplifier 731042 take r2 f7 boss siege_drive
+PART amplifier 731042 take r6 f1 combat support_link
+PART amplifier 731042 take r6 f2 combat elite tag_burning_mult
+PART amplifier 731042 take r6 f4 combat elite igniter
+PART amplifier 731042 shop r6 f5 price=30 credits=64 buy radiator
+PART amplifier 731042 take r3 f1 combat reload_vent
+PART amplifier 731042 shop r3 f5 price=30 credits=69 buy reclaimer
+PART amplifier 731042 take r4 f1 combat compression_sink
+PART amplifier 731042 take r5 f1 combat afterburner
+PART amplifier 731042 take r5 f4 combat elite third_striker
+RUN amplifier 731042 → lost region=5 parts=16 specials=12 grown=3
+PART amplifier 17 take r1 f2 combat rammer
+PART amplifier 17 take r1 f7 boss opening
+PART amplifier 17 take r2 f1 combat coil
+PART amplifier 17 take r2 f3 combat elite reload_vent
+PART amplifier 17 take r2 f4 combat elite radiator
+PART amplifier 17 shop r2 f5 price=18 credits=57 buy igniter
+RUN amplifier 17 → lost region=2 parts=6 specials=9 grown=1
+PART amplifier 43 take r1 f2 combat rammer
+PART amplifier 43 take r1 f4 combat elite support_link
+PART amplifier 43 take r1 f7 boss opening
+PART amplifier 43 take r2 f1 combat coil
+PART amplifier 43 take r2 f4 combat elite magazine_tail
+PART amplifier 43 shop r2 f5 price=18 credits=75 buy radiator
+PART amplifier 43 take r2 f7 boss siege_drive
+PART amplifier 43 take r6 f1 combat tag_hot_mult
+PART amplifier 43 take r6 f3 combat elite supply
+PART amplifier 43 take r6 f4 combat elite momentum
+RUN amplifier 43 → lost region=6 parts=10 specials=9 grown=2
+PART deadbolt 731042 take r1 f2 combat lens
+PART deadbolt 731042 take r1 f4 combat elite magazine_tail
+PART deadbolt 731042 shop r1 f5 price=30 credits=39 buy capacitor
+PART deadbolt 731042 shop r1 f5 price=30 credits=9 short ember_core
+PART deadbolt 731042 take r1 f7 boss afterburner
+PART deadbolt 731042 take r2 f1 combat tag_single_add
+PART deadbolt 731042 shop r2 f5 price=18 credits=63 buy sequencer
+PART deadbolt 731042 take r2 f7 boss siege_drive
+PART deadbolt 731042 take r6 f1 combat reload_vent
+PART deadbolt 731042 take r6 f2 combat elite third_striker
+PART deadbolt 731042 take r6 f4 combat elite tag_burning_mult
+PART deadbolt 731042 shop r6 f5 price=30 credits=76 buy opening
+PART deadbolt 731042 take r3 f1 combat tag_hot_mult
+PART deadbolt 731042 shop r3 f5 price=30 credits=69 buy radiator
+PART deadbolt 731042 take r4 f1 combat support_link
+RUN deadbolt 731042 → lost region=4 parts=14 specials=12 grown=2
+PART deadbolt 17 take r1 f2 combat lens
+PART deadbolt 17 take r1 f7 boss opening
+PART deadbolt 17 take r2 f1 combat magazine_tail
+PART deadbolt 17 take r2 f3 combat elite third_striker
+PART deadbolt 17 take r2 f4 combat elite tag_burning_mult
+PART deadbolt 17 shop r2 f5 price=18 credits=53 buy sequencer
+PART deadbolt 17 take r2 f7 boss siege_drive
+PART deadbolt 17 take r6 f1 combat reload_vent
+PART deadbolt 17 take r6 f3 combat elite inferno
+PART deadbolt 17 take r3 f1 combat tag_single_add
+PART deadbolt 17 take r3 f2 combat elite tag_hot_mult
+PART deadbolt 17 shop r3 f4 price=30 credits=101 buy coil
+PART deadbolt 17 take r3 f5 combat elite compression_sink
+PART deadbolt 17 take r4 f1 combat afterburner
+PART deadbolt 17 shop r4 f4 price=30 credits=109 buy radiator
+PART deadbolt 17 take r4 f5 combat elite igniter
+RUN deadbolt 17 → lost region=4 parts=16 specials=12 grown=4
+PART deadbolt 43 take r1 f2 combat lens
+PART deadbolt 43 take r1 f4 combat elite tag_burning_mult
+PART deadbolt 43 take r1 f7 boss afterburner
+PART deadbolt 43 take r2 f1 combat tag_single_add
+PART deadbolt 43 take r2 f4 combat elite momentum
+PART deadbolt 43 shop r2 f5 price=18 credits=71 buy sequencer
+PART deadbolt 43 take r2 f7 boss siege_drive
+PART deadbolt 43 take r6 f1 combat tag_hot_mult
+PART deadbolt 43 take r6 f3 combat elite third_striker
+PART deadbolt 43 take r6 f4 combat elite loader
+PART deadbolt 43 take r3 f1 combat support_link
+PART deadbolt 43 take r3 f2 combat elite reload_vent
+PART deadbolt 43 shop r3 f4 price=30 credits=110 buy coil
+PART deadbolt 43 take r4 f1 combat opening
+PART deadbolt 43 take r4 f4 combat elite magazine_tail
+RUN deadbolt 43 → lost region=4 parts=15 specials=12 grown=4

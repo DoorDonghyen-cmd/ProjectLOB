@@ -673,6 +673,7 @@ func reward(choice: String, remove_id: String = "") -> bool:
 	if boss_loot() and choice=="credits": return false
 	var opening_core := engine_reward() and int(s.get("discovery_version",0)) >= 3
 	var opening_ammo := first_ammo_reward()
+	var field_part := not choice.is_empty() and choice == opening_part_offer()
 	if not remove_id.is_empty() and choice != "trim" and not reward_options().has(choice): return false
 	if choice == "credits": s.credits += credit_reward()
 	elif choice == "trim":
@@ -701,7 +702,7 @@ func reward(choice: String, remove_id: String = "") -> bool:
 		return true
 	if opening_ammo: s.opening_reward_step = 2
 	s.resolved = true
-	_log("reward", {"choice": choice, "removed": remove_id})
+	_log("reward", {"choice": choice, "removed": remove_id, "field_part": true} if field_part else {"choice": choice, "removed": remove_id})
 	if node().kind == "boss":
 		if int(s.region) == 4:
 			s.phase = "won"
@@ -1131,9 +1132,40 @@ func opening_part_offer() -> String:
 	return opening_part_at(node())
 
 func opening_part_at(room: Dictionary) -> String:
+	if model != null and Ammo.AmmoV3.field_parts(model.s): return field_part_at(room)
 	if not Economy.opening_parts(s) or not s.parts.is_empty(): return ""
 	if int(room.get("region", -1)) != 0 or int(room.get("floor", 0)) < 3 or room.get("kind", "") != "combat": return ""
 	return Economy.Choices.opening_part(unowned_part_pool(), model.s)
+
+## 일반 전투 파츠 (ammo_v3 10, 2026-12-01): a normal fight of a region, from its FIELD_PART_FLOOR,
+## shows one part beside its cards until the region's first is taken from such a reward. Parts bought
+## or won elsewhere do not cancel it. 1구역 keeps the opening choice (the main family's part or a
+## support/reload/magazine part); later regions draw a seeded part that fits the main round. Never an
+## 에픽 or a drive (those stay with bosses and elites).
+func field_part_at(room: Dictionary) -> String:
+	if str(room.get("kind", "")) != "combat" or bool(room.get("elite", false)): return ""
+	var region := int(room.get("region", -1))
+	if region < 0 or int(room.get("floor", 0)) < Ammo.AmmoV3.field_part_floor(region): return ""
+	if field_part_taken(region): return ""
+	var dead := _v3_dead_parts()
+	var pool := unowned_part_pool().filter(func(id): return not dead.has(id) and not Ammo.DRIVE_PARTS.has(id) and Ammo.part_grade(str(id), model.s) != Ammo.PartsV3.EPIC)
+	if pool.is_empty(): return ""
+	if region == 0:
+		var opening := Economy.Choices.opening_part(pool, model.s)
+		if not opening.is_empty(): return opening
+	# Later regions: a seeded part that fits the main round (build_choices.gd modules), then the opening
+	# choice, then any — a blind pick from the whole pool handed out downside parts.
+	var fits: Array = Economy.Choices.modules(pool, model.s)
+	if not fits.is_empty(): return str(Content.shuffle(fits, Content.rng(int(s.seed), region * 977 + 4409))[0])
+	var common := Economy.Choices.opening_part(pool, model.s)
+	if not common.is_empty(): return common
+	return str(Content.shuffle(pool, Content.rng(int(s.seed), region * 977 + 4409))[0])
+
+func field_parts_on() -> bool:
+	return model != null and Ammo.AmmoV3.field_parts(model.s)
+
+func field_part_taken(region: int) -> bool:
+	return s.log.any(func(entry): return str(entry.get("action", "")) == "reward" and int(entry.get("region", -1)) == region and bool(entry.get("detail", {}).get("field_part", false)))
 
 ## Normal-fight reward row "remove one round" (reward_trim.gd): new runs, normal fights only,
 ## never below the deck minimum.

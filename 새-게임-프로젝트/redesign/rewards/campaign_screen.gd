@@ -28,7 +28,7 @@ func refresh() -> void:
 	var boss := run.boss_loot()
 	var package := run.first_ammo_reward() and Focus.enabled(run.s)
 	var payout := run.combat_credit_receipt()
-	var cash_only := not payout.is_empty() and not package
+	var cash_only := not payout.is_empty() and not package and run.opening_part_offer().is_empty()
 	var inspecting := not choosing_outgoing and not selected.is_empty() and selected != TRIM
 	%Credits.visible = not choosing_outgoing and not boss and payout.is_empty()
 	%Trade.visible = inspecting and not package and run.can_acquire_ammo(selected) and not exchange_choices().is_empty()
@@ -63,6 +63,10 @@ func refresh() -> void:
 		%Fit.show()
 	elif not payout.is_empty():
 		receipts.append("+%d Cr · 절약 +%d" % [payout.total, payout.efficiency])
+		# 일반 전투 파츠 (ammo_v3 10): the settlement is paid; the part is the one choice.
+		if not choosing_outgoing:
+			%Section.text = "구역 파츠 · 1개 받기"
+			%Skip.text = "파츠 없이 계속"
 	if run.opening_supply_active():
 		%Title.text = "첫 탄 보급"
 		%Location.text = str(run.region_info().name)

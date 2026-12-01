@@ -45,7 +45,8 @@ func combat_credit_receipt() -> Dictionary:
 	var receipt := super.combat_credit_receipt()
 	if receipt.is_empty(): return receipt
 	var summary := receipt.duplicate()
-	summary.summary_only = true
+	# A fight that also offers the region's part (ammo_v3 10) opens the reward screen with the receipt.
+	summary.summary_only = opening_part_offer().is_empty()
 	return summary
 
 func opening_supply_ready() -> bool:
@@ -64,7 +65,8 @@ func reward(choice: String, remove_id: String = "") -> bool:
 		opening = Opening.COMPLETE
 		return true
 	if not combat_credit_receipt().is_empty():
-		if choice != "skip" or not remove_id.is_empty() or not super.reward(choice): return false
+		var field_part := not choice.is_empty() and choice == opening_part_offer()
+		if (choice != "skip" and not field_part) or not remove_id.is_empty() or not super.reward(choice): return false
 		if opening == Opening.FIRST_FIGHT and int(s.clears) == 1:
 			opening = Opening.SUPPLY_READY
 			s.opening_reward_step = 2
@@ -77,7 +79,7 @@ func enter(id: int) -> bool:
 	return true
 
 func opening_part_at(room: Dictionary) -> String:
-	return "" if credit_rewards else super.opening_part_at(room)
+	return "" if credit_rewards and not field_parts_on() else super.opening_part_at(room)
 
 func field_shop_ready() -> bool:
 	return opening_supply_ready() or super.field_shop_ready()

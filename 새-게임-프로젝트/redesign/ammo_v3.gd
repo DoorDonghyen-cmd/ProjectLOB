@@ -10,7 +10,11 @@ extends RefCounted
 ## New runs: 9 = every 계열 숙련 level also adds +1 per hit (MASTERY_DAMAGE_VERSION); 8 = the outfit sets the magazine for the whole run (no in-run magazine growth; the gate
 ## grows the volley); 7 = the gate offers at most six cards and a 탄창 확장 mod; 6 = the magazine grows a slot with the 3구역's third special; 5 = seven 조우 scenes; 4 = 희귀 카드 at boss and elite rewards (기폭 · 추격 · 연발 · 표식); 3 = no 탄약고 (its map rooms are 조우, 사용자 2026-11-28 "탄약고 없애고 조우로 바꿔서
 ## 진행해 줘"); 2 = 강약점 (탄두 heat +1, 관통·전격 weak points); 1 = the first v3 numbers.
-const VERSION := 9
+## 10 = 파츠 등장 조율 (2026-12-01, 사용자 플레이 테스트: "파츠 획득이 좀 적어진 느낌이라 인게임에서 파츠
+## 효과 부분의 그 연출의 맛이 뒤에 나와서 아쉽기는 해"): each region's normal fights offer one part beside
+## their cards until one is taken (FIELD_PART_FLOOR), and buying a part in the shop no longer cancels it.
+const VERSION := 10
+const PART_FLOW_VERSION := 10
 const TRADE_VERSION := 2
 const NO_DEPOT_VERSION := 3
 const RARE_VERSION := 4
@@ -205,6 +209,17 @@ static func outfit_line(outfit: String, base_slots: int) -> String:
 
 static func tidy_gate(state: Dictionary) -> bool:
 	return int(state.get("ammo_v3", 0)) >= GATE_VERSION
+
+## 일반 전투 파츠 (version 10): from this floor of a region a normal fight's reward shows a part beside
+## the cards, until the region's first is taken. 1구역's first fight is the opening card, so it starts
+## at the 2층; later regions at their first fight.
+const FIELD_PART_FLOOR := {0: 2}
+
+static func field_parts(state: Dictionary) -> bool:
+	return int(state.get("ammo_v3", 0)) >= PART_FLOW_VERSION
+
+static func field_part_floor(region: int) -> int:
+	return int(FIELD_PART_FLOOR.get(region, 1))
 
 static func more_encounters(state: Dictionary) -> bool:
 	return int(state.get("ammo_v3", 0)) >= ENCOUNTER_VERSION

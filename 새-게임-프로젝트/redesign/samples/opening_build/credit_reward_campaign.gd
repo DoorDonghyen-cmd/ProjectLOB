@@ -73,8 +73,9 @@ func reward_options() -> Array:
 	if s.phase == "reward" and _regular_battle() and not first_ammo_reward(): return []
 	return super.reward_options()
 
+## 일반 전투 파츠 (ammo_v3 10, campaign.gd field_part_at): the credit settlement keeps the region's part.
 func opening_part_offer() -> String:
-	return "" if s.phase == "reward" and _regular_battle() else super.opening_part_offer()
+	return "" if s.phase == "reward" and _regular_battle() and not field_parts_on() else super.opening_part_offer()
 
 func can_trim_reward() -> bool:
 	return super.can_trim_reward() and not _regular_battle()

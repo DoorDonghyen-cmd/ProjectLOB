@@ -84,6 +84,11 @@ func walk(gun: String, seed_value: int) -> String:
 				if c.salvage_card().has("id"): bump(region, "salvage_offer")
 				# 희귀 카드 (ammo_v3 4): count the offers and take one when shown, so the walks fire them.
 				var rares: Array = ammo.filter(func(id): return AmmoV3.RARE.has(str(id)))
+				# QA_POLICY=parts (2026-12-01, 파츠 등장 시점): take a part whenever one is offered, to see
+				# when a run can first hold one; PART lines give region, floor and the room.
+				if OS.get_environment("QA_POLICY") == "parts" and not parts.is_empty() and c.reward(str(parts[0])):
+					print("PART %s %d take r%d f%d %s%s %s" % [c.s.gun, seed_value, region + 1, int(c.s.floor), str(c.node().kind), " elite" if bool(c.node().get("elite", false)) else "", str(parts[0])])
+					bump(region, "part_take"); continue
 				if not rares.is_empty():
 					bump(region, "rare_offer_" + ("boss" if c.boss_loot() else "elite"))
 					if take_ammo(c, str(rares[0]), region, "reward"):
@@ -98,6 +103,10 @@ func walk(gun: String, seed_value: int) -> String:
 					var offer: Dictionary = c.s.offers[i]
 					if offer.type == "part": part_seen[str(offer.id)] = int(part_seen.get(str(offer.id), 0)) + 1
 					bump(region, "shop_" + str(offer.type))
+					if OS.get_environment("QA_POLICY") == "parts" and offer.type == "part" and not offer.sold:
+						var afford := int(c.s.credits) >= int(offer.price)
+						print("PART %s %d shop r%d f%d price=%d credits=%d %s %s" % [c.s.gun, seed_value, region + 1, int(c.s.floor), int(offer.price), int(c.s.credits), "buy" if afford else "short", str(offer.id)])
+						if afford and c.buy(i): bump(region, "part_buy"); continue
 					if not bought and offer.type != "part" and not offer.sold and int(c.s.credits) >= int(offer.price) and c.can_acquire_ammo(str(offer.id)):
 						if c.buy(i): bought = true; bump(region, "shop_buy")
 				c.leave()
