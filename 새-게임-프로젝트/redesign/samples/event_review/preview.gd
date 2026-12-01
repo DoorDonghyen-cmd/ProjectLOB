@@ -344,6 +344,32 @@ func actor_rect() -> Rect2:
 	var foot := Vector2(roundf((size.x - panel_width() - 24.0) * 0.38), roundf(image.position.y + floor_ratio * image.size.y))
 	return Rect2(foot - Vector2(figure.x * 0.5, figure.y), figure)
 
+## 조우 소품 (2026-11-30, 아트 마감 4번 '조우 7종이 같은 배경·같은 자세다', 사용자 "다음 작업 진행해 줘"):
+## one object per scene (tools/draw_encounter_props.py) standing on the corridor floor between the
+## hero and the panel, drawn at the hero's apparent pixel size (the portrait reads about PROP_PIXELS
+## art pixels tall). It shrinks to fit the gap and is left out when the gap is too small.
+const PROP_ROOT := "res://assets/art/encounter_props_20261130/"
+const PROP_PIXELS := 44.0
+const PROP_GAP := 16.0
+var props: Dictionary = {}
+
+func prop_texture() -> Texture2D:
+	if not props.has(kind):
+		var path := PROP_ROOT + kind + ".png"
+		props[kind] = load(path) if ResourceLoader.exists(path) else null
+	return props[kind] as Texture2D
+
+func prop_rect() -> Rect2:
+	var texture := prop_texture()
+	if run == null or texture == null: return Rect2()
+	var figure := actor_rect()
+	var left := figure.end.x + PROP_GAP
+	var right := size.x - panel_width() - 24.0 - PROP_GAP
+	var unit := minf(figure.size.y / PROP_PIXELS, (right - left) / texture.get_width())
+	if unit < figure.size.y / PROP_PIXELS * 0.6: return Rect2()
+	var extent := (texture.get_size() * unit).round()
+	return Rect2(Vector2(roundf((left + right - extent.x) * 0.5), figure.end.y - extent.y), extent)
+
 func arrange() -> void:
 	if panel == null: return
 	shelf.offset_top = -shelf_height()
@@ -681,6 +707,13 @@ func draw_stage(canvas: Control) -> void:
 	# The unknown: a cold dim over the corridor, lighter around the hero.
 	canvas.draw_rect(Rect2(Vector2.ZERO, canvas.size), Color(0.02, 0.03, 0.04, 0.42))
 	if run == null: return
+	var thing := prop_rect()
+	if thing.size.x > 0:
+		canvas.draw_set_transform(Vector2(thing.get_center().x, thing.end.y), 0.0, Vector2(1.0, 0.14))
+		canvas.draw_circle(Vector2.ZERO, thing.size.x * 0.55, Color(0.02, 0.015, 0.01, 0.5))
+		canvas.draw_set_transform(Vector2.ZERO)
+		# A shade cooler than the hero, so the hero stays the subject.
+		canvas.draw_texture_rect(prop_texture(), thing, false, Color(0.86, 0.9, 0.92))
 	var texture := Actor.portrait(str(run.model.s.get("outfit", "work")))
 	var figure := actor_rect()
 	canvas.draw_set_transform(Vector2(figure.get_center().x, figure.end.y), 0.0, Vector2(1.0, 0.16))

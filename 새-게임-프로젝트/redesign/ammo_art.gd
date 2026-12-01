@@ -8,8 +8,10 @@ static var revised := true
 static var textures: Dictionary = {}
 
 static func texture(id: String, small: bool = false) -> Texture2D:
-	# 탄환 v3 장약 borrow a related round's art (content.gd "art").
-	var source := str(Content.AMMO[id].get("art", Content.source_id(id))) if Content.AMMO.has(id) else Content.source_id(id)
+	# content.gd "art" names the drawing (탄환 v3 장약·희귀: tools/draw_v3_card_art.py); a variant such as
+	# a compressed or starter copy without its own uses its source round's.
+	var base := Content.source_id(id)
+	var source := str(Content.AMMO.get(id, {}).get("art", Content.AMMO.get(base, {}).get("art", base)))
 	var key := source + ("_small" if small else "_card")
 	if not textures.has(key):
 		var path := ROOT + key + ".png"
