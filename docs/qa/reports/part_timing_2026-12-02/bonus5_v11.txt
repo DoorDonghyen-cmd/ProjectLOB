@@ -1,0 +1,1167 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+OFFER single 731042 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT single 731042 z1 f2 shop capacitor:0 equipped=yes
+OFFER single 731042 z1 f4 elite parts=third_striker:1,supply:1 rares=1 slots=1
+OFFER single 731042 z1 f4 shop parts=support_link:0@18 credits=6 slots=2
+GOT single 731042 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER single 731042 z1 f5 shop parts=reload_vent:0@18,overbore:1@30 credits=6 slots=2
+OFFER single 731042 z1 f7 boss parts=supply:1,tag_low_mult:1,cooling_breech:1 rares=1 slots=2
+GOT single 731042 z2 f1 shop tag_burning_mult:1 equipped=yes
+GOT single 731042 z2 f3 shop supply:1 equipped=yes
+OFFER single 731042 z2 f5 shop parts=tag_single_add:0@18 credits=16 slots=5
+GOT single 731042 z2 f5 shop reclaimer:0 equipped=yes
+OFFER single 731042 z2 f7 boss parts=siege_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=5
+SWAP opening in for capacitor
+GOT single 731042 z3 f1 shop opening:1 equipped=yes
+OFFER single 731042 z3 f2 elite parts=magazine_tail:0,momentum:1 rares=1 slots=5
+SWAP cooling_breech in for reclaimer
+GOT single 731042 z3 f3 shop cooling_breech:1 equipped=yes
+OFFER single 731042 z3 f4 elite parts=rammer:0,triad:1 rares=1 slots=5
+OFFER single 731042 z3 f5 shop parts=support_link:0@18,chain_sink:0@18 credits=9 slots=5
+OFFER single 731042 z4 f1 shop parts=ember_core:1@30 credits=63 slots=5
+OFFER single 731042 z4 f3 shop parts=ember_core:1@30 credits=91 slots=5
+OFFER single 731042 z5 f0 shop parts=ember_core:1@30,breaker:0@18 credits=125 slots=5
+OFFER single 731042 z5 f2 elite parts=magazine_tail:0,triad:1 rares=1 slots=5
+OFFER single 731042 z5 f2 shop parts=ember_core:1@30 credits=141 slots=5
+OFFER single 731042 z5 f5 shop parts=ember_core:1@30 credits=171 slots=5
+OFFER single 731042 z6 f1 shop parts=ember_core:1@30 credits=220 slots=5
+OFFER single 731042 z6 f4 shop parts=ember_core:1@30 credits=248 slots=5
+OFFER single 731042 z6 f8 shop parts=ember_core:1@30 credits=276 slots=5
+MASTERY single 731042 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 2 } } rares=["v3_chase", "v3_chase", "v3_echo", "v3_mark", "v3_detonate"]
+RUN single 731042 → won region=5 parts=7 specials=12 grown=2 equipped=["opening", "tag_hot_mult", "tag_burning_mult", "supply", "cooling_breech"]
+OFFER single 17 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT single 17 z1 f2 shop capacitor:0 equipped=yes
+OFFER single 17 z1 f4 shop parts=lens:0@18 credits=26 slots=2
+GOT single 17 z1 f4 shop opening:1 equipped=yes
+OFFER single 17 z1 f7 boss parts=afterburner:1,cooling_breech:1,tag_burning_mult:1 rares=1 slots=2
+GOT single 17 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER single 17 z2 f3 elite parts=tag_burning_mult:1,third_striker:1 rares=1 slots=3
+GOT single 17 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER single 17 z2 f5 shop parts=chain_sink:0@18 credits=10 slots=5
+GOT single 17 z2 f5 shop rammer:0 equipped=yes
+OFFER single 17 z2 f7 boss parts=siege_drive:2,thermal_drive:2,volley_drive:2 rares=1 slots=5
+SWAP supply in for capacitor
+GOT single 17 z3 f1 shop supply:1 equipped=yes
+SWAP cooling_breech in for rammer
+GOT single 17 z3 f3 shop cooling_breech:1 equipped=yes
+OFFER single 17 z4 f0 shop parts=ember_core:1@30,radiator:0@18 credits=51 slots=5
+OFFER single 17 z4 f3 shop parts=third_striker:1@30,coil:0@18 credits=55 slots=5
+OFFER single 17 z5 f0 shop parts=ember_core:1@30,breaker:0@18 credits=99 slots=5
+OFFER single 17 z5 f2 shop parts=ember_core:1@30,breaker:0@18 credits=127 slots=5
+OFFER single 17 z5 f4 shop parts=reload_vent:0@18,radiator:0@30 credits=127 slots=5
+OFFER single 17 z5 f5 elite parts=magazine_tail:0,triad:1 rares=1 slots=5
+MASTERY single 17 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 1 } } rares=["v3_echo", "v3_mark", "v3_detonate", "v3_chase", "v3_echo"]
+LOSS single 17 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38", "가문 시종 hp1 d23"] deck=["v3_echo", "v3_mark", "arc_starter_g2", "bore_starter", "charge", "charge", "twin", "brake", "v3_detonate", "v3_chase", "v3_echo", "pierce_g1"] msg=감속 → 압력탄: 0피해 · 열 +1
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +44 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 17 → lost region=4 parts=7 specials=12 grown=2 equipped=["supply", "opening", "tag_hot_mult", "tag_burning_mult", "cooling_breech"]
+OFFER single 43 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT single 43 z1 f2 shop coil:0 equipped=yes
+OFFER single 43 z1 f4 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=1
+OFFER single 43 z1 f4 shop parts=capacitor:0@18 credits=12 slots=2
+GOT single 43 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER single 43 z1 f7 boss parts=supply:1,opening:1,tag_burning_mult:1 rares=1 slots=2
+GOT single 43 z2 f1 shop tag_burning_mult:1 equipped=yes
+MASTERY single 43 { "charge": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS single 43 floor=2 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +12 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 43 → lost region=2 parts=3 specials=8 grown=1 equipped=["coil", "tag_hot_mult", "tag_burning_mult"]
+OFFER single 101 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT single 101 z1 f2 shop capacitor:0 equipped=yes
+OFFER single 101 z1 f5 shop parts=rammer:0@30 credits=24 slots=2
+GOT single 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER single 101 z1 f7 boss parts=afterburner:1,momentum:1,tag_low_mult:1 rares=1 slots=2
+GOT single 101 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER single 101 z2 f2 elite parts=overbore:1,support_link:0 rares=1 slots=3
+OFFER single 101 z2 f3 elite parts=igniter:1,momentum:1 rares=1 slots=3
+OFFER single 101 z2 f3 shop parts=tag_burning_mult:1@30 credits=28 slots=3
+OFFER single 101 z2 f7 boss parts=siege_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=3
+GOT single 101 z3 f0 shop tag_burning_mult:1 equipped=yes
+GOT single 101 z3 f2 shop supply:1 equipped=yes
+OFFER single 101 z3 f4 shop parts=magazine_tail:0@18,reclaimer:0@30 credits=35 slots=5
+SWAP opening in for capacitor
+GOT single 101 z4 f0 shop opening:1 equipped=yes
+SWAP cooling_breech in for reload_vent
+GOT single 101 z4 f2 shop cooling_breech:1 equipped=yes
+OFFER single 101 z4 f5 shop parts=ember_core:1@30 credits=57 slots=5
+MASTERY single 101 { "charge": { "branch": "a", "level": 3 } } rares=["v3_mark", "v3_chase", "v3_echo", "v3_detonate"]
+LOSS single 101 floor=7 node=수로의 어미 enemies=["압력두꺼비 hp1 d30", "숨접이 hp1 d8", "숨접이 hp1 d11"] deck=["v3_mark", "brake_g1", "v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_echo", "v3_detonate"] msg=추격 → 수로의 어미: 1피해 · 첫 발 ×2 / 고열 ×1.5 / 열 +4 · 처치
+증폭 → 숨접이: 0피해 · 열 +1 / 다음 공격 1발 +9
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +34 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 101 → lost region=3 parts=7 specials=12 grown=2 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER single 202 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT single 202 z1 f2 shop coil:0 equipped=yes
+OFFER single 202 z1 f5 shop parts=momentum:1@30 credits=24 slots=2
+GOT single 202 z1 f5 shop reload_vent:0 equipped=yes
+OFFER single 202 z1 f7 boss parts=afterburner:1,supply:1,third_striker:1 rares=1 slots=2
+GOT single 202 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER single 202 z2 f2 elite parts=magazine_tail:0,opening:1 rares=1 slots=3
+GOT single 202 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER single 202 z2 f4 shop parts=reclaimer:0@18,chain_sink:0@30 credits=14 slots=4
+OFFER single 202 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=4
+GOT single 202 z3 f0 shop supply:1 equipped=yes
+OFFER single 202 z3 f2 elite parts=ember_core:1,opening:1 rares=1 slots=5
+SWAP opening in for coil
+GOT single 202 z3 f2 shop opening:1 equipped=yes
+OFFER single 202 z3 f4 elite parts=reclaimer:0,thermal_drive:2 rares=1 slots=5
+OFFER single 202 z3 f4 shop parts=cooling_breech:1@30 credits=21 slots=5
+SWAP cooling_breech in for reload_vent
+OFFER single 202 z4 f1 shop parts=radiator:0@18 credits=25 slots=5
+GOT single 202 z4 f1 shop cooling_breech:1 equipped=yes
+OFFER single 202 z4 f4 shop parts=ember_core:1@30 credits=53 slots=5
+OFFER single 202 z4 f5 shop parts=tag_single_add:0@18,radiator:0@30 credits=53 slots=5
+OFFER single 202 z5 f1 shop parts=ember_core:1@30,breaker:0@18 credits=99 slots=5
+OFFER single 202 z5 f5 shop parts=ember_core:1@30,breaker:0@18 credits=127 slots=5
+OFFER single 202 z6 f1 shop parts=ember_core:1@30 credits=166 slots=5
+OFFER single 202 z6 f4 shop parts=magazine_tail:0@18,radiator:0@30 credits=186 slots=5
+OFFER single 202 z6 f6 shop parts=ember_core:1@30,breaker:0@18 credits=214 slots=5
+OFFER single 202 z6 f7 elite parts=ember_core:1,igniter:1 rares=1 slots=5
+OFFER single 202 z6 f8 shop parts=ember_core:1@30 credits=234 slots=5
+MASTERY single 202 { "charge": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_detonate", "v3_mark", "v3_chase", "v3_echo", "v3_echo"]
+RUN single 202 → won region=5 parts=7 specials=12 grown=2 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER single 303 z1 f2 shop parts=coil:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT single 303 z1 f2 shop lens:0 equipped=yes
+OFFER single 303 z1 f4 shop parts=triad:1@30 credits=24 slots=2
+GOT single 303 z1 f4 shop reload_vent:0 equipped=yes
+OFFER single 303 z1 f5 elite parts=magazine_tail:0,igniter:1 rares=1 slots=2
+OFFER single 303 z1 f7 boss parts=supply:1,tag_burning_mult:1,tag_hot_mult:1 rares=1 slots=2
+GOT single 303 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT single 303 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER single 303 z2 f4 shop parts=rammer:0@18,third_striker:1@30 credits=16 slots=4
+MASTERY single 303 { "charge": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS single 303 floor=5 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +14 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 303 → lost region=2 parts=4 specials=8 grown=1 equipped=["lens", "reload_vent", "tag_hot_mult", "tag_burning_mult"]
+OFFER single 404 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT single 404 z1 f2 shop capacitor:0 equipped=yes
+OFFER single 404 z1 f5 elite parts=tag_single_add:0,afterburner:1 rares=1 slots=1
+OFFER single 404 z1 f7 boss parts=supply:1,opening:1,momentum:1 rares=1 slots=1
+GOT single 404 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT single 404 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER single 404 z2 f4 shop parts=rammer:0@18,tag_low_mult:1@30 credits=12 slots=3
+MASTERY single 404 { "charge": { "branch": "a", "level": 1 } } rares=["v3_echo"]
+LOSS single 404 floor=5 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_echo", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +12 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 404 → lost region=2 parts=3 specials=8 grown=1 equipped=["capacitor", "tag_hot_mult", "tag_burning_mult"]
+OFFER single 505 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT single 505 z1 f2 shop coil:0 equipped=yes
+OFFER single 505 z1 f7 boss parts=overbore:1,supply:1,triad:1 rares=1 slots=1
+GOT single 505 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT single 505 z2 f2 shop tag_burning_mult:1 equipped=yes
+OFFER single 505 z2 f5 elite parts=cooling_breech:1,third_striker:1 rares=1 slots=3
+OFFER single 505 z2 f7 boss parts=siege_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT single 505 z3 f0 shop supply:1 equipped=yes
+GOT single 505 z3 f2 shop opening:1 equipped=yes
+OFFER single 505 z3 f4 elite parts=overbore:1,third_striker:1 rares=1 slots=5
+SWAP cooling_breech in for coil
+GOT single 505 z4 f0 shop cooling_breech:1 equipped=yes
+OFFER single 505 z4 f2 shop parts=ember_core:1@30,radiator:0@18 credits=42 slots=5
+OFFER single 505 z4 f3 elite parts=igniter:1,radiator:0 rares=1 slots=5
+OFFER single 505 z4 f5 shop parts=capacitor:0@18,radiator:0@30 credits=42 slots=5
+MASTERY single 505 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"]
+LOSS single 505 floor=1 node=순찰 구역 enemies=["사설 경호기 hp1 d32", "가문 시종 hp1 d27", "겹문 시종 hp1 d27", "가문 시종 hp1 d32"] deck=["v3_mark", "pierce_p1_g2", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"] msg=연발 → 압력탄: 0피해 · 열 +1 cmsg=전술 데이터 +32 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 505 → lost region=4 parts=6 specials=12 grown=1 equipped=["cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply", "opening"]
+OFFER burst 731042 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT burst 731042 z1 f2 shop capacitor:0 equipped=yes
+OFFER burst 731042 z1 f4 elite parts=tag_single_add:0,afterburner:1 rares=1 slots=1
+OFFER burst 731042 z1 f4 shop parts=support_link:0@18 credits=6 slots=2
+GOT burst 731042 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER burst 731042 z1 f5 shop parts=magazine_tail:0@18,tag_low_mult:1@30 credits=6 slots=2
+OFFER burst 731042 z1 f7 boss parts=tag_low_mult:1,tag_burning_mult:1,momentum:1 rares=1 slots=2
+MASTERY burst 731042 { "twin": { "branch": "a", "level": 1 } } rares=["v3_detonate"]
+LOSS burst 731042 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_detonate", "pierce_p1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +10 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 731042 → lost region=2 parts=2 specials=8 grown=0 equipped=["capacitor", "tag_hot_mult"]
+OFFER burst 17 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT burst 17 z1 f2 shop capacitor:0 equipped=yes
+OFFER burst 17 z1 f4 shop parts=lens:0@18 credits=26 slots=2
+GOT burst 17 z1 f4 shop opening:1 equipped=yes
+OFFER burst 17 z1 f7 boss parts=afterburner:1,loader:1,tag_burning_mult:1 rares=1 slots=2
+GOT burst 17 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER burst 17 z2 f3 elite parts=tag_burning_mult:1,loader:1 rares=1 slots=3
+GOT burst 17 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER burst 17 z2 f5 shop parts=tag_single_add:0@18 credits=10 slots=5
+GOT burst 17 z2 f5 shop reclaimer:0 equipped=yes
+MASTERY burst 17 { "twin": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_detonate"]
+LOSS burst 17 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "재받이 hp1 d14"] deck=["v3_mark", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake", "v3_detonate"] msg=재장전 도중 적이 0m에 도달했습니다. cmsg=전술 데이터 +18 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 17 → lost region=2 parts=5 specials=9 grown=1 equipped=["capacitor", "opening", "tag_hot_mult", "tag_burning_mult", "reclaimer"]
+OFFER burst 43 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT burst 43 z1 f2 shop coil:0 equipped=yes
+OFFER burst 43 z1 f4 elite parts=tag_burning_mult:1,cooling_breech:1 rares=1 slots=1
+OFFER burst 43 z1 f4 shop parts=capacitor:0@18 credits=12 slots=2
+GOT burst 43 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER burst 43 z1 f7 boss parts=supply:1,momentum:1,afterburner:1 rares=1 slots=2
+GOT burst 43 z2 f1 shop tag_burning_mult:1 equipped=yes
+MASTERY burst 43 { "twin": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS burst 43 floor=2 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +12 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 43 → lost region=2 parts=3 specials=8 grown=1 equipped=["coil", "tag_hot_mult", "tag_burning_mult"]
+OFFER burst 101 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT burst 101 z1 f2 shop capacitor:0 equipped=yes
+OFFER burst 101 z1 f5 shop parts=ordinary_chain:0@30 credits=24 slots=2
+GOT burst 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER burst 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=2
+GOT burst 101 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER burst 101 z2 f2 elite parts=afterburner:1,executioner:0 rares=1 slots=3
+OFFER burst 101 z2 f3 elite parts=ember_core:1,igniter:1 rares=1 slots=3
+OFFER burst 101 z2 f3 shop parts=tag_burning_mult:1@30 credits=28 slots=3
+OFFER burst 101 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=3
+GOT burst 101 z3 f0 shop tag_burning_mult:1 equipped=yes
+GOT burst 101 z3 f2 shop supply:1 equipped=yes
+OFFER burst 101 z3 f4 shop parts=magazine_tail:0@18,tag_single_add:0@30 credits=35 slots=5
+SWAP opening in for capacitor
+GOT burst 101 z4 f0 shop opening:1 equipped=yes
+SWAP cooling_breech in for reload_vent
+GOT burst 101 z4 f2 shop cooling_breech:1 equipped=yes
+OFFER burst 101 z4 f5 shop parts=ember_core:1@30 credits=57 slots=5
+MASTERY burst 101 { "twin": { "branch": "a", "level": 3 } } rares=["v3_mark", "v3_chase", "v3_echo", "v3_detonate"]
+LOSS burst 101 floor=7 node=수로의 어미 enemies=["압력두꺼비 hp1 d30", "숨접이 hp1 d8", "숨접이 hp1 d11"] deck=["v3_mark", "brake_g1", "v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake", "v3_echo", "v3_detonate"] msg=연타 → 압력탄: 0피해 · 열 +1 cmsg=전술 데이터 +34 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 101 → lost region=3 parts=7 specials=12 grown=2 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER burst 202 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT burst 202 z1 f2 shop coil:0 equipped=yes
+OFFER burst 202 z1 f5 shop parts=capacitor:0@30 credits=24 slots=2
+GOT burst 202 z1 f5 shop reload_vent:0 equipped=yes
+OFFER burst 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=2
+GOT burst 202 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER burst 202 z2 f2 elite parts=magazine_tail:0,ember_core:1 rares=1 slots=3
+GOT burst 202 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER burst 202 z2 f4 shop parts=reclaimer:0@18,chain_sink:0@30 credits=12 slots=4
+OFFER burst 202 z2 f7 boss parts=volley_drive:2,arc_splitter:2,siege_drive:2 rares=1 slots=4
+GOT burst 202 z3 f0 shop supply:1 equipped=yes
+OFFER burst 202 z3 f2 elite parts=cooling_breech:1,momentum:1 rares=1 slots=5
+SWAP opening in for coil
+GOT burst 202 z3 f2 shop opening:1 equipped=yes
+OFFER burst 202 z3 f4 elite parts=reclaimer:0,compression_sink:0 rares=1 slots=5
+OFFER burst 202 z3 f4 shop parts=cooling_breech:1@30 credits=19 slots=5
+SWAP cooling_breech in for reload_vent
+OFFER burst 202 z4 f1 shop parts=radiator:0@18 credits=28 slots=5
+GOT burst 202 z4 f1 shop cooling_breech:1 equipped=yes
+MASTERY burst 202 { "twin": { "branch": "a", "level": 3 } } rares=["v3_detonate", "v3_detonate", "v3_mark", "v3_chase", "v3_echo", "v3_echo"]
+LOSS burst 202 floor=3 node=순찰 구역 enemies=["추격 숨접이 hp1 d0", "빗주머니 hp1 d26"] deck=["v3_detonate", "v3_detonate", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake", "v3_mark", "v3_chase", "v3_echo", "v3_echo"] msg=재장전 도중 적이 0m에 도달했습니다. cmsg=전술 데이터 +30 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 202 → lost region=3 parts=7 specials=12 grown=0 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER burst 303 z1 f2 shop parts=coil:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT burst 303 z1 f2 shop lens:0 equipped=yes
+OFFER burst 303 z1 f4 shop parts=capacitor:0@30 credits=24 slots=2
+GOT burst 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER burst 303 z1 f5 elite parts=reload_vent:0,supply:1 rares=1 slots=2
+OFFER burst 303 z1 f7 boss parts=supply:1,opening:1,cooling_breech:1 rares=1 slots=2
+GOT burst 303 z2 f0 shop tag_hot_mult:1 equipped=yes
+MASTERY burst 303 { "twin": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS burst 303 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +10 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 303 → lost region=2 parts=3 specials=8 grown=1 equipped=["lens", "magazine_tail", "tag_hot_mult"]
+OFFER burst 404 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT burst 404 z1 f2 shop capacitor:0 equipped=yes
+OFFER burst 404 z1 f5 elite parts=tag_burning_mult:1,ordinary_chain:0 rares=1 slots=1
+OFFER burst 404 z1 f7 boss parts=tag_low_mult:1,momentum:1,overbore:1 rares=1 slots=1
+GOT burst 404 z2 f0 shop tag_hot_mult:1 equipped=yes
+MASTERY burst 404 { "twin": { "branch": "a", "level": 1 } } rares=["v3_echo"]
+LOSS burst 404 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_echo", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +8 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 404 → lost region=2 parts=2 specials=8 grown=1 equipped=["capacitor", "tag_hot_mult"]
+OFFER burst 505 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT burst 505 z1 f2 shop coil:0 equipped=yes
+OFFER burst 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=1
+GOT burst 505 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT burst 505 z2 f2 shop tag_burning_mult:1 equipped=yes
+OFFER burst 505 z2 f5 elite parts=tag_low_mult:1,afterburner:1 rares=1 slots=3
+OFFER burst 505 z2 f7 boss parts=volley_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT burst 505 z3 f0 shop supply:1 equipped=yes
+GOT burst 505 z3 f2 shop opening:1 equipped=yes
+OFFER burst 505 z3 f4 elite parts=tag_single_add:0,reclaimer:0 rares=1 slots=5
+SWAP cooling_breech in for coil
+GOT burst 505 z4 f0 shop cooling_breech:1 equipped=yes
+MASTERY burst 505 { "twin": { "branch": "a", "level": 3 } } rares=["v3_mark", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"]
+LOSS burst 505 floor=2 node=순찰 구역 enemies=["추격 숨접이 hp1 d0", "빗주머니 hp1 d26"] deck=["v3_mark", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"] msg=재장전 도중 적이 0m에 도달했습니다. cmsg=전술 데이터 +26 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 505 → lost region=3 parts=6 specials=12 grown=1 equipped=["cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply", "opening"]
+OFFER amplifier 731042 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT amplifier 731042 z1 f2 shop capacitor:0 equipped=yes
+OFFER amplifier 731042 z1 f4 elite parts=reload_vent:0,tag_single_add:0 rares=1 slots=1
+OFFER amplifier 731042 z1 f4 shop parts=rammer:0@18 credits=6 slots=2
+GOT amplifier 731042 z1 f4 shop opening:1 equipped=yes
+OFFER amplifier 731042 z1 f5 shop parts=magazine_tail:0@18,lens:0@30 credits=6 slots=2
+OFFER amplifier 731042 z1 f7 boss parts=momentum:1,overbore:1,tag_low_mult:1 rares=1 slots=2
+GOT amplifier 731042 z2 f1 shop third_striker:1 equipped=yes
+GOT amplifier 731042 z2 f3 shop igniter:1 equipped=yes
+OFFER amplifier 731042 z2 f5 shop parts=radiator:0@18 credits=22 slots=5
+GOT amplifier 731042 z2 f5 shop rammer:0 equipped=yes
+MASTERY amplifier 731042 { "push": { "branch": "a", "level": 1 } } rares=["v3_detonate"]
+LOSS amplifier 731042 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "금형공 hp1 d20", "노역 인형 hp7 d22", "재받이 hp4 d20"] deck=["pierce_p2", "brake", "v3_detonate", "arc_starter", "push", "push", "charge", "charge", "twin", "brake"] msg=일반탄 → 재받이: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +18 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 731042 → lost region=2 parts=5 specials=10 grown=0 equipped=["capacitor", "opening", "third_striker", "igniter", "rammer"]
+OFFER amplifier 17 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT amplifier 17 z1 f2 shop capacitor:0 equipped=yes
+OFFER amplifier 17 z1 f4 shop parts=rammer:0@18 credits=26 slots=2
+GOT amplifier 17 z1 f4 shop opening:1 equipped=yes
+OFFER amplifier 17 z1 f7 boss parts=momentum:1,triad:1,supply:1 rares=1 slots=2
+GOT amplifier 17 z2 f1 shop third_striker:1 equipped=yes
+OFFER amplifier 17 z2 f3 elite parts=rammer:0,ember_core:1 rares=1 slots=3
+GOT amplifier 17 z2 f3 shop igniter:1 equipped=yes
+OFFER amplifier 17 z2 f5 shop parts=radiator:0@18 credits=16 slots=5
+GOT amplifier 17 z2 f5 shop tag_single_add:0 equipped=yes
+MASTERY amplifier 17 { "push": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_detonate"]
+LOSS amplifier 17 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "재받이 hp1 d18"] deck=["v3_mark", "arc_starter_g1", "push", "push", "charge", "charge", "twin", "brake", "v3_detonate"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +18 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 17 → lost region=2 parts=5 specials=9 grown=1 equipped=["capacitor", "opening", "third_striker", "igniter", "tag_single_add"]
+OFFER amplifier 43 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT amplifier 43 z1 f2 shop coil:0 equipped=yes
+OFFER amplifier 43 z1 f4 elite parts=support_link:0,supply:1 rares=1 slots=1
+OFFER amplifier 43 z1 f4 shop parts=rammer:0@18 credits=12 slots=2
+GOT amplifier 43 z1 f4 shop opening:1 equipped=yes
+OFFER amplifier 43 z1 f7 boss parts=momentum:1,tag_hot_mult:1,triad:1 rares=1 slots=2
+GOT amplifier 43 z2 f1 shop third_striker:1 equipped=yes
+OFFER amplifier 43 z2 f4 elite parts=rammer:0,triad:1 rares=1 slots=3
+GOT amplifier 43 z2 f4 shop igniter:1 equipped=yes
+OFFER amplifier 43 z2 f5 shop parts=rammer:0@18,tag_hot_mult:1@18 credits=4 slots=4
+OFFER amplifier 43 z2 f7 boss parts=siege_drive:2,volley_drive:2,thermal_drive:2 rares=1 slots=4
+GOT amplifier 43 z3 f1 shop tag_hot_mult:1 equipped=yes
+OFFER amplifier 43 z3 f3 elite parts=overbore:1,momentum:1 rares=1 slots=5
+SWAP supply in for coil
+GOT amplifier 43 z3 f3 shop supply:1 equipped=yes
+OFFER amplifier 43 z3 f4 elite parts=volley_drive:2,momentum:1 rares=1 slots=5
+OFFER amplifier 43 z4 f0 shop parts=cooling_breech:1@30,radiator:0@18 credits=47 slots=5
+OFFER amplifier 43 z4 f2 shop parts=cooling_breech:1@30 credits=79 slots=5
+OFFER amplifier 43 z4 f3 elite parts=tag_single_add:0,support_link:0 rares=1 slots=5
+MASTERY amplifier 43 { "push": { "branch": "a", "level": 3 } } rares=["v3_echo", "v3_chase", "v3_mark", "v3_echo", "v3_detonate", "v3_detonate"]
+LOSS amplifier 43 floor=5 node=순찰 구역 enemies=["압력두꺼비 hp1 d30"] deck=["v3_echo", "v3_chase", "push", "push", "charge", "charge", "twin", "brake", "v3_mark", "v3_echo", "v3_detonate", "v3_detonate"] msg=일반탄 → 처마등: 1피해 · 첫 발 ×2 / 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +34 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 43 → lost region=3 parts=6 specials=12 grown=0 equipped=["supply", "opening", "third_striker", "igniter", "tag_hot_mult"]
+OFFER amplifier 101 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT amplifier 101 z1 f2 shop capacitor:0 equipped=yes
+OFFER amplifier 101 z1 f5 shop parts=tag_hot_mult:1@30 credits=24 slots=2
+GOT amplifier 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER amplifier 101 z1 f7 boss parts=momentum:1,igniter:1,tag_low_mult:1 rares=1 slots=2
+GOT amplifier 101 z2 f1 shop opening:1 equipped=yes
+OFFER amplifier 101 z2 f2 elite parts=supply:1,third_striker:1 rares=1 slots=3
+OFFER amplifier 101 z2 f3 elite parts=supply:1,igniter:1 rares=1 slots=3
+OFFER amplifier 101 z2 f3 shop parts=third_striker:1@30 credits=28 slots=3
+MASTERY amplifier 101 { "push": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_echo", "v3_detonate"]
+LOSS amplifier 101 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "재받이 hp1 d14"] deck=["v3_mark", "arc_starter_g1", "push", "push", "charge", "charge", "twin", "brake", "v3_echo", "v3_detonate"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +16 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 101 → lost region=2 parts=3 specials=10 grown=1 equipped=["capacitor", "reload_vent", "opening"]
+OFFER amplifier 202 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT amplifier 202 z1 f2 shop coil:0 equipped=yes
+OFFER amplifier 202 z1 f5 shop parts=tag_single_add:0@30 credits=24 slots=2
+GOT amplifier 202 z1 f5 shop reload_vent:0 equipped=yes
+OFFER amplifier 202 z1 f7 boss parts=momentum:1,tag_hot_mult:1,triad:1 rares=1 slots=2
+GOT amplifier 202 z2 f1 shop opening:1 equipped=yes
+OFFER amplifier 202 z2 f2 elite parts=tag_hot_mult:1,magazine_tail:0 rares=1 slots=3
+GOT amplifier 202 z2 f3 shop third_striker:1 equipped=yes
+OFFER amplifier 202 z2 f4 shop parts=rammer:0@18,radiator:0@30 credits=16 slots=4
+MASTERY amplifier 202 { "push": { "branch": "a", "level": 1 } } rares=["v3_detonate", "v3_mark"]
+LOSS amplifier 202 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "재받이 hp1 d18"] deck=["v3_detonate", "arc_starter_g1", "push", "push", "charge", "charge", "twin", "brake", "v3_mark"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +16 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 202 → lost region=2 parts=4 specials=9 grown=1 equipped=["coil", "reload_vent", "opening", "third_striker"]
+OFFER amplifier 303 z1 f2 shop parts=coil:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT amplifier 303 z1 f2 shop lens:0 equipped=yes
+OFFER amplifier 303 z1 f4 shop parts=tag_hot_mult:1@30 credits=24 slots=2
+GOT amplifier 303 z1 f4 shop reload_vent:0 equipped=yes
+OFFER amplifier 303 z1 f5 elite parts=igniter:1,radiator:0 rares=1 slots=2
+OFFER amplifier 303 z1 f7 boss parts=momentum:1,triad:1,ember_core:1 rares=1 slots=2
+GOT amplifier 303 z2 f0 shop opening:1 equipped=yes
+GOT amplifier 303 z2 f3 shop third_striker:1 equipped=yes
+OFFER amplifier 303 z2 f4 shop parts=igniter:1@30,triad:1@30 credits=16 slots=4
+MASTERY amplifier 303 { "push": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS amplifier 303 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "금형공 hp1 d20", "노역 인형 hp7 d22", "재받이 hp4 d20"] deck=["v3_chase", "arc_starter_g2", "push", "push", "charge", "charge", "twin", "brake"] msg=일반탄 → 재받이: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +16 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 303 → lost region=2 parts=4 specials=8 grown=1 equipped=["lens", "reload_vent", "opening", "third_striker"]
+OFFER amplifier 404 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT amplifier 404 z1 f2 shop capacitor:0 equipped=yes
+OFFER amplifier 404 z1 f5 elite parts=igniter:1,afterburner:1 rares=1 slots=1
+OFFER amplifier 404 z1 f7 boss parts=opening:1,tag_low_mult:1,supply:1 rares=1 slots=1
+GOT amplifier 404 z2 f0 shop opening:1 equipped=yes
+GOT amplifier 404 z2 f3 shop third_striker:1 equipped=yes
+OFFER amplifier 404 z2 f4 shop parts=reload_vent:0@18,support_link:0@18 credits=14 slots=3
+OFFER amplifier 404 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=3
+GOT amplifier 404 z3 f0 shop igniter:1 equipped=yes
+GOT amplifier 404 z3 f2 shop tag_hot_mult:1 equipped=yes
+OFFER amplifier 404 z3 f5 elite parts=ember_core:1,momentum:1 rares=1 slots=5
+SWAP supply in for capacitor
+GOT amplifier 404 z3 f5 shop supply:1 equipped=yes
+OFFER amplifier 404 z4 f1 shop parts=cooling_breech:1@30 credits=59 slots=5
+OFFER amplifier 404 z4 f3 elite parts=tag_burning_mult:1,momentum:1 rares=1 slots=5
+OFFER amplifier 404 z4 f5 shop parts=tag_burning_mult:1@30 credits=69 slots=5
+OFFER amplifier 404 z5 f1 shop parts=tag_burning_mult:1@30 credits=115 slots=5
+OFFER amplifier 404 z5 f2 elite parts=momentum:1,reload_vent:0 rares=1 slots=5
+OFFER amplifier 404 z5 f3 elite parts=tag_burning_mult:1,momentum:1 rares=1 slots=5
+OFFER amplifier 404 z5 f3 shop parts=tag_burning_mult:1@30 credits=115 slots=5
+OFFER amplifier 404 z6 f0 shop parts=tag_burning_mult:1@30 credits=156 slots=5
+MASTERY amplifier 404 { "push": { "branch": "a", "level": 3 }, "charge": { "branch": "a", "level": 2 } } rares=["v3_echo", "v3_echo", "v3_mark", "v3_detonate", "v3_chase"]
+LOSS amplifier 404 floor=3 node=순찰 구역 enemies=["친위 포격병 hp1 d36"] deck=["v3_echo", "v3_echo", "push_g2", "push", "charge", "charge", "twin", "brake", "v3_mark", "v3_detonate", "v3_chase", "bore"] msg=소이 → 친위 방패병: 0피해 · 3번째 ×3 / 배리어 −1 / 열 +4 / 화상 3 · 턴당 4
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +46 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 404 → lost region=5 parts=6 specials=12 grown=1 equipped=["supply", "opening", "third_striker", "igniter", "tag_hot_mult"]
+OFFER amplifier 505 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT amplifier 505 z1 f2 shop coil:0 equipped=yes
+OFFER amplifier 505 z1 f7 boss parts=momentum:1,tag_low_mult:1,cooling_breech:1 rares=1 slots=1
+GOT amplifier 505 z2 f0 shop opening:1 equipped=yes
+GOT amplifier 505 z2 f2 shop third_striker:1 equipped=yes
+OFFER amplifier 505 z2 f5 elite parts=breaker:0,igniter:1 rares=1 slots=3
+MASTERY amplifier 505 { "push": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_echo"]
+LOSS amplifier 505 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "재받이 hp1 d18"] deck=["v3_mark", "arc_starter_g1", "push", "push", "charge", "charge", "twin", "brake", "v3_echo"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +14 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 505 → lost region=2 parts=3 specials=9 grown=1 equipped=["coil", "opening", "third_striker"]
+OFFER deadbolt 731042 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT deadbolt 731042 z1 f2 shop capacitor:0 equipped=yes
+OFFER deadbolt 731042 z1 f4 elite parts=tag_single_add:0,afterburner:1 rares=1 slots=1
+OFFER deadbolt 731042 z1 f4 shop parts=lens:0@18 credits=6 slots=2
+GOT deadbolt 731042 z1 f4 shop opening:1 equipped=yes
+OFFER deadbolt 731042 z1 f5 shop parts=magazine_tail:0@18,tag_hot_mult:1@30 credits=6 slots=2
+OFFER deadbolt 731042 z1 f7 boss parts=afterburner:1,tag_burning_mult:1,momentum:1 rares=1 slots=2
+GOT deadbolt 731042 z2 f1 shop third_striker:1 equipped=yes
+GOT deadbolt 731042 z2 f3 shop tag_hot_mult:1 equipped=yes
+OFFER deadbolt 731042 z2 f5 shop parts=lens:0@18 credits=14 slots=5
+GOT deadbolt 731042 z2 f5 shop tag_single_add:0 equipped=yes
+OFFER deadbolt 731042 z2 f7 boss parts=siege_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=5
+SWAP tag_burning_mult in for capacitor
+GOT deadbolt 731042 z3 f1 shop tag_burning_mult:1 equipped=yes
+OFFER deadbolt 731042 z3 f2 elite parts=afterburner:1,triad:1 rares=1 slots=5
+SWAP afterburner in for tag_single_add
+GOT deadbolt 731042 z3 f3 shop afterburner:1 equipped=yes
+OFFER deadbolt 731042 z3 f4 elite parts=support_link:0,triad:1 rares=1 slots=5
+OFFER deadbolt 731042 z3 f5 shop parts=lens:0@18,sequencer:0@18 credits=7 slots=5
+OFFER deadbolt 731042 z4 f1 shop parts=supply:1@30 credits=61 slots=5
+OFFER deadbolt 731042 z4 f3 shop parts=supply:1@30 credits=89 slots=5
+OFFER deadbolt 731042 z5 f0 shop parts=supply:1@30,breaker:0@18 credits=123 slots=5
+OFFER deadbolt 731042 z5 f2 elite parts=reload_vent:0,igniter:1 rares=1 slots=5
+OFFER deadbolt 731042 z5 f2 shop parts=supply:1@30 credits=137 slots=5
+OFFER deadbolt 731042 z5 f5 shop parts=supply:1@30 credits=167 slots=5
+OFFER deadbolt 731042 z6 f1 shop parts=supply:1@30 credits=216 slots=5
+MASTERY deadbolt 731042 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_chase", "v3_echo", "v3_mark", "v3_detonate"]
+LOSS deadbolt 731042 floor=4 node=순찰 구역 enemies=["친위 포격병 hp1 d38", "친위 방패병 hp1 d24", "친위 방패병 hp1 d27"] deck=["v3_detonate", "pierce_p1_g2", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "jam", "brake", "v3_chase", "v3_echo", "v3_mark", "v3_detonate"] msg=일반탄 → 친위 방패병: 0피해 · 배리어 −1 / 열 +4
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +54 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 731042 → lost region=5 parts=7 specials=12 grown=2 equipped=["tag_burning_mult", "opening", "third_striker", "tag_hot_mult", "afterburner"]
+OFFER deadbolt 17 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT deadbolt 17 z1 f2 shop capacitor:0 equipped=yes
+OFFER deadbolt 17 z1 f4 shop parts=lens:0@18 credits=26 slots=2
+GOT deadbolt 17 z1 f4 shop opening:1 equipped=yes
+OFFER deadbolt 17 z1 f7 boss parts=afterburner:1,loader:1,tag_burning_mult:1 rares=1 slots=2
+GOT deadbolt 17 z2 f1 shop third_striker:1 equipped=yes
+OFFER deadbolt 17 z2 f3 elite parts=afterburner:1,tag_low_mult:1 rares=1 slots=3
+GOT deadbolt 17 z2 f3 shop tag_hot_mult:1 equipped=yes
+OFFER deadbolt 17 z2 f5 shop parts=afterburner:1@18 credits=10 slots=5
+GOT deadbolt 17 z2 f5 shop tag_single_add:0 equipped=yes
+OFFER deadbolt 17 z2 f7 boss parts=siege_drive:2,thermal_drive:2,volley_drive:2 rares=1 slots=5
+SWAP tag_burning_mult in for capacitor
+GOT deadbolt 17 z3 f1 shop tag_burning_mult:1 equipped=yes
+SWAP afterburner in for tag_single_add
+GOT deadbolt 17 z3 f3 shop afterburner:1 equipped=yes
+OFFER deadbolt 17 z4 f0 shop parts=supply:1@30,radiator:0@18 credits=51 slots=5
+OFFER deadbolt 17 z4 f3 shop parts=supply:1@30,coil:0@18 credits=55 slots=5
+OFFER deadbolt 17 z5 f0 shop parts=supply:1@30,breaker:0@18 credits=99 slots=5
+OFFER deadbolt 17 z5 f2 shop parts=supply:1@30,breaker:0@18 credits=127 slots=5
+OFFER deadbolt 17 z5 f4 shop parts=support_link:0@18,radiator:0@30 credits=127 slots=5
+OFFER deadbolt 17 z5 f5 elite parts=lens:0,chain_sink:0 rares=1 slots=5
+OFFER deadbolt 17 z6 f0 shop parts=supply:1@30,breaker:0@18 credits=152 slots=5
+OFFER deadbolt 17 z6 f2 elite parts=breaker:0,igniter:1 rares=1 slots=5
+OFFER deadbolt 17 z6 f2 shop parts=supply:1@30 credits=166 slots=5
+OFFER deadbolt 17 z6 f4 shop parts=lens:0@18,breaker:0@30 credits=166 slots=5
+MASTERY deadbolt 17 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_echo", "v3_mark", "v3_detonate", "v3_chase", "v3_echo"]
+LOSS deadbolt 17 floor=5 node=순찰 구역 enemies=["친위 포격병 hp1 d36", "친위 방패병 hp1 d23", "친위 방패병 hp1 d26"] deck=["v3_echo", "v3_mark", "pierce_p1_g2", "arc_starter", "bore_starter", "charge", "jam", "brake", "v3_detonate", "v3_chase", "v3_echo", "pierce_g1"] msg=일반탄 → 친위 방패병: 0피해 · 첫 발 ×2 / 배리어 −1 / 열 +4
+감속 → 친위 방패병: 0피해 · 열 +1
+추격 → 친위 방패병: 0피해 · 3번째 ×3 / 배리어 −1 / 열 +4
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +50 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 17 → lost region=5 parts=7 specials=12 grown=2 equipped=["tag_burning_mult", "opening", "third_striker", "tag_hot_mult", "afterburner"]
+OFFER deadbolt 43 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT deadbolt 43 z1 f2 shop coil:0 equipped=yes
+OFFER deadbolt 43 z1 f4 elite parts=tag_burning_mult:1,cooling_breech:1 rares=1 slots=1
+OFFER deadbolt 43 z1 f4 shop parts=lens:0@18 credits=12 slots=2
+GOT deadbolt 43 z1 f4 shop opening:1 equipped=yes
+OFFER deadbolt 43 z1 f7 boss parts=afterburner:1,momentum:1,igniter:1 rares=1 slots=2
+GOT deadbolt 43 z2 f1 shop third_striker:1 equipped=yes
+OFFER deadbolt 43 z2 f4 elite parts=tag_burning_mult:1,loader:1 rares=1 slots=3
+GOT deadbolt 43 z2 f4 shop tag_hot_mult:1 equipped=yes
+OFFER deadbolt 43 z2 f5 shop parts=magazine_tail:0@18,lens:0@18 credits=0 slots=4
+OFFER deadbolt 43 z2 f7 boss parts=siege_drive:2,volley_drive:2,thermal_drive:2 rares=1 slots=4
+GOT deadbolt 43 z3 f1 shop tag_burning_mult:1 equipped=yes
+OFFER deadbolt 43 z3 f3 elite parts=igniter:1,tag_single_add:0 rares=1 slots=5
+SWAP afterburner in for coil
+GOT deadbolt 43 z3 f3 shop afterburner:1 equipped=yes
+OFFER deadbolt 43 z3 f4 elite parts=overbore:1,igniter:1 rares=1 slots=5
+OFFER deadbolt 43 z4 f0 shop parts=supply:1@30,radiator:0@18 credits=43 slots=5
+OFFER deadbolt 43 z4 f2 shop parts=supply:1@30 credits=71 slots=5
+OFFER deadbolt 43 z4 f3 elite parts=reload_vent:0,magazine_tail:0 rares=1 slots=5
+OFFER deadbolt 43 z4 f5 shop parts=supply:1@30 credits=85 slots=5
+OFFER deadbolt 43 z5 f1 shop parts=supply:1@30 credits=129 slots=5
+OFFER deadbolt 43 z5 f4 elite parts=reload_vent:0,cooling_breech:1 rares=1 slots=5
+OFFER deadbolt 43 z5 f4 shop parts=supply:1@30 credits=143 slots=5
+MASTERY deadbolt 43 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_chase", "v3_mark", "v3_echo", "v3_detonate", "v3_detonate"]
+LOSS deadbolt 43 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38", "가문 시종 hp1 d20"] deck=["v3_mark", "v3_chase", "pierce_p1_g2", "arc_starter", "bore_starter", "charge", "jam", "brake", "v3_mark", "v3_echo", "v3_detonate", "v3_detonate"] msg=일반탄 → 차폐 귀족: 0피해 · 첫 발 ×2 / 배리어 −1 / 열 +3
+증폭 → 차폐 귀족: 0피해 · 열 +1 / 다음 공격 1발 +3
+소이 → 차폐 귀족: 1피해 · 증폭 +3 / 3번째 ×3 / 봉인탄 ×3 / 열 +5 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +44 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 43 → lost region=4 parts=6 specials=12 grown=1 equipped=["afterburner", "opening", "third_striker", "tag_hot_mult", "tag_burning_mult"]
+OFFER deadbolt 101 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT deadbolt 101 z1 f2 shop capacitor:0 equipped=yes
+OFFER deadbolt 101 z1 f5 shop parts=ordinary_chain:0@30 credits=24 slots=2
+GOT deadbolt 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER deadbolt 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=2
+GOT deadbolt 101 z2 f1 shop opening:1 equipped=yes
+OFFER deadbolt 101 z2 f2 elite parts=tag_hot_mult:1,rammer:0 rares=1 slots=3
+OFFER deadbolt 101 z2 f3 elite parts=momentum:1,cooling_breech:1 rares=1 slots=3
+OFFER deadbolt 101 z2 f3 shop parts=third_striker:1@30 credits=28 slots=3
+OFFER deadbolt 101 z2 f7 boss parts=siege_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=3
+GOT deadbolt 101 z3 f0 shop third_striker:1 equipped=yes
+GOT deadbolt 101 z3 f2 shop tag_hot_mult:1 equipped=yes
+SWAP afterburner in for capacitor
+OFFER deadbolt 101 z3 f4 shop parts=support_link:0@18 credits=5 slots=5
+GOT deadbolt 101 z3 f4 shop afterburner:1 equipped=yes
+SWAP tag_burning_mult in for reload_vent
+GOT deadbolt 101 z4 f0 shop tag_burning_mult:1 equipped=yes
+OFFER deadbolt 101 z4 f2 shop parts=supply:1@30 credits=42 slots=5
+OFFER deadbolt 101 z4 f5 shop parts=igniter:1@30 credits=64 slots=5
+OFFER deadbolt 101 z5 f1 shop parts=igniter:1@30 credits=98 slots=5
+OFFER deadbolt 101 z5 f2 elite parts=momentum:1,radiator:0 rares=1 slots=5
+OFFER deadbolt 101 z5 f3 shop parts=igniter:1@30 credits=112 slots=5
+OFFER deadbolt 101 z5 f5 shop parts=support_link:0@18,breaker:0@30 credits=126 slots=5
+MASTERY deadbolt 101 { "pierce": { "branch": "a", "level": 3 }, "bore": { "branch": "a", "level": 1 } } rares=["v3_chase", "v3_echo", "v3_detonate", "v3_mark"]
+LOSS deadbolt 101 floor=7 node=백동 후작 enemies=[] deck=["v3_chase", "pierce_p1_g2", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "jam", "brake", "v3_echo", "v3_detonate", "v3_mark", "bore"] msg=일반탄 → 차폐 귀족: 1피해 · 첫 발 ×2 / 열 +3 · 처치
+증폭 → 가문 시종: 0피해 · 열 +1 / 다음 공격 1발 +3
+관통 → 가문 시종: 1피해 · 증폭 +3 / 3번째 ×3 / 숙련 +6 / 장갑 없음 −1 / 열 +5 / 꿰뚫기 1 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +44 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 101 → lost region=4 parts=7 specials=12 grown=2 equipped=["afterburner", "tag_burning_mult", "opening", "third_striker", "tag_hot_mult"]
+OFFER deadbolt 202 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT deadbolt 202 z1 f2 shop coil:0 equipped=yes
+OFFER deadbolt 202 z1 f5 shop parts=capacitor:0@30 credits=24 slots=2
+GOT deadbolt 202 z1 f5 shop reload_vent:0 equipped=yes
+OFFER deadbolt 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=2
+GOT deadbolt 202 z2 f1 shop opening:1 equipped=yes
+OFFER deadbolt 202 z2 f2 elite parts=support_link:0,loader:1 rares=1 slots=3
+GOT deadbolt 202 z2 f3 shop third_striker:1 equipped=yes
+OFFER deadbolt 202 z2 f4 shop parts=tag_hot_mult:1@30,tag_burning_mult:1@30 credits=12 slots=4
+OFFER deadbolt 202 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=4
+GOT deadbolt 202 z3 f0 shop tag_hot_mult:1 equipped=yes
+OFFER deadbolt 202 z3 f2 elite parts=ember_core:1,afterburner:1 rares=1 slots=5
+SWAP tag_burning_mult in for coil
+GOT deadbolt 202 z3 f2 shop tag_burning_mult:1 equipped=yes
+OFFER deadbolt 202 z3 f4 elite parts=magazine_tail:0,executioner:0 rares=1 slots=5
+OFFER deadbolt 202 z3 f4 shop parts=afterburner:1@30 credits=19 slots=5
+SWAP supply in for reload_vent
+OFFER deadbolt 202 z4 f1 shop parts=radiator:0@18 credits=28 slots=5
+GOT deadbolt 202 z4 f1 shop supply:1 equipped=yes
+OFFER deadbolt 202 z4 f4 shop parts=cooling_breech:1@30 credits=56 slots=5
+OFFER deadbolt 202 z4 f5 shop parts=tag_single_add:0@18,radiator:0@30 credits=56 slots=5
+OFFER deadbolt 202 z5 f1 shop parts=cooling_breech:1@30,breaker:0@18 credits=100 slots=5
+OFFER deadbolt 202 z5 f5 shop parts=cooling_breech:1@30,breaker:0@18 credits=130 slots=5
+MASTERY deadbolt 202 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 1 } } rares=["v3_chase", "v3_detonate", "v3_mark", "v3_chase", "v3_echo", "v3_echo"]
+LOSS deadbolt 202 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38"] deck=["v3_chase", "v3_detonate", "pierce_p1_g2", "arc_starter", "bore_starter", "charge", "jam", "brake", "v3_mark", "v3_chase", "v3_echo", "v3_echo"] msg=일반탄 → 차폐 귀족: 0피해 · 첫 발 ×2 / 배리어 −1 / 열 +4
+감속 → 차폐 귀족: 0피해 · 열 +1
+관통 → 차폐 귀족: 1피해 · 3번째 ×3 / 숙련 +6 / 장갑 없음 −1 / 봉인탄 ×3 / 열 +5 / 꿰뚫기 1 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +42 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 202 → lost region=4 parts=7 specials=12 grown=1 equipped=["tag_burning_mult", "supply", "opening", "third_striker", "tag_hot_mult"]
+OFFER deadbolt 303 z1 f2 shop parts=coil:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT deadbolt 303 z1 f2 shop lens:0 equipped=yes
+OFFER deadbolt 303 z1 f4 shop parts=capacitor:0@30 credits=24 slots=2
+GOT deadbolt 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER deadbolt 303 z1 f5 elite parts=reload_vent:0,supply:1 rares=1 slots=2
+OFFER deadbolt 303 z1 f7 boss parts=opening:1,supply:1,cooling_breech:1 rares=1 slots=2
+GOT deadbolt 303 z2 f0 shop opening:1 equipped=yes
+GOT deadbolt 303 z2 f3 shop third_striker:1 equipped=yes
+OFFER deadbolt 303 z2 f4 shop parts=tag_burning_mult:1@30,triad:1@30 credits=12 slots=4
+OFFER deadbolt 303 z2 f7 boss parts=siege_drive:2,inferno:2,arc_splitter:2 rares=1 slots=4
+GOT deadbolt 303 z3 f0 shop tag_hot_mult:1 equipped=yes
+OFFER deadbolt 303 z3 f3 elite parts=cooling_breech:1,momentum:1 rares=1 slots=5
+OFFER deadbolt 303 z3 f3 shop parts=tag_burning_mult:1@30 credits=25 slots=5
+OFFER deadbolt 303 z3 f4 shop parts=support_link:0@18,rammer:0@30 credits=7 slots=5
+SWAP tag_burning_mult in for lens
+GOT deadbolt 303 z4 f0 shop tag_burning_mult:1 equipped=yes
+SWAP supply in for magazine_tail
+GOT deadbolt 303 z4 f3 shop supply:1 equipped=yes
+OFFER deadbolt 303 z5 f0 shop parts=cooling_breech:1@30 credits=63 slots=5
+OFFER deadbolt 303 z5 f2 shop parts=cooling_breech:1@30 credits=93 slots=5
+OFFER deadbolt 303 z5 f5 shop parts=cooling_breech:1@30 credits=121 slots=5
+OFFER deadbolt 303 z6 f1 shop parts=cooling_breech:1@30 credits=160 slots=5
+MASTERY deadbolt 303 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_chase", "v3_echo", "v3_mark"]
+LOSS deadbolt 303 floor=3 node=순찰 구역 enemies=["친위 포격병 hp1 d38", "친위 방패병 hp1 d27"] deck=["v3_detonate", "arc_g2", "v3_chase", "pierce_p1_g2", "pierce_p1", "arc_starter", "bore_starter", "charge", "jam", "brake", "v3_echo", "v3_mark"] msg=증폭 → 압력탄: 0피해 · 열 +1 / 다음 공격 1발 +3
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +46 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 303 → lost region=5 parts=7 specials=12 grown=2 equipped=["tag_burning_mult", "supply", "opening", "third_striker", "tag_hot_mult"]
+OFFER deadbolt 404 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT deadbolt 404 z1 f2 shop capacitor:0 equipped=yes
+OFFER deadbolt 404 z1 f5 elite parts=tag_burning_mult:1,ordinary_chain:0 rares=1 slots=1
+OFFER deadbolt 404 z1 f7 boss parts=overbore:1,momentum:1,cooling_breech:1 rares=1 slots=1
+GOT deadbolt 404 z2 f0 shop opening:1 equipped=yes
+GOT deadbolt 404 z2 f3 shop third_striker:1 equipped=yes
+OFFER deadbolt 404 z2 f4 shop parts=lens:0@18,ember_core:1@30 credits=10 slots=3
+OFFER deadbolt 404 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=3
+GOT deadbolt 404 z3 f0 shop tag_hot_mult:1 equipped=yes
+GOT deadbolt 404 z3 f2 shop tag_burning_mult:1 equipped=yes
+OFFER deadbolt 404 z3 f5 elite parts=loader:1,igniter:1 rares=1 slots=5
+OFFER deadbolt 404 z3 f5 shop parts=afterburner:1@30 credits=27 slots=5
+SWAP supply in for capacitor
+GOT deadbolt 404 z4 f1 shop supply:1 equipped=yes
+OFFER deadbolt 404 z4 f3 elite parts=support_link:0,sequencer:0 rares=1 slots=5
+OFFER deadbolt 404 z4 f5 shop parts=cooling_breech:1@30 credits=53 slots=5
+OFFER deadbolt 404 z5 f1 shop parts=cooling_breech:1@30 credits=97 slots=5
+OFFER deadbolt 404 z5 f2 elite parts=momentum:1,overbore:1 rares=1 slots=5
+OFFER deadbolt 404 z5 f3 elite parts=support_link:0,afterburner:1 rares=1 slots=5
+OFFER deadbolt 404 z5 f3 shop parts=cooling_breech:1@30 credits=97 slots=5
+OFFER deadbolt 404 z6 f0 shop parts=cooling_breech:1@30 credits=136 slots=5
+OFFER deadbolt 404 z6 f3 shop parts=cooling_breech:1@30 credits=170 slots=5
+OFFER deadbolt 404 z6 f6 elite parts=compression_sink:0,momentum:1 rares=1 slots=5
+OFFER deadbolt 404 z6 f6 shop parts=cooling_breech:1@30,breaker:0@18 credits=190 slots=5
+OFFER deadbolt 404 z6 f7 elite parts=overbore:1,igniter:1 rares=1 slots=5
+OFFER deadbolt 404 z6 f8 shop parts=cooling_breech:1@30 credits=204 slots=5
+MASTERY deadbolt 404 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_chase", "v3_echo", "v3_mark", "v3_detonate"]
+RUN deadbolt 404 → won region=5 parts=6 specials=12 grown=3 equipped=["supply", "opening", "third_striker", "tag_hot_mult", "tag_burning_mult"]
+OFFER deadbolt 505 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT deadbolt 505 z1 f2 shop coil:0 equipped=yes
+OFFER deadbolt 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=1
+GOT deadbolt 505 z2 f0 shop opening:1 equipped=yes
+GOT deadbolt 505 z2 f2 shop third_striker:1 equipped=yes
+OFFER deadbolt 505 z2 f5 elite parts=overbore:1,tag_burning_mult:1 rares=1 slots=3
+OFFER deadbolt 505 z2 f7 boss parts=siege_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT deadbolt 505 z3 f0 shop tag_hot_mult:1 equipped=yes
+GOT deadbolt 505 z3 f2 shop tag_burning_mult:1 equipped=yes
+OFFER deadbolt 505 z3 f4 elite parts=tag_single_add:0,reclaimer:0 rares=1 slots=5
+SWAP afterburner in for coil
+GOT deadbolt 505 z4 f0 shop afterburner:1 equipped=yes
+OFFER deadbolt 505 z4 f2 shop parts=supply:1@30,radiator:0@18 credits=40 slots=5
+OFFER deadbolt 505 z4 f3 elite parts=compression_sink:0,momentum:1 rares=1 slots=5
+OFFER deadbolt 505 z4 f5 shop parts=reload_vent:0@18,radiator:0@30 credits=40 slots=5
+OFFER deadbolt 505 z5 f1 shop parts=supply:1@30 credits=74 slots=5
+OFFER deadbolt 505 z5 f3 elite parts=momentum:1,support_link:0 rares=1 slots=5
+OFFER deadbolt 505 z5 f3 shop parts=supply:1@30 credits=88 slots=5
+OFFER deadbolt 505 z5 f4 shop parts=magazine_tail:0@18,radiator:0@30 credits=88 slots=5
+OFFER deadbolt 505 z5 f5 elite parts=sequencer:0,overbore:1 rares=1 slots=5
+MASTERY deadbolt 505 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"]
+LOSS deadbolt 505 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38", "가문 시종 hp1 d20"] deck=["v3_mark", "pierce_p1_g2", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "jam", "brake", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"] msg=소이 → 차폐 귀족: 0피해 · 첫 발 ×2 / 배리어 −1 / 열 +4 / 화상 2 · 턴당 2
+일반탄 → 차폐 귀족: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +40 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 505 → lost region=4 parts=6 specials=12 grown=2 equipped=["afterburner", "opening", "third_striker", "tag_hot_mult", "tag_burning_mult"]
+OFFER heavy 731042 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT heavy 731042 z1 f2 shop capacitor:0 equipped=yes
+OFFER heavy 731042 z1 f4 elite parts=tag_single_add:0,afterburner:1 rares=1 slots=1
+OFFER heavy 731042 z1 f4 shop parts=support_link:0@18 credits=6 slots=2
+GOT heavy 731042 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER heavy 731042 z1 f5 shop parts=magazine_tail:0@18,tag_low_mult:1@30 credits=6 slots=2
+OFFER heavy 731042 z1 f7 boss parts=tag_low_mult:1,tag_burning_mult:1,momentum:1 rares=1 slots=2
+GOT heavy 731042 z2 f1 shop tag_burning_mult:1 equipped=yes
+GOT heavy 731042 z2 f3 shop supply:1 equipped=yes
+OFFER heavy 731042 z2 f5 shop parts=reclaimer:0@18 credits=14 slots=5
+GOT heavy 731042 z2 f5 shop rammer:0 equipped=yes
+OFFER heavy 731042 z2 f7 boss parts=thermal_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=5
+SWAP opening in for capacitor
+GOT heavy 731042 z3 f1 shop opening:1 equipped=yes
+OFFER heavy 731042 z3 f2 elite parts=reload_vent:0,cooling_breech:1 rares=1 slots=5
+SWAP cooling_breech in for rammer
+GOT heavy 731042 z3 f3 shop cooling_breech:1 equipped=yes
+OFFER heavy 731042 z3 f4 elite parts=support_link:0,third_striker:1 rares=1 slots=5
+OFFER heavy 731042 z3 f5 shop parts=support_link:0@18,chain_sink:0@18 credits=7 slots=5
+OFFER heavy 731042 z4 f1 shop parts=ember_core:1@30 credits=61 slots=5
+OFFER heavy 731042 z4 f3 shop parts=ember_core:1@30 credits=89 slots=5
+OFFER heavy 731042 z5 f0 shop parts=ember_core:1@30,breaker:0@18 credits=123 slots=5
+OFFER heavy 731042 z5 f2 elite parts=support_link:0,afterburner:1 rares=1 slots=5
+OFFER heavy 731042 z5 f2 shop parts=ember_core:1@30 credits=137 slots=5
+OFFER heavy 731042 z5 f5 shop parts=ember_core:1@30 credits=165 slots=5
+OFFER heavy 731042 z6 f1 shop parts=ember_core:1@30 credits=214 slots=5
+OFFER heavy 731042 z6 f4 shop parts=ember_core:1@30 credits=241 slots=5
+OFFER heavy 731042 z6 f8 shop parts=ember_core:1@30 credits=269 slots=5
+MASTERY heavy 731042 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 2 } } rares=["v3_chase", "v3_chase", "v3_echo", "v3_mark", "v3_detonate"]
+RUN heavy 731042 → won region=5 parts=7 specials=12 grown=2 equipped=["opening", "tag_hot_mult", "tag_burning_mult", "supply", "cooling_breech"]
+OFFER heavy 17 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT heavy 17 z1 f2 shop capacitor:0 equipped=yes
+OFFER heavy 17 z1 f4 shop parts=lens:0@18 credits=26 slots=2
+GOT heavy 17 z1 f4 shop opening:1 equipped=yes
+OFFER heavy 17 z1 f7 boss parts=afterburner:1,loader:1,tag_burning_mult:1 rares=1 slots=2
+GOT heavy 17 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER heavy 17 z2 f3 elite parts=tag_burning_mult:1,loader:1 rares=1 slots=3
+GOT heavy 17 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER heavy 17 z2 f5 shop parts=tag_single_add:0@18 credits=10 slots=5
+GOT heavy 17 z2 f5 shop reclaimer:0 equipped=yes
+MASTERY heavy 17 { "charge": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_detonate"]
+LOSS heavy 17 floor=7 node=구역 관문 enemies=["압력공 hp1 d38"] deck=["v3_mark", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_detonate"] msg=재장전 도중 적이 0m에 도달했습니다. cmsg=전술 데이터 +18 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN heavy 17 → lost region=2 parts=5 specials=9 grown=1 equipped=["capacitor", "opening", "tag_hot_mult", "tag_burning_mult", "reclaimer"]
+OFFER heavy 43 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT heavy 43 z1 f2 shop coil:0 equipped=yes
+OFFER heavy 43 z1 f4 elite parts=tag_burning_mult:1,cooling_breech:1 rares=1 slots=1
+OFFER heavy 43 z1 f4 shop parts=capacitor:0@18 credits=12 slots=2
+GOT heavy 43 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER heavy 43 z1 f7 boss parts=supply:1,momentum:1,afterburner:1 rares=1 slots=2
+GOT heavy 43 z2 f1 shop tag_burning_mult:1 equipped=yes
+OFFER heavy 43 z2 f4 elite parts=tag_low_mult:1,third_striker:1 rares=1 slots=3
+GOT heavy 43 z2 f4 shop supply:1 equipped=yes
+OFFER heavy 43 z2 f5 shop parts=magazine_tail:0@18,rammer:0@18 credits=0 slots=4
+OFFER heavy 43 z2 f7 boss parts=thermal_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=4
+GOT heavy 43 z3 f1 shop opening:1 equipped=yes
+OFFER heavy 43 z3 f3 elite parts=igniter:1,tag_single_add:0 rares=1 slots=5
+SWAP cooling_breech in for coil
+GOT heavy 43 z3 f3 shop cooling_breech:1 equipped=yes
+OFFER heavy 43 z3 f4 elite parts=afterburner:1,momentum:1 rares=1 slots=5
+OFFER heavy 43 z4 f0 shop parts=ember_core:1@30,radiator:0@18 credits=43 slots=5
+OFFER heavy 43 z4 f2 shop parts=ember_core:1@30 credits=71 slots=5
+OFFER heavy 43 z4 f3 elite parts=reload_vent:0,magazine_tail:0 rares=1 slots=5
+OFFER heavy 43 z4 f5 shop parts=ember_core:1@30 credits=85 slots=5
+OFFER heavy 43 z5 f1 shop parts=ember_core:1@30 credits=129 slots=5
+OFFER heavy 43 z5 f4 elite parts=tag_single_add:0,momentum:1 rares=1 slots=5
+OFFER heavy 43 z5 f4 shop parts=ember_core:1@30 credits=143 slots=5
+OFFER heavy 43 z6 f1 shop parts=ember_core:1@30 credits=182 slots=5
+OFFER heavy 43 z6 f2 elite parts=reload_vent:0,igniter:1 rares=1 slots=5
+OFFER heavy 43 z6 f4 shop parts=ember_core:1@30,breaker:0@18 credits=196 slots=5
+OFFER heavy 43 z6 f8 shop parts=ember_core:1@30 credits=229 slots=5
+MASTERY heavy 43 { "charge": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_chase", "v3_chase", "v3_mark", "v3_echo", "v3_detonate", "v3_detonate"]
+RUN heavy 43 → won region=5 parts=6 specials=12 grown=2 equipped=["cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply", "opening"]
+OFFER heavy 101 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT heavy 101 z1 f2 shop capacitor:0 equipped=yes
+OFFER heavy 101 z1 f5 shop parts=ordinary_chain:0@30 credits=24 slots=2
+GOT heavy 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER heavy 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=2
+GOT heavy 101 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER heavy 101 z2 f2 elite parts=afterburner:1,executioner:0 rares=1 slots=3
+OFFER heavy 101 z2 f3 elite parts=ember_core:1,igniter:1 rares=1 slots=3
+OFFER heavy 101 z2 f3 shop parts=tag_burning_mult:1@30 credits=28 slots=3
+OFFER heavy 101 z2 f7 boss parts=thermal_drive:2,arc_splitter:2,inferno:2 rares=1 slots=3
+GOT heavy 101 z3 f0 shop tag_burning_mult:1 equipped=yes
+GOT heavy 101 z3 f2 shop supply:1 equipped=yes
+OFFER heavy 101 z3 f4 shop parts=magazine_tail:0@18,tag_single_add:0@30 credits=35 slots=5
+SWAP opening in for capacitor
+GOT heavy 101 z4 f0 shop opening:1 equipped=yes
+SWAP cooling_breech in for reload_vent
+GOT heavy 101 z4 f2 shop cooling_breech:1 equipped=yes
+OFFER heavy 101 z4 f5 shop parts=ember_core:1@30 credits=57 slots=5
+OFFER heavy 101 z5 f1 shop parts=ember_core:1@30 credits=101 slots=5
+OFFER heavy 101 z5 f2 elite parts=triad:1,reclaimer:0 rares=1 slots=5
+OFFER heavy 101 z5 f3 shop parts=ember_core:1@30 credits=115 slots=5
+OFFER heavy 101 z5 f5 shop parts=tag_single_add:0@18,breaker:0@30 credits=129 slots=5
+OFFER heavy 101 z6 f1 shop parts=ember_core:1@30,coil:0@18 credits=168 slots=5
+OFFER heavy 101 z6 f6 shop parts=ember_core:1@30 credits=196 slots=5
+MASTERY heavy 101 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_mark", "v3_chase", "v3_echo", "v3_detonate"]
+RUN heavy 101 → won region=5 parts=7 specials=12 grown=2 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER heavy 202 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT heavy 202 z1 f2 shop coil:0 equipped=yes
+OFFER heavy 202 z1 f5 shop parts=capacitor:0@30 credits=24 slots=2
+GOT heavy 202 z1 f5 shop reload_vent:0 equipped=yes
+OFFER heavy 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=2
+GOT heavy 202 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER heavy 202 z2 f2 elite parts=magazine_tail:0,ember_core:1 rares=1 slots=3
+GOT heavy 202 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER heavy 202 z2 f4 shop parts=reclaimer:0@18,chain_sink:0@30 credits=12 slots=4
+OFFER heavy 202 z2 f7 boss parts=thermal_drive:2,arc_splitter:2,siege_drive:2 rares=1 slots=4
+GOT heavy 202 z3 f0 shop supply:1 equipped=yes
+OFFER heavy 202 z3 f2 elite parts=cooling_breech:1,momentum:1 rares=1 slots=5
+SWAP opening in for coil
+GOT heavy 202 z3 f2 shop opening:1 equipped=yes
+OFFER heavy 202 z3 f4 elite parts=reclaimer:0,compression_sink:0 rares=1 slots=5
+OFFER heavy 202 z3 f4 shop parts=cooling_breech:1@30 credits=19 slots=5
+SWAP cooling_breech in for reload_vent
+OFFER heavy 202 z4 f1 shop parts=radiator:0@18 credits=28 slots=5
+GOT heavy 202 z4 f1 shop cooling_breech:1 equipped=yes
+OFFER heavy 202 z4 f4 shop parts=ember_core:1@30 credits=56 slots=5
+OFFER heavy 202 z4 f5 shop parts=tag_single_add:0@18,radiator:0@30 credits=56 slots=5
+OFFER heavy 202 z5 f1 shop parts=ember_core:1@30,breaker:0@18 credits=100 slots=5
+OFFER heavy 202 z5 f5 shop parts=ember_core:1@30,breaker:0@18 credits=128 slots=5
+OFFER heavy 202 z6 f1 shop parts=ember_core:1@30 credits=167 slots=5
+OFFER heavy 202 z6 f4 shop parts=magazine_tail:0@18,radiator:0@30 credits=187 slots=5
+OFFER heavy 202 z6 f6 shop parts=ember_core:1@30,breaker:0@18 credits=215 slots=5
+OFFER heavy 202 z6 f7 elite parts=executioner:0,thermal_drive:2 rares=1 slots=5
+OFFER heavy 202 z6 f8 shop parts=ember_core:1@30 credits=235 slots=5
+MASTERY heavy 202 { "charge": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_detonate", "v3_mark", "v3_chase", "v3_echo", "v3_echo"]
+RUN heavy 202 → won region=5 parts=7 specials=12 grown=2 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER heavy 303 z1 f2 shop parts=coil:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT heavy 303 z1 f2 shop lens:0 equipped=yes
+OFFER heavy 303 z1 f4 shop parts=capacitor:0@30 credits=24 slots=2
+GOT heavy 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER heavy 303 z1 f5 elite parts=reload_vent:0,supply:1 rares=1 slots=2
+OFFER heavy 303 z1 f7 boss parts=supply:1,opening:1,cooling_breech:1 rares=1 slots=2
+GOT heavy 303 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT heavy 303 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER heavy 303 z2 f4 shop parts=rammer:0@18,opening:1@30 credits=12 slots=4
+OFFER heavy 303 z2 f7 boss parts=thermal_drive:2,inferno:2,arc_splitter:2 rares=1 slots=4
+GOT heavy 303 z3 f0 shop supply:1 equipped=yes
+OFFER heavy 303 z3 f3 elite parts=afterburner:1,overbore:1 rares=1 slots=5
+OFFER heavy 303 z3 f3 shop parts=opening:1@30 credits=25 slots=5
+OFFER heavy 303 z3 f4 shop parts=reclaimer:0@18,rammer:0@30 credits=1 slots=5
+SWAP opening in for lens
+GOT heavy 303 z4 f0 shop opening:1 equipped=yes
+SWAP cooling_breech in for magazine_tail
+GOT heavy 303 z4 f3 shop cooling_breech:1 equipped=yes
+OFFER heavy 303 z5 f0 shop parts=ember_core:1@30 credits=57 slots=5
+OFFER heavy 303 z5 f2 shop parts=ember_core:1@30 credits=85 slots=5
+OFFER heavy 303 z5 f5 shop parts=ember_core:1@30 credits=113 slots=5
+OFFER heavy 303 z6 f1 shop parts=ember_core:1@30 credits=152 slots=5
+OFFER heavy 303 z6 f5 elite parts=support_link:0,reclaimer:0 rares=1 slots=5
+OFFER heavy 303 z6 f5 shop parts=ember_core:1@30,coil:0@18 credits=165 slots=5
+OFFER heavy 303 z6 f7 elite parts=reclaimer:0,coil:0 rares=1 slots=5
+OFFER heavy 303 z6 f7 shop parts=ember_core:1@30,coil:0@18 credits=179 slots=5
+MASTERY heavy 303 { "charge": { "branch": "a", "level": 3 }, "brake": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_chase", "v3_echo", "v3_mark"]
+LOSS heavy 303 floor=10 node=탑의 지배자 enemies=["탑의 지배자 hp1 d0", "친위 중장병 hp1 d0"] deck=["v3_detonate", "brake_g2", "v3_chase", "pierce_p1_g2", "arc_starter_g1", "bore_starter", "charge", "charge", "twin", "brake", "v3_echo", "v3_mark"] msg=일반탄 → 탑의 지배자: 0피해 · 숙련 +4 / 배리어 −1 / 열 +2
+일반탄 → 탑의 지배자: 0피해 · 숙련 +4 / 배리어 −1 / 열 +2
+일반탄 → 탑의 지배자: 0피해 · 배리어 −1 / 열 +4 cmsg=전술 데이터 +56 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN heavy 303 → lost region=5 parts=7 specials=12 grown=3 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER heavy 404 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT heavy 404 z1 f2 shop capacitor:0 equipped=yes
+OFFER heavy 404 z1 f5 elite parts=tag_burning_mult:1,ordinary_chain:0 rares=1 slots=1
+OFFER heavy 404 z1 f7 boss parts=tag_low_mult:1,momentum:1,overbore:1 rares=1 slots=1
+GOT heavy 404 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT heavy 404 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER heavy 404 z2 f4 shop parts=rammer:0@18,opening:1@30 credits=10 slots=3
+OFFER heavy 404 z2 f7 boss parts=thermal_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=3
+GOT heavy 404 z3 f0 shop supply:1 equipped=yes
+GOT heavy 404 z3 f2 shop opening:1 equipped=yes
+OFFER heavy 404 z3 f5 elite parts=tag_low_mult:1,third_striker:1 rares=1 slots=5
+OFFER heavy 404 z3 f5 shop parts=cooling_breech:1@30 credits=27 slots=5
+SWAP cooling_breech in for capacitor
+GOT heavy 404 z4 f1 shop cooling_breech:1 equipped=yes
+OFFER heavy 404 z4 f3 elite parts=reload_vent:0,chain_sink:0 rares=1 slots=5
+OFFER heavy 404 z4 f5 shop parts=ember_core:1@30 credits=47 slots=5
+OFFER heavy 404 z5 f1 shop parts=ember_core:1@30 credits=91 slots=5
+OFFER heavy 404 z5 f2 elite parts=momentum:1,overbore:1 rares=1 slots=5
+OFFER heavy 404 z5 f3 elite parts=rammer:0,triad:1 rares=1 slots=5
+OFFER heavy 404 z5 f3 shop parts=ember_core:1@30 credits=91 slots=5
+MASTERY heavy 404 { "charge": { "branch": "a", "level": 3 }, "brake": { "branch": "a", "level": 1 } } rares=["v3_chase", "v3_echo", "v3_mark", "v3_detonate"]
+LOSS heavy 404 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38"] deck=["v3_chase", "brake_g2", "v3_echo", "pierce_p1_g2", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_mark", "v3_detonate"] msg=일반탄 → 가문 시종: 1피해 · 열 +4 · 처치
+강행 · 연발 → 압력탄: 0피해 · 열 +1
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +42 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN heavy 404 → lost region=4 parts=6 specials=12 grown=2 equipped=["cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply", "opening"]
+OFFER heavy 505 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT heavy 505 z1 f2 shop coil:0 equipped=yes
+OFFER heavy 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=1
+GOT heavy 505 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT heavy 505 z2 f2 shop tag_burning_mult:1 equipped=yes
+OFFER heavy 505 z2 f5 elite parts=tag_low_mult:1,afterburner:1 rares=1 slots=3
+OFFER heavy 505 z2 f7 boss parts=thermal_drive:2,inferno:2,siege_drive:2 rares=1 slots=3
+GOT heavy 505 z3 f0 shop supply:1 equipped=yes
+GOT heavy 505 z3 f2 shop opening:1 equipped=yes
+OFFER heavy 505 z3 f4 elite parts=tag_single_add:0,reclaimer:0 rares=1 slots=5
+SWAP cooling_breech in for coil
+GOT heavy 505 z4 f0 shop cooling_breech:1 equipped=yes
+OFFER heavy 505 z4 f2 shop parts=ember_core:1@30,radiator:0@18 credits=40 slots=5
+OFFER heavy 505 z4 f3 elite parts=capacitor:0,loader:1 rares=1 slots=5
+OFFER heavy 505 z4 f5 shop parts=capacitor:0@18,radiator:0@30 credits=40 slots=5
+OFFER heavy 505 z5 f1 shop parts=ember_core:1@30 credits=75 slots=5
+OFFER heavy 505 z5 f3 elite parts=momentum:1,lens:0 rares=1 slots=5
+OFFER heavy 505 z5 f3 shop parts=ember_core:1@30 credits=89 slots=5
+OFFER heavy 505 z5 f4 shop parts=support_link:0@18,radiator:0@30 credits=89 slots=5
+OFFER heavy 505 z5 f5 elite parts=reload_vent:0,tag_low_mult:1 rares=1 slots=5
+OFFER heavy 505 z6 f0 shop parts=ember_core:1@30 credits=124 slots=5
+OFFER heavy 505 z6 f3 shop parts=ember_core:1@30 credits=152 slots=5
+OFFER heavy 505 z6 f6 shop parts=ember_core:1@30 credits=180 slots=5
+OFFER heavy 505 z6 f8 shop parts=ember_core:1@30 credits=208 slots=5
+MASTERY heavy 505 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 2 } } rares=["v3_mark", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"]
+RUN heavy 505 → won region=5 parts=6 specials=12 grown=2 equipped=["cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply", "opening"]
+OFFER rewinder 731042 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT rewinder 731042 z1 f2 shop capacitor:0 equipped=yes
+OFFER rewinder 731042 z1 f4 elite parts=tag_single_add:0,afterburner:1 rares=1 slots=1
+OFFER rewinder 731042 z1 f4 shop parts=support_link:0@18 credits=6 slots=2
+GOT rewinder 731042 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER rewinder 731042 z1 f5 shop parts=magazine_tail:0@18,tag_low_mult:1@30 credits=6 slots=2
+OFFER rewinder 731042 z1 f7 boss parts=tag_low_mult:1,tag_burning_mult:1,momentum:1 rares=1 slots=2
+MASTERY rewinder 731042 { "charge": { "branch": "a", "level": 1 } } rares=["v3_detonate"]
+LOSS rewinder 731042 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_detonate", "pierce_p1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +10 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN rewinder 731042 → lost region=2 parts=2 specials=8 grown=0 equipped=["capacitor", "tag_hot_mult"]
+OFFER rewinder 17 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT rewinder 17 z1 f2 shop capacitor:0 equipped=yes
+OFFER rewinder 17 z1 f4 shop parts=lens:0@18 credits=26 slots=2
+GOT rewinder 17 z1 f4 shop opening:1 equipped=yes
+OFFER rewinder 17 z1 f7 boss parts=afterburner:1,loader:1,tag_burning_mult:1 rares=1 slots=2
+GOT rewinder 17 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER rewinder 17 z2 f3 elite parts=tag_burning_mult:1,loader:1 rares=1 slots=3
+GOT rewinder 17 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER rewinder 17 z2 f5 shop parts=tag_single_add:0@18 credits=10 slots=5
+GOT rewinder 17 z2 f5 shop reclaimer:0 equipped=yes
+MASTERY rewinder 17 { "charge": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_detonate"]
+LOSS rewinder 17 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "재받이 hp1 d14"] deck=["v3_mark", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_detonate"] msg=재장전 도중 적이 0m에 도달했습니다. cmsg=전술 데이터 +18 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN rewinder 17 → lost region=2 parts=5 specials=9 grown=1 equipped=["capacitor", "opening", "tag_hot_mult", "tag_burning_mult", "reclaimer"]
+OFFER rewinder 43 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT rewinder 43 z1 f2 shop coil:0 equipped=yes
+OFFER rewinder 43 z1 f4 elite parts=tag_burning_mult:1,cooling_breech:1 rares=1 slots=1
+OFFER rewinder 43 z1 f4 shop parts=capacitor:0@18 credits=12 slots=2
+GOT rewinder 43 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER rewinder 43 z1 f7 boss parts=supply:1,momentum:1,afterburner:1 rares=1 slots=2
+GOT rewinder 43 z2 f1 shop tag_burning_mult:1 equipped=yes
+MASTERY rewinder 43 { "charge": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS rewinder 43 floor=2 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +12 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN rewinder 43 → lost region=2 parts=3 specials=8 grown=1 equipped=["coil", "tag_hot_mult", "tag_burning_mult"]
+OFFER rewinder 101 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT rewinder 101 z1 f2 shop capacitor:0 equipped=yes
+OFFER rewinder 101 z1 f5 shop parts=ordinary_chain:0@30 credits=24 slots=2
+GOT rewinder 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER rewinder 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=2
+GOT rewinder 101 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER rewinder 101 z2 f2 elite parts=afterburner:1,executioner:0 rares=1 slots=3
+OFFER rewinder 101 z2 f3 elite parts=ember_core:1,igniter:1 rares=1 slots=3
+OFFER rewinder 101 z2 f3 shop parts=tag_burning_mult:1@30 credits=28 slots=3
+OFFER rewinder 101 z2 f7 boss parts=siege_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=3
+GOT rewinder 101 z3 f0 shop tag_burning_mult:1 equipped=yes
+GOT rewinder 101 z3 f2 shop supply:1 equipped=yes
+OFFER rewinder 101 z3 f4 shop parts=magazine_tail:0@18,tag_single_add:0@30 credits=35 slots=5
+SWAP igniter in for capacitor
+GOT rewinder 101 z4 f0 shop igniter:1 equipped=yes
+SWAP opening in for reload_vent
+GOT rewinder 101 z4 f2 shop opening:1 equipped=yes
+OFFER rewinder 101 z4 f5 shop parts=cooling_breech:1@30 credits=63 slots=5
+OFFER rewinder 101 z5 f1 shop parts=cooling_breech:1@30 credits=107 slots=5
+OFFER rewinder 101 z5 f2 elite parts=cooling_breech:1,sequencer:0 rares=1 slots=5
+OFFER rewinder 101 z5 f3 shop parts=cooling_breech:1@30 credits=123 slots=5
+OFFER rewinder 101 z5 f5 shop parts=tag_single_add:0@18,breaker:0@30 credits=137 slots=5
+MASTERY rewinder 101 { "charge": { "branch": "a", "level": 3 }, "bore": { "branch": "a", "level": 1 } } rares=["v3_detonate", "v3_mark", "v3_chase", "v3_echo", "v3_detonate"]
+LOSS rewinder 101 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38", "가문 시종 hp1 d20"] deck=["v3_detonate", "v3_mark", "v3_chase", "pierce_p1_g2", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_echo", "v3_detonate"] msg=소이 → 차폐 귀족: 1피해 · 첫 발 ×2 / 숙련 +2 / 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +44 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN rewinder 101 → lost region=4 parts=7 specials=12 grown=1 equipped=["igniter", "opening", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER rewinder 202 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT rewinder 202 z1 f2 shop coil:0 equipped=yes
+OFFER rewinder 202 z1 f5 shop parts=capacitor:0@30 credits=24 slots=2
+GOT rewinder 202 z1 f5 shop reload_vent:0 equipped=yes
+OFFER rewinder 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=2
+GOT rewinder 202 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER rewinder 202 z2 f2 elite parts=magazine_tail:0,ember_core:1 rares=1 slots=3
+GOT rewinder 202 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER rewinder 202 z2 f4 shop parts=reclaimer:0@18,chain_sink:0@30 credits=12 slots=4
+OFFER rewinder 202 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=4
+GOT rewinder 202 z3 f0 shop supply:1 equipped=yes
+OFFER rewinder 202 z3 f2 elite parts=cooling_breech:1,momentum:1 rares=1 slots=5
+SWAP opening in for coil
+GOT rewinder 202 z3 f2 shop opening:1 equipped=yes
+OFFER rewinder 202 z3 f4 elite parts=reclaimer:0,compression_sink:0 rares=1 slots=5
+OFFER rewinder 202 z3 f4 shop parts=cooling_breech:1@30 credits=19 slots=5
+SWAP cooling_breech in for reload_vent
+OFFER rewinder 202 z4 f1 shop parts=radiator:0@18 credits=28 slots=5
+GOT rewinder 202 z4 f1 shop cooling_breech:1 equipped=yes
+OFFER rewinder 202 z4 f4 shop parts=ember_core:1@30 credits=56 slots=5
+OFFER rewinder 202 z4 f5 shop parts=tag_single_add:0@18,radiator:0@30 credits=56 slots=5
+OFFER rewinder 202 z5 f1 shop parts=ember_core:1@30,breaker:0@18 credits=102 slots=5
+OFFER rewinder 202 z5 f5 shop parts=ember_core:1@30,breaker:0@18 credits=130 slots=5
+MASTERY rewinder 202 { "charge": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 1 } } rares=["v3_chase", "v3_detonate", "v3_mark", "v3_chase", "v3_echo", "v3_echo"]
+LOSS rewinder 202 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38", "가문 시종 hp1 d23"] deck=["v3_chase", "v3_detonate", "arc_starter_g2", "bore_starter", "charge", "charge", "twin", "brake", "v3_mark", "v3_chase", "v3_echo", "v3_echo"] msg=일반탄 → 차폐 귀족: 0피해 · 배리어 −1 / 열 +3
+연타 → 차폐 귀족: 0피해 · 열 +1
+일반탄 → 차폐 귀족: 1피해 · 배리어 −1 / 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +42 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN rewinder 202 → lost region=4 parts=7 specials=12 grown=1 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER rewinder 303 z1 f2 shop parts=coil:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT rewinder 303 z1 f2 shop lens:0 equipped=yes
+OFFER rewinder 303 z1 f4 shop parts=capacitor:0@30 credits=24 slots=2
+GOT rewinder 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER rewinder 303 z1 f5 elite parts=reload_vent:0,supply:1 rares=1 slots=2
+OFFER rewinder 303 z1 f7 boss parts=supply:1,opening:1,cooling_breech:1 rares=1 slots=2
+GOT rewinder 303 z2 f0 shop tag_hot_mult:1 equipped=yes
+MASTERY rewinder 303 { "charge": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS rewinder 303 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +10 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN rewinder 303 → lost region=2 parts=3 specials=8 grown=1 equipped=["lens", "magazine_tail", "tag_hot_mult"]
+OFFER rewinder 404 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT rewinder 404 z1 f2 shop capacitor:0 equipped=yes
+OFFER rewinder 404 z1 f5 elite parts=tag_burning_mult:1,ordinary_chain:0 rares=1 slots=1
+OFFER rewinder 404 z1 f7 boss parts=tag_low_mult:1,momentum:1,overbore:1 rares=1 slots=1
+GOT rewinder 404 z2 f0 shop tag_hot_mult:1 equipped=yes
+MASTERY rewinder 404 { "charge": { "branch": "a", "level": 1 } } rares=["v3_echo"]
+LOSS rewinder 404 floor=3 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_echo", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +10 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN rewinder 404 → lost region=2 parts=2 specials=8 grown=1 equipped=["capacitor", "tag_hot_mult"]
+OFFER rewinder 505 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT rewinder 505 z1 f2 shop coil:0 equipped=yes
+OFFER rewinder 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=1
+GOT rewinder 505 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT rewinder 505 z2 f2 shop tag_burning_mult:1 equipped=yes
+OFFER rewinder 505 z2 f5 elite parts=tag_low_mult:1,afterburner:1 rares=1 slots=3
+OFFER rewinder 505 z2 f7 boss parts=siege_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT rewinder 505 z3 f0 shop supply:1 equipped=yes
+GOT rewinder 505 z3 f2 shop opening:1 equipped=yes
+OFFER rewinder 505 z3 f4 elite parts=tag_single_add:0,reclaimer:0 rares=1 slots=5
+SWAP cooling_breech in for coil
+GOT rewinder 505 z4 f0 shop cooling_breech:1 equipped=yes
+MASTERY rewinder 505 { "charge": { "branch": "a", "level": 3 } } rares=["v3_mark", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"]
+LOSS rewinder 505 floor=1 node=순찰 구역 enemies=["추격 숨접이 hp1 d0", "빗주머니 hp1 d26"] deck=["v3_mark", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"] msg=재장전 도중 적이 0m에 도달했습니다. cmsg=전술 데이터 +24 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN rewinder 505 → lost region=3 parts=6 specials=12 grown=1 equipped=["cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply", "opening"]
+OFFER scatter 731042 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT scatter 731042 z1 f2 shop capacitor:0 equipped=yes
+OFFER scatter 731042 z1 f4 elite parts=tag_single_add:0,afterburner:1 rares=1 slots=1
+OFFER scatter 731042 z1 f4 shop parts=support_link:0@18 credits=6 slots=2
+GOT scatter 731042 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER scatter 731042 z1 f5 shop parts=magazine_tail:0@18,tag_low_mult:1@30 credits=6 slots=2
+OFFER scatter 731042 z1 f7 boss parts=tag_low_mult:1,tag_burning_mult:1,momentum:1 rares=1 slots=2
+GOT scatter 731042 z2 f1 shop tag_burning_mult:1 equipped=yes
+GOT scatter 731042 z2 f3 shop supply:1 equipped=yes
+OFFER scatter 731042 z2 f5 shop parts=reclaimer:0@18 credits=14 slots=5
+GOT scatter 731042 z2 f5 shop rammer:0 equipped=yes
+OFFER scatter 731042 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=5
+SWAP opening in for capacitor
+GOT scatter 731042 z3 f1 shop opening:1 equipped=yes
+OFFER scatter 731042 z3 f2 elite parts=reload_vent:0,cooling_breech:1 rares=1 slots=5
+SWAP cooling_breech in for rammer
+GOT scatter 731042 z3 f3 shop cooling_breech:1 equipped=yes
+OFFER scatter 731042 z3 f4 elite parts=support_link:0,third_striker:1 rares=1 slots=5
+OFFER scatter 731042 z3 f5 shop parts=support_link:0@18,chain_sink:0@18 credits=7 slots=5
+MASTERY scatter 731042 { "charge": { "branch": "a", "level": 3 } } rares=["v3_detonate", "v3_chase", "v3_echo", "v3_mark", "v3_detonate"]
+LOSS scatter 731042 floor=1 node=순찰 구역 enemies=["압력두꺼비 hp1 d30"] deck=["v3_detonate", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_chase", "v3_echo", "v3_mark", "v3_detonate"] msg=일반탄 → 숨접이: 1피해 · 열 +3 · 처치
+기폭 → 빗주머니: 1피해 · 고열 ×1.5 / 열 +4 · 처치
+일반탄 → 빗주머니: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +30 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN scatter 731042 → lost region=3 parts=7 specials=12 grown=1 equipped=["opening", "tag_hot_mult", "tag_burning_mult", "supply", "cooling_breech"]
+OFFER scatter 17 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT scatter 17 z1 f2 shop capacitor:0 equipped=yes
+OFFER scatter 17 z1 f4 shop parts=lens:0@18 credits=26 slots=2
+GOT scatter 17 z1 f4 shop opening:1 equipped=yes
+OFFER scatter 17 z1 f7 boss parts=afterburner:1,loader:1,tag_burning_mult:1 rares=1 slots=2
+GOT scatter 17 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER scatter 17 z2 f3 elite parts=tag_burning_mult:1,loader:1 rares=1 slots=3
+GOT scatter 17 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER scatter 17 z2 f5 shop parts=tag_single_add:0@18 credits=10 slots=5
+GOT scatter 17 z2 f5 shop reclaimer:0 equipped=yes
+OFFER scatter 17 z2 f7 boss parts=volley_drive:2,thermal_drive:2,arc_splitter:2 rares=1 slots=5
+SWAP supply in for capacitor
+GOT scatter 17 z3 f1 shop supply:1 equipped=yes
+SWAP cooling_breech in for reclaimer
+GOT scatter 17 z3 f3 shop cooling_breech:1 equipped=yes
+OFFER scatter 17 z4 f0 shop parts=ember_core:1@30,radiator:0@18 credits=51 slots=5
+OFFER scatter 17 z4 f3 shop parts=third_striker:1@30,coil:0@18 credits=55 slots=5
+OFFER scatter 17 z5 f0 shop parts=ember_core:1@30,breaker:0@18 credits=99 slots=5
+OFFER scatter 17 z5 f2 shop parts=ember_core:1@30,breaker:0@18 credits=127 slots=5
+OFFER scatter 17 z5 f4 shop parts=reload_vent:0@18,radiator:0@30 credits=127 slots=5
+OFFER scatter 17 z5 f5 elite parts=rammer:0,chain_sink:0 rares=1 slots=5
+OFFER scatter 17 z6 f0 shop parts=ember_core:1@30,breaker:0@18 credits=152 slots=5
+OFFER scatter 17 z6 f2 elite parts=chain_sink:0,afterburner:1 rares=1 slots=5
+OFFER scatter 17 z6 f2 shop parts=ember_core:1@30 credits=166 slots=5
+OFFER scatter 17 z6 f4 shop parts=chain_sink:0@18,breaker:0@30 credits=166 slots=5
+OFFER scatter 17 z6 f6 elite parts=igniter:1,third_striker:1 rares=1 slots=5
+OFFER scatter 17 z6 f6 shop parts=ember_core:1@30,breaker:0@18 credits=186 slots=5
+MASTERY scatter 17 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 2 } } rares=["v3_mark", "v3_mark", "v3_detonate", "v3_chase", "v3_echo"]
+LOSS scatter 17 floor=8 node=순찰 구역 enemies=["친위 돌격병 hp1 d18", "친위 방패병 hp1 d26", "친위 포격병 hp1 d36"] deck=["v3_mark", "v3_mark", "arc_starter_g2", "bore_starter", "charge", "charge", "twin", "brake", "v3_detonate", "v3_chase", "v3_echo", "pierce_g1"] msg=표식 → 친위 포격병: 0피해 · 열 +1
+일반탄 → 친위 방패병: 0피해 · 표식 +2 / 배리어 −1 / 열 +4
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +54 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN scatter 17 → lost region=5 parts=7 specials=12 grown=2 equipped=["supply", "opening", "tag_hot_mult", "tag_burning_mult", "cooling_breech"]
+OFFER scatter 43 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT scatter 43 z1 f2 shop coil:0 equipped=yes
+OFFER scatter 43 z1 f4 elite parts=tag_burning_mult:1,cooling_breech:1 rares=1 slots=1
+OFFER scatter 43 z1 f4 shop parts=capacitor:0@18 credits=12 slots=2
+GOT scatter 43 z1 f4 shop tag_hot_mult:1 equipped=yes
+OFFER scatter 43 z1 f7 boss parts=supply:1,momentum:1,afterburner:1 rares=1 slots=2
+GOT scatter 43 z2 f1 shop tag_burning_mult:1 equipped=yes
+MASTERY scatter 43 { "charge": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS scatter 43 floor=2 node=순찰 구역 enemies=["압력공 hp1 d30"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+일반탄 → 노역 인형: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +12 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN scatter 43 → lost region=2 parts=3 specials=8 grown=1 equipped=["coil", "tag_hot_mult", "tag_burning_mult"]
+OFFER scatter 101 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT scatter 101 z1 f2 shop capacitor:0 equipped=yes
+OFFER scatter 101 z1 f5 shop parts=ordinary_chain:0@30 credits=24 slots=2
+GOT scatter 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER scatter 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=2
+GOT scatter 101 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER scatter 101 z2 f2 elite parts=afterburner:1,executioner:0 rares=1 slots=3
+OFFER scatter 101 z2 f3 elite parts=ember_core:1,igniter:1 rares=1 slots=3
+OFFER scatter 101 z2 f3 shop parts=tag_burning_mult:1@30 credits=28 slots=3
+OFFER scatter 101 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=3
+GOT scatter 101 z3 f0 shop tag_burning_mult:1 equipped=yes
+GOT scatter 101 z3 f2 shop supply:1 equipped=yes
+OFFER scatter 101 z3 f4 shop parts=magazine_tail:0@18,tag_single_add:0@30 credits=35 slots=5
+SWAP opening in for capacitor
+GOT scatter 101 z4 f0 shop opening:1 equipped=yes
+MASTERY scatter 101 { "charge": { "branch": "a", "level": 3 } } rares=["v3_mark", "v3_chase", "v3_echo", "v3_detonate"]
+LOSS scatter 101 floor=1 node=순찰 구역 enemies=["압력두꺼비 hp1 d30"] deck=["v3_mark", "brake", "v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_echo", "v3_detonate"] msg=일반탄 → 숨접이: 1피해 · 열 +3 · 처치
+기폭 → 빗주머니: 1피해 · 교차 +2 / 열 +5 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +26 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN scatter 101 → lost region=3 parts=6 specials=12 grown=1 equipped=["opening", "reload_vent", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER scatter 202 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT scatter 202 z1 f2 shop coil:0 equipped=yes
+OFFER scatter 202 z1 f5 shop parts=capacitor:0@30 credits=24 slots=2
+GOT scatter 202 z1 f5 shop reload_vent:0 equipped=yes
+OFFER scatter 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=2
+GOT scatter 202 z2 f1 shop tag_hot_mult:1 equipped=yes
+OFFER scatter 202 z2 f2 elite parts=magazine_tail:0,ember_core:1 rares=1 slots=3
+GOT scatter 202 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER scatter 202 z2 f4 shop parts=reclaimer:0@18,chain_sink:0@30 credits=12 slots=4
+OFFER scatter 202 z2 f7 boss parts=volley_drive:2,arc_splitter:2,siege_drive:2 rares=1 slots=4
+GOT scatter 202 z3 f0 shop supply:1 equipped=yes
+OFFER scatter 202 z3 f2 elite parts=cooling_breech:1,momentum:1 rares=1 slots=5
+SWAP opening in for coil
+GOT scatter 202 z3 f2 shop opening:1 equipped=yes
+OFFER scatter 202 z3 f4 elite parts=reclaimer:0,compression_sink:0 rares=1 slots=5
+OFFER scatter 202 z3 f4 shop parts=cooling_breech:1@30 credits=19 slots=5
+SWAP cooling_breech in for reload_vent
+OFFER scatter 202 z4 f1 shop parts=radiator:0@18 credits=28 slots=5
+GOT scatter 202 z4 f1 shop cooling_breech:1 equipped=yes
+OFFER scatter 202 z4 f4 shop parts=ember_core:1@30 credits=56 slots=5
+OFFER scatter 202 z4 f5 shop parts=tag_single_add:0@18,radiator:0@30 credits=56 slots=5
+OFFER scatter 202 z5 f1 shop parts=ember_core:1@30,breaker:0@18 credits=102 slots=5
+OFFER scatter 202 z5 f5 shop parts=ember_core:1@30,breaker:0@18 credits=130 slots=5
+OFFER scatter 202 z6 f1 shop parts=ember_core:1@30 credits=169 slots=5
+OFFER scatter 202 z6 f4 shop parts=magazine_tail:0@18,radiator:0@30 credits=189 slots=5
+OFFER scatter 202 z6 f6 shop parts=ember_core:1@30,breaker:0@18 credits=217 slots=5
+OFFER scatter 202 z6 f7 elite parts=executioner:0,thermal_drive:2 rares=1 slots=5
+OFFER scatter 202 z6 f8 shop parts=ember_core:1@30 credits=237 slots=5
+MASTERY scatter 202 { "charge": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_detonate", "v3_mark", "v3_chase", "v3_echo", "v3_echo"]
+RUN scatter 202 → won region=5 parts=7 specials=12 grown=2 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER scatter 303 z1 f2 shop parts=coil:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT scatter 303 z1 f2 shop lens:0 equipped=yes
+OFFER scatter 303 z1 f4 shop parts=capacitor:0@30 credits=24 slots=2
+GOT scatter 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER scatter 303 z1 f5 elite parts=reload_vent:0,supply:1 rares=1 slots=2
+OFFER scatter 303 z1 f7 boss parts=supply:1,opening:1,cooling_breech:1 rares=1 slots=2
+GOT scatter 303 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT scatter 303 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER scatter 303 z2 f4 shop parts=rammer:0@18,opening:1@30 credits=12 slots=4
+OFFER scatter 303 z2 f7 boss parts=volley_drive:2,inferno:2,arc_splitter:2 rares=1 slots=4
+GOT scatter 303 z3 f0 shop supply:1 equipped=yes
+OFFER scatter 303 z3 f3 elite parts=afterburner:1,overbore:1 rares=1 slots=5
+OFFER scatter 303 z3 f3 shop parts=opening:1@30 credits=25 slots=5
+OFFER scatter 303 z3 f4 shop parts=reclaimer:0@18,rammer:0@30 credits=1 slots=5
+SWAP opening in for lens
+GOT scatter 303 z4 f0 shop opening:1 equipped=yes
+SWAP cooling_breech in for magazine_tail
+GOT scatter 303 z4 f3 shop cooling_breech:1 equipped=yes
+OFFER scatter 303 z5 f0 shop parts=ember_core:1@30 credits=59 slots=5
+OFFER scatter 303 z5 f2 shop parts=ember_core:1@30 credits=87 slots=5
+MASTERY scatter 303 { "charge": { "branch": "a", "level": 3 }, "brake": { "branch": "a", "level": 1 } } rares=["v3_chase", "v3_chase", "v3_echo", "v3_mark"]
+LOSS scatter 303 floor=3 node=순찰 구역 enemies=["겹문 시종 hp1 d24", "사설 경호기 hp1 d32", "차폐 귀족 hp1 d25"] deck=["v3_chase", "brake_g1", "v3_chase", "pierce_p1_g2", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_echo", "v3_mark"] msg=일반탄 → 겹문 시종: 0피해 · 배리어 −1 / 열 +4
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +38 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN scatter 303 → lost region=4 parts=7 specials=12 grown=2 equipped=["opening", "cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply"]
+OFFER scatter 404 z1 f2 shop parts=lens:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT scatter 404 z1 f2 shop capacitor:0 equipped=yes
+OFFER scatter 404 z1 f5 elite parts=tag_burning_mult:1,ordinary_chain:0 rares=1 slots=1
+OFFER scatter 404 z1 f7 boss parts=tag_low_mult:1,momentum:1,overbore:1 rares=1 slots=1
+GOT scatter 404 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT scatter 404 z2 f3 shop tag_burning_mult:1 equipped=yes
+OFFER scatter 404 z2 f4 shop parts=rammer:0@18,opening:1@30 credits=10 slots=3
+OFFER scatter 404 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=3
+GOT scatter 404 z3 f0 shop supply:1 equipped=yes
+GOT scatter 404 z3 f2 shop opening:1 equipped=yes
+OFFER scatter 404 z3 f5 elite parts=tag_low_mult:1,third_striker:1 rares=1 slots=5
+OFFER scatter 404 z3 f5 shop parts=cooling_breech:1@30 credits=27 slots=5
+SWAP cooling_breech in for capacitor
+GOT scatter 404 z4 f1 shop cooling_breech:1 equipped=yes
+OFFER scatter 404 z4 f3 elite parts=reload_vent:0,chain_sink:0 rares=1 slots=5
+OFFER scatter 404 z4 f5 shop parts=ember_core:1@30 credits=49 slots=5
+OFFER scatter 404 z5 f1 shop parts=ember_core:1@30 credits=93 slots=5
+OFFER scatter 404 z5 f2 elite parts=momentum:1,overbore:1 rares=1 slots=5
+OFFER scatter 404 z5 f3 elite parts=rammer:0,triad:1 rares=1 slots=5
+OFFER scatter 404 z5 f3 shop parts=ember_core:1@30 credits=93 slots=5
+OFFER scatter 404 z6 f0 shop parts=ember_core:1@30 credits=132 slots=5
+OFFER scatter 404 z6 f3 shop parts=ember_core:1@30 credits=164 slots=5
+OFFER scatter 404 z6 f6 elite parts=breaker:0,third_striker:1 rares=1 slots=5
+OFFER scatter 404 z6 f6 shop parts=ember_core:1@30,breaker:0@18 credits=184 slots=5
+OFFER scatter 404 z6 f7 elite parts=igniter:1,tag_low_mult:1 rares=1 slots=5
+OFFER scatter 404 z6 f8 shop parts=ember_core:1@30 credits=198 slots=5
+MASTERY scatter 404 { "charge": { "branch": "a", "level": 3 }, "brake": { "branch": "a", "level": 2 } } rares=["v3_chase", "v3_echo", "v3_mark", "v3_detonate"]
+RUN scatter 404 → won region=5 parts=6 specials=12 grown=3 equipped=["cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply", "opening"]
+OFFER scatter 505 z1 f2 shop parts=capacitor:0@18,magazine_tail:0@18 credits=22 slots=1
+GOT scatter 505 z1 f2 shop coil:0 equipped=yes
+OFFER scatter 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=1
+GOT scatter 505 z2 f0 shop tag_hot_mult:1 equipped=yes
+GOT scatter 505 z2 f2 shop tag_burning_mult:1 equipped=yes
+OFFER scatter 505 z2 f5 elite parts=tag_low_mult:1,afterburner:1 rares=1 slots=3
+OFFER scatter 505 z2 f7 boss parts=volley_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT scatter 505 z3 f0 shop supply:1 equipped=yes
+GOT scatter 505 z3 f2 shop opening:1 equipped=yes
+OFFER scatter 505 z3 f4 elite parts=tag_single_add:0,reclaimer:0 rares=1 slots=5
+SWAP cooling_breech in for coil
+GOT scatter 505 z4 f0 shop cooling_breech:1 equipped=yes
+OFFER scatter 505 z4 f2 shop parts=ember_core:1@30,radiator:0@18 credits=42 slots=5
+OFFER scatter 505 z4 f3 elite parts=capacitor:0,loader:1 rares=1 slots=5
+OFFER scatter 505 z4 f5 shop parts=capacitor:0@18,radiator:0@30 credits=42 slots=5
+MASTERY scatter 505 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"]
+LOSS scatter 505 floor=1 node=순찰 구역 enemies=["차폐 귀족 hp1 d24", "겹문 시종 hp1 d26", "가문 시종 hp1 d31"] deck=["v3_mark", "pierce_p1_g2", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "v3_echo", "v3_detonate", "v3_chase", "v3_mark"] msg=표식 → 차폐 귀족: 0피해 · 열 +1
+일반탄 → 사설 경호기: 1피해 · 표식 +2 / 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +32 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN scatter 505 → lost region=4 parts=6 specials=12 grown=1 equipped=["cooling_breech", "tag_hot_mult", "tag_burning_mult", "supply", "opening"]
+REGION 1 armored=112 cap=448 credits_at_start=672 crowd_fights=196 enemies=924 enemy_hp=7700 event=56 fast=700 fights=252 gate=56 gate_mastery=56 node_boss=56 node_combat=168 node_combat_elite=28 node_event=56 node_shop=28 node_supply_workshop=56 part_buy=98 rare_offer_boss=56 rare_offer_elite=28 rare_take=84 reward_ammo_offer=84 reward_part_offer=84 reward_swap=84 runs=56 salvage_offer=84 shop_ammo=28 shop_part=266 special_actor=28 specials_at_start=448 terminal_open=77 workshop_grow=49 workshop_growable=332 workshop_part_options=98 workshop_refit_options=168 workshop_visit=56
+REGION 2 armored=223 cap=560 credits_at_start=2408 crowd_fights=82 enemies=751 enemy_hp=12611 event=28 fast=82 fights=223 gate=35 gate_mastery=35 node_boss=44 node_combat=141 node_combat_elite=38 node_event=28 node_shop=32 node_supply_workshop=44 part_buy=105 rare_offer_boss=35 rare_offer_elite=38 rare_take=73 reward_ammo_offer=73 reward_part_offer=73 reward_swap=6 reward_take=67 runs=56 salvage_offer=167 shop_ammo=179 shop_buy=1 shop_part=164 specials_at_end=178 specials_at_start=448 terminal_open=100 workshop_grow=40 workshop_growable=260 workshop_part_options=170 workshop_refit_options=132 workshop_visit=44
+REGION 3 armored=137 cap=420 credits_at_start=1635 crowd_fights=137 enemies=548 enemy_hp=10745 event=37 fast=177 fights=137 gate=27 gate_mastery=27 node_boss=29 node_combat=97 node_combat_elite=11 node_event=37 node_shop=9 node_supply_workshop=29 part_buy=31 rare_offer_boss=27 rare_offer_elite=11 rare_take=38 reward_ammo_offer=38 reward_part_offer=11 reward_swap=38 runs=35 salvage_offer=102 shop_ammo=132 shop_buy=5 shop_part=108 specials_at_end=96 specials_at_start=415 terminal_open=71 workshop_grow=29 workshop_growable=172 workshop_part_options=140 workshop_refit_options=87 workshop_visit=29
+REGION 4 cap=324 credits_at_start=2350 crowd_fights=115 enemies=460 enemy_hp=8609 event=26 fights=115 gate=16 gate_mastery=16 node_boss=24 node_combat=68 node_combat_elite=23 node_event=26 node_shop=8 node_supply_workshop=24 rare_offer_boss=16 rare_offer_elite=23 rare_take=39 reward_ammo_offer=39 reward_part_offer=23 reward_swap=39 runs=27 salvage_offer=88 shielded=162 shop_ammo=99 shop_part=90 specials_at_end=132 specials_at_start=324 terminal_open=55 workshop_grow=24 workshop_growable=140 workshop_part_options=115 workshop_refit_options=72 workshop_visit=24
+REGION 5 armored=112 cap=192 credits_at_start=2526 crowd_fights=87 enemies=348 enemy_hp=8446 event=30 fast=131 fights=87 node_boss=11 node_combat=63 node_combat_elite=13 node_event=30 node_shop=5 node_supply_workshop=11 rare_offer_boss=10 rare_offer_elite=13 rare_take=23 reward_ammo_offer=23 reward_part_offer=13 reward_swap=23 runs=16 salvage_offer=71 shielded=86 shop_ammo=79 shop_part=65 specials_at_end=192 specials_at_start=192 terminal_open=43 workshop_grow=11 workshop_growable=52 workshop_part_options=53 workshop_refit_options=33 workshop_visit=11
+REGION 6 armored=246 cap=420 credits_at_start=1663 crowd_fights=160 enemies=640 enemy_hp=14936 event=31 fast=269 fights=160 gate=35 gate_mastery=35 node_boss=35 node_combat=86 node_combat_elite=39 node_event=31 node_shop=13 node_supply_workshop=35 part_buy=69 rare_offer_boss=35 rare_offer_elite=39 rare_take=74 reward_ammo_offer=74 reward_part_offer=39 reward_swap=20 reward_take=54 runs=35 salvage_offer=125 shielded=12 shop_ammo=141 shop_buy=11 shop_part=106 special_actor=125 specials_at_start=339 terminal_open=80 workshop_grow=12 workshop_growable=222 workshop_part_options=175 workshop_refit_options=105 workshop_star=12 workshop_visit=35
+PARTS ember_core×103 magazine_tail×91 tag_burning_mult×86 supply×77 cooling_breech×75 tag_hot_mult×71 capacitor×69 opening×65 afterburner×51 lens×51 momentum×49 tag_low_mult×39 radiator×39 reload_vent×38 third_striker×38 tag_single_add×36 breaker×36 coil×35 igniter×34 overbore×30 reclaimer×28 rammer×27 thermal_drive×27 support_link×26 arc_splitter×25 volley_drive×25 siege_drive×22 triad×17 chain_sink×15 loader×14 inferno×10 ordinary_chain×10 executioner×7 compression_sink×6 sequencer×4

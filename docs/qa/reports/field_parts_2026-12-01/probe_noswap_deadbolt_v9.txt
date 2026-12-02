@@ -1,0 +1,48 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+PART deadbolt 731042 take r1 f4 combat elite tag_burning_mult
+PART deadbolt 731042 shop r1 f5 price=18 credits=39 buy reload_vent
+PART deadbolt 731042 shop r1 f5 price=30 credits=21 short afterburner
+PART deadbolt 731042 take r1 f7 boss afterburner
+PART deadbolt 731042 shop r2 f5 price=30 credits=65 buy sequencer
+PART deadbolt 731042 take r2 f7 boss siege_drive
+PART deadbolt 731042 take r6 f2 combat elite capacitor
+PART deadbolt 731042 take r6 f4 combat elite opening
+PART deadbolt 731042 shop r6 f5 price=30 credits=56 buy lens
+PART deadbolt 731042 shop r3 f5 price=30 credits=59 buy radiator
+PART deadbolt 731042 take r5 f4 combat elite third_striker
+MASTERY deadbolt 731042 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_chase", "v3_detonate"]
+RUN deadbolt 731042 → won region=5 parts=10 specials=12 grown=3 equipped=["tag_burning_mult", "reload_vent", "afterburner", "sequencer", "siege_drive"]
+PART deadbolt 17 take r1 f7 boss opening
+PART deadbolt 17 take r2 f3 combat elite third_striker
+PART deadbolt 17 take r2 f4 combat elite tag_burning_mult
+PART deadbolt 17 shop r2 f5 price=18 credits=53 buy afterburner
+PART deadbolt 17 take r2 f7 boss siege_drive
+PART deadbolt 17 take r6 f3 combat elite tag_low_mult
+PART deadbolt 17 take r3 f2 combat elite tag_hot_mult
+PART deadbolt 17 shop r3 f4 price=30 credits=101 buy coil
+PART deadbolt 17 take r3 f5 combat elite chain_sink
+PART deadbolt 17 shop r4 f4 price=30 credits=109 buy radiator
+MASTERY deadbolt 17 { "pierce": { "branch": "a", "level": 3 }, "charge": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_detonate"]
+LOSS deadbolt 17 floor=5 node=수석 시종 enemies=["차폐 귀족 hp1 d32", "사설 경호기 hp1 d43", "가문 시종 hp1 d26", "겹문 시종 hp1 d30"] deck=["pierce_p1_g2", "pierce_p1_g2", "pierce_p1", "arc_starter", "bore_starter", "charge", "jam", "brake", "charge", "v3_mark", "pierce_p1_g1", "v3_detonate"] msg=재장전 도중 적이 0m에 도달했습니다. cmsg=전술 데이터 +42 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 17 → lost region=4 parts=10 specials=12 grown=3 equipped=["opening", "third_striker", "tag_burning_mult", "afterburner", "siege_drive"]
+PART deadbolt 43 take r1 f4 combat elite triad
+PART deadbolt 43 take r1 f7 boss overbore
+PART deadbolt 43 take r2 f4 combat elite tag_hot_mult
+PART deadbolt 43 shop r2 f5 price=18 credits=71 buy opening
+PART deadbolt 43 take r2 f7 boss siege_drive
+PART deadbolt 43 take r6 f3 combat elite tag_burning_mult
+PART deadbolt 43 take r6 f4 combat elite tag_low_mult
+PART deadbolt 43 take r3 f2 combat elite igniter
+PART deadbolt 43 shop r3 f4 price=30 credits=110 buy coil
+PART deadbolt 43 take r4 f4 combat elite magazine_tail
+PART deadbolt 43 shop r5 f5 price=30 credits=198 buy breaker
+MASTERY deadbolt 43 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_chase", "v3_echo"]
+RUN deadbolt 43 → won region=5 parts=11 specials=12 grown=3 equipped=["triad", "overbore", "tag_hot_mult", "opening", "siege_drive"]
+REGION 1 armored=5 cap=24 credits_at_start=36 crowd_fights=11 enemies=53 enemy_hp=434 event=2 fast=40 fights=14 gate=3 gate_mastery=3 node_boss=3 node_combat=9 node_combat_elite=2 node_event=2 node_shop=1 node_supply_workshop=3 part_buy=1 part_take=5 reward_ammo_offer=5 reward_part_offer=5 runs=3 salvage_offer=5 shop_ammo=1 shop_part=2 special_actor=2 specials_at_start=24 workshop_grow=3 workshop_growable=18 workshop_part_options=3 workshop_refit_options=9 workshop_visit=3
+REGION 2 armored=14 cap=30 credits_at_start=165 crowd_fights=6 enemies=48 enemy_hp=795 event=1 fast=6 fights=14 gate=3 gate_mastery=3 node_boss=3 node_combat=8 node_combat_elite=3 node_event=1 node_shop=3 node_supply_workshop=3 part_buy=3 part_take=6 reward_ammo_offer=6 reward_part_offer=6 runs=3 salvage_offer=11 shop_ammo=6 shop_buy=3 shop_part=3 specials_at_start=24 workshop_grow=3 workshop_growable=23 workshop_part_options=12 workshop_refit_options=9 workshop_visit=3
+REGION 3 armored=14 cap=36 credits_at_start=279 crowd_fights=14 enemies=56 enemy_hp=1133 fast=20 fights=14 gate=3 gate_mastery=3 node_boss=3 node_combat=8 node_combat_elite=3 node_shop=3 node_supply_workshop=3 part_buy=3 part_take=3 rare_offer_boss=3 rare_take=3 reward_ammo_offer=6 reward_part_offer=3 reward_swap=1 reward_take=2 runs=3 salvage_offer=11 shop_ammo=6 shop_buy=3 shop_part=3 specials_at_start=31 workshop_grow=3 workshop_growable=24 workshop_part_options=15 workshop_refit_options=9 workshop_visit=3
+REGION 4 cap=36 credits_at_start=249 crowd_fights=13 enemies=52 enemy_hp=925 event=3 fights=13 gate=2 gate_mastery=2 node_boss=2 node_combat=9 node_combat_elite=2 node_event=3 node_shop=1 node_supply_workshop=2 part_buy=1 part_take=1 rare_offer_boss=2 rare_take=2 reward_ammo_offer=3 reward_part_offer=1 reward_swap=2 runs=3 salvage_offer=10 shielded=17 shop_ammo=2 shop_part=1 specials_at_end=12 specials_at_start=36 workshop_grow=2 workshop_growable=16 workshop_part_options=10 workshop_refit_options=6 workshop_visit=2
+REGION 5 armored=17 cap=24 credits_at_start=291 crowd_fights=14 enemies=56 enemy_hp=1346 event=3 fast=21 fights=14 node_boss=2 node_combat=11 node_combat_elite=1 node_event=3 node_shop=1 node_supply_workshop=2 part_buy=1 part_take=1 rare_offer_boss=2 rare_take=2 reward_ammo_offer=3 reward_part_offer=1 reward_swap=2 runs=2 salvage_offer=12 shielded=14 shop_ammo=2 shop_part=1 specials_at_end=24 specials_at_start=24 workshop_grow=2 workshop_growable=15 workshop_part_options=10 workshop_refit_options=6 workshop_visit=2
+REGION 6 armored=24 cap=36 credits_at_start=168 crowd_fights=15 enemies=60 enemy_hp=1408 event=2 fast=24 fights=15 gate=3 gate_mastery=3 node_boss=3 node_combat=7 node_combat_elite=5 node_event=2 node_shop=1 node_supply_workshop=3 part_buy=1 part_take=5 rare_offer_boss=3 rare_take=3 reward_ammo_offer=8 reward_part_offer=5 reward_take=3 runs=3 salvage_offer=12 shielded=1 shop_ammo=2 shop_buy=1 shop_part=1 special_actor=12 specials_at_start=27 workshop_grow=3 workshop_growable=20 workshop_part_options=15 workshop_refit_options=9 workshop_visit=3
+PARTS tag_low_mult×5 tag_burning_mult×4 igniter×4 reload_vent×3 afterburner×3 momentum×3 siege_drive×3 volley_drive×3 opening×3 coil×2 tag_hot_mult×2 thermal_drive×2 overbore×2 supply×2 triad×2 third_striker×2 radiator×2 cooling_breech×1 lens×1 ember_core×1 capacitor×1 arc_splitter×1 sequencer×1 reclaimer×1 executioner×1 chain_sink×1 magazine_tail×1 loader×1 breaker×1

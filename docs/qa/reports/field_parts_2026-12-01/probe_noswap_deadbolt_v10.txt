@@ -1,0 +1,69 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+PART deadbolt 731042 take r1 f2 combat lens
+PART deadbolt 731042 take r1 f4 combat elite magazine_tail
+PART deadbolt 731042 shop r1 f5 price=30 credits=39 buy capacitor
+PART deadbolt 731042 shop r1 f5 price=30 credits=9 short ember_core
+PART deadbolt 731042 take r1 f7 boss afterburner
+PART deadbolt 731042 take r2 f1 combat tag_single_add
+PART deadbolt 731042 shop r2 f5 price=18 credits=63 buy sequencer
+PART deadbolt 731042 take r2 f7 boss siege_drive
+PART deadbolt 731042 take r6 f1 combat reload_vent
+PART deadbolt 731042 take r6 f2 combat elite third_striker
+PART deadbolt 731042 take r6 f4 combat elite tag_burning_mult
+PART deadbolt 731042 shop r6 f5 price=30 credits=76 buy opening
+PART deadbolt 731042 take r3 f1 combat tag_hot_mult
+PART deadbolt 731042 shop r3 f5 price=30 credits=69 buy radiator
+PART deadbolt 731042 take r4 f1 combat support_link
+MASTERY deadbolt 731042 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 1 } } rares=["v3_chase", "v3_detonate"]
+LOSS deadbolt 731042 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38"] deck=["v3_chase", "pierce_p1_g2", "pierce_p1", "arc_starter", "bore_starter", "charge", "jam", "brake", "pierce", "pierce", "v3_detonate", "pierce_g1"] msg=관통 → 차폐 귀족: 0피해 · 단타 조준경 +1 / 숙련 +6 / 장갑 없음 −1 / 봉인탄 ×3 / 배리어 −1 / 열 +4
+일반탄 → 차폐 귀족: 1피해 · 열 +5 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +46 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 731042 → lost region=4 parts=14 specials=12 grown=2 equipped=["lens", "magazine_tail", "capacitor", "afterburner", "tag_single_add"]
+PART deadbolt 17 take r1 f2 combat lens
+PART deadbolt 17 take r1 f7 boss opening
+PART deadbolt 17 take r2 f1 combat magazine_tail
+PART deadbolt 17 take r2 f3 combat elite third_striker
+PART deadbolt 17 take r2 f4 combat elite tag_burning_mult
+PART deadbolt 17 shop r2 f5 price=18 credits=53 buy sequencer
+PART deadbolt 17 take r2 f7 boss siege_drive
+PART deadbolt 17 take r6 f1 combat reload_vent
+PART deadbolt 17 take r6 f3 combat elite inferno
+PART deadbolt 17 take r3 f1 combat tag_single_add
+PART deadbolt 17 take r3 f2 combat elite tag_hot_mult
+PART deadbolt 17 shop r3 f4 price=30 credits=101 buy coil
+PART deadbolt 17 take r3 f5 combat elite compression_sink
+PART deadbolt 17 take r4 f1 combat afterburner
+PART deadbolt 17 shop r4 f4 price=30 credits=109 buy radiator
+PART deadbolt 17 take r4 f5 combat elite igniter
+MASTERY deadbolt 17 { "pierce": { "branch": "a", "level": 3 }, "charge": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_detonate"]
+LOSS deadbolt 17 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38"] deck=["pierce_p1_g2", "pierce_p1_g2", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "jam", "brake", "charge", "v3_mark", "pierce_p1_g1", "v3_detonate"] msg=관통 → 차폐 귀족: 1피해 · 숙련 +6 / 장갑 없음 −1 / 봉인탄 ×3 / 열 +3 / 꿰뚫기 1 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +44 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 17 → lost region=4 parts=16 specials=12 grown=4 equipped=["lens", "opening", "magazine_tail", "third_striker", "tag_burning_mult"]
+PART deadbolt 43 take r1 f2 combat lens
+PART deadbolt 43 take r1 f4 combat elite tag_burning_mult
+PART deadbolt 43 take r1 f7 boss afterburner
+PART deadbolt 43 take r2 f1 combat tag_single_add
+PART deadbolt 43 take r2 f4 combat elite momentum
+PART deadbolt 43 shop r2 f5 price=18 credits=71 buy sequencer
+PART deadbolt 43 take r2 f7 boss siege_drive
+PART deadbolt 43 take r6 f1 combat tag_hot_mult
+PART deadbolt 43 take r6 f3 combat elite third_striker
+PART deadbolt 43 take r6 f4 combat elite loader
+PART deadbolt 43 take r3 f1 combat support_link
+PART deadbolt 43 take r3 f2 combat elite reload_vent
+PART deadbolt 43 shop r3 f4 price=30 credits=110 buy coil
+PART deadbolt 43 take r4 f1 combat opening
+PART deadbolt 43 take r4 f4 combat elite magazine_tail
+MASTERY deadbolt 43 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 1 } } rares=["v3_chase", "v3_echo"]
+LOSS deadbolt 43 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38"] deck=["pierce_p1_g2", "pierce_p1_g2", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "jam", "brake", "push", "v3_chase", "pierce_p1_g1", "v3_echo"] msg=차단 → 차폐 귀족: 0피해 · 열 +1
+일반탄 → 차폐 귀족: 0피해 · 배리어 −1 / 열 +3 / 특수 행동 2턴 차단
+일반탄 → 차폐 귀족: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +46 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 43 → lost region=4 parts=15 specials=12 grown=4 equipped=["lens", "tag_burning_mult", "afterburner", "tag_single_add", "momentum"]
+REGION 1 armored=5 cap=24 credits_at_start=36 crowd_fights=11 enemies=53 enemy_hp=434 event=2 fast=40 fights=14 gate=3 gate_mastery=3 node_boss=3 node_combat=9 node_combat_elite=2 node_event=2 node_shop=1 node_supply_workshop=3 part_buy=1 part_take=8 reward_ammo_offer=5 reward_part_offer=8 runs=3 salvage_offer=5 shop_ammo=1 shop_part=2 special_actor=2 specials_at_start=24 workshop_grow=2 workshop_growable=18 workshop_part_options=6 workshop_refit_options=9 workshop_visit=3
+REGION 2 armored=14 cap=30 credits_at_start=163 crowd_fights=6 enemies=48 enemy_hp=795 event=1 fast=6 fights=14 gate=3 gate_mastery=3 node_boss=3 node_combat=8 node_combat_elite=3 node_event=1 node_shop=3 node_supply_workshop=3 part_buy=3 part_take=9 reward_ammo_offer=6 reward_part_offer=9 runs=3 salvage_offer=11 shop_ammo=6 shop_buy=3 shop_part=3 specials_at_start=24 workshop_grow=3 workshop_growable=22 workshop_part_options=15 workshop_refit_options=9 workshop_visit=3
+REGION 3 armored=14 cap=36 credits_at_start=289 crowd_fights=14 enemies=56 enemy_hp=1133 fast=20 fights=14 gate=3 gate_mastery=3 node_boss=3 node_combat=8 node_combat_elite=3 node_shop=3 node_supply_workshop=3 part_buy=3 part_take=6 rare_offer_boss=3 rare_take=3 reward_ammo_offer=6 reward_part_offer=6 reward_swap=1 reward_take=2 runs=3 salvage_offer=11 shop_ammo=6 shop_buy=3 shop_part=3 specials_at_start=31 workshop_grow=3 workshop_growable=23 workshop_part_options=15 workshop_refit_options=9 workshop_visit=3
+REGION 4 cap=36 credits_at_start=269 crowd_fights=14 enemies=56 enemy_hp=1015 event=3 fights=14 node_boss=3 node_combat=9 node_combat_elite=2 node_event=3 node_shop=1 node_supply_workshop=3 part_buy=1 part_take=5 reward_ammo_offer=2 reward_part_offer=5 runs=3 salvage_offer=11 shielded=19 shop_ammo=2 shop_part=1 specials_at_end=36 specials_at_start=36 workshop_grow=3 workshop_growable=24 workshop_part_options=15 workshop_refit_options=9 workshop_visit=3
+REGION 6 armored=24 cap=36 credits_at_start=188 crowd_fights=15 enemies=60 enemy_hp=1408 event=2 fast=24 fights=15 gate=3 gate_mastery=3 node_boss=3 node_combat=7 node_combat_elite=5 node_event=2 node_shop=1 node_supply_workshop=3 part_buy=1 part_take=8 rare_offer_boss=3 rare_take=3 reward_ammo_offer=8 reward_part_offer=8 reward_take=3 runs=3 salvage_offer=12 shielded=1 shop_ammo=2 shop_buy=1 shop_part=1 special_actor=12 specials_at_start=27 workshop_grow=3 workshop_growable=21 workshop_part_options=15 workshop_refit_options=9 workshop_visit=3
+PARTS igniter×4 tag_hot_mult×4 tag_burning_mult×4 radiator×3 opening×3 supply×3 third_striker×3 reload_vent×3 volley_drive×3 siege_drive×3 sequencer×3 tag_single_add×3 afterburner×3 ember_core×3 magazine_tail×3 lens×3 coil×2 momentum×2 thermal_drive×2 overbore×2 cooling_breech×2 support_link×2 compression_sink×2 triad×1 tag_low_mult×1 inferno×1 arc_splitter×1 rammer×1 capacitor×1 loader×1 reclaimer×1

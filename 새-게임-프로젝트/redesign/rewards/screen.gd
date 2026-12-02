@@ -16,6 +16,8 @@ var outgoing := ""
 var choosing_outgoing := false
 ## Reward row "remove one round" (2026-11-11, reward_trim.gd): the outgoing list without an incoming round.
 var trimming := false
+## 보상 교체 (2026-12-02): the outgoing list is the mounted parts a full-slot part reward can replace.
+var swapping_part := false
 ## The trim choice is the first reward card (seen without scrolling on phones; the card row scrolls).
 const TRIM := "trim"
 var exchange_page := 0
@@ -56,6 +58,7 @@ func present() -> void:
 func reset_choices(preferred: String = "") -> void:
 	choosing_outgoing = false
 	trimming = false
+	swapping_part = false
 	outgoing = ""
 	var ids := reward_cards()
 	selected = preferred if ids.has(preferred) else str(ids[0]) if not ids.is_empty() else ""
@@ -90,7 +93,7 @@ func rebuild_cards(ids: Array) -> void:
 	var package := run.first_ammo_reward() and Focus.enabled(run.s)
 	for id in ids:
 		var card := prototype_card.duplicate() as Button
-		card.name = ("ammo_replace_" if choosing_outgoing else "city_reward_") + str(id)
+		card.name = ("part_replace_" if swapping_part else "ammo_replace_" if choosing_outgoing else "city_reward_") + str(id)
 		var label := card.get_node("Caption") as Label
 		var meta := card.get_node("Meta") as Label
 		var quantity := card.get_node("Quantity") as Label
@@ -116,7 +119,7 @@ func rebuild_cards(ids: Array) -> void:
 		elif part_grade > 0: meta.add_theme_color_override("font_color", preload("res://redesign/ui/part_grade_style.gd").color(part_grade))
 		else: meta.remove_theme_color_override("font_color")
 		meta.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		quantity.visible = choosing_outgoing or package
+		quantity.visible = (choosing_outgoing and not swapping_part) or package
 		quantity.text = "×%d" % (run.opening_ammo_package(id).count(id) if package else run.model.s.deck.count(id))
 		# Salvage card (salvage.gd): marked in the corner; the enemy is named in the inspector.
 		if not choosing_outgoing and is_salvage(str(id)):
@@ -241,7 +244,7 @@ func refresh() -> void:
 	var basic_swap := refine_target()
 	var bag := "탄약 %d / %d" % [state.deck.size(), run.model.deck_limit()]
 	var mixed := not choosing_outgoing and cards.keys().any(func(id): return Data.PARTS.has(id) != is_part)
-	%Section.text = "뺄 탄환" if trimming else "내보낼 탄환" if choosing_outgoing else opening_title if opening else ("주력 탄 묶음 · %d가지" % cards.size() if run.model.GrowthV2.enabled(state) else "주력 탄 묶음 · 2/2") if package else "전투 보상 · 1개 선택" if mixed else "받을 파츠" if is_part else "받을 탄환"
+	%Section.text = "뺄 탄환" if trimming else "뺄 장착 파츠" if swapping_part else "내보낼 탄환" if choosing_outgoing else opening_title if opening else ("주력 탄 묶음 · %d가지" % cards.size() if run.model.GrowthV2.enabled(state) else "주력 탄 묶음 · 2/2") if package else "전투 보상 · 1개 선택" if mixed else "받을 파츠" if is_part else "받을 탄환"
 	%Count.text = "장착대 %d / %d" % [run.equipped_parts().size(), Campaign.MAX_EQUIPPED_PARTS] if is_part else bag
 	%Credits.text = "대신 %d Cr" % run.credit_reward()
 	%Credits.visible = not choosing_outgoing
@@ -275,6 +278,15 @@ func refresh() -> void:
 		%Confirm.text = "이 탄으로 교체"
 		%Status.text = "탄약 수 그대로"
 		%Exchange.get_node("Incoming/Direction").text = "보상" if trimming else "받을 탄"
+		%Exchange.get_node("Outgoing/Direction").text = "뺄 파츠" if swapping_part else "내보낼 탄"
+		if swapping_part:
+			%IncomingStats.text = part_grade_line(selected)
+			%IncomingCount.text = "장착"
+			%OutgoingStats.text = "" if outgoing.is_empty() else part_grade_line(outgoing)
+			%OutgoingCount.text = "" if outgoing.is_empty() else "보관함으로"
+			%Exchange.get_node("Incoming/Direction").text = "받을 파츠"
+			%Confirm.text = "이 파츠와 교체"
+			%Status.text = "장착대 %d / %d 그대로" % [run.equipped_parts().size(), Campaign.MAX_EQUIPPED_PARTS]
 		if trimming:
 			%IncomingName.text = "덱 정리"
 			%IncomingStats.text = "탄 1장을 덱에서 뺍니다"
@@ -295,6 +307,10 @@ func refresh() -> void:
 		if not note.is_empty(): %Fit.text = readable.keep_words(note)
 		%Status.text = "획득 시 장착" if run.can_equip_reward(selected) else "획득 후 보관"
 		%Confirm.text = "코어 받기" if opening and core else "파츠 받기"
+		if not run.reward_part_exchange_options(selected).is_empty():
+			# Every slot is full: the main key swaps one mounted part out (it goes to storage).
+			%Status.text = "장착대 가득 · 1개와 교체"
+			%Confirm.text = "교체할 파츠 고르기"
 	elif selected == TRIM:
 		%Gain.text = "보유 탄 1장을 덱에서 뺍니다"
 		%Fit.text = "일반탄부터 · 덱 최소 %d장" % run.minimum_deck()
@@ -336,6 +352,7 @@ func is_epic(id: String) -> bool:
 
 func exchange_choices() -> Array:
 	if trimming: return run.trim_reward_options()
+	if swapping_part: return run.reward_part_exchange_options(selected)
 	return run.replaceable_ammo().filter(func(id): return run.can_acquire_ammo(selected, id))
 
 func change_exchange_page(delta: int) -> void:
@@ -355,6 +372,7 @@ func change_exchange_page(delta: int) -> void:
 func cancel_exchange() -> void:
 	choosing_outgoing = false
 	trimming = false
+	swapping_part = false
 	outgoing = ""
 	rebuild_cards(with_trim(reward_cards()))
 	refresh()
@@ -373,6 +391,8 @@ func confirm() -> void:
 			claim("trim" if trimming else selected, outgoing)
 	elif selected == TRIM:
 		open_trim()
+	elif Data.PARTS.has(selected) and not run.reward_part_exchange_options(selected).is_empty():
+		open_part_exchange()
 	elif not refine_target().is_empty():
 		claim(selected, refine_target())
 	elif Data.PARTS.has(selected) or (run.first_ammo_reward() and Focus.enabled(run.s)) or run.can_acquire_ammo(selected):
@@ -390,8 +410,22 @@ func open_trim() -> void:
 
 func open_exchange() -> void:
 	choosing_outgoing = true
+	swapping_part = false
 	exchange_page = 0
 	change_exchange_page(0)
+
+func open_part_exchange() -> void:
+	choosing_outgoing = true
+	swapping_part = true
+	trimming = false
+	outgoing = ""
+	exchange_page = 0
+	change_exchange_page(0)
+
+## "희귀 · 약실" on a v3 run, the slot name otherwise.
+func part_grade_line(id: String) -> String:
+	var state: Dictionary = run.model.s
+	return Data.part_grade_name(id, state) if Data.PartsV3.enabled(state) else str(preload("res://redesign/part_slots.gd").name_of(id))
 
 func claim(_id: String, _removed: String = "") -> void:
 	pass

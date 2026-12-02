@@ -13,8 +13,20 @@ extends RefCounted
 ## 10 = 파츠 등장 조율 (2026-12-01, 사용자 플레이 테스트: "파츠 획득이 좀 적어진 느낌이라 인게임에서 파츠
 ## 효과 부분의 그 연출의 맛이 뒤에 나와서 아쉽기는 해"): each region's normal fights offer one part beside
 ## their cards until one is taken (FIELD_PART_FLOOR), and buying a part in the shop no longer cancels it.
-const VERSION := 10
+## 11 = 상점이 파츠를 맡는다 (2026-12-02, 사용자 "카드나 파츠 둘 중 하나를 선택하도록 상점의 빈도를 늘리면
+## 되지 않을까?" → "1~3 진행해 줘"): elite and boss rewards keep 희귀 카드 vs 파츠; parts come from
+## shops like Balatro's jokers. The 보급 단말기 opens from the 1구역 after every TERMINAL_WINS wins
+## without a shop; map shops from the 2구역 show SHOP_PARTS parts; version 10's normal-fight part is gone.
+## 12 = 파츠 값 75% (2026-12-02, 사용자 "진행해 줘" on the 크레딧·파츠 값 자료, part_timing 보고서 13절):
+## shop and terminal parts cost PART_SALE_PCT of their stocked price (18/30 → 14/23 Cr). Credits are
+## unchanged, so the rest of the shop (rounds, rerolls, the workshop) keeps its prices.
+const VERSION := 12
+const PART_SALE_VERSION := 12
+const PART_SALE_PCT := 75
 const PART_FLOW_VERSION := 10
+const TERMINAL_VERSION := 11
+const TERMINAL_WINS := 2
+const SHOP_PARTS := 2
 const TRADE_VERSION := 2
 const NO_DEPOT_VERSION := 3
 const RARE_VERSION := 4
@@ -216,7 +228,22 @@ static func tidy_gate(state: Dictionary) -> bool:
 const FIELD_PART_FLOOR := {0: 2}
 
 static func field_parts(state: Dictionary) -> bool:
-	return int(state.get("ammo_v3", 0)) >= PART_FLOW_VERSION
+	var version := int(state.get("ammo_v3", 0))
+	return version >= PART_FLOW_VERSION and version < TERMINAL_VERSION
+
+## 상점이 파츠를 맡는다 (version 11): the terminal counts wins in every region, including the 1구역.
+static func shop_parts(state: Dictionary) -> bool:
+	return int(state.get("ammo_v3", 0)) >= TERMINAL_VERSION
+
+static func part_sale(state: Dictionary) -> bool:
+	return int(state.get("ammo_v3", 0)) >= PART_SALE_VERSION
+
+static func sale_price(price: int) -> int:
+	return roundi(price * PART_SALE_PCT / 100.0)
+
+## Wins without a shop that open the 보급 단말기 (`fallback` = run_economy.gd FIELD_SHOP_WINS before 11).
+static func terminal_wins(state: Dictionary, fallback: int) -> int:
+	return TERMINAL_WINS if shop_parts(state) else fallback
 
 static func field_part_floor(region: int) -> int:
 	return int(FIELD_PART_FLOOR.get(region, 1))

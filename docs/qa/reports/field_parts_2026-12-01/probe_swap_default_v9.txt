@@ -1,0 +1,101 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+MASTERY single 731042 { "charge": { "branch": "a", "level": 3 }, "pierce": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_detonate", "v3_chase", "v3_echo", "v3_mark"]
+RUN single 731042 → won region=5 parts=0 specials=12 grown=2 equipped=[]
+MASTERY single 17 { "charge": { "branch": "a", "level": 1 } } rares=["v3_mark"]
+LOSS single 17 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_mark", "pierce_p1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +8 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 17 → lost region=2 parts=0 specials=8 grown=0 equipped=[]
+MASTERY single 43 { "charge": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS single 43 floor=2 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +4 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +12 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 43 → lost region=2 parts=0 specials=8 grown=1 equipped=[]
+MASTERY single 101 { "charge": { "branch": "a", "level": 1 }, "arc": { "branch": "a", "level": 3 } } rares=["v3_detonate", "v3_detonate", "v3_chase", "v3_mark", "v3_echo"]
+LOSS single 101 floor=7 node=백동 후작 enemies=["차폐 귀족 hp1 d16"] deck=["v3_detonate", "v3_detonate", "arc_starter_g2", "bore_starter", "charge", "charge", "twin", "brake", "v3_chase", "arc_starter", "v3_mark", "v3_echo"] msg=전격 → 차폐 귀족: 0피해 · 숙련 +6 / 배리어 −1 / 열 +4 / 전이 2명
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +46 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 101 → lost region=4 parts=0 specials=12 grown=1 equipped=[]
+MASTERY single 202 { "charge": { "branch": "a", "level": 1 } } rares=["v3_detonate"]
+LOSS single 202 floor=5 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_detonate", "pierce_p1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +14 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 202 → lost region=2 parts=0 specials=8 grown=0 equipped=[]
+MASTERY single 303 { "charge": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS single 303 floor=5 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1", "arc_starter", "bore_starter", "charge", "charge", "twin", "brake", "arc"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +14 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN single 303 → lost region=2 parts=0 specials=9 grown=0 equipped=[]
+MASTERY burst 731042 { "twin": { "branch": "a", "level": 1 } } rares=["v3_detonate"]
+LOSS burst 731042 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_detonate", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +10 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 731042 → lost region=2 parts=0 specials=8 grown=1 equipped=[]
+MASTERY burst 17 { "twin": { "branch": "a", "level": 1 } } rares=["v3_mark"]
+LOSS burst 17 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_mark", "pierce_p1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +8 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 17 → lost region=2 parts=0 specials=8 grown=0 equipped=[]
+MASTERY burst 43 { "twin": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS burst 43 floor=2 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +12 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 43 → lost region=2 parts=0 specials=8 grown=1 equipped=[]
+MASTERY burst 101 { "twin": { "branch": "a", "level": 1 }, "arc": { "branch": "a", "level": 3 } } rares=["v3_detonate", "v3_detonate", "v3_chase", "v3_mark", "v3_echo"]
+LOSS burst 101 floor=7 node=백동 후작 enemies=[] deck=["v3_detonate", "v3_detonate", "arc_starter_g2", "bore_starter", "charge", "twin", "twin", "brake", "v3_chase", "arc_starter", "v3_mark", "v3_echo"] msg=전격 → 차폐 귀족: 1피해 · 숙련 +6 / 집중 추가 피해 0 / 열 +4 / 전이 2명 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +46 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 101 → lost region=4 parts=0 specials=12 grown=1 equipped=[]
+MASTERY burst 202 { "twin": { "branch": "a", "level": 1 } } rares=["v3_detonate"]
+LOSS burst 202 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_detonate", "pierce_p1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=잔해 −1칸
+일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +8 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 202 → lost region=2 parts=0 specials=8 grown=0 equipped=[]
+MASTERY burst 303 { "twin": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS burst 303 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1", "arc_starter", "bore_starter", "charge", "twin", "twin", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +3 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +10 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN burst 303 → lost region=2 parts=0 specials=8 grown=0 equipped=[]
+MASTERY amplifier 731042 { "push": { "branch": "a", "level": 1 }, "arc": { "branch": "a", "level": 1 } } rares=["v3_detonate", "v3_chase", "v3_echo", "v3_mark"]
+LOSS amplifier 731042 floor=7 node=폐쇄 당직 enemies=["폐쇄 당직 hp1 d28", "부유 감시기 hp1 d25"] deck=["v3_detonate", "arc_starter_g2", "push_g1", "push", "charge", "charge", "twin", "brake", "arc", "v3_chase", "v3_echo", "v3_mark"] msg=일반탄 → 순찰견: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +28 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 731042 → lost region=6 parts=0 specials=12 grown=2 equipped=[]
+MASTERY amplifier 17 { "push": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_detonate", "v3_chase"]
+LOSS amplifier 17 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "금형공 hp1 d19", "노역 인형 hp7 d22", "재받이 hp4 d20"] deck=["v3_mark", "arc_starter_g1", "push", "push", "charge", "charge", "twin", "brake", "v3_detonate", "v3_chase"] msg=일반탄 → 재받이: 1피해 · 열 +4 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +16 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 17 → lost region=2 parts=0 specials=10 grown=1 equipped=[]
+MASTERY amplifier 43 { "push": { "branch": "a", "level": 1 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_chase", "v3_mark", "v3_detonate", "v3_chase"]
+LOSS amplifier 43 floor=2 node=긴발 숨접이 enemies=["처마등 hp1 d26", "압력두꺼비 hp1 d29"] deck=["v3_chase", "arc_starter_g2", "push_g1", "push", "charge", "charge", "twin", "brake", "v3_mark", "arc", "v3_detonate", "v3_chase"] msg=감속 → 압력탄: 0피해 · 열 +1 cmsg=전술 데이터 +30 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 43 → lost region=3 parts=0 specials=12 grown=2 equipped=[]
+MASTERY amplifier 101 { "push": { "branch": "a", "level": 1 } } rares=["v3_mark", "v3_chase"]
+LOSS amplifier 101 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "금형공 hp1 d19", "노역 인형 hp7 d22", "재받이 hp4 d20"] deck=["v3_mark", "arc_starter_g1", "push", "push", "charge", "charge", "twin", "brake", "v3_chase", "push"] msg=일반탄 → 재받이: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +16 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 101 → lost region=2 parts=0 specials=10 grown=1 equipped=[]
+MASTERY amplifier 202 { "push": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_chase", "v3_echo", "v3_mark"]
+LOSS amplifier 202 floor=7 node=폐쇄 당직 enemies=["폐쇄 당직 hp1 d28", "부유 감시기 hp1 d25"] deck=["v3_detonate", "arc_starter_g2", "push", "push", "charge", "charge", "twin", "brake", "v3_chase", "v3_echo", "v3_mark"] msg=일반탄 → 순찰견: 1피해 · 표식 +2 / 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +26 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 202 → lost region=6 parts=0 specials=11 grown=1 equipped=[]
+MASTERY amplifier 303 { "push": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS amplifier 303 floor=7 node=구역 관문 enemies=["압력공 hp1 d38", "금형공 hp1 d19", "노역 인형 hp7 d22", "재받이 hp4 d20"] deck=["v3_chase", "arc_starter_g1", "push", "push", "charge", "charge", "twin", "brake", "push"] msg=일반탄 → 재받이: 1피해 · 열 +3 · 처치
+과열 · 냉각 4행동 · 남은 탄 보존 cmsg=전술 데이터 +16 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN amplifier 303 → lost region=2 parts=0 specials=9 grown=1 equipped=[]
+MASTERY deadbolt 731042 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 1 } } rares=["v3_chase", "v3_detonate", "v3_chase", "v3_echo", "v3_mark"]
+LOSS deadbolt 731042 floor=7 node=백동 후작 enemies=["사설 경호기 hp1 d38", "가문 시종 hp1 d20"] deck=["v3_chase", "v3_detonate", "pierce_p1_g2", "arc_starter_g1", "bore_starter", "charge", "jam", "brake", "pierce", "v3_chase", "v3_echo", "v3_mark"] msg=관통 → 차폐 귀족: 0피해 · 숙련 +6 / 장갑 없음 −1 / 배리어 −1 / 열 +4
+일반탄 → 차폐 귀족: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +46 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 731042 → lost region=4 parts=0 specials=12 grown=2 equipped=[]
+MASTERY deadbolt 17 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_chase", "v3_echo", "v3_detonate", "v3_chase", "v3_mark", "v3_mark"]
+RUN deadbolt 17 → won region=5 parts=0 specials=12 grown=2 equipped=[]
+MASTERY deadbolt 43 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_echo", "v3_mark", "v3_detonate", "v3_chase"]
+RUN deadbolt 43 → won region=5 parts=0 specials=12 grown=3 equipped=[]
+MASTERY deadbolt 101 { "pierce": { "branch": "a", "level": 3 } } rares=["v3_detonate", "v3_detonate", "v3_chase", "v3_mark", "v3_echo"]
+LOSS deadbolt 101 floor=7 node=수로의 어미 enemies=["압력두꺼비 hp1 d30"] deck=["v3_detonate", "v3_detonate", "pierce_p1_g1", "arc_starter", "bore_starter", "charge", "jam", "brake", "v3_chase", "pierce_p1", "v3_mark", "v3_echo"] msg=일반탄 → 숨접이: 1피해 · 봉인탄 ×3 / 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +36 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 101 → lost region=3 parts=0 specials=12 grown=1 equipped=[]
+MASTERY deadbolt 202 { "pierce": { "branch": "a", "level": 3 }, "arc": { "branch": "a", "level": 2 } } rares=["v3_detonate", "v3_chase", "v3_echo", "v3_mark", "v3_detonate"]
+RUN deadbolt 202 → won region=5 parts=0 specials=12 grown=3 equipped=[]
+MASTERY deadbolt 303 { "pierce": { "branch": "a", "level": 1 } } rares=["v3_chase"]
+LOSS deadbolt 303 floor=1 node=순찰 구역 enemies=["압력공 hp1 d30", "노역 인형 hp1 d33"] deck=["v3_chase", "pierce_p1", "pierce_p1", "arc_starter", "bore_starter", "charge", "jam", "brake"] msg=일반탄 → 노역 인형: 1피해 · 열 +4 · 처치
+과열 · 냉각 5행동 · 남은 탄 보존 cmsg=전술 데이터 +10 · 기록은 다음 원정에 남습니다. hist=["", "", ""]
+RUN deadbolt 303 → lost region=2 parts=0 specials=8 grown=0 equipped=[]
+REGION 1 armored=44 cap=192 credits_at_start=288 crowd_fights=80 enemies=392 enemy_hp=3248 event=20 fast=300 fights=108 gate=24 gate_mastery=24 node_boss=24 node_combat=76 node_combat_elite=8 node_event=20 node_shop=12 node_supply_workshop=24 rare_offer_boss=24 rare_offer_elite=8 rare_take=32 reward_ammo_offer=32 reward_part_offer=32 reward_swap=32 runs=24 salvage_offer=36 shop_ammo=12 shop_part=24 special_actor=8 specials_at_start=192 workshop_grow=24 workshop_growable=142 workshop_part_options=0 workshop_refit_options=72 workshop_visit=24
+REGION 2 armored=84 cap=240 credits_at_start=1548 crowd_fights=24 enemies=276 enemy_hp=4634 event=7 fast=24 fights=84 gate=11 gate_mastery=11 node_boss=14 node_combat=60 node_combat_elite=10 node_event=7 node_shop=13 node_supply_workshop=14 rare_offer_boss=11 rare_offer_elite=10 rare_take=21 reward_ammo_offer=21 reward_part_offer=21 reward_swap=6 reward_take=15 runs=24 salvage_offer=60 shop_ammo=26 shop_buy=11 shop_part=13 specials_at_end=110 specials_at_start=192 workshop_grow=14 workshop_growable=85 workshop_part_options=0 workshop_refit_options=42 workshop_visit=14
+REGION 3 armored=39 cap=108 credits_at_start=1355 crowd_fights=39 enemies=156 enemy_hp=3120 event=1 fast=54 fights=39 gate=7 gate_mastery=7 node_boss=8 node_combat=24 node_combat_elite=7 node_event=1 node_shop=8 node_supply_workshop=8 rare_offer_boss=7 rare_offer_elite=6 rare_take=13 reward_ammo_offer=13 reward_part_offer=6 reward_swap=13 runs=9 salvage_offer=30 shop_ammo=16 shop_part=8 specials_at_end=24 specials_at_start=108 workshop_grow=8 workshop_growable=48 workshop_part_options=0 workshop_refit_options=24 workshop_visit=8
+REGION 4 cap=84 credits_at_start=1431 crowd_fights=33 enemies=132 enemy_hp=2380 event=6 fights=33 gate=4 gate_mastery=4 node_boss=7 node_combat=22 node_combat_elite=4 node_event=6 node_shop=3 node_supply_workshop=7 rare_offer_boss=4 rare_offer_elite=4 rare_take=8 reward_ammo_offer=8 reward_part_offer=4 reward_swap=8 runs=7 salvage_offer=26 shielded=44 shop_ammo=6 shop_part=3 specials_at_end=36 specials_at_start=84 workshop_grow=7 workshop_growable=41 workshop_part_options=0 workshop_refit_options=21 workshop_visit=7
+REGION 5 armored=32 cap=48 credits_at_start=1024 crowd_fights=24 enemies=96 enemy_hp=2363 event=10 fast=36 fights=24 node_boss=4 node_combat=16 node_combat_elite=4 node_event=10 node_shop=2 node_supply_workshop=4 rare_offer_boss=4 rare_offer_elite=4 rare_take=8 reward_ammo_offer=8 reward_part_offer=4 reward_swap=8 runs=4 salvage_offer=20 shielded=24 shop_ammo=4 shop_part=2 specials_at_end=48 specials_at_start=48 workshop_grow=4 workshop_growable=21 workshop_part_options=0 workshop_refit_options=12 workshop_visit=4
+REGION 6 armored=88 cap=132 credits_at_start=1177 crowd_fights=55 enemies=220 enemy_hp=5163 event=8 fast=88 fights=55 gate=9 gate_mastery=9 node_boss=11 node_combat=26 node_combat_elite=18 node_event=8 node_shop=3 node_supply_workshop=11 rare_offer_boss=9 rare_offer_elite=18 rare_take=27 reward_ammo_offer=27 reward_part_offer=18 reward_swap=4 reward_take=23 runs=11 salvage_offer=44 shielded=4 shop_ammo=6 shop_part=3 special_actor=44 specials_at_end=23 specials_at_start=108 workshop_grow=11 workshop_growable=68 workshop_part_options=0 workshop_refit_options=33 workshop_visit=11
+PARTS tag_low_mult×17 opening×17 supply×17 coil×15 tag_hot_mult×14 afterburner×13 tag_burning_mult×13 reload_vent×11 siege_drive×11 momentum×10 volley_drive×10 arc_splitter×10 cooling_breech×10 triad×9 magazine_tail×8 thermal_drive×7 igniter×7 ember_core×6 third_striker×6 radiator×6 tag_single_add×6 rammer×5 overbore×5 breaker×4 lens×4 executioner×3 capacitor×3 sequencer×3 inferno×2 support_link×1 reclaimer×1 ordinary_chain×1 compression_sink×1 loader×1 chain_sink×1

@@ -1,0 +1,1010 @@
+OFFER single 731042 z1 f4 elite parts=tag_single_add:0,afterburner:1 rares=1 slots=0
+GOT single 731042 z1 f4 elite tag_single_add:0 equipped=yes
+OFFER single 731042 z1 f5 shop parts=magazine_tail:0@18,tag_hot_mult:1@30 credits=39 slots=1
+GOT single 731042 z1 f5 shop magazine_tail:0 equipped=yes
+OFFER single 731042 z1 f7 boss parts=afterburner:1,tag_burning_mult:1,momentum:1 rares=1 slots=2
+GOT single 731042 z1 f7 boss afterburner:1 equipped=yes
+OFFER single 731042 z2 f5 shop parts=lens:0@30 credits=79 slots=3
+GOT single 731042 z2 f5 shop lens:0 equipped=yes
+OFFER single 731042 z2 f7 boss parts=siege_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=4
+GOT single 731042 z2 f7 boss siege_drive:2 equipped=yes
+OFFER single 731042 z3 f2 elite parts=tag_burning_mult:1,supply:1 rares=1 slots=5
+SWAP tag_burning_mult in for tag_single_add
+GOT single 731042 z3 f2 elite tag_burning_mult:1 equipped=yes
+OFFER single 731042 z3 f4 elite parts=third_striker:1,momentum:1 rares=1 slots=5
+SWAP third_striker in for magazine_tail
+GOT single 731042 z3 f4 elite third_striker:1 equipped=yes
+OFFER single 731042 z3 f5 shop parts=capacitor:0@30 credits=70 slots=5
+GOT single 731042 z3 f5 shop capacitor:0 equipped=no
+OFFER single 731042 z4 f5 shop parts=radiator:0@30 credits=85 slots=5
+GOT single 731042 z4 f5 shop radiator:0 equipped=no
+OFFER single 731042 z6 f4 elite parts=supply:1,momentum:1 rares=1 slots=5
+SWAP supply in for lens
+GOT single 731042 z6 f4 elite supply:1 equipped=yes
+RUN single 731042 → won region=5 parts=10 specials=12 grown=3 equipped=["tag_burning_mult", "third_striker", "afterburner", "supply", "siege_drive"]
+OFFER single 17 z1 f7 boss parts=opening:1,supply:1,tag_burning_mult:1 rares=1 slots=0
+GOT single 17 z1 f7 boss opening:1 equipped=yes
+RUN single 17 → lost region=2 parts=1 specials=8 grown=1 equipped=["opening"]
+OFFER single 43 z1 f4 elite parts=overbore:1,tag_burning_mult:1 rares=1 slots=0
+GOT single 43 z1 f4 elite overbore:1 equipped=yes
+OFFER single 43 z1 f7 boss parts=opening:1,supply:1,tag_low_mult:1 rares=1 slots=1
+GOT single 43 z1 f7 boss opening:1 equipped=yes
+OFFER single 43 z2 f4 elite parts=tag_burning_mult:1,supply:1 rares=1 slots=2
+GOT single 43 z2 f4 elite tag_burning_mult:1 equipped=yes
+OFFER single 43 z2 f5 shop parts=lens:0@18 credits=83 slots=3
+GOT single 43 z2 f5 shop lens:0 equipped=yes
+OFFER single 43 z2 f7 boss parts=siege_drive:2,volley_drive:2,thermal_drive:2 rares=1 slots=4
+GOT single 43 z2 f7 boss siege_drive:2 equipped=yes
+OFFER single 43 z3 f3 elite parts=afterburner:1,momentum:1 rares=1 slots=5
+SWAP afterburner in for lens
+GOT single 43 z3 f3 elite afterburner:1 equipped=yes
+OFFER single 43 z3 f4 elite parts=tag_hot_mult:1,third_striker:1 rares=1 slots=5
+GOT single 43 z3 f4 elite tag_hot_mult:1 equipped=no
+OFFER single 43 z4 f2 elite parts=igniter:1,cooling_breech:1 rares=1 slots=5
+GOT single 43 z4 f2 elite igniter:1 equipped=no
+OFFER single 43 z4 f4 shop parts=coil:0@30 credits=134 slots=5
+GOT single 43 z4 f4 shop coil:0 equipped=no
+OFFER single 43 z5 f4 elite parts=third_striker:1,cooling_breech:1 rares=1 slots=5
+GOT single 43 z5 f4 elite third_striker:1 equipped=no
+OFFER single 43 z6 f5 shop parts=breaker:0@30 credits=198 slots=5
+GOT single 43 z6 f5 shop breaker:0 equipped=no
+RUN single 43 → won region=5 parts=11 specials=12 grown=3 equipped=["overbore", "opening", "tag_burning_mult", "afterburner", "siege_drive"]
+OFFER single 101 z1 f5 shop parts=reload_vent:0@18,rammer:0@30 credits=45 slots=0
+GOT single 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER single 101 z1 f7 boss parts=afterburner:1,momentum:1,tag_low_mult:1 rares=1 slots=1
+GOT single 101 z1 f7 boss afterburner:1 equipped=yes
+OFFER single 101 z2 f4 elite parts=tag_low_mult:1,magazine_tail:0 rares=1 slots=2
+GOT single 101 z2 f4 elite tag_low_mult:1 equipped=yes
+OFFER single 101 z2 f5 shop parts=opening:1@30 credits=82 slots=3
+GOT single 101 z2 f5 shop opening:1 equipped=yes
+OFFER single 101 z2 f7 boss parts=siege_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=4
+GOT single 101 z2 f7 boss siege_drive:2 equipped=yes
+OFFER single 101 z3 f3 elite parts=third_striker:1,volley_drive:2 rares=1 slots=5
+SWAP third_striker in for reload_vent
+GOT single 101 z3 f3 elite third_striker:1 equipped=yes
+OFFER single 101 z4 f3 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=5
+GOT single 101 z4 f3 elite tag_hot_mult:1 equipped=no
+OFFER single 101 z4 f4 shop parts=coil:0@30 credits=130 slots=5
+GOT single 101 z4 f4 shop coil:0 equipped=no
+OFFER single 101 z5 f2 elite parts=ember_core:1,momentum:1 rares=1 slots=5
+GOT single 101 z5 f2 elite ember_core:1 equipped=no
+OFFER single 101 z5 f5 shop parts=breaker:0@30 credits=138 slots=5
+GOT single 101 z5 f5 shop breaker:0 equipped=no
+OFFER single 101 z6 f7 elite parts=ordinary_chain:0,momentum:1 rares=1 slots=5
+GOT single 101 z6 f7 elite ordinary_chain:0 equipped=no
+RUN single 101 → won region=5 parts=11 specials=12 grown=3 equipped=["third_striker", "afterburner", "tag_low_mult", "opening", "siege_drive"]
+OFFER single 202 z1 f7 boss parts=afterburner:1,supply:1,third_striker:1 rares=1 slots=0
+GOT single 202 z1 f7 boss afterburner:1 equipped=yes
+OFFER single 202 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=1
+GOT single 202 z2 f7 boss siege_drive:2 equipped=yes
+OFFER single 202 z3 f2 elite parts=cooling_breech:1,thermal_drive:2 rares=1 slots=2
+GOT single 202 z3 f2 elite cooling_breech:1 equipped=yes
+OFFER single 202 z3 f4 elite parts=tag_hot_mult:1,reload_vent:0 rares=1 slots=3
+GOT single 202 z3 f4 elite tag_hot_mult:1 equipped=yes
+OFFER single 202 z4 f5 shop parts=radiator:0@30 credits=193 slots=4
+GOT single 202 z4 f5 shop radiator:0 equipped=yes
+OFFER single 202 z6 f5 elite parts=breaker:0,sequencer:0 rares=1 slots=5
+GOT single 202 z6 f5 elite breaker:0 equipped=no
+RUN single 202 → won region=5 parts=6 specials=12 grown=3 equipped=["afterburner", "siege_drive", "cooling_breech", "tag_hot_mult", "radiator"]
+OFFER single 303 z1 f4 shop parts=reload_vent:0@18,cooling_breech:1@30 credits=45 slots=0
+GOT single 303 z1 f4 shop reload_vent:0 equipped=yes
+OFFER single 303 z1 f7 boss parts=afterburner:1,supply:1,tag_burning_mult:1 rares=1 slots=1
+GOT single 303 z1 f7 boss afterburner:1 equipped=yes
+OFFER single 303 z2 f4 shop parts=tag_single_add:0@30 credits=76 slots=2
+GOT single 303 z2 f4 shop tag_single_add:0 equipped=yes
+OFFER single 303 z2 f7 boss parts=siege_drive:2,inferno:2,arc_splitter:2 rares=1 slots=3
+GOT single 303 z2 f7 boss siege_drive:2 equipped=yes
+OFFER single 303 z3 f3 elite parts=opening:1,triad:1 rares=1 slots=4
+GOT single 303 z3 f3 elite opening:1 equipped=yes
+OFFER single 303 z3 f4 shop parts=lens:0@30 credits=69 slots=5
+GOT single 303 z3 f4 shop lens:0 equipped=no
+RUN single 303 → lost region=4 parts=6 specials=12 grown=3 equipped=["reload_vent", "afterburner", "tag_single_add", "siege_drive", "opening"]
+OFFER single 404 z1 f5 elite parts=tag_burning_mult:1,tag_single_add:0 rares=1 slots=0
+GOT single 404 z1 f5 elite tag_burning_mult:1 equipped=yes
+OFFER single 404 z1 f7 boss parts=afterburner:1,tag_low_mult:1,supply:1 rares=1 slots=1
+GOT single 404 z1 f7 boss afterburner:1 equipped=yes
+OFFER single 404 z2 f4 shop parts=third_striker:1@18 credits=72 slots=2
+GOT single 404 z2 f4 shop third_striker:1 equipped=yes
+OFFER single 404 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=3
+GOT single 404 z2 f7 boss siege_drive:2 equipped=yes
+OFFER single 404 z3 f5 elite parts=tag_hot_mult:1,opening:1 rares=1 slots=4
+GOT single 404 z3 f5 elite tag_hot_mult:1 equipped=yes
+OFFER single 404 z4 f3 elite parts=opening:1,volley_drive:2 rares=1 slots=5
+GOT single 404 z4 f3 elite opening:1 equipped=no
+OFFER single 404 z5 f2 elite parts=igniter:1,support_link:0 rares=1 slots=5
+GOT single 404 z5 f2 elite igniter:1 equipped=no
+OFFER single 404 z5 f3 elite parts=support_link:0,overbore:1 rares=1 slots=5
+GOT single 404 z5 f3 elite support_link:0 equipped=no
+OFFER single 404 z6 f2 elite parts=tag_single_add:0,momentum:1 rares=1 slots=5
+GOT single 404 z6 f2 elite tag_single_add:0 equipped=no
+OFFER single 404 z6 f4 elite parts=sequencer:0,overbore:1 rares=1 slots=5
+GOT single 404 z6 f4 elite sequencer:0 equipped=no
+OFFER single 404 z6 f5 shop parts=breaker:0@30 credits=235 slots=5
+GOT single 404 z6 f5 shop breaker:0 equipped=no
+OFFER single 404 z6 f8 elite parts=magazine_tail:0,supply:1 rares=1 slots=5
+GOT single 404 z6 f8 elite magazine_tail:0 equipped=no
+RUN single 404 → won region=5 parts=12 specials=12 grown=2 equipped=["tag_burning_mult", "afterburner", "third_striker", "siege_drive", "tag_hot_mult"]
+OFFER single 505 z1 f7 boss parts=overbore:1,supply:1,triad:1 rares=1 slots=0
+GOT single 505 z1 f7 boss overbore:1 equipped=yes
+OFFER single 505 z2 f2 elite parts=chain_sink:0,third_striker:1 rares=1 slots=1
+GOT single 505 z2 f2 elite chain_sink:0 equipped=yes
+OFFER single 505 z2 f4 shop parts=coil:0@30 credits=70 slots=2
+GOT single 505 z2 f4 shop coil:0 equipped=yes
+OFFER single 505 z2 f7 boss parts=siege_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT single 505 z2 f7 boss siege_drive:2 equipped=yes
+OFFER single 505 z3 f2 elite parts=afterburner:1,tag_low_mult:1 rares=1 slots=4
+GOT single 505 z3 f2 elite afterburner:1 equipped=yes
+OFFER single 505 z3 f3 elite parts=third_striker:1,tag_low_mult:1 rares=1 slots=5
+SWAP third_striker in for chain_sink
+GOT single 505 z3 f3 elite third_striker:1 equipped=yes
+OFFER single 505 z4 f4 elite parts=opening:1,ember_core:1 rares=1 slots=5
+SWAP opening in for coil
+GOT single 505 z4 f4 elite opening:1 equipped=yes
+OFFER single 505 z4 f5 shop parts=radiator:0@30 credits=114 slots=5
+GOT single 505 z4 f5 shop radiator:0 equipped=no
+OFFER single 505 z6 f2 elite parts=tag_single_add:0,momentum:1 rares=1 slots=5
+GOT single 505 z6 f2 elite tag_single_add:0 equipped=no
+OFFER single 505 z6 f4 shop parts=igniter:1@30 credits=166 slots=5
+GOT single 505 z6 f4 shop igniter:1 equipped=no
+OFFER single 505 z6 f8 elite parts=lens:0,supply:1 rares=1 slots=5
+GOT single 505 z6 f8 elite lens:0 equipped=no
+RUN single 505 → won region=5 parts=11 specials=12 grown=3 equipped=["overbore", "third_striker", "opening", "siege_drive", "afterburner"]
+OFFER burst 731042 z1 f4 elite parts=tag_burning_mult:1,executioner:0 rares=1 slots=0
+GOT burst 731042 z1 f4 elite tag_burning_mult:1 equipped=yes
+OFFER burst 731042 z1 f5 shop parts=reload_vent:0@18,afterburner:1@30 credits=39 slots=1
+GOT burst 731042 z1 f5 shop reload_vent:0 equipped=yes
+OFFER burst 731042 z1 f7 boss parts=afterburner:1,tag_low_mult:1,momentum:1 rares=1 slots=2
+GOT burst 731042 z1 f7 boss afterburner:1 equipped=yes
+OFFER burst 731042 z2 f5 shop parts=sequencer:0@30 credits=77 slots=3
+GOT burst 731042 z2 f5 shop sequencer:0 equipped=yes
+OFFER burst 731042 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=4
+GOT burst 731042 z2 f7 boss volley_drive:2 equipped=yes
+OFFER burst 731042 z3 f2 elite parts=capacitor:0,tag_low_mult:1 rares=1 slots=5
+GOT burst 731042 z3 f2 elite capacitor:0 equipped=no
+OFFER burst 731042 z3 f4 elite parts=opening:1,ember_core:1 rares=1 slots=5
+SWAP opening in for reload_vent
+GOT burst 731042 z3 f4 elite opening:1 equipped=yes
+OFFER burst 731042 z3 f5 shop parts=lens:0@30 credits=68 slots=5
+GOT burst 731042 z3 f5 shop lens:0 equipped=no
+OFFER burst 731042 z4 f5 shop parts=radiator:0@30 credits=83 slots=5
+GOT burst 731042 z4 f5 shop radiator:0 equipped=no
+OFFER burst 731042 z6 f4 elite parts=third_striker:1,tag_low_mult:1 rares=1 slots=5
+SWAP third_striker in for sequencer
+GOT burst 731042 z6 f4 elite third_striker:1 equipped=yes
+RUN burst 731042 → won region=5 parts=10 specials=12 grown=3 equipped=["tag_burning_mult", "opening", "afterburner", "third_striker", "volley_drive"]
+OFFER burst 17 z1 f7 boss parts=opening:1,cooling_breech:1,triad:1 rares=1 slots=0
+GOT burst 17 z1 f7 boss opening:1 equipped=yes
+RUN burst 17 → lost region=2 parts=1 specials=8 grown=1 equipped=["opening"]
+OFFER burst 43 z1 f4 elite parts=triad:1,reload_vent:0 rares=1 slots=0
+GOT burst 43 z1 f4 elite triad:1 equipped=yes
+OFFER burst 43 z1 f7 boss parts=overbore:1,tag_burning_mult:1,igniter:1 rares=1 slots=1
+GOT burst 43 z1 f7 boss overbore:1 equipped=yes
+RUN burst 43 → lost region=2 parts=2 specials=8 grown=1 equipped=["triad", "overbore"]
+OFFER burst 101 z1 f5 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT burst 101 z1 f5 shop magazine_tail:0 equipped=yes
+OFFER burst 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=1
+GOT burst 101 z1 f7 boss overbore:1 equipped=yes
+OFFER burst 101 z2 f4 elite parts=igniter:1,chain_sink:0 rares=1 slots=2
+GOT burst 101 z2 f4 elite igniter:1 equipped=yes
+OFFER burst 101 z2 f5 shop parts=sequencer:0@30 credits=80 slots=3
+GOT burst 101 z2 f5 shop sequencer:0 equipped=yes
+OFFER burst 101 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=4
+GOT burst 101 z2 f7 boss volley_drive:2 equipped=yes
+OFFER burst 101 z3 f3 elite parts=arc_splitter:2,momentum:1 rares=1 slots=5
+GOT burst 101 z3 f3 elite arc_splitter:2 equipped=no
+OFFER burst 101 z4 f3 elite parts=afterburner:1,triad:1 rares=1 slots=5
+SWAP afterburner in for magazine_tail
+GOT burst 101 z4 f3 elite afterburner:1 equipped=yes
+OFFER burst 101 z4 f4 shop parts=coil:0@30 credits=128 slots=5
+GOT burst 101 z4 f4 shop coil:0 equipped=no
+OFFER burst 101 z5 f2 elite parts=momentum:1,ember_core:1 rares=1 slots=5
+SWAP momentum in for sequencer
+GOT burst 101 z5 f2 elite momentum:1 equipped=yes
+OFFER burst 101 z5 f5 shop parts=breaker:0@30 credits=136 slots=5
+GOT burst 101 z5 f5 shop breaker:0 equipped=no
+RUN burst 101 → lost region=4 parts=10 specials=12 grown=4 equipped=["afterburner", "overbore", "igniter", "momentum", "volley_drive"]
+OFFER burst 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=0
+GOT burst 202 z1 f7 boss afterburner:1 equipped=yes
+OFFER burst 202 z2 f7 boss parts=volley_drive:2,arc_splitter:2,siege_drive:2 rares=1 slots=1
+GOT burst 202 z2 f7 boss volley_drive:2 equipped=yes
+OFFER burst 202 z3 f2 elite parts=supply:1,tag_burning_mult:1 rares=1 slots=2
+GOT burst 202 z3 f2 elite supply:1 equipped=yes
+OFFER burst 202 z3 f4 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=3
+GOT burst 202 z3 f4 elite tag_hot_mult:1 equipped=yes
+OFFER burst 202 z4 f5 shop parts=radiator:0@30 credits=191 slots=4
+GOT burst 202 z4 f5 shop radiator:0 equipped=yes
+RUN burst 202 → lost region=4 parts=5 specials=11 grown=4 equipped=["afterburner", "volley_drive", "supply", "tag_hot_mult", "radiator"]
+OFFER burst 303 z1 f4 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT burst 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER burst 303 z1 f7 boss parts=opening:1,supply:1,cooling_breech:1 rares=1 slots=1
+GOT burst 303 z1 f7 boss opening:1 equipped=yes
+OFFER burst 303 z2 f4 shop parts=tag_single_add:0@30 credits=74 slots=2
+GOT burst 303 z2 f4 shop tag_single_add:0 equipped=yes
+OFFER burst 303 z2 f7 boss parts=volley_drive:2,inferno:2,arc_splitter:2 rares=1 slots=3
+GOT burst 303 z2 f7 boss volley_drive:2 equipped=yes
+OFFER burst 303 z3 f3 elite parts=inferno:2,cooling_breech:1 rares=1 slots=4
+GOT burst 303 z3 f3 elite inferno:2 equipped=no
+OFFER burst 303 z3 f4 shop parts=afterburner:1@30 credits=65 slots=4
+GOT burst 303 z3 f4 shop afterburner:1 equipped=yes
+RUN burst 303 → lost region=4 parts=6 specials=12 grown=3 equipped=["magazine_tail", "opening", "tag_single_add", "volley_drive", "afterburner"]
+OFFER burst 404 z1 f5 elite parts=third_striker:1,triad:1 rares=1 slots=0
+GOT burst 404 z1 f5 elite third_striker:1 equipped=yes
+OFFER burst 404 z1 f7 boss parts=opening:1,igniter:1,momentum:1 rares=1 slots=1
+GOT burst 404 z1 f7 boss opening:1 equipped=yes
+OFFER burst 404 z2 f4 shop parts=overbore:1@30 credits=68 slots=2
+GOT burst 404 z2 f4 shop overbore:1 equipped=yes
+RUN burst 404 → lost region=2 parts=3 specials=9 grown=1 equipped=["third_striker", "opening", "overbore"]
+OFFER burst 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=0
+GOT burst 505 z1 f7 boss overbore:1 equipped=yes
+OFFER burst 505 z2 f2 elite parts=afterburner:1,rammer:0 rares=1 slots=1
+GOT burst 505 z2 f2 elite afterburner:1 equipped=yes
+OFFER burst 505 z2 f4 shop parts=igniter:1@30 credits=68 slots=2
+GOT burst 505 z2 f4 shop igniter:1 equipped=yes
+OFFER burst 505 z2 f7 boss parts=volley_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT burst 505 z2 f7 boss volley_drive:2 equipped=yes
+OFFER burst 505 z3 f2 elite parts=opening:1,arc_splitter:2 rares=1 slots=4
+GOT burst 505 z3 f2 elite opening:1 equipped=yes
+OFFER burst 505 z3 f3 elite parts=third_striker:1,rammer:0 rares=1 slots=5
+GOT burst 505 z3 f3 elite third_striker:1 equipped=no
+OFFER burst 505 z4 f4 elite parts=tag_hot_mult:1,momentum:1 rares=1 slots=5
+GOT burst 505 z4 f4 elite tag_hot_mult:1 equipped=no
+OFFER burst 505 z4 f5 shop parts=radiator:0@30 credits=110 slots=5
+GOT burst 505 z4 f5 shop radiator:0 equipped=no
+RUN burst 505 → lost region=4 parts=8 specials=12 grown=4 equipped=["overbore", "afterburner", "igniter", "volley_drive", "opening"]
+OFFER scatter 731042 z1 f4 elite parts=tag_burning_mult:1,executioner:0 rares=1 slots=0
+GOT scatter 731042 z1 f4 elite tag_burning_mult:1 equipped=yes
+OFFER scatter 731042 z1 f5 shop parts=reload_vent:0@18,afterburner:1@30 credits=39 slots=1
+GOT scatter 731042 z1 f5 shop reload_vent:0 equipped=yes
+OFFER scatter 731042 z1 f7 boss parts=afterburner:1,tag_low_mult:1,momentum:1 rares=1 slots=2
+GOT scatter 731042 z1 f7 boss afterburner:1 equipped=yes
+OFFER scatter 731042 z2 f5 shop parts=sequencer:0@30 credits=77 slots=3
+GOT scatter 731042 z2 f5 shop sequencer:0 equipped=yes
+OFFER scatter 731042 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=4
+GOT scatter 731042 z2 f7 boss volley_drive:2 equipped=yes
+OFFER scatter 731042 z3 f2 elite parts=capacitor:0,tag_low_mult:1 rares=1 slots=5
+GOT scatter 731042 z3 f2 elite capacitor:0 equipped=no
+OFFER scatter 731042 z3 f4 elite parts=opening:1,ember_core:1 rares=1 slots=5
+SWAP opening in for reload_vent
+GOT scatter 731042 z3 f4 elite opening:1 equipped=yes
+OFFER scatter 731042 z3 f5 shop parts=lens:0@30 credits=68 slots=5
+GOT scatter 731042 z3 f5 shop lens:0 equipped=no
+OFFER scatter 731042 z4 f5 shop parts=radiator:0@30 credits=83 slots=5
+GOT scatter 731042 z4 f5 shop radiator:0 equipped=no
+OFFER scatter 731042 z6 f4 elite parts=third_striker:1,tag_low_mult:1 rares=1 slots=5
+SWAP third_striker in for sequencer
+GOT scatter 731042 z6 f4 elite third_striker:1 equipped=yes
+RUN scatter 731042 → won region=5 parts=10 specials=12 grown=3 equipped=["tag_burning_mult", "opening", "afterburner", "third_striker", "volley_drive"]
+OFFER scatter 17 z1 f7 boss parts=opening:1,cooling_breech:1,triad:1 rares=1 slots=0
+GOT scatter 17 z1 f7 boss opening:1 equipped=yes
+OFFER scatter 17 z2 f3 elite parts=third_striker:1,supply:1 rares=1 slots=1
+GOT scatter 17 z2 f3 elite third_striker:1 equipped=yes
+OFFER scatter 17 z2 f4 elite parts=tag_burning_mult:1,overbore:1 rares=1 slots=2
+GOT scatter 17 z2 f4 elite tag_burning_mult:1 equipped=yes
+OFFER scatter 17 z2 f5 shop parts=afterburner:1@18 credits=77 slots=3
+GOT scatter 17 z2 f5 shop afterburner:1 equipped=yes
+OFFER scatter 17 z2 f7 boss parts=volley_drive:2,thermal_drive:2,arc_splitter:2 rares=1 slots=4
+GOT scatter 17 z2 f7 boss volley_drive:2 equipped=yes
+OFFER scatter 17 z3 f3 elite parts=tag_low_mult:1,igniter:1 rares=1 slots=5
+GOT scatter 17 z3 f3 elite tag_low_mult:1 equipped=no
+OFFER scatter 17 z4 f2 elite parts=tag_hot_mult:1,reclaimer:0 rares=1 slots=5
+GOT scatter 17 z4 f2 elite tag_hot_mult:1 equipped=no
+OFFER scatter 17 z4 f4 shop parts=coil:0@30 credits=125 slots=5
+GOT scatter 17 z4 f4 shop coil:0 equipped=no
+OFFER scatter 17 z4 f5 elite parts=chain_sink:0,momentum:1 rares=1 slots=5
+GOT scatter 17 z4 f5 elite chain_sink:0 equipped=no
+OFFER scatter 17 z5 f4 shop parts=radiator:0@30 credits=111 slots=5
+GOT scatter 17 z5 f4 shop radiator:0 equipped=no
+OFFER scatter 17 z5 f5 elite parts=sequencer:0,overbore:1 rares=1 slots=5
+GOT scatter 17 z5 f5 elite sequencer:0 equipped=no
+OFFER scatter 17 z6 f2 elite parts=supply:1,igniter:1 rares=1 slots=5
+GOT scatter 17 z6 f2 elite supply:1 equipped=no
+OFFER scatter 17 z6 f4 shop parts=breaker:0@30 credits=125 slots=5
+GOT scatter 17 z6 f4 shop breaker:0 equipped=no
+OFFER scatter 17 z6 f8 elite parts=ember_core:1,lens:0 rares=1 slots=5
+GOT scatter 17 z6 f8 elite ember_core:1 equipped=no
+RUN scatter 17 → lost region=5 parts=14 specials=12 grown=3 equipped=["opening", "third_striker", "tag_burning_mult", "afterburner", "volley_drive"]
+OFFER scatter 43 z1 f4 elite parts=triad:1,reload_vent:0 rares=1 slots=0
+GOT scatter 43 z1 f4 elite triad:1 equipped=yes
+OFFER scatter 43 z1 f7 boss parts=overbore:1,tag_burning_mult:1,igniter:1 rares=1 slots=1
+GOT scatter 43 z1 f7 boss overbore:1 equipped=yes
+OFFER scatter 43 z2 f4 elite parts=tag_hot_mult:1,momentum:1 rares=1 slots=2
+GOT scatter 43 z2 f4 elite tag_hot_mult:1 equipped=yes
+OFFER scatter 43 z2 f5 shop parts=opening:1@18 credits=83 slots=3
+GOT scatter 43 z2 f5 shop opening:1 equipped=yes
+OFFER scatter 43 z2 f7 boss parts=volley_drive:2,thermal_drive:2,arc_splitter:2 rares=1 slots=4
+GOT scatter 43 z2 f7 boss volley_drive:2 equipped=yes
+OFFER scatter 43 z3 f3 elite parts=tag_burning_mult:1,reload_vent:0 rares=1 slots=5
+GOT scatter 43 z3 f3 elite tag_burning_mult:1 equipped=no
+OFFER scatter 43 z3 f4 elite parts=tag_low_mult:1,igniter:1 rares=1 slots=5
+GOT scatter 43 z3 f4 elite tag_low_mult:1 equipped=no
+OFFER scatter 43 z4 f2 elite parts=igniter:1,supply:1 rares=1 slots=5
+GOT scatter 43 z4 f2 elite igniter:1 equipped=no
+OFFER scatter 43 z4 f4 shop parts=coil:0@30 credits=134 slots=5
+GOT scatter 43 z4 f4 shop coil:0 equipped=no
+OFFER scatter 43 z5 f4 elite parts=magazine_tail:0,loader:1 rares=1 slots=5
+GOT scatter 43 z5 f4 elite magazine_tail:0 equipped=no
+OFFER scatter 43 z6 f5 shop parts=breaker:0@30 credits=198 slots=5
+GOT scatter 43 z6 f5 shop breaker:0 equipped=no
+RUN scatter 43 → won region=5 parts=11 specials=12 grown=3 equipped=["triad", "overbore", "tag_hot_mult", "opening", "volley_drive"]
+OFFER scatter 101 z1 f5 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT scatter 101 z1 f5 shop magazine_tail:0 equipped=yes
+OFFER scatter 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=1
+GOT scatter 101 z1 f7 boss overbore:1 equipped=yes
+OFFER scatter 101 z2 f4 elite parts=igniter:1,chain_sink:0 rares=1 slots=2
+GOT scatter 101 z2 f4 elite igniter:1 equipped=yes
+OFFER scatter 101 z2 f5 shop parts=sequencer:0@30 credits=80 slots=3
+GOT scatter 101 z2 f5 shop sequencer:0 equipped=yes
+OFFER scatter 101 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=4
+GOT scatter 101 z2 f7 boss volley_drive:2 equipped=yes
+OFFER scatter 101 z3 f3 elite parts=arc_splitter:2,momentum:1 rares=1 slots=5
+GOT scatter 101 z3 f3 elite arc_splitter:2 equipped=no
+OFFER scatter 101 z4 f3 elite parts=afterburner:1,triad:1 rares=1 slots=5
+SWAP afterburner in for magazine_tail
+GOT scatter 101 z4 f3 elite afterburner:1 equipped=yes
+OFFER scatter 101 z4 f4 shop parts=coil:0@30 credits=128 slots=5
+GOT scatter 101 z4 f4 shop coil:0 equipped=no
+OFFER scatter 101 z5 f2 elite parts=momentum:1,ember_core:1 rares=1 slots=5
+SWAP momentum in for sequencer
+GOT scatter 101 z5 f2 elite momentum:1 equipped=yes
+OFFER scatter 101 z5 f5 shop parts=breaker:0@30 credits=138 slots=5
+GOT scatter 101 z5 f5 shop breaker:0 equipped=no
+RUN scatter 101 → lost region=5 parts=10 specials=12 grown=3 equipped=["afterburner", "overbore", "igniter", "momentum", "volley_drive"]
+OFFER scatter 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=0
+GOT scatter 202 z1 f7 boss afterburner:1 equipped=yes
+OFFER scatter 202 z2 f7 boss parts=volley_drive:2,arc_splitter:2,siege_drive:2 rares=1 slots=1
+GOT scatter 202 z2 f7 boss volley_drive:2 equipped=yes
+OFFER scatter 202 z3 f2 elite parts=supply:1,tag_burning_mult:1 rares=1 slots=2
+GOT scatter 202 z3 f2 elite supply:1 equipped=yes
+OFFER scatter 202 z3 f4 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=3
+GOT scatter 202 z3 f4 elite tag_hot_mult:1 equipped=yes
+OFFER scatter 202 z4 f5 shop parts=radiator:0@30 credits=191 slots=4
+GOT scatter 202 z4 f5 shop radiator:0 equipped=yes
+RUN scatter 202 → lost region=4 parts=5 specials=11 grown=3 equipped=["afterburner", "volley_drive", "supply", "tag_hot_mult", "radiator"]
+OFFER scatter 303 z1 f4 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT scatter 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER scatter 303 z1 f7 boss parts=opening:1,supply:1,cooling_breech:1 rares=1 slots=1
+GOT scatter 303 z1 f7 boss opening:1 equipped=yes
+OFFER scatter 303 z2 f4 shop parts=tag_single_add:0@30 credits=74 slots=2
+GOT scatter 303 z2 f4 shop tag_single_add:0 equipped=yes
+OFFER scatter 303 z2 f7 boss parts=volley_drive:2,inferno:2,arc_splitter:2 rares=1 slots=3
+GOT scatter 303 z2 f7 boss volley_drive:2 equipped=yes
+OFFER scatter 303 z3 f3 elite parts=inferno:2,cooling_breech:1 rares=1 slots=4
+GOT scatter 303 z3 f3 elite inferno:2 equipped=no
+OFFER scatter 303 z3 f4 shop parts=afterburner:1@30 credits=65 slots=4
+GOT scatter 303 z3 f4 shop afterburner:1 equipped=yes
+OFFER scatter 303 z6 f5 elite parts=third_striker:1,momentum:1 rares=1 slots=5
+SWAP third_striker in for magazine_tail
+GOT scatter 303 z6 f5 elite third_striker:1 equipped=yes
+RUN scatter 303 → lost region=5 parts=7 specials=12 grown=2 equipped=["third_striker", "opening", "tag_single_add", "volley_drive", "afterburner"]
+OFFER scatter 404 z1 f5 elite parts=third_striker:1,triad:1 rares=1 slots=0
+GOT scatter 404 z1 f5 elite third_striker:1 equipped=yes
+OFFER scatter 404 z1 f7 boss parts=opening:1,igniter:1,momentum:1 rares=1 slots=1
+GOT scatter 404 z1 f7 boss opening:1 equipped=yes
+OFFER scatter 404 z2 f4 shop parts=overbore:1@30 credits=68 slots=2
+GOT scatter 404 z2 f4 shop overbore:1 equipped=yes
+OFFER scatter 404 z2 f7 boss parts=volley_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=3
+GOT scatter 404 z2 f7 boss volley_drive:2 equipped=yes
+OFFER scatter 404 z3 f5 elite parts=momentum:1,afterburner:1 rares=1 slots=4
+GOT scatter 404 z3 f5 elite momentum:1 equipped=yes
+OFFER scatter 404 z4 f3 elite parts=tag_single_add:0,reload_vent:0 rares=1 slots=5
+GOT scatter 404 z4 f3 elite tag_single_add:0 equipped=no
+OFFER scatter 404 z5 f2 elite parts=supply:1,igniter:1 rares=1 slots=5
+GOT scatter 404 z5 f2 elite supply:1 equipped=no
+OFFER scatter 404 z5 f3 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=5
+GOT scatter 404 z5 f3 elite tag_hot_mult:1 equipped=no
+OFFER scatter 404 z6 f2 elite parts=afterburner:1,igniter:1 rares=1 slots=5
+GOT scatter 404 z6 f2 elite afterburner:1 equipped=no
+OFFER scatter 404 z6 f4 elite parts=magazine_tail:0,arc_splitter:2 rares=1 slots=5
+GOT scatter 404 z6 f4 elite magazine_tail:0 equipped=no
+OFFER scatter 404 z6 f5 shop parts=breaker:0@30 credits=219 slots=5
+GOT scatter 404 z6 f5 shop breaker:0 equipped=no
+OFFER scatter 404 z6 f8 elite parts=lens:0,thermal_drive:2 rares=1 slots=5
+GOT scatter 404 z6 f8 elite lens:0 equipped=no
+RUN scatter 404 → lost region=5 parts=12 specials=12 grown=3 equipped=["third_striker", "opening", "overbore", "volley_drive", "momentum"]
+OFFER scatter 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=0
+GOT scatter 505 z1 f7 boss overbore:1 equipped=yes
+OFFER scatter 505 z2 f2 elite parts=afterburner:1,rammer:0 rares=1 slots=1
+GOT scatter 505 z2 f2 elite afterburner:1 equipped=yes
+OFFER scatter 505 z2 f4 shop parts=igniter:1@30 credits=68 slots=2
+GOT scatter 505 z2 f4 shop igniter:1 equipped=yes
+OFFER scatter 505 z2 f7 boss parts=volley_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT scatter 505 z2 f7 boss volley_drive:2 equipped=yes
+OFFER scatter 505 z3 f2 elite parts=opening:1,arc_splitter:2 rares=1 slots=4
+GOT scatter 505 z3 f2 elite opening:1 equipped=yes
+OFFER scatter 505 z3 f3 elite parts=third_striker:1,rammer:0 rares=1 slots=5
+GOT scatter 505 z3 f3 elite third_striker:1 equipped=no
+OFFER scatter 505 z4 f4 elite parts=tag_hot_mult:1,momentum:1 rares=1 slots=5
+GOT scatter 505 z4 f4 elite tag_hot_mult:1 equipped=no
+OFFER scatter 505 z4 f5 shop parts=radiator:0@30 credits=110 slots=5
+GOT scatter 505 z4 f5 shop radiator:0 equipped=no
+OFFER scatter 505 z6 f2 elite parts=reload_vent:0,cooling_breech:1 rares=1 slots=5
+GOT scatter 505 z6 f2 elite reload_vent:0 equipped=no
+OFFER scatter 505 z6 f4 shop parts=coil:0@30 credits=162 slots=5
+GOT scatter 505 z6 f4 shop coil:0 equipped=no
+OFFER scatter 505 z6 f8 elite parts=tag_single_add:0,supply:1 rares=1 slots=5
+GOT scatter 505 z6 f8 elite tag_single_add:0 equipped=no
+RUN scatter 505 → won region=5 parts=11 specials=12 grown=3 equipped=["overbore", "afterburner", "igniter", "volley_drive", "opening"]
+OFFER heavy 731042 z1 f4 elite parts=tag_burning_mult:1,executioner:0 rares=1 slots=0
+GOT heavy 731042 z1 f4 elite tag_burning_mult:1 equipped=yes
+OFFER heavy 731042 z1 f5 shop parts=reload_vent:0@18,afterburner:1@30 credits=39 slots=1
+GOT heavy 731042 z1 f5 shop reload_vent:0 equipped=yes
+OFFER heavy 731042 z1 f7 boss parts=afterburner:1,tag_low_mult:1,momentum:1 rares=1 slots=2
+GOT heavy 731042 z1 f7 boss afterburner:1 equipped=yes
+OFFER heavy 731042 z2 f5 shop parts=sequencer:0@30 credits=77 slots=3
+GOT heavy 731042 z2 f5 shop sequencer:0 equipped=yes
+OFFER heavy 731042 z2 f7 boss parts=thermal_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=4
+GOT heavy 731042 z2 f7 boss thermal_drive:2 equipped=yes
+OFFER heavy 731042 z3 f2 elite parts=tag_single_add:0,igniter:1 rares=1 slots=5
+GOT heavy 731042 z3 f2 elite tag_single_add:0 equipped=no
+OFFER heavy 731042 z3 f4 elite parts=third_striker:1,ember_core:1 rares=1 slots=5
+SWAP third_striker in for reload_vent
+GOT heavy 731042 z3 f4 elite third_striker:1 equipped=yes
+OFFER heavy 731042 z3 f5 shop parts=lens:0@30 credits=68 slots=5
+GOT heavy 731042 z3 f5 shop lens:0 equipped=no
+OFFER heavy 731042 z4 f5 shop parts=radiator:0@30 credits=83 slots=5
+GOT heavy 731042 z4 f5 shop radiator:0 equipped=no
+OFFER heavy 731042 z6 f4 elite parts=supply:1,momentum:1 rares=1 slots=5
+SWAP supply in for sequencer
+GOT heavy 731042 z6 f4 elite supply:1 equipped=yes
+RUN heavy 731042 → won region=5 parts=10 specials=12 grown=3 equipped=["tag_burning_mult", "third_striker", "afterburner", "supply", "thermal_drive"]
+OFFER heavy 17 z1 f7 boss parts=opening:1,cooling_breech:1,triad:1 rares=1 slots=0
+GOT heavy 17 z1 f7 boss opening:1 equipped=yes
+OFFER heavy 17 z2 f3 elite parts=third_striker:1,supply:1 rares=1 slots=1
+GOT heavy 17 z2 f3 elite third_striker:1 equipped=yes
+OFFER heavy 17 z2 f4 elite parts=tag_burning_mult:1,overbore:1 rares=1 slots=2
+GOT heavy 17 z2 f4 elite tag_burning_mult:1 equipped=yes
+OFFER heavy 17 z2 f5 shop parts=afterburner:1@18 credits=77 slots=3
+GOT heavy 17 z2 f5 shop afterburner:1 equipped=yes
+OFFER heavy 17 z2 f7 boss parts=thermal_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=4
+GOT heavy 17 z2 f7 boss thermal_drive:2 equipped=yes
+OFFER heavy 17 z3 f3 elite parts=tag_low_mult:1,igniter:1 rares=1 slots=5
+GOT heavy 17 z3 f3 elite tag_low_mult:1 equipped=no
+OFFER heavy 17 z4 f2 elite parts=tag_hot_mult:1,reclaimer:0 rares=1 slots=5
+GOT heavy 17 z4 f2 elite tag_hot_mult:1 equipped=no
+OFFER heavy 17 z4 f4 shop parts=coil:0@30 credits=125 slots=5
+GOT heavy 17 z4 f4 shop coil:0 equipped=no
+OFFER heavy 17 z4 f5 elite parts=chain_sink:0,momentum:1 rares=1 slots=5
+GOT heavy 17 z4 f5 elite chain_sink:0 equipped=no
+OFFER heavy 17 z5 f4 shop parts=radiator:0@30 credits=109 slots=5
+GOT heavy 17 z5 f4 shop radiator:0 equipped=no
+OFFER heavy 17 z5 f5 elite parts=sequencer:0,overbore:1 rares=1 slots=5
+GOT heavy 17 z5 f5 elite sequencer:0 equipped=no
+OFFER heavy 17 z6 f2 elite parts=supply:1,igniter:1 rares=1 slots=5
+GOT heavy 17 z6 f2 elite supply:1 equipped=no
+OFFER heavy 17 z6 f4 shop parts=breaker:0@30 credits=123 slots=5
+GOT heavy 17 z6 f4 shop breaker:0 equipped=no
+OFFER heavy 17 z6 f8 elite parts=ember_core:1,lens:0 rares=1 slots=5
+GOT heavy 17 z6 f8 elite ember_core:1 equipped=no
+RUN heavy 17 → won region=5 parts=14 specials=12 grown=3 equipped=["opening", "third_striker", "tag_burning_mult", "afterburner", "thermal_drive"]
+OFFER heavy 43 z1 f4 elite parts=triad:1,reload_vent:0 rares=1 slots=0
+GOT heavy 43 z1 f4 elite triad:1 equipped=yes
+OFFER heavy 43 z1 f7 boss parts=overbore:1,tag_burning_mult:1,igniter:1 rares=1 slots=1
+GOT heavy 43 z1 f7 boss overbore:1 equipped=yes
+OFFER heavy 43 z2 f4 elite parts=tag_hot_mult:1,momentum:1 rares=1 slots=2
+GOT heavy 43 z2 f4 elite tag_hot_mult:1 equipped=yes
+OFFER heavy 43 z2 f5 shop parts=opening:1@18 credits=83 slots=3
+GOT heavy 43 z2 f5 shop opening:1 equipped=yes
+OFFER heavy 43 z2 f7 boss parts=thermal_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=4
+GOT heavy 43 z2 f7 boss thermal_drive:2 equipped=yes
+OFFER heavy 43 z3 f3 elite parts=tag_burning_mult:1,reload_vent:0 rares=1 slots=5
+GOT heavy 43 z3 f3 elite tag_burning_mult:1 equipped=no
+OFFER heavy 43 z3 f4 elite parts=tag_low_mult:1,igniter:1 rares=1 slots=5
+GOT heavy 43 z3 f4 elite tag_low_mult:1 equipped=no
+OFFER heavy 43 z4 f2 elite parts=igniter:1,supply:1 rares=1 slots=5
+GOT heavy 43 z4 f2 elite igniter:1 equipped=no
+OFFER heavy 43 z4 f4 shop parts=coil:0@30 credits=134 slots=5
+GOT heavy 43 z4 f4 shop coil:0 equipped=no
+OFFER heavy 43 z5 f4 elite parts=tag_single_add:0,afterburner:1 rares=1 slots=5
+GOT heavy 43 z5 f4 elite tag_single_add:0 equipped=no
+OFFER heavy 43 z6 f5 shop parts=breaker:0@30 credits=198 slots=5
+GOT heavy 43 z6 f5 shop breaker:0 equipped=no
+RUN heavy 43 → won region=5 parts=11 specials=12 grown=3 equipped=["triad", "overbore", "tag_hot_mult", "opening", "thermal_drive"]
+OFFER heavy 101 z1 f5 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT heavy 101 z1 f5 shop magazine_tail:0 equipped=yes
+OFFER heavy 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=1
+GOT heavy 101 z1 f7 boss overbore:1 equipped=yes
+OFFER heavy 101 z2 f4 elite parts=igniter:1,chain_sink:0 rares=1 slots=2
+GOT heavy 101 z2 f4 elite igniter:1 equipped=yes
+OFFER heavy 101 z2 f5 shop parts=sequencer:0@30 credits=80 slots=3
+GOT heavy 101 z2 f5 shop sequencer:0 equipped=yes
+OFFER heavy 101 z2 f7 boss parts=thermal_drive:2,arc_splitter:2,inferno:2 rares=1 slots=4
+GOT heavy 101 z2 f7 boss thermal_drive:2 equipped=yes
+OFFER heavy 101 z3 f3 elite parts=arc_splitter:2,momentum:1 rares=1 slots=5
+GOT heavy 101 z3 f3 elite arc_splitter:2 equipped=no
+OFFER heavy 101 z4 f3 elite parts=afterburner:1,triad:1 rares=1 slots=5
+SWAP afterburner in for magazine_tail
+GOT heavy 101 z4 f3 elite afterburner:1 equipped=yes
+OFFER heavy 101 z4 f4 shop parts=coil:0@30 credits=128 slots=5
+GOT heavy 101 z4 f4 shop coil:0 equipped=no
+OFFER heavy 101 z5 f2 elite parts=momentum:1,ember_core:1 rares=1 slots=5
+SWAP momentum in for sequencer
+GOT heavy 101 z5 f2 elite momentum:1 equipped=yes
+OFFER heavy 101 z5 f5 shop parts=breaker:0@30 credits=136 slots=5
+GOT heavy 101 z5 f5 shop breaker:0 equipped=no
+OFFER heavy 101 z6 f7 elite parts=cooling_breech:1,tag_burning_mult:1 rares=1 slots=5
+GOT heavy 101 z6 f7 elite cooling_breech:1 equipped=no
+RUN heavy 101 → won region=5 parts=11 specials=12 grown=3 equipped=["afterburner", "overbore", "igniter", "momentum", "thermal_drive"]
+OFFER heavy 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=0
+GOT heavy 202 z1 f7 boss afterburner:1 equipped=yes
+OFFER heavy 202 z2 f7 boss parts=thermal_drive:2,arc_splitter:2,siege_drive:2 rares=1 slots=1
+GOT heavy 202 z2 f7 boss thermal_drive:2 equipped=yes
+OFFER heavy 202 z3 f2 elite parts=supply:1,tag_burning_mult:1 rares=1 slots=2
+GOT heavy 202 z3 f2 elite supply:1 equipped=yes
+OFFER heavy 202 z3 f4 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=3
+GOT heavy 202 z3 f4 elite tag_hot_mult:1 equipped=yes
+OFFER heavy 202 z4 f5 shop parts=radiator:0@30 credits=191 slots=4
+GOT heavy 202 z4 f5 shop radiator:0 equipped=yes
+OFFER heavy 202 z6 f5 elite parts=arc_splitter:2,cooling_breech:1 rares=1 slots=5
+GOT heavy 202 z6 f5 elite arc_splitter:2 equipped=no
+RUN heavy 202 → won region=5 parts=6 specials=12 grown=3 equipped=["afterburner", "thermal_drive", "supply", "tag_hot_mult", "radiator"]
+OFFER heavy 303 z1 f4 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT heavy 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER heavy 303 z1 f7 boss parts=opening:1,supply:1,cooling_breech:1 rares=1 slots=1
+GOT heavy 303 z1 f7 boss opening:1 equipped=yes
+OFFER heavy 303 z2 f4 shop parts=tag_single_add:0@30 credits=74 slots=2
+GOT heavy 303 z2 f4 shop tag_single_add:0 equipped=yes
+OFFER heavy 303 z2 f7 boss parts=thermal_drive:2,inferno:2,arc_splitter:2 rares=1 slots=3
+GOT heavy 303 z2 f7 boss thermal_drive:2 equipped=yes
+OFFER heavy 303 z3 f3 elite parts=inferno:2,cooling_breech:1 rares=1 slots=4
+GOT heavy 303 z3 f3 elite inferno:2 equipped=no
+OFFER heavy 303 z3 f4 shop parts=afterburner:1@30 credits=65 slots=4
+GOT heavy 303 z3 f4 shop afterburner:1 equipped=yes
+OFFER heavy 303 z6 f5 elite parts=third_striker:1,momentum:1 rares=1 slots=5
+SWAP third_striker in for magazine_tail
+GOT heavy 303 z6 f5 elite third_striker:1 equipped=yes
+OFFER heavy 303 z6 f7 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=5
+SWAP tag_hot_mult in for tag_single_add
+GOT heavy 303 z6 f7 elite tag_hot_mult:1 equipped=yes
+RUN heavy 303 → won region=5 parts=8 specials=12 grown=2 equipped=["third_striker", "opening", "tag_hot_mult", "thermal_drive", "afterburner"]
+OFFER heavy 404 z1 f5 elite parts=third_striker:1,triad:1 rares=1 slots=0
+GOT heavy 404 z1 f5 elite third_striker:1 equipped=yes
+OFFER heavy 404 z1 f7 boss parts=opening:1,igniter:1,momentum:1 rares=1 slots=1
+GOT heavy 404 z1 f7 boss opening:1 equipped=yes
+OFFER heavy 404 z2 f4 shop parts=overbore:1@30 credits=68 slots=2
+GOT heavy 404 z2 f4 shop overbore:1 equipped=yes
+OFFER heavy 404 z2 f7 boss parts=thermal_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=3
+GOT heavy 404 z2 f7 boss thermal_drive:2 equipped=yes
+OFFER heavy 404 z3 f5 elite parts=momentum:1,afterburner:1 rares=1 slots=4
+GOT heavy 404 z3 f5 elite momentum:1 equipped=yes
+OFFER heavy 404 z4 f3 elite parts=support_link:0,compression_sink:0 rares=1 slots=5
+GOT heavy 404 z4 f3 elite support_link:0 equipped=no
+OFFER heavy 404 z5 f2 elite parts=cooling_breech:1,igniter:1 rares=1 slots=5
+GOT heavy 404 z5 f2 elite cooling_breech:1 equipped=no
+OFFER heavy 404 z5 f3 elite parts=tag_hot_mult:1,afterburner:1 rares=1 slots=5
+GOT heavy 404 z5 f3 elite tag_hot_mult:1 equipped=no
+OFFER heavy 404 z6 f2 elite parts=afterburner:1,igniter:1 rares=1 slots=5
+GOT heavy 404 z6 f2 elite afterburner:1 equipped=no
+OFFER heavy 404 z6 f4 elite parts=lens:0,volley_drive:2 rares=1 slots=5
+GOT heavy 404 z6 f4 elite lens:0 equipped=no
+OFFER heavy 404 z6 f5 shop parts=breaker:0@30 credits=219 slots=5
+GOT heavy 404 z6 f5 shop breaker:0 equipped=no
+OFFER heavy 404 z6 f8 elite parts=supply:1,volley_drive:2 rares=1 slots=5
+GOT heavy 404 z6 f8 elite supply:1 equipped=no
+RUN heavy 404 → lost region=5 parts=12 specials=12 grown=3 equipped=["third_striker", "opening", "overbore", "thermal_drive", "momentum"]
+OFFER heavy 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=0
+GOT heavy 505 z1 f7 boss overbore:1 equipped=yes
+OFFER heavy 505 z2 f2 elite parts=afterburner:1,rammer:0 rares=1 slots=1
+GOT heavy 505 z2 f2 elite afterburner:1 equipped=yes
+OFFER heavy 505 z2 f4 shop parts=igniter:1@30 credits=68 slots=2
+GOT heavy 505 z2 f4 shop igniter:1 equipped=yes
+OFFER heavy 505 z2 f7 boss parts=thermal_drive:2,inferno:2,siege_drive:2 rares=1 slots=3
+GOT heavy 505 z2 f7 boss thermal_drive:2 equipped=yes
+OFFER heavy 505 z3 f2 elite parts=opening:1,arc_splitter:2 rares=1 slots=4
+GOT heavy 505 z3 f2 elite opening:1 equipped=yes
+OFFER heavy 505 z3 f3 elite parts=third_striker:1,rammer:0 rares=1 slots=5
+GOT heavy 505 z3 f3 elite third_striker:1 equipped=no
+OFFER heavy 505 z4 f4 elite parts=tag_hot_mult:1,momentum:1 rares=1 slots=5
+GOT heavy 505 z4 f4 elite tag_hot_mult:1 equipped=no
+OFFER heavy 505 z4 f5 shop parts=radiator:0@30 credits=110 slots=5
+GOT heavy 505 z4 f5 shop radiator:0 equipped=no
+OFFER heavy 505 z6 f2 elite parts=sequencer:0,cooling_breech:1 rares=1 slots=5
+GOT heavy 505 z6 f2 elite sequencer:0 equipped=no
+OFFER heavy 505 z6 f4 shop parts=coil:0@30 credits=162 slots=5
+GOT heavy 505 z6 f4 shop coil:0 equipped=no
+OFFER heavy 505 z6 f8 elite parts=support_link:0,supply:1 rares=1 slots=5
+GOT heavy 505 z6 f8 elite support_link:0 equipped=no
+RUN heavy 505 → won region=5 parts=11 specials=12 grown=3 equipped=["overbore", "afterburner", "igniter", "thermal_drive", "opening"]
+OFFER amplifier 731042 z1 f4 elite parts=igniter:1,supply:1 rares=1 slots=0
+GOT amplifier 731042 z1 f4 elite igniter:1 equipped=yes
+OFFER amplifier 731042 z1 f5 shop parts=reload_vent:0@18,third_striker:1@30 credits=39 slots=1
+GOT amplifier 731042 z1 f5 shop reload_vent:0 equipped=yes
+OFFER amplifier 731042 z1 f7 boss parts=opening:1,overbore:1,tag_low_mult:1 rares=1 slots=2
+GOT amplifier 731042 z1 f7 boss opening:1 equipped=yes
+OFFER amplifier 731042 z2 f5 shop parts=tag_single_add:0@30 credits=85 slots=3
+GOT amplifier 731042 z2 f5 shop tag_single_add:0 equipped=yes
+OFFER amplifier 731042 z2 f7 boss parts=siege_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=4
+GOT amplifier 731042 z2 f7 boss siege_drive:2 equipped=yes
+OFFER amplifier 731042 z3 f2 elite parts=magazine_tail:0,triad:1 rares=1 slots=5
+GOT amplifier 731042 z3 f2 elite magazine_tail:0 equipped=no
+OFFER amplifier 731042 z3 f4 elite parts=afterburner:1,chain_sink:0 rares=1 slots=5
+SWAP afterburner in for reload_vent
+GOT amplifier 731042 z3 f4 elite afterburner:1 equipped=yes
+OFFER amplifier 731042 z3 f5 shop parts=capacitor:0@30 credits=76 slots=5
+GOT amplifier 731042 z3 f5 shop capacitor:0 equipped=no
+OFFER amplifier 731042 z4 f5 shop parts=radiator:0@30 credits=91 slots=5
+GOT amplifier 731042 z4 f5 shop radiator:0 equipped=no
+RUN amplifier 731042 → lost region=4 parts=9 specials=12 grown=3 equipped=["igniter", "afterburner", "opening", "tag_single_add", "siege_drive"]
+OFFER amplifier 17 z1 f7 boss parts=opening:1,cooling_breech:1,tag_low_mult:1 rares=1 slots=0
+GOT amplifier 17 z1 f7 boss opening:1 equipped=yes
+OFFER amplifier 17 z2 f3 elite parts=tag_hot_mult:1,third_striker:1 rares=1 slots=1
+GOT amplifier 17 z2 f3 elite tag_hot_mult:1 equipped=yes
+OFFER amplifier 17 z2 f4 elite parts=igniter:1,rammer:0 rares=1 slots=2
+GOT amplifier 17 z2 f4 elite igniter:1 equipped=yes
+OFFER amplifier 17 z2 f5 shop parts=coil:0@18 credits=81 slots=3
+GOT amplifier 17 z2 f5 shop coil:0 equipped=yes
+OFFER amplifier 17 z2 f7 boss parts=siege_drive:2,thermal_drive:2,volley_drive:2 rares=1 slots=4
+GOT amplifier 17 z2 f7 boss siege_drive:2 equipped=yes
+OFFER amplifier 17 z3 f3 elite parts=momentum:1,cooling_breech:1 rares=1 slots=5
+SWAP momentum in for coil
+GOT amplifier 17 z3 f3 elite momentum:1 equipped=yes
+OFFER amplifier 17 z4 f2 elite parts=support_link:0,overbore:1 rares=1 slots=5
+GOT amplifier 17 z4 f2 elite support_link:0 equipped=no
+OFFER amplifier 17 z4 f4 shop parts=rammer:0@30 credits=129 slots=5
+GOT amplifier 17 z4 f4 shop rammer:0 equipped=no
+OFFER amplifier 17 z4 f5 elite parts=executioner:0,lens:0 rares=1 slots=5
+GOT amplifier 17 z4 f5 elite executioner:0 equipped=no
+OFFER amplifier 17 z5 f4 shop parts=radiator:0@30 credits=117 slots=5
+GOT amplifier 17 z5 f4 shop radiator:0 equipped=no
+OFFER amplifier 17 z5 f5 elite parts=capacitor:0,supply:1 rares=1 slots=5
+GOT amplifier 17 z5 f5 elite capacitor:0 equipped=no
+OFFER amplifier 17 z6 f2 elite parts=overbore:1,lens:0 rares=1 slots=5
+GOT amplifier 17 z6 f2 elite overbore:1 equipped=no
+OFFER amplifier 17 z6 f4 shop parts=breaker:0@30 credits=131 slots=5
+GOT amplifier 17 z6 f4 shop breaker:0 equipped=no
+OFFER amplifier 17 z6 f8 elite parts=compression_sink:0,third_striker:1 rares=1 slots=5
+GOT amplifier 17 z6 f8 elite compression_sink:0 equipped=no
+RUN amplifier 17 → won region=5 parts=14 specials=12 grown=3 equipped=["opening", "tag_hot_mult", "igniter", "momentum", "siege_drive"]
+OFFER amplifier 43 z1 f4 elite parts=opening:1,igniter:1 rares=1 slots=0
+GOT amplifier 43 z1 f4 elite opening:1 equipped=yes
+OFFER amplifier 43 z1 f7 boss parts=momentum:1,tag_hot_mult:1,triad:1 rares=1 slots=1
+GOT amplifier 43 z1 f7 boss momentum:1 equipped=yes
+OFFER amplifier 43 z2 f4 elite parts=ember_core:1,third_striker:1 rares=1 slots=2
+GOT amplifier 43 z2 f4 elite ember_core:1 equipped=yes
+OFFER amplifier 43 z2 f5 shop parts=radiator:0@18 credits=87 slots=3
+GOT amplifier 43 z2 f5 shop radiator:0 equipped=yes
+RUN amplifier 43 → lost region=2 parts=4 specials=9 grown=1 equipped=["opening", "momentum", "ember_core", "radiator"]
+OFFER amplifier 101 z1 f5 shop parts=reload_vent:0@18,lens:0@30 credits=45 slots=0
+GOT amplifier 101 z1 f5 shop reload_vent:0 equipped=yes
+OFFER amplifier 101 z1 f7 boss parts=momentum:1,igniter:1,tag_low_mult:1 rares=1 slots=1
+GOT amplifier 101 z1 f7 boss momentum:1 equipped=yes
+OFFER amplifier 101 z2 f4 elite parts=tag_low_mult:1,afterburner:1 rares=1 slots=2
+GOT amplifier 101 z2 f4 elite tag_low_mult:1 equipped=yes
+OFFER amplifier 101 z2 f5 shop parts=igniter:1@30 credits=86 slots=3
+GOT amplifier 101 z2 f5 shop igniter:1 equipped=yes
+OFFER amplifier 101 z2 f7 boss parts=siege_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=4
+GOT amplifier 101 z2 f7 boss siege_drive:2 equipped=yes
+OFFER amplifier 101 z3 f3 elite parts=supply:1,volley_drive:2 rares=1 slots=5
+SWAP supply in for reload_vent
+GOT amplifier 101 z3 f3 elite supply:1 equipped=yes
+OFFER amplifier 101 z4 f3 elite parts=afterburner:1,triad:1 rares=1 slots=5
+GOT amplifier 101 z4 f3 elite afterburner:1 equipped=no
+OFFER amplifier 101 z4 f4 shop parts=rammer:0@30 credits=134 slots=5
+GOT amplifier 101 z4 f4 shop rammer:0 equipped=no
+OFFER amplifier 101 z5 f2 elite parts=executioner:0,third_striker:1 rares=1 slots=5
+GOT amplifier 101 z5 f2 elite executioner:0 equipped=no
+OFFER amplifier 101 z5 f5 shop parts=breaker:0@30 credits=148 slots=5
+GOT amplifier 101 z5 f5 shop breaker:0 equipped=no
+RUN amplifier 101 → lost region=5 parts=10 specials=12 grown=3 equipped=["supply", "momentum", "tag_low_mult", "igniter", "siege_drive"]
+OFFER amplifier 202 z1 f7 boss parts=momentum:1,tag_hot_mult:1,triad:1 rares=1 slots=0
+GOT amplifier 202 z1 f7 boss momentum:1 equipped=yes
+RUN amplifier 202 → lost region=2 parts=1 specials=8 grown=1 equipped=["momentum"]
+OFFER amplifier 303 z1 f4 shop parts=magazine_tail:0@18,capacitor:0@30 credits=45 slots=0
+GOT amplifier 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER amplifier 303 z1 f7 boss parts=momentum:1,triad:1,ember_core:1 rares=1 slots=1
+GOT amplifier 303 z1 f7 boss momentum:1 equipped=yes
+OFFER amplifier 303 z2 f4 shop parts=ember_core:1@30 credits=78 slots=2
+GOT amplifier 303 z2 f4 shop ember_core:1 equipped=yes
+OFFER amplifier 303 z2 f7 boss parts=siege_drive:2,inferno:2,arc_splitter:2 rares=1 slots=3
+GOT amplifier 303 z2 f7 boss siege_drive:2 equipped=yes
+OFFER amplifier 303 z3 f3 elite parts=cooling_breech:1,thermal_drive:2 rares=1 slots=4
+GOT amplifier 303 z3 f3 elite cooling_breech:1 equipped=yes
+OFFER amplifier 303 z3 f4 shop parts=third_striker:1@30 credits=71 slots=5
+SWAP third_striker in for magazine_tail
+GOT amplifier 303 z3 f4 shop third_striker:1 equipped=yes
+OFFER amplifier 303 z6 f5 elite parts=igniter:1,tag_low_mult:1 rares=1 slots=5
+GOT amplifier 303 z6 f5 elite igniter:1 equipped=no
+OFFER amplifier 303 z6 f7 elite parts=radiator:0,lens:0 rares=1 slots=5
+GOT amplifier 303 z6 f7 elite radiator:0 equipped=no
+RUN amplifier 303 → won region=5 parts=8 specials=12 grown=2 equipped=["third_striker", "momentum", "ember_core", "siege_drive", "cooling_breech"]
+OFFER amplifier 404 z1 f5 elite parts=rammer:0,tag_low_mult:1 rares=1 slots=0
+GOT amplifier 404 z1 f5 elite rammer:0 equipped=yes
+OFFER amplifier 404 z1 f7 boss parts=opening:1,tag_low_mult:1,supply:1 rares=1 slots=1
+GOT amplifier 404 z1 f7 boss opening:1 equipped=yes
+OFFER amplifier 404 z2 f4 shop parts=afterburner:1@30 credits=72 slots=2
+GOT amplifier 404 z2 f4 shop afterburner:1 equipped=yes
+OFFER amplifier 404 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=3
+GOT amplifier 404 z2 f7 boss siege_drive:2 equipped=yes
+OFFER amplifier 404 z3 f5 elite parts=chain_sink:0,momentum:1 rares=1 slots=4
+GOT amplifier 404 z3 f5 elite chain_sink:0 equipped=yes
+OFFER amplifier 404 z4 f3 elite parts=igniter:1,triad:1 rares=1 slots=5
+SWAP igniter in for rammer
+GOT amplifier 404 z4 f3 elite igniter:1 equipped=yes
+OFFER amplifier 404 z5 f2 elite parts=tag_low_mult:1,third_striker:1 rares=1 slots=5
+SWAP tag_low_mult in for chain_sink
+GOT amplifier 404 z5 f2 elite tag_low_mult:1 equipped=yes
+OFFER amplifier 404 z5 f3 elite parts=support_link:0,supply:1 rares=1 slots=5
+GOT amplifier 404 z5 f3 elite support_link:0 equipped=no
+OFFER amplifier 404 z6 f2 elite parts=magazine_tail:0,arc_splitter:2 rares=1 slots=5
+GOT amplifier 404 z6 f2 elite magazine_tail:0 equipped=no
+OFFER amplifier 404 z6 f4 elite parts=radiator:0,momentum:1 rares=1 slots=5
+GOT amplifier 404 z6 f4 elite radiator:0 equipped=no
+OFFER amplifier 404 z6 f5 shop parts=breaker:0@30 credits=229 slots=5
+GOT amplifier 404 z6 f5 shop breaker:0 equipped=no
+OFFER amplifier 404 z6 f8 elite parts=tag_single_add:0,third_striker:1 rares=1 slots=5
+GOT amplifier 404 z6 f8 elite tag_single_add:0 equipped=no
+RUN amplifier 404 → won region=5 parts=12 specials=12 grown=2 equipped=["igniter", "opening", "afterburner", "siege_drive", "tag_low_mult"]
+OFFER amplifier 505 z1 f7 boss parts=momentum:1,tag_low_mult:1,cooling_breech:1 rares=1 slots=0
+GOT amplifier 505 z1 f7 boss momentum:1 equipped=yes
+OFFER amplifier 505 z2 f2 elite parts=supply:1,opening:1 rares=1 slots=1
+GOT amplifier 505 z2 f2 elite supply:1 equipped=yes
+OFFER amplifier 505 z2 f4 shop parts=ember_core:1@30 credits=70 slots=2
+GOT amplifier 505 z2 f4 shop ember_core:1 equipped=yes
+RUN amplifier 505 → lost region=2 parts=3 specials=9 grown=1 equipped=["momentum", "supply", "ember_core"]
+OFFER rewinder 731042 z1 f4 elite parts=tag_burning_mult:1,executioner:0 rares=1 slots=0
+GOT rewinder 731042 z1 f4 elite tag_burning_mult:1 equipped=yes
+OFFER rewinder 731042 z1 f5 shop parts=reload_vent:0@18,afterburner:1@30 credits=39 slots=1
+GOT rewinder 731042 z1 f5 shop reload_vent:0 equipped=yes
+OFFER rewinder 731042 z1 f7 boss parts=afterburner:1,tag_low_mult:1,momentum:1 rares=1 slots=2
+GOT rewinder 731042 z1 f7 boss afterburner:1 equipped=yes
+OFFER rewinder 731042 z2 f5 shop parts=sequencer:0@30 credits=77 slots=3
+GOT rewinder 731042 z2 f5 shop sequencer:0 equipped=yes
+OFFER rewinder 731042 z2 f7 boss parts=siege_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=4
+GOT rewinder 731042 z2 f7 boss siege_drive:2 equipped=yes
+OFFER rewinder 731042 z3 f2 elite parts=capacitor:0,tag_low_mult:1 rares=1 slots=5
+GOT rewinder 731042 z3 f2 elite capacitor:0 equipped=no
+OFFER rewinder 731042 z3 f4 elite parts=opening:1,ember_core:1 rares=1 slots=5
+SWAP opening in for reload_vent
+GOT rewinder 731042 z3 f4 elite opening:1 equipped=yes
+OFFER rewinder 731042 z3 f5 shop parts=lens:0@30 credits=68 slots=5
+GOT rewinder 731042 z3 f5 shop lens:0 equipped=no
+OFFER rewinder 731042 z4 f5 shop parts=radiator:0@30 credits=83 slots=5
+GOT rewinder 731042 z4 f5 shop radiator:0 equipped=no
+OFFER rewinder 731042 z6 f4 elite parts=third_striker:1,tag_low_mult:1 rares=1 slots=5
+SWAP third_striker in for sequencer
+GOT rewinder 731042 z6 f4 elite third_striker:1 equipped=yes
+RUN rewinder 731042 → won region=5 parts=10 specials=12 grown=3 equipped=["tag_burning_mult", "opening", "afterburner", "third_striker", "siege_drive"]
+OFFER rewinder 17 z1 f7 boss parts=opening:1,cooling_breech:1,triad:1 rares=1 slots=0
+GOT rewinder 17 z1 f7 boss opening:1 equipped=yes
+RUN rewinder 17 → lost region=2 parts=1 specials=8 grown=1 equipped=["opening"]
+OFFER rewinder 43 z1 f4 elite parts=triad:1,reload_vent:0 rares=1 slots=0
+GOT rewinder 43 z1 f4 elite triad:1 equipped=yes
+OFFER rewinder 43 z1 f7 boss parts=overbore:1,tag_burning_mult:1,igniter:1 rares=1 slots=1
+GOT rewinder 43 z1 f7 boss overbore:1 equipped=yes
+OFFER rewinder 43 z2 f4 elite parts=tag_hot_mult:1,momentum:1 rares=1 slots=2
+GOT rewinder 43 z2 f4 elite tag_hot_mult:1 equipped=yes
+OFFER rewinder 43 z2 f5 shop parts=opening:1@18 credits=83 slots=3
+GOT rewinder 43 z2 f5 shop opening:1 equipped=yes
+OFFER rewinder 43 z2 f7 boss parts=siege_drive:2,volley_drive:2,thermal_drive:2 rares=1 slots=4
+GOT rewinder 43 z2 f7 boss siege_drive:2 equipped=yes
+OFFER rewinder 43 z3 f3 elite parts=tag_burning_mult:1,reload_vent:0 rares=1 slots=5
+GOT rewinder 43 z3 f3 elite tag_burning_mult:1 equipped=no
+OFFER rewinder 43 z3 f4 elite parts=tag_low_mult:1,igniter:1 rares=1 slots=5
+GOT rewinder 43 z3 f4 elite tag_low_mult:1 equipped=no
+OFFER rewinder 43 z4 f2 elite parts=igniter:1,supply:1 rares=1 slots=5
+GOT rewinder 43 z4 f2 elite igniter:1 equipped=no
+OFFER rewinder 43 z4 f4 shop parts=coil:0@30 credits=134 slots=5
+GOT rewinder 43 z4 f4 shop coil:0 equipped=no
+OFFER rewinder 43 z5 f4 elite parts=magazine_tail:0,loader:1 rares=1 slots=5
+GOT rewinder 43 z5 f4 elite magazine_tail:0 equipped=no
+OFFER rewinder 43 z6 f5 shop parts=breaker:0@30 credits=198 slots=5
+GOT rewinder 43 z6 f5 shop breaker:0 equipped=no
+RUN rewinder 43 → lost region=5 parts=11 specials=12 grown=3 equipped=["triad", "overbore", "tag_hot_mult", "opening", "siege_drive"]
+OFFER rewinder 101 z1 f5 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT rewinder 101 z1 f5 shop magazine_tail:0 equipped=yes
+OFFER rewinder 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=1
+GOT rewinder 101 z1 f7 boss overbore:1 equipped=yes
+RUN rewinder 101 → lost region=2 parts=2 specials=8 grown=1 equipped=["magazine_tail", "overbore"]
+OFFER rewinder 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=0
+GOT rewinder 202 z1 f7 boss afterburner:1 equipped=yes
+RUN rewinder 202 → lost region=2 parts=1 specials=8 grown=1 equipped=["afterburner"]
+OFFER rewinder 303 z1 f4 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT rewinder 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER rewinder 303 z1 f7 boss parts=opening:1,supply:1,cooling_breech:1 rares=1 slots=1
+GOT rewinder 303 z1 f7 boss opening:1 equipped=yes
+OFFER rewinder 303 z2 f4 shop parts=tag_single_add:0@30 credits=74 slots=2
+GOT rewinder 303 z2 f4 shop tag_single_add:0 equipped=yes
+OFFER rewinder 303 z2 f7 boss parts=siege_drive:2,inferno:2,arc_splitter:2 rares=1 slots=3
+GOT rewinder 303 z2 f7 boss siege_drive:2 equipped=yes
+OFFER rewinder 303 z3 f3 elite parts=inferno:2,cooling_breech:1 rares=1 slots=4
+GOT rewinder 303 z3 f3 elite inferno:2 equipped=no
+OFFER rewinder 303 z3 f4 shop parts=afterburner:1@30 credits=65 slots=4
+GOT rewinder 303 z3 f4 shop afterburner:1 equipped=yes
+OFFER rewinder 303 z6 f5 elite parts=third_striker:1,momentum:1 rares=1 slots=5
+SWAP third_striker in for magazine_tail
+GOT rewinder 303 z6 f5 elite third_striker:1 equipped=yes
+OFFER rewinder 303 z6 f7 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=5
+SWAP tag_hot_mult in for tag_single_add
+GOT rewinder 303 z6 f7 elite tag_hot_mult:1 equipped=yes
+RUN rewinder 303 → won region=5 parts=8 specials=12 grown=2 equipped=["third_striker", "opening", "tag_hot_mult", "siege_drive", "afterburner"]
+OFFER rewinder 404 z1 f5 elite parts=third_striker:1,triad:1 rares=1 slots=0
+GOT rewinder 404 z1 f5 elite third_striker:1 equipped=yes
+OFFER rewinder 404 z1 f7 boss parts=opening:1,igniter:1,momentum:1 rares=1 slots=1
+GOT rewinder 404 z1 f7 boss opening:1 equipped=yes
+RUN rewinder 404 → lost region=2 parts=2 specials=8 grown=1 equipped=["third_striker", "opening"]
+OFFER rewinder 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=0
+GOT rewinder 505 z1 f7 boss overbore:1 equipped=yes
+OFFER rewinder 505 z2 f2 elite parts=afterburner:1,rammer:0 rares=1 slots=1
+GOT rewinder 505 z2 f2 elite afterburner:1 equipped=yes
+OFFER rewinder 505 z2 f4 shop parts=igniter:1@30 credits=68 slots=2
+GOT rewinder 505 z2 f4 shop igniter:1 equipped=yes
+RUN rewinder 505 → lost region=2 parts=3 specials=9 grown=1 equipped=["overbore", "afterburner", "igniter"]
+OFFER deadbolt 731042 z1 f4 elite parts=tag_burning_mult:1,executioner:0 rares=1 slots=0
+GOT deadbolt 731042 z1 f4 elite tag_burning_mult:1 equipped=yes
+OFFER deadbolt 731042 z1 f5 shop parts=reload_vent:0@18,afterburner:1@30 credits=39 slots=1
+GOT deadbolt 731042 z1 f5 shop reload_vent:0 equipped=yes
+OFFER deadbolt 731042 z1 f7 boss parts=afterburner:1,tag_low_mult:1,momentum:1 rares=1 slots=2
+GOT deadbolt 731042 z1 f7 boss afterburner:1 equipped=yes
+OFFER deadbolt 731042 z2 f5 shop parts=sequencer:0@30 credits=77 slots=3
+GOT deadbolt 731042 z2 f5 shop sequencer:0 equipped=yes
+OFFER deadbolt 731042 z2 f7 boss parts=siege_drive:2,volley_drive:2,arc_splitter:2 rares=1 slots=4
+GOT deadbolt 731042 z2 f7 boss siege_drive:2 equipped=yes
+OFFER deadbolt 731042 z3 f2 elite parts=capacitor:0,tag_low_mult:1 rares=1 slots=5
+GOT deadbolt 731042 z3 f2 elite capacitor:0 equipped=no
+OFFER deadbolt 731042 z3 f4 elite parts=opening:1,ember_core:1 rares=1 slots=5
+SWAP opening in for reload_vent
+GOT deadbolt 731042 z3 f4 elite opening:1 equipped=yes
+OFFER deadbolt 731042 z3 f5 shop parts=lens:0@30 credits=68 slots=5
+GOT deadbolt 731042 z3 f5 shop lens:0 equipped=no
+OFFER deadbolt 731042 z4 f5 shop parts=radiator:0@30 credits=83 slots=5
+GOT deadbolt 731042 z4 f5 shop radiator:0 equipped=no
+OFFER deadbolt 731042 z6 f4 elite parts=third_striker:1,tag_low_mult:1 rares=1 slots=5
+SWAP third_striker in for sequencer
+GOT deadbolt 731042 z6 f4 elite third_striker:1 equipped=yes
+RUN deadbolt 731042 → won region=5 parts=10 specials=12 grown=3 equipped=["tag_burning_mult", "opening", "afterburner", "third_striker", "siege_drive"]
+OFFER deadbolt 17 z1 f7 boss parts=opening:1,cooling_breech:1,triad:1 rares=1 slots=0
+GOT deadbolt 17 z1 f7 boss opening:1 equipped=yes
+OFFER deadbolt 17 z2 f3 elite parts=third_striker:1,supply:1 rares=1 slots=1
+GOT deadbolt 17 z2 f3 elite third_striker:1 equipped=yes
+OFFER deadbolt 17 z2 f4 elite parts=tag_burning_mult:1,overbore:1 rares=1 slots=2
+GOT deadbolt 17 z2 f4 elite tag_burning_mult:1 equipped=yes
+OFFER deadbolt 17 z2 f5 shop parts=afterburner:1@18 credits=77 slots=3
+GOT deadbolt 17 z2 f5 shop afterburner:1 equipped=yes
+OFFER deadbolt 17 z2 f7 boss parts=siege_drive:2,thermal_drive:2,volley_drive:2 rares=1 slots=4
+GOT deadbolt 17 z2 f7 boss siege_drive:2 equipped=yes
+OFFER deadbolt 17 z3 f3 elite parts=tag_low_mult:1,igniter:1 rares=1 slots=5
+GOT deadbolt 17 z3 f3 elite tag_low_mult:1 equipped=no
+OFFER deadbolt 17 z4 f2 elite parts=tag_hot_mult:1,reclaimer:0 rares=1 slots=5
+GOT deadbolt 17 z4 f2 elite tag_hot_mult:1 equipped=no
+OFFER deadbolt 17 z4 f4 shop parts=coil:0@30 credits=125 slots=5
+GOT deadbolt 17 z4 f4 shop coil:0 equipped=no
+OFFER deadbolt 17 z4 f5 elite parts=chain_sink:0,momentum:1 rares=1 slots=5
+GOT deadbolt 17 z4 f5 elite chain_sink:0 equipped=no
+OFFER deadbolt 17 z5 f4 shop parts=radiator:0@30 credits=109 slots=5
+GOT deadbolt 17 z5 f4 shop radiator:0 equipped=no
+OFFER deadbolt 17 z5 f5 elite parts=sequencer:0,overbore:1 rares=1 slots=5
+GOT deadbolt 17 z5 f5 elite sequencer:0 equipped=no
+OFFER deadbolt 17 z6 f2 elite parts=supply:1,igniter:1 rares=1 slots=5
+GOT deadbolt 17 z6 f2 elite supply:1 equipped=no
+OFFER deadbolt 17 z6 f4 shop parts=breaker:0@30 credits=123 slots=5
+GOT deadbolt 17 z6 f4 shop breaker:0 equipped=no
+OFFER deadbolt 17 z6 f8 elite parts=ember_core:1,lens:0 rares=1 slots=5
+GOT deadbolt 17 z6 f8 elite ember_core:1 equipped=no
+RUN deadbolt 17 → won region=5 parts=14 specials=12 grown=3 equipped=["opening", "third_striker", "tag_burning_mult", "afterburner", "siege_drive"]
+OFFER deadbolt 43 z1 f4 elite parts=triad:1,reload_vent:0 rares=1 slots=0
+GOT deadbolt 43 z1 f4 elite triad:1 equipped=yes
+OFFER deadbolt 43 z1 f7 boss parts=overbore:1,tag_burning_mult:1,igniter:1 rares=1 slots=1
+GOT deadbolt 43 z1 f7 boss overbore:1 equipped=yes
+OFFER deadbolt 43 z2 f4 elite parts=tag_hot_mult:1,momentum:1 rares=1 slots=2
+GOT deadbolt 43 z2 f4 elite tag_hot_mult:1 equipped=yes
+OFFER deadbolt 43 z2 f5 shop parts=opening:1@18 credits=83 slots=3
+GOT deadbolt 43 z2 f5 shop opening:1 equipped=yes
+OFFER deadbolt 43 z2 f7 boss parts=siege_drive:2,volley_drive:2,thermal_drive:2 rares=1 slots=4
+GOT deadbolt 43 z2 f7 boss siege_drive:2 equipped=yes
+OFFER deadbolt 43 z3 f3 elite parts=tag_burning_mult:1,reload_vent:0 rares=1 slots=5
+GOT deadbolt 43 z3 f3 elite tag_burning_mult:1 equipped=no
+OFFER deadbolt 43 z3 f4 elite parts=tag_low_mult:1,igniter:1 rares=1 slots=5
+GOT deadbolt 43 z3 f4 elite tag_low_mult:1 equipped=no
+OFFER deadbolt 43 z4 f2 elite parts=igniter:1,supply:1 rares=1 slots=5
+GOT deadbolt 43 z4 f2 elite igniter:1 equipped=no
+OFFER deadbolt 43 z4 f4 shop parts=coil:0@30 credits=134 slots=5
+GOT deadbolt 43 z4 f4 shop coil:0 equipped=no
+OFFER deadbolt 43 z5 f4 elite parts=magazine_tail:0,loader:1 rares=1 slots=5
+GOT deadbolt 43 z5 f4 elite magazine_tail:0 equipped=no
+OFFER deadbolt 43 z6 f5 shop parts=breaker:0@30 credits=198 slots=5
+GOT deadbolt 43 z6 f5 shop breaker:0 equipped=no
+RUN deadbolt 43 → won region=5 parts=11 specials=12 grown=3 equipped=["triad", "overbore", "tag_hot_mult", "opening", "siege_drive"]
+OFFER deadbolt 101 z1 f5 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT deadbolt 101 z1 f5 shop magazine_tail:0 equipped=yes
+OFFER deadbolt 101 z1 f7 boss parts=overbore:1,tag_hot_mult:1,tag_low_mult:1 rares=1 slots=1
+GOT deadbolt 101 z1 f7 boss overbore:1 equipped=yes
+OFFER deadbolt 101 z2 f4 elite parts=igniter:1,chain_sink:0 rares=1 slots=2
+GOT deadbolt 101 z2 f4 elite igniter:1 equipped=yes
+OFFER deadbolt 101 z2 f5 shop parts=sequencer:0@30 credits=80 slots=3
+GOT deadbolt 101 z2 f5 shop sequencer:0 equipped=yes
+OFFER deadbolt 101 z2 f7 boss parts=siege_drive:2,arc_splitter:2,thermal_drive:2 rares=1 slots=4
+GOT deadbolt 101 z2 f7 boss siege_drive:2 equipped=yes
+OFFER deadbolt 101 z3 f3 elite parts=arc_splitter:2,momentum:1 rares=1 slots=5
+GOT deadbolt 101 z3 f3 elite arc_splitter:2 equipped=no
+OFFER deadbolt 101 z4 f3 elite parts=afterburner:1,triad:1 rares=1 slots=5
+SWAP afterburner in for magazine_tail
+GOT deadbolt 101 z4 f3 elite afterburner:1 equipped=yes
+OFFER deadbolt 101 z4 f4 shop parts=coil:0@30 credits=128 slots=5
+GOT deadbolt 101 z4 f4 shop coil:0 equipped=no
+OFFER deadbolt 101 z5 f2 elite parts=momentum:1,ember_core:1 rares=1 slots=5
+SWAP momentum in for sequencer
+GOT deadbolt 101 z5 f2 elite momentum:1 equipped=yes
+OFFER deadbolt 101 z5 f5 shop parts=breaker:0@30 credits=136 slots=5
+GOT deadbolt 101 z5 f5 shop breaker:0 equipped=no
+OFFER deadbolt 101 z6 f7 elite parts=cooling_breech:1,tag_burning_mult:1 rares=1 slots=5
+GOT deadbolt 101 z6 f7 elite cooling_breech:1 equipped=no
+RUN deadbolt 101 → lost region=5 parts=11 specials=12 grown=3 equipped=["afterburner", "overbore", "igniter", "momentum", "siege_drive"]
+OFFER deadbolt 202 z1 f7 boss parts=afterburner:1,tag_hot_mult:1,opening:1 rares=1 slots=0
+GOT deadbolt 202 z1 f7 boss afterburner:1 equipped=yes
+OFFER deadbolt 202 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=1
+GOT deadbolt 202 z2 f7 boss siege_drive:2 equipped=yes
+OFFER deadbolt 202 z3 f2 elite parts=supply:1,tag_burning_mult:1 rares=1 slots=2
+GOT deadbolt 202 z3 f2 elite supply:1 equipped=yes
+OFFER deadbolt 202 z3 f4 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=3
+GOT deadbolt 202 z3 f4 elite tag_hot_mult:1 equipped=yes
+OFFER deadbolt 202 z4 f5 shop parts=radiator:0@30 credits=191 slots=4
+GOT deadbolt 202 z4 f5 shop radiator:0 equipped=yes
+OFFER deadbolt 202 z6 f5 elite parts=arc_splitter:2,cooling_breech:1 rares=1 slots=5
+GOT deadbolt 202 z6 f5 elite arc_splitter:2 equipped=no
+RUN deadbolt 202 → won region=5 parts=6 specials=12 grown=3 equipped=["afterburner", "siege_drive", "supply", "tag_hot_mult", "radiator"]
+OFFER deadbolt 303 z1 f4 shop parts=magazine_tail:0@18,coil:0@30 credits=45 slots=0
+GOT deadbolt 303 z1 f4 shop magazine_tail:0 equipped=yes
+OFFER deadbolt 303 z1 f7 boss parts=opening:1,supply:1,cooling_breech:1 rares=1 slots=1
+GOT deadbolt 303 z1 f7 boss opening:1 equipped=yes
+OFFER deadbolt 303 z2 f4 shop parts=tag_single_add:0@30 credits=74 slots=2
+GOT deadbolt 303 z2 f4 shop tag_single_add:0 equipped=yes
+OFFER deadbolt 303 z2 f7 boss parts=siege_drive:2,inferno:2,arc_splitter:2 rares=1 slots=3
+GOT deadbolt 303 z2 f7 boss siege_drive:2 equipped=yes
+OFFER deadbolt 303 z3 f3 elite parts=inferno:2,cooling_breech:1 rares=1 slots=4
+GOT deadbolt 303 z3 f3 elite inferno:2 equipped=no
+OFFER deadbolt 303 z3 f4 shop parts=afterburner:1@30 credits=65 slots=4
+GOT deadbolt 303 z3 f4 shop afterburner:1 equipped=yes
+OFFER deadbolt 303 z6 f5 elite parts=third_striker:1,momentum:1 rares=1 slots=5
+SWAP third_striker in for magazine_tail
+GOT deadbolt 303 z6 f5 elite third_striker:1 equipped=yes
+OFFER deadbolt 303 z6 f7 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=5
+SWAP tag_hot_mult in for tag_single_add
+GOT deadbolt 303 z6 f7 elite tag_hot_mult:1 equipped=yes
+RUN deadbolt 303 → won region=5 parts=8 specials=12 grown=2 equipped=["third_striker", "opening", "tag_hot_mult", "siege_drive", "afterburner"]
+OFFER deadbolt 404 z1 f5 elite parts=third_striker:1,triad:1 rares=1 slots=0
+GOT deadbolt 404 z1 f5 elite third_striker:1 equipped=yes
+OFFER deadbolt 404 z1 f7 boss parts=opening:1,igniter:1,momentum:1 rares=1 slots=1
+GOT deadbolt 404 z1 f7 boss opening:1 equipped=yes
+OFFER deadbolt 404 z2 f4 shop parts=overbore:1@30 credits=68 slots=2
+GOT deadbolt 404 z2 f4 shop overbore:1 equipped=yes
+OFFER deadbolt 404 z2 f7 boss parts=siege_drive:2,arc_splitter:2,volley_drive:2 rares=1 slots=3
+GOT deadbolt 404 z2 f7 boss siege_drive:2 equipped=yes
+OFFER deadbolt 404 z3 f5 elite parts=momentum:1,afterburner:1 rares=1 slots=4
+GOT deadbolt 404 z3 f5 elite momentum:1 equipped=yes
+OFFER deadbolt 404 z4 f3 elite parts=tag_single_add:0,reload_vent:0 rares=1 slots=5
+GOT deadbolt 404 z4 f3 elite tag_single_add:0 equipped=no
+OFFER deadbolt 404 z5 f2 elite parts=supply:1,igniter:1 rares=1 slots=5
+GOT deadbolt 404 z5 f2 elite supply:1 equipped=no
+OFFER deadbolt 404 z5 f3 elite parts=tag_hot_mult:1,igniter:1 rares=1 slots=5
+GOT deadbolt 404 z5 f3 elite tag_hot_mult:1 equipped=no
+OFFER deadbolt 404 z6 f2 elite parts=afterburner:1,igniter:1 rares=1 slots=5
+GOT deadbolt 404 z6 f2 elite afterburner:1 equipped=no
+OFFER deadbolt 404 z6 f4 elite parts=magazine_tail:0,arc_splitter:2 rares=1 slots=5
+GOT deadbolt 404 z6 f4 elite magazine_tail:0 equipped=no
+OFFER deadbolt 404 z6 f5 shop parts=breaker:0@30 credits=219 slots=5
+GOT deadbolt 404 z6 f5 shop breaker:0 equipped=no
+OFFER deadbolt 404 z6 f8 elite parts=lens:0,volley_drive:2 rares=1 slots=5
+GOT deadbolt 404 z6 f8 elite lens:0 equipped=no
+RUN deadbolt 404 → won region=5 parts=12 specials=12 grown=2 equipped=["third_striker", "opening", "overbore", "siege_drive", "momentum"]
+OFFER deadbolt 505 z1 f7 boss parts=overbore:1,tag_low_mult:1,third_striker:1 rares=1 slots=0
+GOT deadbolt 505 z1 f7 boss overbore:1 equipped=yes
+OFFER deadbolt 505 z2 f2 elite parts=afterburner:1,rammer:0 rares=1 slots=1
+GOT deadbolt 505 z2 f2 elite afterburner:1 equipped=yes
+OFFER deadbolt 505 z2 f4 shop parts=igniter:1@30 credits=68 slots=2
+GOT deadbolt 505 z2 f4 shop igniter:1 equipped=yes
+OFFER deadbolt 505 z2 f7 boss parts=siege_drive:2,thermal_drive:2,inferno:2 rares=1 slots=3
+GOT deadbolt 505 z2 f7 boss siege_drive:2 equipped=yes
+OFFER deadbolt 505 z3 f2 elite parts=opening:1,arc_splitter:2 rares=1 slots=4
+GOT deadbolt 505 z3 f2 elite opening:1 equipped=yes
+OFFER deadbolt 505 z3 f3 elite parts=third_striker:1,rammer:0 rares=1 slots=5
+GOT deadbolt 505 z3 f3 elite third_striker:1 equipped=no
+OFFER deadbolt 505 z4 f4 elite parts=tag_hot_mult:1,momentum:1 rares=1 slots=5
+GOT deadbolt 505 z4 f4 elite tag_hot_mult:1 equipped=no
+OFFER deadbolt 505 z4 f5 shop parts=radiator:0@30 credits=110 slots=5
+GOT deadbolt 505 z4 f5 shop radiator:0 equipped=no
+OFFER deadbolt 505 z6 f2 elite parts=reload_vent:0,cooling_breech:1 rares=1 slots=5
+GOT deadbolt 505 z6 f2 elite reload_vent:0 equipped=no
+OFFER deadbolt 505 z6 f4 shop parts=coil:0@30 credits=162 slots=5
+GOT deadbolt 505 z6 f4 shop coil:0 equipped=no
+OFFER deadbolt 505 z6 f8 elite parts=tag_single_add:0,supply:1 rares=1 slots=5
+GOT deadbolt 505 z6 f8 elite tag_single_add:0 equipped=no
+RUN deadbolt 505 → lost region=5 parts=11 specials=12 grown=3 equipped=["overbore", "afterburner", "igniter", "siege_drive", "opening"]

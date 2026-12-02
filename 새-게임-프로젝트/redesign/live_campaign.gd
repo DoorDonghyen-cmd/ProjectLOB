@@ -51,10 +51,11 @@ func open_field_shop() -> bool:
 	_stock_late_responses()
 	_stock_build_supply()
 	_v3_shop()
+	_part_sale()
 	return true
 
 func field_shop_ready() -> bool:
-	if LateResponses.supported(s,model.s) and s.phase == "map" and int(s.get("shopless_wins",0)) == Economy.FIELD_SHOP_WINS: return true
+	if LateResponses.supported(s,model.s) and s.phase == "map" and int(s.get("shopless_wins",0)) == terminal_wins(): return true
 	return super.field_shop_ready()
 
 func _stock_shop(shop_node: Dictionary) -> void:
@@ -62,6 +63,28 @@ func _stock_shop(shop_node: Dictionary) -> void:
 	_stock_late_responses()
 	_stock_build_supply()
 	_v3_shop()
+	_stock_shop_parts()
+	_part_sale()
+
+## 상점이 파츠를 맡는다 (탄환 v3 11, 2026-12-02): from the 2구역 a map shop shows SHOP_PARTS parts.
+## The screen has three cards, so the second part takes the single cheap round (the first card); the
+## region's response bundle stays. Unowned 일반·희귀, fitting the main round first; no drives, no 에픽.
+func _stock_shop_parts() -> void:
+	if not Ammo.AmmoV3.shop_parts(model.s) or field_shop_active() or s.phase != "shop": return
+	var shown: Array = s.offers.filter(func(o): return str(o.get("type", "")) == "part").map(func(o): return str(o.id))
+	if shown.size() >= Ammo.AmmoV3.SHOP_PARTS: return
+	var pool: Array = unowned_part_pool().filter(func(id): return not shown.has(str(id)) and not Ammo.DRIVE_PARTS.has(str(id)) and Ammo.part_grade(str(id), model.s) in [0, 1])
+	if pool.is_empty(): return
+	var fits: Array = Economy.Choices.modules(pool, model.s)
+	var picks: Array = fits if not fits.is_empty() else pool
+	var id := str(picks[Content.rng(int(s.seed), int(s.node) * 31 + int(s.shop_revision) + 4421).randi_range(0, picks.size() - 1)])
+	var offer := {"id": id, "type": "part", "price": charge(Economy.FIELD_COMMON_PRICE if Ammo.part_grade(id, model.s) == 0 else 30), "sold": false, "shop_part": true}
+	var slot := -1
+	for i in range(s.offers.size()):
+		var o: Dictionary = s.offers[i]
+		if str(o.get("type", "")) == "ammo" and not o.has("rounds") and not bool(o.get("sold", false)): slot = i; break
+	if slot >= 0: s.offers[slot] = offer
+	elif s.offers.size() < 3: s.offers.append(offer)
 
 ## 탄환 v3 (ammo_v3.gd): the terminal's rounds and bundles as v3 cards, single cards not repeated.
 ## Marked `v3` so a saved terminal validates them as v3 stock.
@@ -346,6 +369,9 @@ func _valid_saved_terminal(state: Dictionary, combat: Dictionary) -> bool:
 	return super._valid_saved_terminal(state, combat)
 
 func _valid_saved_part_offer(state: Dictionary, offer: Dictionary, index: int) -> bool:
+	if offer.get("shop_part", false):
+		return (Ammo.PARTS.has(offer.id) and not Ammo.DRIVE_PARTS.has(offer.id) and Ammo.accepts_part(str(state.gun), str(offer.id))
+			and int(offer.price) in [_stock_price(state, Economy.FIELD_COMMON_PRICE), _stock_price(state, 30)])
 	if LateResponses.tagged(offer): return LateResponses.valid(state,state,offer)
 	if offer.get("upgrade", false):
 		return (int(state.region) in [1, 2] and PartTuning.SHOP_UPGRADES.has(offer.id)

@@ -115,6 +115,12 @@ func sync_core_keys() -> void:
 		%Buy.disabled = offer.sold or not %Stock.visible or run.field_shop_purchased() or sources.is_empty() or int(run.s.credits) < int(offer.price)
 		if not offer.sold and not run.field_shop_purchased():
 			%Outcome.text = "일반탄 %d발 필요" % bundle if sources.is_empty() else "일반탄 %d발 교체" % bundle
+	elif not offer.is_empty() and offer.type == "part" and %Stock.visible and not run.part_exchange_options(selected).is_empty():
+		# 교체 구매 (2026-12-02): every slot is full — choose the mounted part it replaces, or store it.
+		exchange_buy = not run.field_shop_purchased() and int(run.s.credits) >= int(offer.price)
+		%Buy.text = "교체 구매"
+		%Buy.disabled = not exchange_buy
+		if not run.field_shop_purchased(): %Outcome.text = "장착 파츠 1개와 교체 · 뺀 파츠는 보관함"
 	elif not offer.is_empty() and offer.type == "ammo" and not offer.sold and %Stock.visible and (offer.has("response_stock_version") or not run.can_acquire_ammo(str(offer.id))):
 		exchange_buy = not %Replace.disabled
 		%Buy.text = "교체 구매"
@@ -150,8 +156,85 @@ func replacement_ids(id: String) -> Array:
 	return preferred+choices.filter(func(owned):return not preferred.has(owned))
 
 func purchase() -> void:
-	if exchange_buy: open_replacement()
+	if exchange_buy and current_offer().get("type", "") == "part": open_part_exchange()
+	elif exchange_buy: open_replacement()
 	else: super.purchase()
+
+const STORE_ONLY := "__store__"
+
+## The same replacement window as an ammo exchange, listing the mounted parts (and keeping the plain
+## purchase as "보관함에 두기"). Confirm buys and mounts in one step (campaign.buy_part_and_replace).
+func open_part_exchange() -> void:
+	var offer := current_offer()
+	var options: Array = run.part_exchange_options(selected)
+	if offer.is_empty() or options.is_empty(): return
+	outgoing = ""
+	%Confirm.disabled = true
+	for child in %Candidates.get_children():
+		%Candidates.remove_child(child)
+		child.queue_free()
+	var state: Dictionary = run.model.s
+	part_exchange_open = true
+	_set_replace_title("장착 파츠와 교체")
+	%Confirm.text = "이 파츠와 교체"
+	%ReplaceSummary.text = "%s 구매 · %d Cr · 뺄 파츠를 고르세요 (뺀 파츠는 보관함으로)" % [str(Data.PARTS[offer.id].name), int(offer.price)]
+	for id in options:
+		var option := Button.new()
+		option.name = "PartExchange_" + str(id)
+		option.text = "%s 대신 장착  ·  %s" % [str(Data.PARTS[id].name), Data.part_grade_name(str(id), state)]
+		# What the outgoing part does now, in the reward card's short form ("특수탄 뒤 +2").
+		var value := str(Data.part_spec(str(id), state).get("value", "")).get_slice(" · ", 0).get_slice(" / ", 0).trim_prefix("현재 ")
+		if not value.is_empty(): option.text += "  ·  " + value
+		option.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		option.tooltip_text = option.text
+		option.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		option.custom_minimum_size.y = 44
+		option.toggle_mode = true
+		option.button_group = replacement_group
+		option.pressed.connect(select_replacement.bind(str(id)))
+		%Candidates.add_child(option)
+	# 2026-12-02: with five mounted parts the plain purchase sat below the fold of the list.
+	# It is a different action, so it is a key beside Confirm/Cancel and always visible.
+	store_key().show()
+	%ReplaceOverlay.show()
+	%Cancel.grab_focus()
+
+## "보관함에 두고 구매" in the window's key row; only the part exchange shows it.
+func store_key() -> Button:
+	var row: Node = %Confirm.get_parent()
+	var key := row.get_node_or_null("PartStore") as Button
+	if key == null:
+		key = Button.new()
+		key.name = "PartStore"
+		key.text = "보관함에 두고 구매"
+		key.custom_minimum_size = Vector2(0, 44)
+		key.pressed.connect(func(): apply_purchase(""))
+		row.add_child(key)
+		row.move_child(key, %Confirm.get_index() + 1)
+	return key
+
+func purchase_replacement() -> void:
+	if outgoing == STORE_ONLY: apply_purchase("")
+	else: super.purchase_replacement()
+
+var part_exchange_open := false
+
+## The window's title is not a unique name in every console scene.
+func _set_replace_title(text: String) -> void:
+	var title := find_child("ReplaceTitle", true, false) as Label
+	if title != null: title.text = text
+
+func select_replacement(id: String) -> void:
+	super.select_replacement(id)
+	if part_exchange_open: %Confirm.text = "이 파츠와 교체"
+
+## The window is shared with the ammo exchange; that one keeps its own words.
+func open_replacement() -> void:
+	part_exchange_open = false
+	store_key().hide()
+	_set_replace_title("보유 탄과 교체")
+	%Confirm.text = "이 탄과 교체"
+	super.open_replacement()
 
 func _product_input(event: InputEvent) -> void:
 	var pressed: bool = (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed)
@@ -184,7 +267,11 @@ func show_details(offer: Dictionary, state: Dictionary, credits: int) -> void:
 		if bundle > 0:
 			%ItemName.text = str(offer.title) if offer.has("rounds") else str(%ItemName.text) + " ×%d" % bundle
 			%Effect.text = str(offer.purpose)
-			if offer.has("rounds"): %Owned.text = "탄약 %d / %d" % [state.deck.size(), run.model.deck_limit()]
+			# Carry limit (아트 마감 10, 2026-12-02): the limit counts the 일반탄 only (special rounds ride on
+			# top), so the shop reads it as the map does, not "탄약 22/26" with the specials counted in.
+			if offer.has("rounds"):
+				var belt: bool = run.has_method("special_capacity") and run.special_capacity() > 0
+				%Owned.text = ("일반탄 %d / %d · 특수탄 %d" if belt else "탄약 %d / %d") % ([run.model.carried(), run.model.deck_limit(), run.model.special_count()] if belt else [state.deck.size(), run.model.deck_limit()])
 			return
 		var connections := Tags.ammo_connections(state, id)
 		var lines := ShopAmmoReadout.shop_ammo_lines(id, state)

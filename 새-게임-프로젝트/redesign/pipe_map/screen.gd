@@ -60,6 +60,7 @@ func bind(screen, presenter) -> void:
 	var terminal: Button = node("FieldShop")
 	terminal.visible = campaign.field_shop_ready() and not campaign.opening_supply_ready()
 	terminal.pressed.connect(director.action.bind("field_shop"))
+	if terminal.visible: _announce_terminal.call_deferred(terminal)
 	# 2026-11-14: the header keeps 빌드 and 메뉴; 기록실·설정·타이틀로 나가기 live in 메뉴.
 	node("city_deck").pressed.connect(director.deck)
 	node("city_archive").pressed.connect(director.archive)
@@ -165,11 +166,72 @@ func _region_banner() -> void:
 	tween.tween_property(banner, "modulate:a", 0.0, 0.4 * speed)
 	tween.tween_callback(layer.queue_free)
 
+## 보급 단말기 표시 (2026-12-02, 사용자 "단말기 버튼 눈에 띄게 해주고"): the playtest save never opened
+## the terminal — a small header button beside 빌드·메뉴. While it is open the button wears the primary
+## (brass) action style, says it is open and glows slowly; each time a terminal opens, a callout under
+## it says what it sells, until the next press. Instant motion keeps the style and callout, no glow.
+const ACTION_THEME = preload("res://redesign/ui/dark_primary.tres")
+const TERMINAL_CALLOUT := "TerminalCalloutLayer"
+
+func _announce_terminal(terminal: Button) -> void:
+	if not is_inside_tree() or not terminal.is_visible_in_tree(): return
+	terminal.theme = ACTION_THEME
+	terminal.text = "보급 단말기 열림"
+	terminal.tooltip_text = "지도에서 이동하지 않고 파츠를 1개 살 수 있습니다. 상점에 들르지 않고 %d번 이기면 다시 열립니다." % int(campaign.terminal_wins()) if campaign.has_method("terminal_wins") else ""
+	if str(host.preferences.data.motion) != "instant":
+		var glow := terminal.create_tween().set_loops()
+		glow.tween_property(terminal, "self_modulate", Color(1.3, 1.2, 0.95), 0.7)
+		glow.tween_property(terminal, "self_modulate", Color.WHITE, 0.7)
+	# One callout per opening: the run, its region and its win count name the moment.
+	var key := "%d:%d:%d:%d" % [int(campaign.s.seed), int(campaign.s.difficulty), int(campaign.s.region), int(campaign.s.get("clears", 0))]
+	if str(host.get_meta("terminal_callout", "")) == key: return
+	host.set_meta("terminal_callout", key)
+	var callout := PanelContainer.new()
+	callout.name = "TerminalCallout"
+	callout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.045, 0.035, 0.94)
+	style.border_color = Color("e9c27f")
+	style.set_border_width_all(2)
+	style.set_content_margin_all(12)
+	style.anti_aliasing = false
+	callout.add_theme_stylebox_override("panel", style)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	callout.add_child(column)
+	for entry in [["보급 단말기가 열렸습니다", 18, Color("e9c27f")], ["지도에서 이동하지 않고 파츠를 1개 살 수 있습니다", 16, Color("ebe2d1")]]:
+		var label := Label.new()
+		label.text = str(entry[0])
+		label.add_theme_font_size_override("font_size", int(entry[1]))
+		label.add_theme_color_override("font_color", entry[2])
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(label)
+	var layer := CanvasLayer.new()
+	layer.name = TERMINAL_CALLOUT
+	layer.layer = 29
+	add_child(layer)
+	layer.add_child(callout)
+	# Under the button, over the map only: its right edge stops before the side column (state key and
+	# legend text), kept on screen.
+	var button_rect := terminal.get_global_rect()
+	var size_now := callout.get_combined_minimum_size()
+	var view := get_viewport_rect().size
+	var right := button_rect.end.x
+	var side := node("SideColumn") as Control
+	if side != null and side.is_visible_in_tree(): right = minf(right, side.get_global_rect().position.x - 12.0)
+	callout.position = Vector2(clampf(right - size_now.x, 8.0, view.x - size_now.x - 8.0), button_rect.end.y + 8.0)
+
+func terminal_callout() -> Control:
+	var layer := get_node_or_null(TERMINAL_CALLOUT)
+	return layer.get_node_or_null("TerminalCallout") if layer != null and not layer.is_queued_for_deletion() else null
+
 ## The banner never sits over what the player opens next: any press clears it (the press itself
 ## still goes through to the map).
 func _input(event: InputEvent) -> void:
 	var pressed := (event is InputEventMouseButton or event is InputEventKey or event is InputEventScreenTouch or event is InputEventJoypadButton) and event.is_pressed()
 	if not pressed: return
+	var callout_layer := get_node_or_null(TERMINAL_CALLOUT)
+	if callout_layer != null and not callout_layer.is_queued_for_deletion(): callout_layer.queue_free()
 	var layer := get_node_or_null("RegionBannerLayer")
 	if layer != null and not layer.is_queued_for_deletion(): layer.queue_free()
 

@@ -527,8 +527,8 @@ func sync_combat() -> void:
 		s.clears += 1
 		if int(s.get("map_version",1)) >= Content.World.VERSION and int(s.region)==5 and int(s.floor)==1:
 			collect_lore(21)
-		if s.has("shopless_wins") and int(s.region) > 0:
-			s.shopless_wins = mini(Economy.FIELD_SHOP_WINS, int(s.shopless_wins) + 1)
+		if s.has("shopless_wins") and (int(s.region) > 0 or Ammo.AmmoV3.shop_parts(model.s)):
+			s.shopless_wins = mini(terminal_wins(), int(s.shopless_wins) + 1)
 		# v2: the first win skips the growth-core pick and offers the main-round package.
 		if Model.GrowthV2.enabled(model.s) and int(s.clears) == 1 and int(s.get("opening_reward_step", 2)) == 0: s.opening_reward_step = 1
 		s.phase = "reward"
@@ -674,7 +674,7 @@ func reward(choice: String, remove_id: String = "") -> bool:
 	var opening_core := engine_reward() and int(s.get("discovery_version",0)) >= 3
 	var opening_ammo := first_ammo_reward()
 	var field_part := not choice.is_empty() and choice == opening_part_offer()
-	if not remove_id.is_empty() and choice != "trim" and not reward_options().has(choice): return false
+	if not remove_id.is_empty() and choice != "trim" and not reward_options().has(choice) and not reward_part_exchange_options(choice).has(remove_id): return false
 	if choice == "credits": s.credits += credit_reward()
 	elif choice == "trim":
 		if not can_trim_reward() or not model.s.deck.has(remove_id): return false
@@ -684,6 +684,13 @@ func reward(choice: String, remove_id: String = "") -> bool:
 	elif part_rewards().has(choice):
 		var kit := _epic_kit_targets(choice)
 		_acquire_part(choice)
+		if not remove_id.is_empty():
+			# 보상 교체 (2026-12-02): mount it in place of the chosen part; that one goes to storage.
+			var proposed: Array = equipped_parts()
+			proposed[proposed.find(remove_id)] = choice
+			s.equipped_parts = proposed
+			_sync_equipped_parts()
+			s.message = "%s 획득 · %s 대신 장착" % [Ammo.PARTS[choice].name, Ammo.PARTS[remove_id].name]
 		for owned in kit: model.s.deck[model.s.deck.find(owned)] = _epic_kit_round(choice)
 		if not kit.is_empty(): s.message = "%s 획득 · %s %d장 → %s" % [Ammo.PARTS[choice].name, "보유 특수탄" if special_capacity() > 0 else "일반탄", kit.size(), Ammo.AMMO[_epic_kit_round(choice)].name]
 	elif reward_options().has(choice) and can_acquire_ammo(choice, remove_id):
@@ -1093,7 +1100,11 @@ func field_shop_active() -> bool:
 	return s.phase == "shop" and s.get("field_shop", false)
 
 func field_shop_ready() -> bool:
-	return s.phase == "map" and int(s.region) > 0 and int(s.get("shopless_wins", 0)) == Economy.FIELD_SHOP_WINS and not field_shop_pool().is_empty()
+	return s.phase == "map" and (int(s.region) > 0 or Ammo.AmmoV3.shop_parts(model.s)) and int(s.get("shopless_wins", 0)) == terminal_wins() and not field_shop_pool().is_empty()
+
+## Wins without a shop that open the 보급 단말기: 2 from 탄환 v3 11 (every region), otherwise 3 (2구역부터).
+func terminal_wins() -> int:
+	return Ammo.AmmoV3.terminal_wins(model.s, Economy.FIELD_SHOP_WINS) if model != null else Economy.FIELD_SHOP_WINS
 
 func first_supply_terminal() -> bool:
 	return false
@@ -1181,6 +1192,17 @@ func can_equip_reward(id: String) -> bool:
 	var proposed: Array = equipped_parts()
 	proposed.append(id)
 	return Ammo.valid_part_set(str(s.gun), proposed, model.s)
+
+## 보상 교체 (2026-12-02, after the shop and terminal 교체 구매): the mounted parts an elite or boss
+## part reward can take the place of, when it would otherwise go to storage.
+func reward_part_exchange_options(id: String) -> Array:
+	if s.phase != "reward" or s.resolved or not part_rewards().has(id) or s.parts.has(id) or can_equip_reward(id): return []
+	var options: Array = []
+	for outgoing in equipped_parts():
+		var proposed: Array = equipped_parts()
+		proposed[proposed.find(outgoing)] = id
+		if Ammo.valid_part_set(str(s.gun), proposed, model.s): options.append(outgoing)
+	return options
 
 func compressible_ids() -> Array:
 	var result: Array = []
@@ -1396,6 +1418,19 @@ func buy(index: int, replace_id: String = "") -> bool:
 	else: _acquire_ammo(str(offer.id), replace_id)
 	_log("purchase", {"id": offer.id, "price": offer.price, "removed":replace_id})
 	return true
+
+## 교체 구매 (2026-12-02, 사용자 "단말기에도 사면서 교체 넣어 줘"): the mounted parts this offer can take
+## the place of (the set stays valid), for a part that would otherwise go to storage. Shop and terminal.
+func part_exchange_options(index: int) -> Array:
+	if s.phase != "shop" or index < 0 or index >= s.offers.size() or not can_manage_parts(): return []
+	var offer: Dictionary = s.offers[index]
+	if offer.type != "part" or offer.get("upgrade", false) or offer.sold or s.parts.has(offer.id) or can_equip_reward(str(offer.id)): return []
+	var options: Array = []
+	for outgoing in equipped_parts():
+		var proposed: Array = equipped_parts()
+		proposed[proposed.find(outgoing)] = offer.id
+		if Ammo.valid_part_set(str(s.gun), proposed, model.s): options.append(outgoing)
+	return options
 
 ## The shop's comparison can commit its selected slot in one transaction, even
 ## when buying the part would otherwise auto-fill an empty fifth slot.
@@ -1698,6 +1733,26 @@ func charge(base: int) -> int:
 func gate_charge(base: int) -> int:
 	return Ascension.gate_price(base, ascension_level()) if Ascension.enabled(s) else base
 
+## 파츠 값 75% (탄환 v3 12): a part offer is sold at the sale price and keeps its stocked price as
+## `list_price`, which a save checks (`_list_prices`). Called after every stocking (live_campaign.gd).
+func _part_sale() -> void:
+	if model == null or not Ammo.AmmoV3.part_sale(model.s): return
+	for offer in s.get("offers", []):
+		if str(offer.get("type", "")) != "part" or offer.get("upgrade", false) or offer.get("sold", false) or offer.has("list_price"): continue
+		offer.list_price = int(offer.price)
+		offer.price = Ammo.AmmoV3.sale_price(int(offer.price))
+
+## A saved sale price must be the sale of its list price, on a version-12 run; the state then carries
+## the list price through the stock checks.
+static func _list_prices(state: Dictionary, combat: Dictionary) -> bool:
+	if not state.get("offers", []) is Array: return true
+	for offer in state.offers:
+		if not offer is Dictionary or not offer.has("list_price"): continue
+		if not Ammo.AmmoV3.part_sale(combat) or not _whole(offer.list_price, 1, 999) or not _whole(offer.get("price", -1), 0, 999): return false
+		if int(offer.price) != Ammo.AmmoV3.sale_price(int(offer.list_price)): return false
+		offer.price = int(offer.list_price)
+	return true
+
 ## Offers carry the price paid (승천 3 applied once when stocked).
 func _charge_offers() -> void:
 	if not Ascension.enabled(s): return
@@ -1804,6 +1859,8 @@ func restore_state(data: Dictionary) -> bool:
 	if not data.get("campaign") is Dictionary or not data.get("combat") is Dictionary or not data.get("profile") is Dictionary: return false
 	var state: Dictionary = data.campaign
 	state = state.duplicate(true)
+	# 파츠 값 75% (탄환 v3 12): the stock checks below read the stocked price; the sale is put back after.
+	if not _list_prices(state, data.combat): return false
 	Ammo.Merge.campaign(state)
 	if not Economy.valid(state):return false
 	if not Ammo.valid_bag_state(state): return false
@@ -2003,6 +2060,8 @@ func restore_state(data: Dictionary) -> bool:
 	if state.phase == "lost" and combat.s.phase != "lost": return false
 	if (state.phase in ["won", "lost"]) != state.settled: return false
 	s = state.duplicate(true)
+	for offer in s.offers:
+		if offer.has("list_price"): offer.price = Ammo.AmmoV3.sale_price(int(offer.list_price))
 	profile = progress.duplicate(true)
 	Equipment.migrate_legacy(profile, state)
 	model = combat
@@ -2020,7 +2079,7 @@ func _saved_map_terminal(state: Dictionary) -> bool:
 	return state.get("field_shop", false)
 
 func _valid_saved_terminal(state: Dictionary, combat: Dictionary) -> bool:
-	if int(state.region) == 0 or state.offers.is_empty() or state.offers.size() > 2: return false
+	if (int(state.region) == 0 and not Ammo.AmmoV3.shop_parts(combat)) or state.offers.is_empty() or state.offers.size() > 2: return false
 	var stock: Array = []
 	var sold := 0
 	for offer in state.offers:

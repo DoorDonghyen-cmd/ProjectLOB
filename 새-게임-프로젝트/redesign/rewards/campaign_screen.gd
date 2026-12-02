@@ -15,7 +15,7 @@ func configure(screen) -> void:
 
 func _ready() -> void:
 	super._ready()
-	%Trade.pressed.connect(open_exchange)
+	%Trade.pressed.connect(trade)
 	%RewardDetails.pressed.connect(open_details)
 	%RewardRecord.pressed.connect(open_record)
 	%RewardTools.pressed.connect(open_tools)
@@ -32,6 +32,11 @@ func refresh() -> void:
 	var inspecting := not choosing_outgoing and not selected.is_empty() and selected != TRIM
 	%Credits.visible = not choosing_outgoing and not boss and payout.is_empty()
 	%Trade.visible = inspecting and not package and run.can_acquire_ammo(selected) and not exchange_choices().is_empty()
+	%Trade.text = "보유 탄과 교체"
+	if inspecting and Data.PARTS.has(selected) and not run.reward_part_exchange_options(selected).is_empty():
+		# 보상 교체 (2026-12-02): the main key picks a part to swap out; this one keeps the plain claim.
+		%Trade.visible = true
+		%Trade.text = "보관함에 두고 받기"
 	%RewardDetails.visible = inspecting
 	%RewardRecord.visible = not choosing_outgoing
 	%RewardTools.visible = not choosing_outgoing
@@ -96,7 +101,7 @@ func _sync_belt() -> void:
 	var header: Node = %Count.get_parent()
 	var belt: Node = header.get_node_or_null("SpecialBelt")
 	var ammo := not selected.is_empty() and Data.AMMO.has(selected) and not Data.PARTS.has(selected)
-	var shown: bool = cap > 0 and (ammo or choosing_outgoing) and not trimming and %Choices.visible
+	var shown: bool = cap > 0 and (ammo or choosing_outgoing) and not trimming and not swapping_part and %Choices.visible
 	if not shown:
 		if belt != null: (belt as CanvasItem).hide()
 		%Count.show()
@@ -116,6 +121,11 @@ func claim(id: String, removed: String = "") -> void:
 	%Confirm.disabled = true
 	%Skip.disabled = true
 	%Credits.disabled = true
+
+## The second key: 보유 탄과 교체 for a round, 보관함에 두고 받기 for a part with every slot full.
+func trade() -> void:
+	if Data.PARTS.has(selected) and not choosing_outgoing: claim(selected)
+	else: open_exchange()
 
 func open_details() -> void:
 	if Data.PARTS.has(selected):

@@ -225,7 +225,15 @@ func run() -> void:
 	screen.campaign.s.equipped_parts = screen.campaign.s.parts.duplicate()
 	screen.campaign._sync_equipped_parts()
 	await touch_button(shop().offer_button(2))
+	# 교체 구매 (2026-12-02): with no slot for it, the key opens the part exchange window; "보관함에
+	# 두기" keeps the old buy-to-storage path, then the parts workbench swaps it in.
+	check(field("Buy").text == "교체 구매", "full slots: the key says 교체 구매")
 	await touch_key("Buy")
+	# The plain purchase is its own key beside Confirm/Cancel, always visible (not below the list).
+	var store_only = shop().find_child("PartStore", true, false)
+	check(store_only != null and store_only.is_visible_in_tree() and store_only.get_parent() == field("Confirm").get_parent(), "full slots: 보관함에 두고 구매 sits beside the window's keys")
+	check(shop().find_child("Candidates", true, false).get_child_count() == screen.campaign.part_exchange_options(2).size(), "full slots: the list holds only the mounted parts")
+	if store_only != null: await touch_button(store_only)
 	check(screen.campaign.s.parts.has("lens") and not screen.campaign.is_equipped("lens"), "full slots buy to storage")
 	await touch_key("PartsButton")
 	var pane = parts_pane()
@@ -282,6 +290,8 @@ func run() -> void:
 	check(not field("Buy").disabled and field("Buy").text == "교체 구매", "full deck has a legal exchange on the purchase key")
 	await touch_key("Replace")
 	check(field("ReplaceOverlay").visible and field("Confirm").disabled, "exchange waits for choice")
+	var part_store = shop().find_child("PartStore", true, false)
+	check(part_store == null or not part_store.visible, "the ammo exchange has no part storage key")
 	field("Leave").grab_focus()
 	check(root.gui_get_focus_owner() == field("Cancel"), "exchange keeps focus inside its modal")
 	await escape()

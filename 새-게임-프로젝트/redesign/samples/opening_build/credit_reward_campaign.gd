@@ -93,6 +93,8 @@ func open_field_shop() -> bool:
 	for offer in s.offers:
 		offer.sold = false
 	s.phase = "shop"
+	# 탄환 v3 11: the 1구역 counts wins for the terminal too; this first terminal is one of them.
+	if s.has("shopless_wins"): s.shopless_wins = 0
 	early_terminal_used = true
 	early_terminal_open = true
 	_log("early_supply", {})
